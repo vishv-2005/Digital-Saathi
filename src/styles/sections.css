@@ -1,0 +1,95 @@
+/* Independent theme styles for Women and Elderly placeholder sections */
+
+.women-page {
+  background: linear-gradient(180deg, #fdf2f8 0%, #ffffff 360px);
+}
+
+.women-hero {
+  background: linear-gradient(135deg, #6b21a8 0%, #db2777 100%);
+  color: #ffffff;
+  padding: 60px 0;
+}
+
+.women-hero-grid,
+.elderly-hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.women-emblem-card,
+.elderly-emblem-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-align: center;
+  color: var(--ds-navy);
+  box-shadow: var(--shadow-lg);
+}
+
+.women-emblem-card img,
+.elderly-emblem-card img {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 10px;
+}
+
+.women-status-box {
+  background: #faf5ff;
+  border: 2px solid #d8b4fe;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 32px;
+}
+
+.placeholder-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.women-cat-card {
+  background: #ffffff;
+  border: 2px solid #fbcfe8;
+  border-top: 5px solid var(--women-purple);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Elderly Theme */
+.elderly-page {
+  background: linear-gradient(180deg, #fefce8 0%, #ffffff 360px);
+}
+
+.elderly-hero {
+  background: linear-gradient(135deg, #0f766e 0%, #15803d 100%);
+  color: #ffffff;
+  padding: 60px 0;
+}
+
+.elderly-status-box {
+  background: #fefce8;
+  border: 2px solid #bbf7d0;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 32px;
+}
+
+.elderly-cat-card {
+  background: #ffffff;
+  border: 2px solid #bbf7d0;
+  border-top: 5px solid var(--elderly-teal);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 900px) {
+  .women-hero-grid,
+  .elderly-hero-grid,
+  .placeholder-categories-grid {
+    grid-template-columns: 1fr;
+  }
+}

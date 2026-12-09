@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="dsLogoGrad" x1="8" y1="6" x2="72" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D9488" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" rx="20" fill="url(#dsLogoGrad)" />
+  <path d="M40 12L16 22V40C16 55.2 26.2 67.6 40 71C53.8 67.6 64 55.2 64 40V22L40 12Z" fill="rgba(255,255,255,0.08)" stroke="#5EEAD4" stroke-width="2.5" />
+  <circle cx="40" cy="33" r="6.5" fill="#FACC15" />
+  <path d="M28 51C28 45 33.4 41 40 41C46.6 41 52 45 52 51" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+  <circle cx="54" cy="26" r="3.5" fill="#38BDF8" />
+</svg>
