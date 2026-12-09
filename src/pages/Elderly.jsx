@@ -1,10 +1,10 @@
 import React from 'react';
-import ElderlyPlaceholder from '../features/elderly/ElderlyPlaceholder';
+import ElderlyPortal from '../features/elderly/ElderlyPortal';
 
 export default function Elderly() {
   return (
     <main id="main-content">
-      <ElderlyPlaceholder />
+      <ElderlyPortal />
     </main>
   );
 }
