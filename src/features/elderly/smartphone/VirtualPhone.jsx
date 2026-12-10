@@ -3,13 +3,13 @@ import { ArrowLeft, ChevronDown, ChevronRight, Home, Monitor, Settings, Signal, 
 import { NETWORKS } from './engine';
 import './smartphone.css';
 
-export default function VirtualPhone({ phone, onAction, highlight, disabled = false, copy: c }) {
+export default function VirtualPhone({ phone, onAction, highlight, disabled = false, copy: c, customScreen = null }) {
   const phoneRef = useRef(null);
   const headerRef = useRef(null);
   const restoreControl = useRef(null);
   const brightnessId = useId();
   const headingId = useId();
-  const screen = phone.quickOpen ? 'quick' : phone.screen;
+  const screen = customScreen ? customScreen.screenId : (phone.quickOpen ? 'quick' : phone.screen);
   const previousScreen = useRef(screen);
 
   useLayoutEffect(() => {
@@ -23,7 +23,7 @@ export default function VirtualPhone({ phone, onAction, highlight, disabled = fa
 
   function activate(id, value) {
     // Only restore focus after navigation initiated inside the phone.
-    if (['home', 'back', 'settings', 'display', 'quick', 'networks'].includes(id)) {
+    if (!customScreen && ['home', 'back', 'settings', 'display', 'quick', 'networks'].includes(id)) {
       restoreControl.current = phone.quickOpen ? 'quick' : phone.screen;
       if (['settings', 'display', 'networks'].includes(id) || (id === 'quick' && !phone.quickOpen)) {
         restoreControl.current = 'screen-title';
@@ -60,6 +60,27 @@ export default function VirtualPhone({ phone, onAction, highlight, disabled = fa
         onChange={(event) => activate('brightness', Number(event.target.value))} />
     </div>
   );
+  if (customScreen) {
+    return (
+      <section className="ds-phone-device" ref={phoneRef} aria-label={customScreen.simulationLabel}>
+        <div className="ds-phone-glass">
+          <div className="ds-phone-bar">
+            <strong>{customScreen.simulationLabel}</strong>
+            {customScreen.statusBadge && <span>{customScreen.statusBadge}</span>}
+          </div>
+          <div className="ds-phone-body">
+            <h3 tabIndex={-1} ref={headerRef} id={headingId}>{customScreen.title}</h3>
+            {customScreen.content}
+          </div>
+          <div className="ds-phone-navigation">
+            {control('back', customScreen.backLabel || 'Back', ArrowLeft)}
+            {control('home', customScreen.homeLabel || 'Home', Home)}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="ds-phone-device" ref={phoneRef} aria-label={c.nav}
       onKeyDown={(event) => {

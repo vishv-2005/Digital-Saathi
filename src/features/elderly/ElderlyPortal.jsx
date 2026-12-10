@@ -20,6 +20,8 @@ import ElderlyAssessmentSection from './assessments/ElderlyAssessmentSection';
 import ElderlyAssessmentReport from './assessments/ElderlyAssessmentReport';
 
 const SmartphoneLearningSection = React.lazy(() => import('./smartphone/SmartphoneLearningSection'));
+const ElderlyPaymentLearning = React.lazy(() => import('./payment-learning/ElderlyPaymentLearning'));
+const ElderlyCyberSafety = React.lazy(() => import('./cyber-safety/ElderlyCyberSafety'));
 
 const ACTIVITY_IDS = ['lessons', 'practice', 'smartphone', 'assessment', 'quiz', 'report', 'help'];
 

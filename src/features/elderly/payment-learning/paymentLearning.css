@@ -1,0 +1,406 @@
+.ds-pay-section {
+  color: var(--ds-navy, #0f172a);
+  overflow-wrap: anywhere;
+}
+
+.ds-pay-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md, 16px);
+  background: #fefce8;
+  border: 2px solid #facc15;
+  margin-bottom: 20px;
+}
+
+.ds-pay-banner-text {
+  flex: 1 1 260px;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.ds-pay-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: #854d0e;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+}
+
+.ds-pay-summary-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.ds-pay-stat-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--radius-md, 16px);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(15, 23, 42, 0.06));
+}
+
+.ds-pay-stat-label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ds-text-muted, #475569);
+  margin-bottom: 4px;
+}
+
+.ds-pay-stat-value {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--elderly-teal, #0f766e);
+}
+
+.ds-pay-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md, 16px);
+  background: #fff7ed;
+  border: 2px solid #f97316;
+  color: #7c2d12;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.ds-pay-mode-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 18px;
+}
+
+.ds-pay-mode-btn {
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.96rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ds-pay-mode-btn[aria-pressed='true'] {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+.ds-pay-modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.ds-pay-module-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--radius-lg, 24px);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ds-pay-module-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ds-pay-module-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #ccfbf1;
+  color: #0f766e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ds-pay-scenario-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.ds-pay-scenario-item {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ds-pay-scenario-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.ds-pay-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.ds-pay-status-pill.is-done {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.ds-pay-runner-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  gap: clamp(1rem, 3vw, 2.25rem);
+  align-items: start;
+}
+
+.ds-pay-coach {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--radius-lg, 24px);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ds-pay-coach-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ds-pay-phone-tag {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #fef08a;
+  color: #713f12;
+  font-weight: 800;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.ds-pay-phone-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ds-pay-direction-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.ds-pay-direction-pill.is-outgoing {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.ds-pay-direction-pill.is-incoming {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.ds-pay-big-amount {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 4px 0;
+}
+
+.ds-pay-amount-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ds-pay-choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ds-pay-btn-primary {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid #0f766e;
+  background: #0f766e;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.98rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.ds-pay-btn-secondary {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid #64748b;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: left;
+}
+
+.ds-pay-btn-danger {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid #b91c1c;
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ds-pay-receipt-banner {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #e0f2fe;
+  border: 1.5px solid #0284c7;
+  color: #0c4a6e;
+  font-weight: 800;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.ds-pay-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ds-pay-filter-btn {
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  border: 1.5px solid #94a3b8;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.ds-pay-filter-btn[aria-pressed='true'] {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.ds-pay-genuine-help {
+  background: #f0fdf4;
+  border: 2px solid #86efac;
+  border-radius: var(--radius-md, 16px);
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.ds-pay-reset-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md, 16px);
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+}
+
+.ds-pay-section :is(button, [tabindex]):focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .ds-pay-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ds-pay-banner-text {
+    flex: none;
+    width: 100%;
+  }
+
+  .ds-pay-modules-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .ds-pay-runner-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-pay-section * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
