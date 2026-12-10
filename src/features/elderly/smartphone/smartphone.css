@@ -1,0 +1,200 @@
+﻿.ds-phone-module {
+  color: var(--ds-navy, #172944);
+  overflow-wrap: anywhere;
+}
+.ds-phone-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+.ds-phone-coach, .ds-phone-status, .ds-phone-tasks {
+  min-width: 0;
+}
+.ds-phone-actions, .ds-phone-tasks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .65rem;
+}
+.ds-phone-module button {
+  min-height: 48px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ds-phone-module :is(button, input, select, [tabindex]):focus-visible,
+.ds-phone-device h3:focus-visible {
+  outline: 3px solid #174b9b;
+  outline-offset: 3px;
+  scroll-margin-block: 12rem 2rem;
+}
+.ds-phone-device {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+  padding: clamp(.45rem, 2vw, .8rem);
+  border: 2px solid #425269;
+  border-radius: 2.2rem;
+  background: #243347;
+  box-shadow: 0 .5rem 1.4rem #17294424;
+  color: #152f3a;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.ds-phone-glass {
+  padding: .5rem;
+  border-radius: 1.5rem;
+  background: #f3f7f6;
+  display: flex;
+  flex-direction: column;
+  min-height: 25rem;
+}
+.ds-phone-bar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .7rem;
+  padding: .6rem .55rem;
+  font-size: .92em;
+  border-bottom: 1px solid #a1b8ae;
+}
+.ds-phone-bar strong { width: 100%; }
+.ds-phone-bar span, .ds-phone-adjust label {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.ds-phone-device svg { flex-shrink: 0; }
+.ds-phone-device .ds-phone-connection { margin: .5rem; font-size: .94em; }
+.ds-phone-body {
+  display: grid;
+  align-content: start;
+  gap: .65rem;
+  padding: .5rem;
+  flex: 1;
+}
+.ds-phone-body h3 { margin: .35rem 0; font-size: 1.3em; }
+.ds-phone-device .ds-phone-control {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 48px;
+  min-width: 48px;
+  padding: .6rem .75rem;
+  border: 1px solid #78938a;
+  border-radius: .8rem;
+  background: white;
+  color: #19382d;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: start;
+  cursor: pointer;
+}
+.ds-phone-control span { min-width: 0; }
+.ds-phone-device .ds-phone-app {
+  flex-direction: column;
+  justify-self: start;
+  min-width: 5rem;
+  max-width: 100%;
+}
+.ds-phone-device .ds-phone-app svg {
+  box-sizing: content-box;
+  background: #236455;
+  color: #fff;
+  border-radius: .75rem;
+  padding: .65rem;
+}
+.ds-phone-device .ds-phone-pull {
+  background: #e2ebe8;
+  justify-content: center;
+}
+.ds-phone-device .ds-phone-control[aria-pressed=true] {
+  background: #195748;
+  border-color: #195748;
+  color: #fff;
+}
+.ds-phone-device .ds-phone-target {
+  outline: 3px dashed #8e4c06;
+  outline-offset: 1px;
+}
+.ds-phone-device .ds-phone-target:focus-visible {
+  outline: 3px solid #174b9b;
+  outline-offset: 3px;
+}
+.ds-phone-adjust input { width: 100%; min-height: 48px; accent-color: #195748; }
+.ds-phone-sizes {
+  min-width: 0;
+  margin: 0;
+  padding: .5rem;
+  border: 1px solid #78938a;
+  border-radius: .75rem;
+}
+.ds-phone-sizes button { margin: .15rem; }
+.ds-phone-device .ds-phone-sample {
+  color: #262719;
+  border: 1px solid #947b38;
+  border-radius: .65rem;
+  margin: .15rem 0;
+  padding: .85rem;
+  font-size: 1em;
+  line-height: 1.55;
+}
+.ds-phone-device .ds-phone-sample.ds-phone-large { font-size: 1.4em; }
+.ds-phone-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  padding: .5rem;
+  gap: .5rem;
+  border-top: 1px solid #b8c9c4;
+}
+.ds-phone-navigation button { flex: 1 1 5rem; justify-content: center; }
+@media (max-width: 760px) {
+  .ds-phone-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.ds-phone-module .ds-phone-status, .ds-phone-module .ds-phone-coach {
+  background: #eff7f3;
+  color: #193c31;
+  border: 1px solid #9ebdad;
+  border-radius: .85rem;
+  padding: 1rem;
+}
+.ds-phone-module .ds-phone-coach > *, .ds-phone-module .ds-phone-tasks article > * {
+  margin-block: .4rem .8rem;
+}
+.ds-phone-module .ds-phone-tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  margin-block: .65rem 1.25rem;
+}
+.ds-phone-module .ds-phone-tasks article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid #aabcb5;
+  border-radius: .75rem;
+  padding: 1rem;
+  background: #fff;
+}
+.ds-phone-module .ds-phone-tasks article h5 { font-size: 1.06em; }
+.ds-phone-module .ds-phone-tasks article button { margin-top: auto; }
+.ds-phone-module :is(.ds-phone-actions, .ds-phone-tasks) button,
+.ds-phone-module [data-action="reset"] {
+  color: #174f40;
+  background: #fff;
+  border: 1px solid #497668;
+  border-radius: .65rem;
+  font: inherit;
+  font-weight: 650;
+  padding: .55rem .95rem;
+  cursor: pointer;
+}
+.ds-phone-module .ds-phone-actions button[aria-pressed=true], .ds-phone-module .ds-phone-tasks button {
+  color: #fff;
+  background: #195748;
+}
+.ds-phone-module .ds-phone-actions button[aria-pressed=true] { text-decoration: underline; }
+.ds-phone-module h4 { margin-top: 1rem; }
+.ds-phone-device button:disabled, .ds-phone-device input:disabled { cursor: default; }
