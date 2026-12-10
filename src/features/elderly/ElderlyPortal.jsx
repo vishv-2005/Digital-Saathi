@@ -15,6 +15,7 @@ import ElderlyAssessmentSection from './assessments/ElderlyAssessmentSection';
 import ElderlyAssessmentReport from './assessments/ElderlyAssessmentReport';
 
 const SmartphoneLearningSection = React.lazy(() => import('./smartphone/SmartphoneLearningSection'));
+const ElderlyPaymentLearning = React.lazy(() => import('./payment-learning/ElderlyPaymentLearning'));
 
 const SECTION_IDS = [
   'elderly-overview',
@@ -22,6 +23,7 @@ const SECTION_IDS = [
   'elderly-lessons',
   'elderly-practice',
   'elderly-smartphone',
+  'elderly-payment',
   'elderly-quiz',
   'elderly-report',
   'elderly-help',
@@ -200,6 +202,9 @@ export default function ElderlyPortal() {
       />
       <React.Suspense fallback={null}>
         <SmartphoneLearningSection />
+      </React.Suspense>
+      <React.Suspense fallback={null}>
+        <ElderlyPaymentLearning />
       </React.Suspense>
       <ElderlyQuiz
         key={`elderly-quiz-${resetGeneration}`}
