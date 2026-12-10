@@ -14,11 +14,14 @@ import ElderlyEmergencyHelp from './ElderlyEmergencyHelp';
 import ElderlyAssessmentSection from './assessments/ElderlyAssessmentSection';
 import ElderlyAssessmentReport from './assessments/ElderlyAssessmentReport';
 
+const SmartphoneLearningSection = React.lazy(() => import('./smartphone/SmartphoneLearningSection'));
+
 const SECTION_IDS = [
   'elderly-overview',
   'elderly-assessment',
   'elderly-lessons',
   'elderly-practice',
+  'elderly-smartphone',
   'elderly-quiz',
   'elderly-report',
   'elderly-help',
@@ -195,6 +198,9 @@ export default function ElderlyPortal() {
         onCompleteSimulator={completeSimulator}
         onBeforeLeaveTab={handleBeforeLeaveSimTab}
       />
+      <React.Suspense fallback={null}>
+        <SmartphoneLearningSection />
+      </React.Suspense>
       <ElderlyQuiz
         key={`elderly-quiz-${resetGeneration}`}
         onRecordQuizScore={recordQuizScore}
