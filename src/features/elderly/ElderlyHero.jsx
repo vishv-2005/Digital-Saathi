@@ -12,6 +12,7 @@ import {
   ClipboardCheck,
   FileBarChart2,
   Smartphone,
+  Wallet,
 } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import SpeechButton from '../../components/SpeechButton';
@@ -27,6 +28,7 @@ export default function ElderlyHero({ activeSection, onNavigateSection }) {
     { id: 'elderly-lessons', label: t('elderly.subnav.lessons'), icon: BookOpen },
     { id: 'elderly-practice', label: t('elderly.subnav.practice'), icon: ShieldCheck },
     { id: 'elderly-smartphone', label: { en: 'Practice phone', hi: 'अभ्यास फ़ोन', gu: 'અભ્યાસ ફોન' }[language], icon: Smartphone },
+    { id: 'elderly-payment', label: { en: 'Payment practice', hi: 'भुगतान अभ्यास', gu: 'ચુકવણી પ્રેક્ટિસ' }[language], icon: Wallet },
     { id: 'elderly-quiz', label: t('elderly.subnav.quiz'), icon: Award },
     { id: 'elderly-report', label: assessmentCopy.reportNavLabel, icon: FileBarChart2 },
     { id: 'elderly-help', label: t('elderly.subnav.help'), icon: LifeBuoy },

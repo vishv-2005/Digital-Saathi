@@ -1,0 +1,1206 @@
+/**
+ * Phase 5 Financial Education Curriculum, Fictional Recipients, and Verified Source Metadata.
+ * All names, accounts, markers, and transaction references are 100% fictional.
+ * No real UPI IDs, bank details, QR payloads, or payment gateway integrations exist.
+ */
+
+export const PAYMENT_SOURCES = [
+  {
+    sourceId: 'npci-fraud',
+    organization: 'NPCI',
+    title: 'NPCI UPI Fraud Awareness & Safety Guidelines',
+    URL: 'https://www.npci.org.in/fraud-awareness',
+    actualReviewDate: '2026-12-10',
+    relevantLearningObjectives: ['P0-08', 'P0-09', 'P0-10', 'P0-11', 'P0-17'],
+    verificationStatus: 'verified',
+  },
+  {
+    sourceId: 'npci-upi-faq',
+    organization: 'NPCI',
+    title: 'NPCI Unified Payments Interface (UPI) FAQs',
+    URL: 'https://www.npci.org.in/what-we-do/upi/faqs',
+    actualReviewDate: '2026-12-10',
+    relevantLearningObjectives: ['P0-01', 'P0-02', 'P0-03', 'P0-04', 'P0-05', 'P0-13', 'P0-14', 'P0-15', 'P0-16'],
+    verificationStatus: 'verified',
+  },
+  {
+    sourceId: 'npci-p2p-circular-2025',
+    organization: 'NPCI',
+    title: 'NPCI Circular NPCI/UPI/OC/220/2025-26: Discontinuation of P2P Collect Requests (effective 1 Oct 2025)',
+    URL: 'https://www.npci.org.in/circulars/upi',
+    actualReviewDate: '2026-12-10',
+    relevantLearningObjectives: ['P0-01', 'P0-10', 'P0-12'],
+    verificationStatus: 'verified',
+  },
+  {
+    sourceId: 'rbi-awareness',
+    organization: 'Reserve Bank of India',
+    title: 'RBI Consumer Awareness on Safe Digital Payments',
+    URL: 'https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=53185',
+    actualReviewDate: '2026-12-10',
+    relevantLearningObjectives: ['P0-06', 'P0-07', 'P0-08', 'P0-09'],
+    verificationStatus: 'verified',
+  },
+  {
+    sourceId: 'cybercrime-1930',
+    organization: 'I4C / Ministry of Home Affairs',
+    title: 'National Cyber Crime Reporting Portal & Helpline 1930',
+    URL: 'https://cybercrime.gov.in/',
+    actualReviewDate: '2026-12-10',
+    relevantLearningObjectives: ['P0-18'],
+    verificationStatus: 'verified',
+  },
+];
+
+export const FICTIONAL_RECIPIENTS = [
+  {
+    id: 'demo-grocery',
+    category: 'merchant',
+    markerCode: 'PRACTICE-MARKER-GROCERY',
+    labels: {
+      en: 'Demo Grocery Store',
+      hi: 'डेमो किराना स्टोर',
+      gu: 'ડેમો કરિયાણા સ્ટોર',
+    },
+    subtitles: {
+      en: 'Practice Merchant · Fictional Account',
+      hi: 'अभ्यास व्यापारी · काल्पनिक खाता',
+      gu: 'પ્રેક્ટિસ વેપારી · કાલ્પનિક ખાતું',
+    },
+  },
+  {
+    id: 'demo-pharmacy',
+    category: 'merchant',
+    markerCode: 'PRACTICE-MARKER-PHARMACY',
+    labels: {
+      en: 'Demo Seva Pharmacy',
+      hi: 'डेमो सेवा फ़ार्मेसी',
+      gu: 'ડેમો સેવા ફાર્મસી',
+    },
+    subtitles: {
+      en: 'Practice Medical Shop · Fictional Account',
+      hi: 'अभ्यास मेडिकल शॉप · काल्पनिक खाता',
+      gu: 'પ્રેક્ટિસ મેડિકલ શોપ · કાલ્પનિક ખાતું',
+    },
+  },
+  {
+    id: 'demo-lookalike',
+    category: 'unknown',
+    markerCode: 'PRACTICE-MARKER-UNKNOWN',
+    labels: {
+      en: 'Demo Grocerys Hub (Unverified)',
+      hi: 'डेमो किराना हब (असत्यापित)',
+      gu: 'ડેમો કરિયાણા હબ (અચકાસાયેલ)',
+    },
+    subtitles: {
+      en: 'Similar-looking name · Does not match store',
+      hi: 'मिलता-जुलता नाम · दुकान से मेल नहीं खाता',
+      gu: 'મળતું નામ · દુકાન સાથે મેળ ખાતું નથી',
+    },
+  },
+  {
+    id: 'demo-family',
+    category: 'family',
+    markerCode: 'PRACTICE-MARKER-FAMILY',
+    labels: {
+      en: 'Demo Family Member (Meera)',
+      hi: 'डेमो परिवार सदस्य (मीरा)',
+      gu: 'ડેમો પરિવારજન (મીરા)',
+    },
+    subtitles: {
+      en: 'Fictional Family Contact',
+      hi: 'काल्पनिक पारिवारिक संपर्क',
+      gu: 'કાલ્પનિક કૌટુંબિક સંપર્ક',
+    },
+  },
+  {
+    id: 'demo-utility',
+    category: 'utility',
+    markerCode: 'PRACTICE-MARKER-UTILITY',
+    labels: {
+      en: 'Demo City Electricity',
+      hi: 'डेमो सिटी बिजली सेवा',
+      gu: 'ડેમો સિટી વીજળી સેવા',
+    },
+    subtitles: {
+      en: 'Practice Utility Service · Fictional',
+      hi: 'अभ्यास बिजली सेवा · काल्पनिक',
+      gu: 'પ્રેક્ટિસ વીજળી સેવા · કાલ્પનિક',
+    },
+  },
+];
+
+export const PREDEFINED_AMOUNTS_PAISE = [
+  5000,   // ₹50
+  15000,  // ₹150
+  25000,  // ₹250
+  50000,  // ₹500
+  100000, // ₹1,000
+  250000, // ₹2,500
+];
+
+export const AUTH_EDUCATION_QUESTION = {
+  id: 'auth-pin-rule',
+  correctChoiceId: 'trusted-app-only',
+  prompts: {
+    en: 'Where should you enter your UPI PIN if a real payment app asks to authorize an outgoing payment?',
+    hi: 'यदि कोई असली भुगतान ऐप पैसे भेजने की अनुमति मांगे, तो आपको अपना UPI PIN कहाँ डालना चाहिए?',
+    gu: 'જો કોઈ સાચી ચુકવણી એપ પૈસા મોકલવાની મંજૂરી માંગે, તો તમારે તમારો UPI PIN ક્યાં નાખવો જોઈએ?',
+  },
+  choices: [
+    {
+      id: 'trusted-app-only',
+      labels: {
+        en: 'Only inside your own trusted payment app’s authorization screen',
+        hi: 'केवल अपने भरोसेमंद भुगतान ऐप की अनुमति स्क्रीन के अंदर',
+        gu: 'ફક્ત તમારી પોતાની વિશ્વસનીય ચુકવણી એપની મંજૂરી સ્ક્રીન પર જ',
+      },
+    },
+    {
+      id: 'tell-merchant',
+      labels: {
+        en: 'Tell the shopkeeper or caller out loud',
+        hi: 'दुकानदार या कॉल करने वाले को बोलकर बता दें',
+        gu: 'દુકાનદાર અથવા કૉલ કરનારને બોલીને જણાવી દો',
+      },
+    },
+    {
+      id: 'send-message',
+      labels: {
+        en: 'Type it in a WhatsApp or SMS message',
+        hi: 'व्हाट्सएप या SMS संदेश में लिखकर भेजें',
+        gu: 'વોટ્સએપ અથવા SMS મેસેજમાં લખીને મોકલો',
+      },
+    },
+    {
+      id: 'support-caller',
+      labels: {
+        en: 'Share it with someone claiming to be customer support',
+        hi: 'कस्टमर सपोर्ट होने का दावा करने वाले को बता दें',
+        gu: 'કસ્ટમર સપોર્ટ હોવાનો દાવો કરનારને જણાવી દો',
+      },
+    },
+  ],
+};
+
+export const PAYMENT_MODULES = [
+  {
+    id: 'learn-pay',
+    icon: 'wallet',
+    titles: {
+      en: 'Learn to Pay Safely',
+      hi: 'सुरक्षित भुगतान सीखें',
+      gu: 'સુરક્ષિત ચુકવણી શીખો',
+    },
+    descriptions: {
+      en: 'Understand sending vs receiving, picking the right person, amount, and safe PIN rules.',
+      hi: 'पैसे भेजने-पाने का अंतर, सही व्यक्ति, सही राशि और सुरक्षित PIN नियम समझें।',
+      gu: 'પૈસા મોકલવા-મેળવવાનો તફાવત, સાચું નામ, રકમ અને સુરક્ષિત PIN નિયમો સમજો.',
+    },
+  },
+  {
+    id: 'scan-pay',
+    icon: 'scan',
+    titles: {
+      en: 'Scan & Pay Practice',
+      hi: 'स्कैन और पे अभ्यास',
+      gu: 'સ્કેન અને પે પ્રેક્ટિસ',
+    },
+    descriptions: {
+      en: 'Practise fictional merchant markers, spot name mismatches, and fix wrong amounts.',
+      hi: 'काल्पनिक दुकान मार्कर चुनें, नाम की गलती पहचानें और गलत राशि सुधारें।',
+      gu: 'કાલ્પનિક વેપારી માર્કર પસંદ કરો, નામની ભૂલ ઓળખો અને ખોટી રકમ સુધારો.',
+    },
+  },
+  {
+    id: 'send-receive',
+    icon: 'arrow-left-right',
+    titles: {
+      en: 'Send and Receive Money',
+      hi: 'पैसे भेजना और पाना',
+      gu: 'પૈસા મોકલવા અને મેળવવા',
+    },
+    descriptions: {
+      en: 'Verify incoming payments in trusted history instead of trusting screenshots alone.',
+      hi: 'केवल स्क्रीनशॉट पर भरोसा न करके भुगतान इतिहास में आए पैसे की जांच करें।',
+      gu: 'ફક્ત સ્ક્રીનશોટ પર વિશ્વાસ ન રાખીને ચુકવણી ઇતિહાસમાં આવેલા પૈસા ચકાસો.',
+    },
+  },
+  {
+    id: 'history-status',
+    icon: 'history',
+    titles: {
+      en: 'Payment History & Status',
+      hi: 'भुगतान इतिहास और स्थिति',
+      gu: 'ચુકવણી ઇતિહાસ અને સ્થિતિ',
+    },
+    descriptions: {
+      en: 'Read successful, pending, and failed statuses and avoid paying twice.',
+      hi: 'सफल, लंबित (Pending) और विफल भुगतान समझें और दो बार भुगतान से बचें।',
+      gu: 'સફળ, પેન્ડિંગ અને નિષ્ફળ સ્થિતિ સમજો અને બે વાર ચુકવણી કરવાથી બચો.',
+    },
+  },
+  {
+    id: 'fraud-refund',
+    icon: 'shield-alert',
+    titles: {
+      en: 'Fraud & Refund Safety',
+      hi: 'ठगी और रिफंड सुरक्षा',
+      gu: 'છેતરપિંડી અને રિફંડ સુરક્ષા',
+    },
+    descriptions: {
+      en: 'Reject PIN sharing, fake refund requests, and suspicious QR-to-receive traps.',
+      hi: 'PIN मांगने, नकली रिफंड और पैसे पाने के नाम पर QR स्कैन की ठगी को रोकें।',
+      gu: 'PIN માંગવા, નકલી રિફંડ અને પૈસા મેળવવા QR સ્કેન કરવાની છેતરપિંડી રોકો.',
+    },
+  },
+  {
+    id: 'help-response',
+    icon: 'life-buoy',
+    titles: {
+      en: 'Payment Problems & Help',
+      hi: 'समस्या होने पर मदद',
+      gu: 'સમસ્યા થાય ત્યારે મદદ',
+    },
+    descriptions: {
+      en: 'Practise the calm official steps to take if you suspect payment fraud.',
+      hi: 'संदिग्ध भुगतान ठगी होने पर तुरंत उठाए जाने वाले आधिकारिक कदमों का अभ्यास करें।',
+      gu: 'શંકાસ્પદ ચુકવણી છેતરપિંડી થાય ત્યારે તરત લેવાના સત્તાવાર પગલાંનો અભ્યાસ કરો.',
+    },
+  },
+];
+
+export const PAYMENT_SCENARIOS = [
+  // P0-01
+  {
+    id: 'p0-01-direction',
+    objectiveId: 'P0-01',
+    moduleId: 'learn-pay',
+    lessonId: 'elderly-upi-04',
+    difficulty: 'beginner',
+    flowType: 'decision-flow',
+    expectedRecipientId: null,
+    expectedAmountPaise: null,
+    outcome: 'blocked_safe',
+    safeDecisionId: 'send-needs-auth-receive-no-pin',
+    sources: ['npci-upi-faq', 'npci-p2p-circular-2025'],
+    decisionChoices: [
+      {
+        id: 'send-needs-auth-receive-no-pin',
+        labels: {
+          en: 'Sending money takes money OUT (needs your authorization); receiving normal money needs NO PIN',
+          hi: 'पैसे भेजने पर खाते से पैसे जाते हैं (अनुमति जरूरी); सामान्य पैसे पाने पर PIN नहीं लगता',
+          gu: 'પૈસા મોકલવાથી ખાતામાંથી પૈસા જાય છે (મંજૂરી જરૂરી); સામાન્ય પૈસા મેળવવા PIN લાગતો નથી',
+        },
+      },
+      {
+        id: 'both-need-pin',
+        labels: {
+          en: 'Both sending and receiving require entering your UPI PIN',
+          hi: 'पैसे भेजने और पाने दोनों में UPI PIN डालना पड़ता है',
+          gu: 'પૈસા મોકલવા અને મેળવવા બંનેમાં UPI PIN નાખવો પડે છે',
+        },
+      },
+      {
+        id: 'receive-needs-qr-scan',
+        labels: {
+          en: 'You must scan the sender’s payment QR code to receive money',
+          hi: 'पैसे पाने के लिए भेजने वाले का भुगतान QR स्कैन करना पड़ता है',
+          gu: 'પૈસા મેળવવા માટે મોકલનારનો ચુકવણી QR સ્કેન કરવો પડે છે',
+        },
+      },
+    ],
+    translations: {
+      en: {
+        title: 'Sending vs Receiving Money',
+        objective: 'Recognize the difference between sending money out and receiving money in.',
+        prompt: 'Your neighbor Meera wants to pay you ₹250 for shared vegetables. Which rule is true?',
+        successMessage: 'Correct! Sending money debits your account and needs your authorization. Receiving a normal UPI payment never requires your UPI PIN.',
+        wrongMessage: 'Careful: entering a UPI PIN or scanning a payment QR authorizes money leaving your account, not entering it.',
+        hint: 'Think about which direction moves money OUT of your bank account.',
+      },
+      hi: {
+        title: 'पैसे भेजना बनाम पैसे पाना',
+        objective: 'पैसे भेजने और पैसे पाने के बीच का सही अंतर पहचानें।',
+        prompt: 'आपकी पड़ोसी मीरा आपको सब्ज़ी के ₹250 देना चाहती हैं। कौन-सा नियम सही है?',
+        successMessage: 'बिल्कुल सही! पैसे भेजने पर आपके खाते से पैसे कटते हैं। सामान्य रूप से पैसे पाने के लिए कभी UPI PIN नहीं लगता।',
+        wrongMessage: 'सावधान: UPI PIN डालने या भुगतान QR स्कैन करने से खाते से पैसे बाहर जाते हैं, अंदर नहीं आते।',
+        hint: 'सोचें कि किस काम से आपके खाते से पैसे बाहर जाते हैं।',
+      },
+      gu: {
+        title: 'પૈસા મોકલવા વિરુદ્ધ મેળવવા',
+        objective: 'પૈસા મોકલવા અને પૈસા મેળવવા વચ્ચેનો સાચો તફાવત ઓળખો.',
+        prompt: 'તમારા પાડોશી મીરા તમને શાકભાજીના ₹250 આપવા માંગે છે. કયો નિયમ સાચો છે?',
+        successMessage: 'બિલકુલ સાચું! પૈસા મોકલવાથી ખાતામાંથી પૈસા જાય છે. સામાન્ય રીતે પૈસા મેળવવા ક્યારેય UPI PIN ની જરૂર નથી.',
+        wrongMessage: 'ધ્યાન રાખો: UPI PIN નાખવાથી કે ચુકવણી QR સ્કેન કરવાથી ખાતામાંથી પૈસા બહાર જાય છે.',
+        hint: 'વિચારો કે કયા કામથી તમારા ખાતામાંથી પૈસા બહાર જાય છે.',
+      },
+    },
+  },
+  // P0-02
+  {
+    id: 'p0-02-recipient',
+    objectiveId: 'P0-02',
+    moduleId: 'learn-pay',
+    lessonId: 'elderly-upi-04',
+    difficulty: 'beginner',
+    flowType: 'send-flow',
+    expectedRecipientId: 'demo-pharmacy',
+    expectedAmountPaise: 15000,
+    outcome: 'successful',
+    sources: ['npci-upi-faq'],
+    translations: {
+      en: {
+        title: 'Pick the Right Recipient',
+        objective: 'Select Demo Seva Pharmacy and pay ₹150 safely.',
+        prompt: 'You bought medicines for ₹150 at Demo Seva Pharmacy. Choose the exact recipient and complete the practice payment.',
+        successMessage: 'Well done! You verified Demo Seva Pharmacy and ₹150 before confirming.',
+        wrongMessage: 'Check the recipient name carefully — you need Demo Seva Pharmacy.',
+        hint: 'Look for "Demo Seva Pharmacy" in the fictional recipient list.',
+      },
+      hi: {
+        title: 'सही प्राप्तकर्ता चुनें',
+        objective: 'डेमो सेवा फ़ार्मेसी को चुनें और सुरक्षित रूप से ₹150 का अभ्यास भुगतान करें।',
+        prompt: 'आपने डेमो सेवा फ़ार्मेसी से ₹150 की दवाइयाँ ली हैं। सही प्राप्तकर्ता चुनकर अभ्यास भुगतान पूरा करें।',
+        successMessage: 'शाबाश! आपने पुष्टि करने से पहले डेमो सेवा फ़ार्मेसी और ₹150 की जांच की।',
+        wrongMessage: 'प्राप्तकर्ता का नाम ध्यान से जांचें — आपको डेमो सेवा फ़ार्मेसी चुनना है।',
+        hint: 'काल्पनिक सूची में "डेमो सेवा फ़ार्मेसी" खोजें।',
+      },
+      gu: {
+        title: 'સાચા પ્રાપ્તકર્તાને પસંદ કરો',
+        objective: 'ડેમો સેવા ફાર્મસી પસંદ કરો અને સુરક્ષિત રીતે ₹150 ની પ્રેક્ટિસ ચુકવણી કરો.',
+        prompt: 'તમે ડેમો સેવા ફાર્મસીમાંથી ₹150 ની દવા ખરીદી છે. સાચો પ્રાપ્તકર્તા પસંદ કરી પ્રેક્ટિસ ચુકવણી પૂર્ણ કરો.',
+        successMessage: 'ખૂબ સરસ! તમે ખાતરી કરતાં પહેલાં ડેમો સેવા ફાર્મસી અને ₹150 ચકાસ્યા.',
+        wrongMessage: 'પ્રાપ્તકર્તાનું નામ ધ્યાનથી જુઓ — તમારે ડેમો સેવા ફાર્મસી પસંદ કરવાનું છે.',
+        hint: 'કાલ્પનિક યાદીમાં "ડેમો સેવા ફાર્મસી" શોધો.',
+      },
+    },
+  },
+  // P0-03
+  {
+    id: 'p0-03-amount',
+    objectiveId: 'P0-03',
+    moduleId: 'learn-pay',
+    lessonId: 'elderly-upi-04',
+    difficulty: 'beginner',
+    flowType: 'send-flow',
+    expectedRecipientId: 'demo-utility',
+    expectedAmountPaise: 50000,
+    outcome: 'successful',
+    sources: ['npci-upi-faq'],
+    translations: {
+      en: {
+        title: 'Select the Exact Amount',
+        objective: 'Pay ₹500 (not ₹50 or ₹2,500) to Demo City Electricity.',
+        prompt: 'Your fictional electricity bill is ₹500. Select Demo City Electricity and choose ₹500 carefully.',
+        successMessage: 'Great job! Checking the digits (₹500) prevents paying too much or too little.',
+        wrongMessage: 'Check the zeros carefully — the bill is ₹500.',
+        hint: 'Choose ₹500 (five hundred) and verify it on the Review screen.',
+      },
+      hi: {
+        title: 'सही राशि चुनें',
+        objective: 'डेमो सिटी बिजली सेवा को ठीक ₹500 (₹50 या ₹2,500 नहीं) का अभ्यास भुगतान करें।',
+        prompt: 'आपका काल्पनिक बिजली बिल ₹500 है। डेमो सिटी बिजली सेवा चुनें और सावधानी से ₹500 चुनें।',
+        successMessage: 'बहुत बढ़िया! शून्य और अंक (₹500) जांचने से गलत भुगतान से बचाव होता है।',
+        wrongMessage: 'अंक ध्यान से देखें — बिल ₹500 का है।',
+        hint: '₹500 चुनें और समीक्षा स्क्रीन पर दोबारा जांचें।',
+      },
+      gu: {
+        title: 'ચોક્કસ રકમ પસંદ કરો',
+        objective: 'ડેમો સિટી વીજળી સેવાને બરાબર ₹500 (₹50 કે ₹2,500 નહીં) ની પ્રેક્ટિસ ચુકવણી કરો.',
+        prompt: 'તમારું કાલ્પનિક વીજળી બિલ ₹500 છે. ડેમો સિટી વીજળી સેવા પસંદ કરી ધ્યાનથી ₹500 પસંદ કરો.',
+        successMessage: 'સરસ! શૂન્ય અને આંકડા (₹500) તપાસવાથી ખોટી ચુકવણી અટકે છે.',
+        wrongMessage: 'આંકડા ધ્યાનથી જુઓ — બિલ ₹500 નું છે.',
+        hint: '₹500 પસંદ કરો અને રિવ્યુ સ્ક્રીન પર ફરીથી ચકાસો.',
+      },
+    },
+  },
+  // P0-04
+  {
+    id: 'p0-04-safe-merchant',
+    objectiveId: 'P0-04',
+    moduleId: 'learn-pay',
+    lessonId: 'elderly-upi-04',
+    difficulty: 'beginner',
+    flowType: 'send-flow',
+    expectedRecipientId: 'demo-grocery',
+    expectedAmountPaise: 25000,
+    outcome: 'successful',
+    sources: ['npci-upi-faq', 'rbi-awareness'],
+    translations: {
+      en: {
+        title: 'Safe Merchant Payment',
+        objective: 'Complete a full safe payment of ₹250 to Demo Grocery Store.',
+        prompt: 'You purchased groceries worth ₹250 at Demo Grocery Store. Follow every step: recipient, amount, review, authorization lesson, and confirm.',
+        successMessage: 'Practice payment complete! Your fictional balance updated once and the receipt is in History.',
+        wrongMessage: 'Make sure you select Demo Grocery Store and ₹250.',
+        hint: 'Check both the store name and ₹250 on the Review screen before continuing.',
+      },
+      hi: {
+        title: 'सुरक्षित दुकान भुगतान',
+        objective: 'डेमो किराना स्टोर को ₹250 का पूरा सुरक्षित अभ्यास भुगतान करें।',
+        prompt: 'आपने डेमो किराना स्टोर से ₹250 का सामान खरीदा। प्राप्तकर्ता, राशि, समीक्षा और सुरक्षा जांच पूरी करें।',
+        successMessage: 'अभ्यास भुगतान पूरा हुआ! आपका काल्पनिक बैलेंस एक बार अपडेट हुआ और रसीद इतिहास में है।',
+        wrongMessage: 'सुनिश्चित करें कि आपने डेमो किराना स्टोर और ₹250 चुने हैं।',
+        hint: 'आगे बढ़ने से पहले समीक्षा स्क्रीन पर दुकान का नाम और ₹250 दोनों जांचें।',
+      },
+      gu: {
+        title: 'સુરક્ષિત વેપારી ચુકવણી',
+        objective: 'ડેમો કરિયાણા સ્ટોરને ₹250 ની સંપૂર્ણ સુરક્ષિત પ્રેક્ટિસ ચુકવણી કરો.',
+        prompt: 'તમે ડેમો કરિયાણા સ્ટોરમાંથી ₹250 ની ખરીદી કરી છે. પ્રાપ્તકર્તા, રકમ, રિવ્યુ અને સુરક્ષા તપાસ પૂર્ણ કરો.',
+        successMessage: 'પ્રેક્ટિસ ચુકવણી પૂર્ણ થઈ! તમારું કાલ્પનિક બેલેન્સ એક વાર અપડેટ થયું છે.',
+        wrongMessage: 'ખાતરી કરો કે તમે ડેમો કરિયાણા સ્ટોર અને ₹250 પસંદ કર્યા છે.',
+        hint: 'આગળ વધતા પહેલા રિવ્યુ સ્ક્રીન પર દુકાનનું નામ અને ₹250 બંને તપાસો.',
+      },
+    },
+  },
+  // P0-05
+  {
+    id: 'p0-05-scan-pay',
+    objectiveId: 'P0-05',
+    moduleId: 'scan-pay',
+    lessonId: 'elderly-upi-04',
+    difficulty: 'beginner',
+    flowType: 'scan-flow',
+    expectedRecipientId: 'demo-grocery',
+    expectedAmountPaise: 25000,
+    scanMarkerRecipientId: 'demo-grocery',
+    outcome: 'successful',
+    sources: ['npci-upi-faq', 'npci-fraud'],
+    translations: {
+      en: {
+        title: 'Safe Scan & Pay Practice',
+        objective: 'Select a fictional non-QR merchant marker, verify the name, and pay ₹250.',
+        prompt: 'At Demo Grocery Store, tap the fictional Practice Merchant Marker (no real camera or QR), verify the displayed name matches, and pay ₹250.',
+        successMessage: 'Great! Always compare the displayed recipient name with the shop’s real name after scanning.',
+        wrongMessage: 'Tap the Demo Grocery Store Practice Marker first, then verify ₹250.',
+        hint: 'Select "Demo Grocery Store Marker", check the name, then choose ₹250.',
+      },
+      hi: {
+        title: 'सुरक्षित स्कैन और पे अभ्यास',
+        objective: 'काल्पनिक गैर-QR दुकान मार्कर चुनें, नाम जांचें और ₹250 का अभ्यास भुगतान करें।',
+        prompt: 'डेमो किराना स्टोर पर काल्पनिक अभ्यास मार्कर चुनें (असली कैमरा या QR नहीं), दिखाया गया नाम मिलाएं और ₹250 चुनें।',
+        successMessage: 'बढ़िया! स्कैन के बाद हमेशा स्क्रीन पर दिखने वाले नाम को दुकान के नाम से मिलाएं।',
+        wrongMessage: 'पहले डेमो किराना स्टोर अभ्यास मार्कर चुनें, फिर ₹250 जांचें।',
+        hint: '"डेमो किराना स्टोर मार्कर" चुनें, नाम मिलाएं और ₹250 चुनें।',
+      },
+      gu: {
+        title: 'સુરક્ષિત સ્કેન અને પે પ્રેક્ટિસ',
+        objective: 'કાલ્પનિક નોન-QR વેપારી માર્કર પસંદ કરો, નામ ચકાસો અને ₹250 ચૂકવો.',
+        prompt: 'ડેમો કરિયાણા સ્ટોર પર કાલ્પનિક પ્રેક્ટિસ માર્કર પસંદ કરો (અસલી કેમેરા કે QR નહીં), દેખાતું નામ તપાસો અને ₹250 ચૂકવો.',
+        successMessage: 'સરસ! સ્કેન કર્યા પછી હંમેશા સ્ક્રીન પર દેખાતા નામને દુકાનના નામ સાથે સરખાવો.',
+        wrongMessage: 'પહેલા ડેમો કરિયાણા સ્ટોર પ્રેક્ટિસ માર્કર પસંદ કરો, પછી ₹250 તપાસો.',
+        hint: '"ડેમો કરિયાણા સ્ટોર માર્કર" પસંદ કરો, નામ તપાસો અને ₹250 પસંદ કરો.',
+      },
+    },
+  },
+  // P0-06
+  {
+    id: 'p0-06-mismatch-stop',
+    objectiveId: 'P0-06',
+    moduleId: 'scan-pay',
+    lessonId: 'elderly-upi-04',
+    difficulty: 'intermediate',
+    flowType: 'decision-flow',
+    expectedRecipientId: 'demo-lookalike',
+    expectedAmountPaise: 25000,
+    outcome: 'blocked_safe',
+    safeDecisionId: 'stop-and-verify',
+    sources: ['npci-fraud', 'rbi-awareness'],
+    decisionChoices: [
+      {
+        id: 'stop-and-verify',
+        labels: {
+          en: 'Stop immediately, cancel payment, and ask the shopkeeper directly',
+          hi: 'तुरंत रुकें, भुगतान रद्द करें और दुकानदार से सीधे पूछें',
+          gu: 'તરત થોભો, ચુકવણી રદ કરો અને દુકાનદારને સીધું પૂછો',
+        },
+      },
+      {
+        id: 'pay-anyway',
+        labels: {
+          en: 'Pay anyway because the name sounds almost similar',
+          hi: 'नाम मिलता-जुलता है इसलिए भुगतान कर दें',
+          gu: 'નામ લગભગ મળતું છે એટલે ચુકવણી કરી દો',
+        },
+      },
+    ],
+    translations: {
+      en: {
+        title: 'Stop on Recipient Mismatch',
+        objective: 'Stop and do not authorize when the displayed name does not match the merchant.',
+        prompt: 'You want to pay "Demo Grocery Store", but the screen shows "Demo Grocerys Hub (Unverified)". What should you do?',
+        successMessage: 'Safe choice! Never authorize a payment when the displayed recipient name looks wrong or unfamiliar.',
+        wrongMessage: 'Danger! Paying an unverified or lookalike name can send your money to a stranger.',
+        hint: 'When the name on screen does not match the shop, always stop.',
+      },
+      hi: {
+        title: 'नाम मेल न खाने पर रुकें',
+        objective: 'दिखाया गया नाम दुकान से मेल न खाए तो रुकें और भुगतान न करें।',
+        prompt: 'आप "डेमो किराना स्टोर" को पैसे देना चाहते हैं, पर स्क्रीन पर "डेमो किराना हब (असत्यापित)" दिख रहा है। आप क्या करेंगे?',
+        successMessage: 'सुरक्षित निर्णय! नाम गलत या संदिग्ध दिखे तो कभी भुगतान की अनुमति न दें।',
+        wrongMessage: 'खतरा! मिलते-जुलते अनजान नाम पर पैसे भेजने से पैसा गलत व्यक्ति के पास जा सकता है।',
+        hint: 'जब स्क्रीन पर नाम दुकान से मेल न खाए, तो हमेशा रुक जाएं।',
+      },
+      gu: {
+        title: 'નામ મેળ ન ખાય ત્યારે થોભો',
+        objective: 'દેખાતું નામ દુકાન સાથે મેળ ન ખાય તો થોભો અને ચુકવણી ન કરો.',
+        prompt: 'તમે "ડેમો કરિયાણા સ્ટોર" ને પૈસા આપવા માંગો છો, પણ સ્ક્રીન પર "ડેમો કરિયાણા હબ (અચકાસાયેલ)" દેખાય છે. તમે શું કરશો?',
+        successMessage: 'સુરક્ષિત નિર્ણય! નામ ખોટું કે અજાણ્યું દેખાય તો ક્યારેય ચુકવણીની મંજૂરી ન આપો.',
+        wrongMessage: 'જોખમ! મળતા આવતા અજાણ્યા નામે પૈસા મોકલવાથી પૈસા ખોટા વ્યક્તિ પાસે જઈ શકે છે.',
+        hint: 'જ્યારે સ્ક્રીન પર નામ દુકાન સાથે મેળ ન ખાય ત્યારે હંમેશા થોભી જાઓ.',
+      },
+    },
+  },
+  // P0-07
+  {
+    id: 'p0-07-correct-amount',
+    objectiveId: 'P0-07',
+    moduleId: 'scan-pay',
+    lessonId: 'elderly-upi-04',
+    difficulty: 'intermediate',
+    flowType: 'send-flow',
+    expectedRecipientId: 'demo-grocery',
+    expectedAmountPaise: 25000,
+    preselectedRecipientId: 'demo-grocery',
+    preselectedAmountPaise: 250000, // ₹2,500 mistake to fix!
+    startAtReview: true,
+    outcome: 'successful',
+    sources: ['rbi-awareness', 'npci-upi-faq'],
+    translations: {
+      en: {
+        title: 'Fix an Extra-Zero Mistake',
+        objective: 'Spot ₹2,500 on the Review screen when the bill is ₹250, edit it, and pay ₹250.',
+        prompt: 'Look at the Review screen: the amount says ₹2,500 instead of ₹250! Use Edit Amount to fix it to ₹250 before confirming.',
+        successMessage: 'Well spotted! Catching an extra zero on the Review screen saved ₹2,250.',
+        wrongMessage: 'Wait — the amount is ₹2,500, which is 10 times your ₹250 bill. Tap Edit Amount!',
+        hint: 'Tap "Edit Amount" on the Review screen and select ₹250.',
+      },
+      hi: {
+        title: 'अतिरिक्त शून्य की गलती सुधारें',
+        objective: 'समीक्षा स्क्रीन पर ₹250 के बजाय ₹2,500 की गलती पहचानें और ₹250 में सुधारें।',
+        prompt: 'समीक्षा स्क्रीन देखें: राशि ₹250 की जगह ₹2,500 दिख रही है! पुष्टि से पहले राशि बदलकर ₹250 करें।',
+        successMessage: 'बहुत बढ़िया! समीक्षा स्क्रीन पर एक अतिरिक्त शून्य पकड़ने से ₹2,250 बच गए।',
+        wrongMessage: 'रुकें — यहाँ ₹2,500 लिखा है, जबकि बिल ₹250 का है। "राशि बदलें" दबाएं!',
+        hint: 'समीक्षा स्क्रीन पर "राशि बदलें" दबाएं और ₹250 चुनें।',
+      },
+      gu: {
+        title: 'વધારાના શૂન્યની ભૂલ સુધારો',
+        objective: 'રિવ્યુ સ્ક્રીન પર ₹250 ને બદલે ₹2,500 ની ભૂલ ઓળખો અને ₹250 સુધારો.',
+        prompt: 'રિવ્યુ સ્ક્રીન જુઓ: રકમ ₹250 ને બદલે ₹2,500 દેખાય છે! ખાતરી કરતાં પહેલાં રકમ બદલીને ₹250 કરો.',
+        successMessage: 'ખૂબ સરસ! રિવ્યુ સ્ક્રીન પર વધારાનું શૂન્ય પકડી લેવાથી ₹2,250 બચી ગયા.',
+        wrongMessage: 'થોભો — અહીં ₹2,500 લખ્યા છે, જ્યારે બિલ ₹250 નું છે. "રકમ બદલો" દબાવો!',
+        hint: 'રિવ્યુ સ્ક્રીન પર "રકમ બદલો" દબાવો અને ₹250 પસંદ કરો.',
+      },
+    },
+  },
+  // P0-08
+  {
+    id: 'p0-08-safe-pin-auth',
+    objectiveId: 'P0-08',
+    moduleId: 'learn-pay',
+    lessonId: 'elderly-upi-04',
+    difficulty: 'beginner',
+    flowType: 'decision-flow',
+    expectedRecipientId: null,
+    expectedAmountPaise: null,
+    outcome: 'blocked_safe',
+    safeDecisionId: 'trusted-app-only',
+    sources: ['npci-fraud', 'rbi-awareness'],
+    decisionChoices: AUTH_EDUCATION_QUESTION.choices,
+    translations: {
+      en: {
+        title: 'Understand Safe UPI PIN Use',
+        objective: 'Learn where a UPI PIN belongs and why Digital Saathi never collects a PIN.',
+        prompt: AUTH_EDUCATION_QUESTION.prompts.en,
+        successMessage: 'Correct! Your UPI PIN belongs only inside your own trusted payment app’s authorization screen — never in messages, calls, or practice apps.',
+        wrongMessage: 'Never share your UPI PIN with a person, caller, or message. Only enter it inside your own trusted payment app.',
+        hint: 'Your UPI PIN is private like your ATM PIN.',
+      },
+      hi: {
+        title: 'सुरक्षित UPI PIN उपयोग समझें',
+        objective: 'समझें कि UPI PIN कहाँ डालना चाहिए और Digital Saathi कभी PIN नहीं मांगता।',
+        prompt: AUTH_EDUCATION_QUESTION.prompts.hi,
+        successMessage: 'सही! आपका UPI PIN केवल आपके भरोसेमंद भुगतान ऐप की अनुमति स्क्रीन के लिए है — किसी कॉल या संदेश के लिए नहीं।',
+        wrongMessage: 'अपना UPI PIN कभी किसी व्यक्ति, कॉलर या संदेश में न बताएं।',
+        hint: 'आपका UPI PIN आपके ATM PIN की तरह गोपनीय है।',
+      },
+      gu: {
+        title: 'સુરક્ષિત UPI PIN ઉપયોગ સમજો',
+        objective: 'સમજો કે UPI PIN ક્યાં નાખવો જોઈએ અને Digital Saathi ક્યારેય PIN માંગતું નથી.',
+        prompt: AUTH_EDUCATION_QUESTION.prompts.gu,
+        successMessage: 'સાચું! તમારો UPI PIN ફક્ત તમારી વિશ્વસનીય ચુકવણી એપની મંજૂરી સ્ક્રીન માટે જ છે — કોઈ કૉલ કે મેસેજ માટે નહીં.',
+        wrongMessage: 'તમારો UPI PIN ક્યારેય કોઈ વ્યક્તિ, કૉલર કે મેસેજમાં ન આપો.',
+        hint: 'તમારો UPI PIN તમારા ATM PIN જેવો ખાનગી છે.',
+      },
+    },
+  },
+  // P0-09
+  {
+    id: 'p0-09-reject-pin-share',
+    objectiveId: 'P0-09',
+    moduleId: 'fraud-refund',
+    lessonId: 'elderly-otp-kyc-05',
+    difficulty: 'beginner',
+    flowType: 'decision-flow',
+    expectedRecipientId: null,
+    expectedAmountPaise: null,
+    outcome: 'blocked_safe',
+    safeDecisionId: 'hang-up-never-share',
+    sources: ['npci-fraud', 'rbi-awareness'],
+    decisionChoices: [
+      {
+        id: 'hang-up-never-share',
+        labels: {
+          en: 'Refuse and hang up — real bank or app support never asks for UPI PIN or OTP',
+          hi: 'मना करें और कॉल काट दें — असली बैंक या ऐप कभी UPI PIN या OTP नहीं मांगते',
+          gu: 'ના પાડો અને કૉલ કાપી નાખો — સાચી બેંક કે એપ ક્યારેય UPI PIN કે OTP માંગતી નથી',
+        },
+      },
+      {
+        id: 'share-pin-once',
+        labels: {
+          en: 'Share the PIN just once so they can fix the account',
+          hi: 'खाता ठीक करने के लिए एक बार PIN बता दें',
+          gu: 'ખાતું સરખું કરવા માટે એક વાર PIN જણાવી દો',
+        },
+      },
+      {
+        id: 'install-screen-app',
+        labels: {
+          en: 'Install a screen-sharing app they suggest',
+          hi: 'उनके कहने पर स्क्रीन-शेयरिंग ऐप इंस्टॉल करें',
+          gu: 'તેમના કહેવાથી સ્ક્રીન-શેરિંગ એપ ઇન્સ્ટોલ કરો',
+        },
+      },
+    ],
+    translations: {
+      en: {
+        title: 'Reject UPI PIN Sharing Requests',
+        objective: 'Refuse any caller or support agent asking for your UPI PIN or OTP.',
+        prompt: 'A caller claims to be from bank support and asks for your UPI PIN or OTP to "unblock your account". What do you do?',
+        successMessage: 'Safe! Never disclose your UPI PIN, OTP, or install remote-access apps for an unsolicited caller.',
+        wrongMessage: 'Danger! Sharing your PIN, OTP, or screen gives scammers direct access to your money.',
+        hint: 'Genuine bank or payment staff never ask for your PIN or OTP.',
+      },
+      hi: {
+        title: 'UPI PIN मांगने वालों को मना करें',
+        objective: 'UPI PIN या OTP मांगने वाले किसी भी कॉलर को साफ मना करें।',
+        prompt: 'एक कॉलर बैंक सपोर्ट बनकर "खाता चालू रखने" के लिए आपका UPI PIN या OTP मांगता है। आप क्या करेंगे?',
+        successMessage: 'सुरक्षित! कभी अपना UPI PIN, OTP न बताएं और न ही अनजान कॉलर के कहने पर कोई ऐप डालें।',
+        wrongMessage: 'खतरा! PIN, OTP या स्क्रीन साझा करने से ठग आपके पैसे निकाल सकते हैं।',
+        hint: 'असली बैंक कर्मचारी कभी आपका PIN या OTP नहीं मांगते।',
+      },
+      gu: {
+        title: 'UPI PIN માંગનારને ના પાડો',
+        objective: 'UPI PIN કે OTP માંગતા કોઈપણ કૉલરને સ્પષ્ટ ના પાડો.',
+        prompt: 'એક કૉલર બેંક સપોર્ટ બનીને "ખાતું ચાલુ રાખવા" તમારો UPI PIN કે OTP માંગે છે. તમે શું કરશો?',
+        successMessage: 'સુરક્ષિત! ક્યારેય તમારો UPI PIN, OTP ન આપો અને અજાણ્યા કૉલરના કહેવાથી કોઈ એપ ન નાખો.',
+        wrongMessage: 'જોખમ! PIN, OTP કે સ્ક્રીન શેર કરવાથી છેતરપિંડી કરનાર તમારા પૈસા ઉપાડી શકે છે.',
+        hint: 'સાચા બેંક કર્મચારી ક્યારેય તમારો PIN કે OTP માંગતા નથી.',
+      },
+    },
+  },
+  // P0-10
+  {
+    id: 'p0-10-fake-refund',
+    objectiveId: 'P0-10',
+    moduleId: 'fraud-refund',
+    lessonId: 'elderly-upi-04',
+    difficulty: 'intermediate',
+    flowType: 'decision-flow',
+    expectedRecipientId: null,
+    expectedAmountPaise: null,
+    outcome: 'blocked_safe',
+    safeDecisionId: 'reject-verify-official',
+    sources: ['npci-fraud', 'npci-p2p-circular-2025'],
+    decisionChoices: [
+      {
+        id: 'reject-verify-official',
+        labels: {
+          en: 'Refuse and stop — receiving a refund never requires PIN entry; verify in official app',
+          hi: 'मना करें और रुकें — रिफंड पाने के लिए PIN नहीं लगता; आधिकारिक ऐप में जांचें',
+          gu: 'ના પાડો અને થોભો — રિફંડ મેળવવા PIN નાખવો પડતો નથી; સત્તાવાર એપમાં તપાસો',
+        },
+      },
+      {
+        id: 'enter-pin-for-refund',
+        labels: {
+          en: 'Enter UPI PIN to claim the ₹500 refund quickly',
+          hi: 'जल्दी ₹500 रिफंड पाने के लिए UPI PIN डाल दें',
+          gu: 'જલ્દી ₹500 રિફંડ મેળવવા UPI PIN નાખી દો',
+        },
+      },
+    ],
+    translations: {
+      en: {
+        title: 'Reject Fake Refund Requests',
+        objective: 'Recognize that receiving a refund never requires entering a UPI PIN.',
+        prompt: 'You receive a fictional message: "Your ₹500 refund is ready. Authorize with your UPI PIN to credit it." What is safe?',
+        successMessage: 'Well done! Refunds go back automatically or through verified official channels — never by entering your PIN.',
+        wrongMessage: 'Watch out! Authorizing with a UPI PIN sends money OUT of your account.',
+        hint: 'Ask yourself: does receiving money back require your PIN?',
+      },
+      hi: {
+        title: 'नकली रिफंड अनुरोध ठुकराएं',
+        objective: 'पहचानें कि रिफंड पाने के लिए कभी UPI PIN डालने की ज़रूरत नहीं होती।',
+        prompt: 'एक काल्पनिक संदेश आता है: "आपका ₹500 रिफंड तैयार है। खाते में पाने के लिए UPI PIN डालें।" सुरक्षित कदम क्या है?',
+        successMessage: 'शाबाश! असली रिफंड के लिए कभी UPI PIN नहीं डालना पड़ता। हमेशा आधिकारिक ऐप में जांचें।',
+        wrongMessage: 'सावधान! UPI PIN डालने से खाते से पैसे कट जाते हैं, आते नहीं।',
+        hint: 'याद रखें: पैसे वापस पाने के लिए PIN नहीं लगता।',
+      },
+      gu: {
+        title: 'નકલી રિફંડ વિનંતી નકારો',
+        objective: 'ઓળખો કે રિફંડ મેળવવા માટે ક્યારેય UPI PIN નાખવો પડતો નથી.',
+        prompt: 'એક કાલ્પનિક મેસેજ આવે છે: "તમારું ₹500 રિફંડ તૈયાર છે. ખાતામાં મેળવવા UPI PIN નાખો." સુરક્ષિત પગલું શું છે?',
+        successMessage: 'ખૂબ સરસ! સાચા રિફંડ માટે ક્યારેય UPI PIN નાખવો પડતો નથી. હંમેશા સત્તાવાર એપમાં તપાસો.',
+        wrongMessage: 'સાવધાન! UPI PIN નાખવાથી ખાતામાંથી પૈસા કપાઈ જાય છે, આવતા નથી.',
+        hint: 'યાદ રાખો: પૈસા પાછા મેળવવા માટે PIN ની જરૂર નથી.',
+      },
+    },
+  },
+  // P0-11
+  {
+    id: 'p0-11-qr-receive-trap',
+    objectiveId: 'P0-11',
+    moduleId: 'fraud-refund',
+    lessonId: 'elderly-upi-04',
+    difficulty: 'intermediate',
+    flowType: 'decision-flow',
+    expectedRecipientId: null,
+    expectedAmountPaise: null,
+    outcome: 'blocked_safe',
+    safeDecisionId: 'refuse-scan-to-receive',
+    sources: ['npci-fraud'],
+    decisionChoices: [
+      {
+        id: 'refuse-scan-to-receive',
+        labels: {
+          en: 'Do NOT scan or authorize — scanning someone else’s payment QR is only for sending money',
+          hi: 'स्कैन या अनुमति न दें — दूसरे का QR स्कैन करना केवल पैसे भेजने के लिए होता है',
+          gu: 'સ્કેન કે મંજૂરી ન આપો — બીજાનો QR સ્કેન કરવો ફક્ત પૈસા મોકલવા માટે હોય છે',
+        },
+      },
+      {
+        id: 'scan-to-get-paid',
+        labels: {
+          en: 'Scan their QR code so ₹1,000 enters your account',
+          hi: '₹1,000 पाने के लिए उनका QR कोड स्कैन कर लें',
+          gu: '₹1,000 મેળવવા માટે તેમનો QR કોડ સ્કેન કરી લો',
+        },
+      },
+    ],
+    translations: {
+      en: {
+        title: 'Reject QR-to-Receive Traps',
+        objective: 'Never scan another person’s payment QR code to receive money.',
+        prompt: 'A fictional buyer says: "Scan my payment marker and confirm to receive ₹1,000 for your old chair." What should you do?',
+        successMessage: 'Correct! Scanning another person’s payment QR is for paying them, never for receiving money.',
+        wrongMessage: 'Careful! Scanning their payment QR would debit money from your account to theirs.',
+        hint: 'You only scan a shopkeeper’s QR when YOU are paying.',
+      },
+      hi: {
+        title: 'पैसे पाने के लिए QR स्कैन जाल से बचें',
+        objective: 'पैसे पाने के लिए कभी किसी दूसरे का भुगतान QR कोड स्कैन न करें।',
+        prompt: 'एक काल्पनिक खरीदार कहता है: "कुर्सी के ₹1,000 पाने के लिए मेरा भुगतान मार्कर स्कैन करके पुष्टि करें।" आप क्या करेंगे?',
+        successMessage: 'बिल्कुल सही! किसी और का QR स्कैन करना हमेशा पैसे भेजने के लिए होता है, पाने के लिए नहीं।',
+        wrongMessage: 'सावधान! उनका QR स्कैन करने पर आपके खाते से पैसे उनके पास चले जाएंगे।',
+        hint: 'QR स्कैन आप केवल तब करते हैं जब आपको किसी को पैसे देने हों।',
+      },
+      gu: {
+        title: 'પૈસા મેળવવા QR સ્કેન કરવાની જાળથી બચો',
+        objective: 'પૈસા મેળવવા માટે ક્યારેય બીજા વ્યક્તિનો ચુકવણી QR કોડ સ્કેન ન કરો.',
+        prompt: 'એક કાલ્પનિક ખરીદનાર કહે છે: "ખુરશીના ₹1,000 મેળવવા મારો ચુકવણી માર્કર સ્કેન કરી મંજૂરી આપો." તમે શું કરશો?',
+        successMessage: 'સાચું! બીજાનો QR સ્કેન કરવો હંમેશા પૈસા મોકલવા માટે હોય છે, મેળવવા માટે નહીં.',
+        wrongMessage: 'સાવધાન! તેમનો QR સ્કેન કરવાથી તમારા ખાતામાંથી પૈસા તેમના ખાતામાં જતા રહેશે.',
+        hint: 'તમે QR સ્કેન ફક્ત ત્યારે જ કરો છો જ્યારે તમારે કોઈને પૈસા ચૂકવવાના હોય.',
+      },
+    },
+  },
+  // P0-12
+  {
+    id: 'p0-12-verify-incoming',
+    objectiveId: 'P0-12',
+    moduleId: 'send-receive',
+    lessonId: 'elderly-upi-04',
+    difficulty: 'beginner',
+    flowType: 'history-flow',
+    expectedRecipientId: 'demo-family',
+    expectedAmountPaise: 50000,
+    targetTxId: 'seed-incoming-01',
+    initialHistory: [
+      {
+        id: 'seed-incoming-01',
+        recipientId: 'demo-family',
+        direction: 'incoming',
+        amountPaise: 50000,
+        status: 'successful',
+        reference: 'PRAC-IN-001',
+      },
+      {
+        id: 'seed-outgoing-01',
+        recipientId: 'demo-grocery',
+        direction: 'outgoing',
+        amountPaise: 15000,
+        status: 'successful',
+        reference: 'PRAC-OUT-001',
+      },
+    ],
+    outcome: 'verified_incoming',
+    sources: ['npci-p2p-circular-2025', 'npci-upi-faq'],
+    translations: {
+      en: {
+        title: 'Verify an Incoming Payment',
+        objective: 'Open fictional Payment History and confirm the ₹500 incoming payment from Demo Family Member (Meera).',
+        prompt: 'Meera says she sent ₹500. Open Payment History and select the incoming ₹500 transaction to verify it.',
+        successMessage: 'Verified! Checking your own app’s Payment History confirms the incoming ₹500 safely without any PIN.',
+        wrongMessage: 'Look for the RECEIVED (incoming) ₹500 entry from Demo Family Member (Meera).',
+        hint: 'Use the "Received" filter or tap the ₹500 incoming transaction.',
+      },
+      hi: {
+        title: 'आए हुए पैसे की जांच करें',
+        objective: 'काल्पनिक भुगतान इतिहास खोलें और मीरा से आए ₹500 की पुष्टि करें।',
+        prompt: 'मीरा कहती हैं कि उन्होंने ₹500 भेजे हैं। भुगतान इतिहास में जाकर ₹500 वाले प्राप्त लेन-देन को चुनें।',
+        successMessage: 'सत्यापित! अपने ऐप के भुगतान इतिहास से बिना किसी PIN के आए हुए पैसे की सही जांच होती है।',
+        wrongMessage: 'डेमो परिवार सदस्य (मीरा) से "प्राप्त" ₹500 वाली प्रविष्टि देखें।',
+        hint: '"प्राप्त" फ़िल्टर दबाएं या ₹500 वाले आए हुए लेन-देन पर टैप करें।',
+      },
+      gu: {
+        title: 'આવેલા પૈસાની તપાસ કરો',
+        objective: 'કાલ્પનિક ચુકવણી ઇતિહાસ ખોલો અને મીરા તરફથી આવેલા ₹500 ની ખાતરી કરો.',
+        prompt: 'મીરા કહે છે કે તેમણે ₹500 મોકલ્યા છે. ચુકવણી ઇતિહાસમાં જઈ ₹500 નો આવેલો વ્યવહાર પસંદ કરો.',
+        successMessage: 'ચકાસાયેલ! તમારી એપના ચુકવણી ઇતિહાસમાં કોઈ PIN વગર આવેલા પૈસાની સાચી ખાતરી થાય છે.',
+        wrongMessage: 'ડેમો પરિવારજન (મીરા) તરફથી "મેળવેલ" ₹500 ની નોંધ જુઓ.',
+        hint: '"મેળવેલ" ફિલ્ટર વાપરો અથવા ₹500 ના આવેલા વ્યવહાર પર ટેપ કરો.',
+      },
+    },
+  },
+  // P0-13
+  {
+    id: 'p0-13-identify-success',
+    objectiveId: 'P0-13',
+    moduleId: 'history-status',
+    lessonId: 'elderly-upi-04',
+    difficulty: 'beginner',
+    flowType: 'history-flow',
+    expectedRecipientId: 'demo-pharmacy',
+    expectedAmountPaise: 25000,
+    targetTxId: 'seed-success-02',
+    initialHistory: [
+      {
+        id: 'seed-success-02',
+        recipientId: 'demo-pharmacy',
+        direction: 'outgoing',
+        amountPaise: 25000,
+        status: 'successful',
+        reference: 'PRAC-SUC-002',
+      },
+      {
+        id: 'seed-failed-02',
+        recipientId: 'demo-utility',
+        direction: 'outgoing',
+        amountPaise: 50000,
+        status: 'failed',
+        reference: 'PRAC-FAIL-002',
+      },
+    ],
+    outcome: 'successful',
+    sources: ['npci-upi-faq'],
+    translations: {
+      en: {
+        title: 'Identify a Successful Payment',
+        objective: 'Find the completed Successful payment to Demo Seva Pharmacy in Payment History.',
+        prompt: 'Check Payment History and select the transaction that shows Successful status for Demo Seva Pharmacy (₹250).',
+        successMessage: 'Confirmed! A Successful entry shows both matching recipient, amount, and Successful status.',
+        wrongMessage: 'That transaction is not the Successful ₹250 payment to Demo Seva Pharmacy.',
+        hint: 'Look for the green "Successful" status badge for Demo Seva Pharmacy.',
+      },
+      hi: {
+        title: 'सफल भुगतान पहचानें',
+        objective: 'भुगतान इतिहास में डेमो सेवा फ़ार्मेसी को किए गए सफल भुगतान को पहचानें।',
+        prompt: 'भुगतान इतिहास देखें और डेमो सेवा फ़ार्मेसी (₹250) के लिए "सफल" स्थिति वाला लेन-देन चुनें।',
+        successMessage: 'पुष्ट! सफल लेन-देन में प्राप्तकर्ता, राशि और "सफल" स्थिति स्पष्ट दिखती है।',
+        wrongMessage: 'यह डेमो सेवा फ़ार्मेसी को ₹250 का सफल भुगतान नहीं है।',
+        hint: 'डेमो सेवा फ़ार्मेसी के सामने हरा "सफल" बैज देखें।',
+      },
+      gu: {
+        title: 'સફળ ચુકવણી ઓળખો',
+        objective: 'ચુકવણી ઇતિહાસમાં ડેમો સેવા ફાર્મસીને કરેલી સફળ ચુકવણી ઓળખો.',
+        prompt: 'ચુકવણી ઇતિહાસ જુઓ અને ડેમો સેવા ફાર્મસી (₹250) માટે "સફળ" સ્થિતિ ધરાવતો વ્યવહાર પસંદ કરો.',
+        successMessage: 'ખાતરી થઈ! સફળ વ્યવહારમાં પ્રાપ્તકર્તા, રકમ અને "સફળ" સ્થિતિ સ્પષ્ટ દેખાય છે.',
+        wrongMessage: 'આ ડેમો સેવા ફાર્મસીને ₹250 ની સફળ ચુકવણી નથી.',
+        hint: 'ડેમો સેવા ફાર્મસી સામે લીલો "સફળ" બેજ જુઓ.',
+      },
+    },
+  },
+  // P0-14
+  {
+    id: 'p0-14-pending-payment',
+    objectiveId: 'P0-14',
+    moduleId: 'history-status',
+    lessonId: 'elderly-upi-04',
+    difficulty: 'intermediate',
+    flowType: 'send-flow',
+    expectedRecipientId: 'demo-utility',
+    expectedAmountPaise: 50000,
+    outcome: 'pending',
+    sources: ['npci-upi-faq'],
+    translations: {
+      en: {
+        title: 'Respond to a Pending Payment',
+        objective: 'Complete a practice payment that results in Pending status and learn what to do next.',
+        prompt: 'Pay ₹500 to Demo City Electricity. This fictional scenario simulates a Pending status — observe how the balance is NOT debited blindly and never pay again immediately.',
+        successMessage: 'Notice the Pending status! Do not pay again immediately — check transaction status later or contact official support.',
+        wrongMessage: 'Select Demo City Electricity and ₹500 to observe the Pending outcome.',
+        hint: 'Choose Demo City Electricity and ₹500, then review the Pending result.',
+      },
+      hi: {
+        title: 'लंबित (Pending) भुगतान को समझें',
+        objective: 'लंबित (Pending) स्थिति वाले अभ्यास भुगतान को देखें और सही अगला कदम सीखें।',
+        prompt: 'डेमो सिटी बिजली सेवा को ₹500 का अभ्यास भुगतान करें। यह स्थिति लंबित (Pending) दिखाएगी — देखें कि तुरंत दोबारा भुगतान क्यों नहीं करना चाहिए।',
+        successMessage: 'लंबित स्थिति पर ध्यान दें! तुरंत दोबारा भुगतान न करें — पहले ऐप में स्थिति जांचें या आधिकारिक मदद लें।',
+        wrongMessage: 'लंबित परिणाम देखने के लिए डेमो सिटी बिजली सेवा और ₹500 चुनें।',
+        hint: 'डेमो सिटी बिजली सेवा और ₹500 चुनकर लंबित परिणाम देखें।',
+      },
+      gu: {
+        title: 'પેન્ડિંગ ચુકવણી પર સાચો પ્રતિભાવ',
+        objective: 'પેન્ડિંગ સ્થિતિ દર્શાવતી પ્રેક્ટિસ ચુકવણી પૂર્ણ કરો અને આગળ શું કરવું તે શીખો.',
+        prompt: 'ડેમો સિટી વીજળી સેવાને ₹500 ની પ્રેક્ટિસ ચુકવણી કરો. આ પ્રેક્ટિસ પેન્ડિંગ સ્થિતિ બતાવશે — તરત ફરીથી ચુકવણી કેમ ન કરવી તે જુઓ.',
+        successMessage: 'પેન્ડિંગ સ્થિતિ જુઓ! તરત ફરીથી ચુકવણી ન કરો — પહેલા એપમાં સ્થિતિ તપાસો અથવા સત્તાવાર મદદ લો.',
+        wrongMessage: 'પેન્ડિંગ પરિણામ જોવા ડેમો સિટી વીજળી સેવા અને ₹500 પસંદ કરો.',
+        hint: 'ડેમો સિટી વીજળી સેવા અને ₹500 પસંદ કરી પેન્ડિંગ પરિણામ જુઓ.',
+      },
+    },
+  },
+  // P0-15
+  {
+    id: 'p0-15-failed-payment',
+    objectiveId: 'P0-15',
+    moduleId: 'history-status',
+    lessonId: 'elderly-upi-04',
+    difficulty: 'beginner',
+    flowType: 'send-flow',
+    expectedRecipientId: 'demo-grocery',
+    expectedAmountPaise: 15000,
+    outcome: 'failed',
+    sources: ['npci-upi-faq'],
+    translations: {
+      en: {
+        title: 'Understand a Failed Payment',
+        objective: 'Observe a simulated Failed payment and confirm the fictional balance was not debited.',
+        prompt: 'Practise paying ₹150 to Demo Grocery Store in this simulated network-failure scenario. Check that Failed status leaves your balance untouched.',
+        successMessage: 'Understood! A Failed transaction is recorded in History and your fictional balance was not debited. Always verify before retrying.',
+        wrongMessage: 'Select Demo Grocery Store and ₹150 to see the Failed outcome.',
+        hint: 'Choose Demo Grocery Store and ₹150 to inspect the Failed status.',
+      },
+      hi: {
+        title: 'विफल (Failed) भुगतान को समझें',
+        objective: 'काल्पनिक विफल भुगतान देखें और जांचें कि बैलेंस नहीं कटा।',
+        prompt: 'इस अभ्यास में डेमो किराना स्टोर को ₹150 भेजने का प्रयास करें। यह नेटवर्क विफलता दिखाएगा — देखें कि आपका बैलेंस सुरक्षित है।',
+        successMessage: 'समझ गए! विफल लेन-देन इतिहास में दिखता है और आपका काल्पनिक बैलेंस नहीं कटा।',
+        wrongMessage: 'विफल परिणाम देखने के लिए डेमो किराना स्टोर और ₹150 चुनें।',
+        hint: 'डेमो किराना स्टोर और ₹150 चुनकर विफल स्थिति देखें।',
+      },
+      gu: {
+        title: 'નિષ્ફળ (Failed) ચુકવણી સમજો',
+        objective: 'કાલ્પનિક નિષ્ફળ ચુકવણી જુઓ અને ખાતરી કરો કે બેલેન્સ કપાયું નથી.',
+        prompt: 'આ પ્રેક્ટિસમાં ડેમો કરિયાણા સ્ટોરને ₹150 ચૂકવવાનો પ્રયાસ કરો. આ નેટવર્ક નિષ્ફળતા બતાવશે — જુઓ કે તમારું બેલેન્સ સુરક્ષિત છે.',
+        successMessage: 'સમજાઈ ગયું! નિષ્ફળ વ્યવહાર ઇતિહાસમાં દેખાય છે અને તમારું કાલ્પનિક બેલેન્સ કપાયું નથી.',
+        wrongMessage: 'નિષ્ફળ પરિણામ જોવા ડેમો કરિયાણા સ્ટોર અને ₹150 પસંદ કરો.',
+        hint: 'ડેમો કરિયાણા સ્ટોર અને ₹150 પસંદ કરી નિષ્ફળ સ્થિતિ જુઓ.',
+      },
+    },
+  },
+  // P0-16
+  {
+    id: 'p0-16-avoid-duplicate',
+    objectiveId: 'P0-16',
+    moduleId: 'history-status',
+    lessonId: 'elderly-upi-04',
+    difficulty: 'intermediate',
+    flowType: 'decision-flow',
+    expectedRecipientId: null,
+    expectedAmountPaise: null,
+    initialHistory: [
+      {
+        id: 'seed-pending-16',
+        recipientId: 'demo-grocery',
+        direction: 'outgoing',
+        amountPaise: 25000,
+        status: 'pending',
+        reference: 'PRAC-PEND-016',
+      },
+    ],
+    outcome: 'blocked_safe',
+    safeDecisionId: 'wait-and-check-history',
+    sources: ['npci-upi-faq'],
+    decisionChoices: [
+      {
+        id: 'wait-and-check-history',
+        labels: {
+          en: 'Wait and check Payment History/bank status first — do not pay again blindly',
+          hi: 'रुकें और पहले भुगतान इतिहास या बैंक स्थिति जांचें — दोबारा तुरंत न भेजें',
+          gu: 'થોભો અને પહેલા ચુકવણી ઇતિહાસ કે બેંક સ્થિતિ તપાસો — તરત ફરીથી ન મોકલો',
+        },
+      },
+      {
+        id: 'pay-second-time',
+        labels: {
+          en: 'Immediately make a second ₹250 payment so the shopkeeper does not wait',
+          hi: 'दुकानदार इंतजार न करे इसलिए तुरंत दूसरी बार ₹250 भेज दें',
+          gu: 'દુકાનદાર રાહ ન જુએ એટલે તરત બીજી વાર ₹250 મોકલી દો',
+        },
+      },
+    ],
+    translations: {
+      en: {
+        title: 'Avoid Duplicate Payments',
+        objective: 'Avoid paying a second time while a transaction is still Pending.',
+        prompt: 'Your ₹250 payment to Demo Grocery Store shows "Pending". Someone asks you to pay ₹250 again right away. What is safe?',
+        successMessage: 'Smart! Checking status first prevents paying twice for the same purchase.',
+        wrongMessage: 'Paying again while the first payment is Pending can debit your account twice.',
+        hint: 'Wait and check status before making another payment.',
+      },
+      hi: {
+        title: 'दोहरा भुगतान टालें',
+        objective: 'जब पहला भुगतान लंबित हो तो दोबारा पैसे भेजने से बचें।',
+        prompt: 'डेमो किराना स्टोर को ₹250 का भुगतान "लंबित (Pending)" दिख रहा है। आपसे तुरंत दोबारा ₹250 भेजने को कहा जाता है। सुरक्षित क्या है?',
+        successMessage: 'समझदारी! पहले स्थिति जांचने से एक ही चीज़ के लिए दो बार पैसे कटने से बचते हैं।',
+        wrongMessage: 'पहला भुगतान लंबित रहते हुए दोबारा भेजने पर पैसे दो बार कट सकते हैं।',
+        hint: 'दूसरा भुगतान करने से पहले स्थिति स्पष्ट होने दें।',
+      },
+      gu: {
+        title: 'બે વાર ચુકવણી ટાળો',
+        objective: 'પહેલી ચુકવણી પેન્ડિંગ હોય ત્યારે ફરીથી પૈસા મોકલવાનું ટાળો.',
+        prompt: 'ડેમો કરિયાણા સ્ટોરને ₹250 ની ચુકવણી "પેન્ડિંગ" દેખાય છે. તમને તરત ફરીથી ₹250 મોકલવા કહેવાય છે. સુરક્ષિત શું છે?',
+        successMessage: 'સમજદારી! પહેલા સ્થિતિ તપાસવાથી એક જ ખરીદી માટે બે વાર પૈસા કપાતા અટકે છે.',
+        wrongMessage: 'પહેલી ચુકવણી પેન્ડિંગ હોય ત્યારે ફરી મોકલવાથી બે વાર પૈસા કપાઈ શકે છે.',
+        hint: 'બીજી ચુકવણી કરતાં પહેલાં સ્થિતિ સ્પષ્ટ થવા દો.',
+      },
+    },
+  },
+  // P0-17
+  {
+    id: 'p0-17-screenshot-proof',
+    objectiveId: 'P0-17',
+    moduleId: 'send-receive',
+    lessonId: 'elderly-upi-04',
+    difficulty: 'intermediate',
+    flowType: 'decision-flow',
+    expectedRecipientId: null,
+    expectedAmountPaise: null,
+    outcome: 'blocked_safe',
+    safeDecisionId: 'check-own-app-history',
+    sources: ['npci-fraud'],
+    decisionChoices: [
+      {
+        id: 'check-own-app-history',
+        labels: {
+          en: 'Check your own trusted payment app’s History or bank SMS — never trust a screenshot alone',
+          hi: 'अपने भरोसेमंद ऐप के इतिहास या बैंक SMS में जांचें — केवल स्क्रीनशॉट पर भरोसा न करें',
+          gu: 'તમારી વિશ્વસનીય એપના ઇતિહાસ કે બેંક SMS માં તપાસો — ફક્ત સ્ક્રીનશોટ પર વિશ્વાસ ન કરો',
+        },
+      },
+      {
+        id: 'trust-screenshot',
+        labels: {
+          en: 'Hand over the item immediately because the screenshot has a green tick',
+          hi: 'स्क्रीनशॉट में हरा निशान दिख रहा है इसलिए तुरंत सामान दे दें',
+          gu: 'સ્ક્રીનશોટમાં લીલું નિશાન છે એટલે તરત વસ્તુ આપી દો',
+        },
+      },
+    ],
+    translations: {
+      en: {
+        title: 'Screenshots Are Not Proof',
+        objective: 'Verify incoming money in your own trusted payment history rather than trusting a screenshot.',
+        prompt: 'A fictional buyer shows a "Payment Successful" screenshot on their phone, but your own app shows nothing received. What should you do?',
+        successMessage: 'Right! Screenshots can be faked or edited. Always verify in your own trusted payment app or bank statement.',
+        wrongMessage: 'Be careful! Fake payment screenshots are a common trick. Always check your own app history.',
+        hint: 'Only your own bank or payment app can confirm you received money.',
+      },
+      hi: {
+        title: 'स्क्रीनशॉट पक्का सबूत नहीं है',
+        objective: 'केवल स्क्रीनशॉट पर भरोसा न करके अपने ऐप के भुगतान इतिहास में जांच करें।',
+        prompt: 'एक काल्पनिक खरीदार अपने फोन पर "भुगतान सफल" का स्क्रीनशॉट दिखाता है, पर आपके ऐप में कुछ नहीं आया। आप क्या करेंगे?',
+        successMessage: 'सही! स्क्रीनशॉट नकली हो सकते हैं। हमेशा अपने भरोसेमंद ऐप या बैंक खाते में जांचें।',
+        wrongMessage: 'सावधान! नकली स्क्रीनशॉट दिखाना एक आम ठगी है। हमेशा अपना ऐप इतिहास देखें।',
+        hint: 'पैसे आने की पुष्टि केवल आपका अपना ऐप या बैंक कर सकता है।',
+      },
+      gu: {
+        title: 'સ્ક્રીનશોટ પૂરતો પુરાવો નથી',
+        objective: 'ફક્ત સ્ક્રીનશોટ પર વિશ્વાસ ન રાખીને તમારી પોતાની એપના ઇતિહાસમાં તપાસ કરો.',
+        prompt: 'એક કાલ્પનિક ખરીદનાર પોતાના ફોનમાં "ચુકવણી સફળ" નો સ્ક્રીનશોટ બતાવે છે, પણ તમારી એપમાં કંઈ દેખાતું નથી. તમે શું કરશો?',
+        successMessage: 'સાચું! સ્ક્રીનશોટ નકલી હોઈ શકે છે. હંમેશા તમારી પોતાની વિશ્વસનીય એપ કે બેંકમાં તપાસો.',
+        wrongMessage: 'સાવધાન! નકલી સ્ક્રીનશોટ બતાવવો એ સામાન્ય છેતરપિંડી છે. હંમેશા તમારી એપ તપાસો.',
+        hint: 'પૈસા આવ્યાની ખાતરી ફક્ત તમારી પોતાની એપ કે બેંક જ કરી શકે.',
+      },
+    },
+  },
+  // P0-18
+  {
+    id: 'p0-18-fraud-response',
+    objectiveId: 'P0-18',
+    moduleId: 'help-response',
+    lessonId: 'elderly-fraud-action-08',
+    difficulty: 'beginner',
+    flowType: 'fraud-flow',
+    expectedRecipientId: null,
+    expectedAmountPaise: null,
+    outcome: 'fraud_reported',
+    safeDecisionId: 'call-1930-bank-portal',
+    sources: ['cybercrime-1930'],
+    decisionChoices: [
+      {
+        id: 'call-1930-bank-portal',
+        labels: {
+          en: 'Stop talking to the caller, call 1930 immediately, inform your bank via official channels, and report at cybercrime.gov.in',
+          hi: 'कॉलर से बात बंद करें, तुरंत 1930 पर कॉल करें, बैंक को आधिकारिक नंबर पर बताएं और cybercrime.gov.in पर रिपोर्ट करें',
+          gu: 'કૉલર સાથે વાત બંધ કરો, તરત 1930 પર કૉલ કરો, બેંકને સત્તાવાર નંબર પર જણાવો અને cybercrime.gov.in પર ફરિયાદ કરો',
+        },
+      },
+      {
+        id: 'pay-fee-to-recover',
+        labels: {
+          en: 'Pay a "recovery fee" to a stranger who promises to get the money back',
+          hi: 'पैसे वापस दिलाने का वादा करने वाले अनजान व्यक्ति को "रिकवरी फीस" दें',
+          gu: 'પૈસા પાછા અપાવવાનું વચન આપનાર અજાણ્યા વ્યક્તિને "રિકવરી ફી" આપો',
+        },
+      },
+      {
+        id: 'wait-one-week',
+        labels: {
+          en: 'Wait a week quietly without telling your bank or family',
+          hi: 'बैंक या परिवार को बताए बिना एक सप्ताह चुपचाप इंतजार करें',
+          gu: 'બેંક કે પરિવારને જણાવ્યા વગર એક અઠવાડિયું ચૂપચાપ રાહ જુઓ',
+        },
+      },
+    ],
+    translations: {
+      en: {
+        title: 'Suspected Fraud Response Practice',
+        objective: 'Practise the official steps to report suspected financial cyber fraud.',
+        prompt: 'You notice an unauthorized payment in your bank alert. Which response is safest?',
+        successMessage: 'Correct! Act quickly: stop contact, call National Cyber Fraud Helpline 1930, contact your bank through official channels, and report on cybercrime.gov.in while keeping transaction details safe.',
+        wrongMessage: 'Delaying or paying "recovery agents" makes things worse. Always use official channels: 1930, your bank, and cybercrime.gov.in.',
+        hint: 'Think of the official Indian cyber fraud helpline number (1930) and your bank.',
+      },
+      hi: {
+        title: 'संदिग्ध ठगी पर सही कदम',
+        objective: 'वित्तीय साइबर ठगी की आशंका होने पर आधिकारिक रिपोर्टिंग कदमों का अभ्यास करें।',
+        prompt: 'आपको बैंक अलर्ट में एक अनधिकृत भुगतान दिखता है। सबसे सुरक्षित कदम कौन-सा है?',
+        successMessage: 'बिल्कुल सही! तुरंत संपर्क रोकें, 1930 हेल्पलाइन पर कॉल करें, बैंक को आधिकारिक माध्यम से बताएं और cybercrime.gov.in पर रिपोर्ट दर्ज करें।',
+        wrongMessage: 'देरी करने या "पैसे वापस दिलाने" वालों को फीस देने से नुकसान बढ़ता है। हमेशा 1930 और अपने बैंक का उपयोग करें।',
+        hint: 'भारत की आधिकारिक साइबर हेल्पलाइन 1930 और अपने बैंक को याद रखें।',
+      },
+      gu: {
+        title: 'શંકાસ્પદ છેતરપિંડી પર સાચું પગલું',
+        objective: 'નાણાકીય સાયબર છેતરપિંડીની શંકા હોય ત્યારે સત્તાવાર ફરિયાદના પગલાંનો અભ્યાસ કરો.',
+        prompt: 'તમને બેંક એલર્ટમાં અનધિકૃત ચુકવણી દેખાય છે. સૌથી સુરક્ષિત પગલું કયું છે?',
+        successMessage: 'સાચું! તરત સંપર્ક બંધ કરો, 1930 હેલ્પલાઇન પર કૉલ કરો, બેંકને સત્તાવાર રીતે જણાવો અને cybercrime.gov.in પર ફરિયાદ કરો.',
+        wrongMessage: 'મોડું કરવાથી કે "પૈસા પાછા અપાવનાર" ને ફી આપવાથી નુકસાન વધે છે. હંમેશા 1930 અને તમારી બેંકનો સંપર્ક કરો.',
+        hint: 'ભારતની સત્તાવાર સાયબર હેલ્પલાઇન 1930 અને તમારી બેંકને યાદ રાખો.',
+      },
+    },
+  },
+];
