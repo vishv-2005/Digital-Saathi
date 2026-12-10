@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Smartphone,
   MessageCircle,
@@ -34,12 +34,27 @@ const ELDERLY_ICON_MAP = {
   LifeBuoy,
 };
 
-export default function ElderlyLessons({ completedLessons, onMarkComplete }) {
+export default function ElderlyLessons({
+  completedLessons,
+  onMarkComplete,
+  requestedLessonSelection,
+}) {
   const { language, t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedChoicesByLesson, setSelectedChoicesByLesson] = useState({});
   const tabRefs = useRef([]);
   const panelHeadingRef = useRef(null);
+
+  useEffect(() => {
+    if (!requestedLessonSelection?.lessonId) return;
+    const foundIdx = ELDERLY_LESSONS.findIndex(
+      (lesson) => lesson.id === requestedLessonSelection.lessonId
+    );
+    if (foundIdx >= 0) {
+      setActiveIndex(foundIdx);
+      panelHeadingRef.current?.focus({ preventScroll: true });
+    }
+  }, [requestedLessonSelection]);
 
   const currentLesson = ELDERLY_LESSONS[activeIndex];
   const content = currentLesson[language] || currentLesson.en;
