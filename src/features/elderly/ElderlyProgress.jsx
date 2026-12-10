@@ -35,7 +35,7 @@ export default function ElderlyProgress({ progress, onResetProgress }) {
   };
 
   return (
-    <section className="elderly-section">
+    <section className="elderly-section elderly-no-print">
       <div className="container">
         <div className="elderly-progress-card">
           <div className="elderly-section-header" style={{ marginBottom: 12 }}>

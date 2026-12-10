@@ -9,18 +9,24 @@ import {
   Home,
   ArrowDown,
   ArrowLeft,
+  ClipboardCheck,
+  FileBarChart2,
 } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import SpeechButton from '../../components/SpeechButton';
+import { getAssessmentCopy } from './assessments/assessmentUtils';
 
 export default function ElderlyHero({ activeSection, onNavigateSection }) {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+  const assessmentCopy = getAssessmentCopy(language);
 
   const subnavItems = [
     { id: 'elderly-overview', label: t('elderly.subnav.overview'), icon: Home },
+    { id: 'elderly-assessment', label: assessmentCopy.subnavLabel, icon: ClipboardCheck },
     { id: 'elderly-lessons', label: t('elderly.subnav.lessons'), icon: BookOpen },
     { id: 'elderly-practice', label: t('elderly.subnav.practice'), icon: ShieldCheck },
     { id: 'elderly-quiz', label: t('elderly.subnav.quiz'), icon: Award },
+    { id: 'elderly-report', label: assessmentCopy.reportNavLabel, icon: FileBarChart2 },
     { id: 'elderly-help', label: t('elderly.subnav.help'), icon: LifeBuoy },
   ];
 
