@@ -19,7 +19,7 @@ export default function Kids() {
   };
 
   return (
-    <main id="main-content" className="kids-page">
+    <main id="main-content" tabIndex={-1} className="kids-page">
       <KidsHero activeTab={activeTab} onNavigateSection={handleNavigateSection} />
       <KidsProgress />
       <KidsLessons />

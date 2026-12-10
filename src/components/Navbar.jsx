@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { Menu, X, Home, Sparkles, Shield, Users } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
@@ -7,6 +7,7 @@ import AccessibilityToolbar from './AccessibilityToolbar';
 
 export default function Navbar({ largeText, onToggleLargeText }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef(null);
   const { t } = useLanguage();
 
   const navItems = [
@@ -19,15 +20,21 @@ export default function Navbar({ largeText, onToggleLargeText }) {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="site-navbar">
+    <header className="site-navbar" onKeyDown={(event) => {
+      if (event.key === 'Escape' && menuOpen) {
+        closeMenu();
+        menuButton.current?.focus();
+      }
+    }}>
       <a href="#main-content" className="skip-link">
         {t('nav.skipToContent')}
       </a>
       <div className="container navbar-inner">
-        <Link to="/" className="navbar-brand" onClick={closeMenu}>
+        <Link to="/" id="site-brand" className="navbar-brand" onClick={closeMenu}>
           <img
             src="/images/logo/digital-saathi-logo.svg"
-            alt={`${t('brand.name')} logo`}
+            alt=""
+            width="44" height="44"
             className="navbar-logo-img"
           />
           <div className="navbar-brand-text">
@@ -36,7 +43,7 @@ export default function Navbar({ largeText, onToggleLargeText }) {
           </div>
         </Link>
 
-        <nav className="navbar-right" aria-label="Main navigation">
+        <nav className="navbar-right" aria-label={t('nav.navigationLabel')}>
           <ul className="navbar-links">
             {navItems.map((item) => {
               const IconComp = item.icon;
@@ -68,7 +75,9 @@ export default function Navbar({ largeText, onToggleLargeText }) {
 
         <button
           type="button"
+          ref={menuButton}
           className="navbar-menu-btn"
+          aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-label={menuOpen ? t('nav.menuClose') : t('nav.menuOpen')}
@@ -78,7 +87,7 @@ export default function Navbar({ largeText, onToggleLargeText }) {
       </div>
 
       <div className={`mobile-drawer ${menuOpen ? 'open' : ''}`}>
-        <nav aria-label="Mobile navigation">
+        <nav id="mobile-navigation" aria-label={t('nav.navigationLabel')}>
           <ul className="mobile-nav-links">
             {navItems.map((item) => {
               const IconComp = item.icon;

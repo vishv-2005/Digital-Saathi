@@ -16,6 +16,7 @@ export const translations = {
       languageLabel: 'Select language',
       largerText: 'Larger Text',
       normalText: 'Normal Text',
+      navigationLabel: 'Main navigation',
       menuOpen: 'Open navigation menu',
       menuClose: 'Close navigation menu',
       skipToContent: 'Skip to main content',
@@ -23,6 +24,7 @@ export const translations = {
     tts: {
       readAloud: 'Read Aloud',
       stopSpeaking: 'Stop Speaking',
+      playbackError: 'Audio could not play. Try Read Aloud again.',
       unsupported: 'Text-to-speech is not supported in this browser.',
     },
     home: {
@@ -342,7 +344,8 @@ export const translations = {
         summaryOutOf: 'out of',
         summaryRight: 'questions safely.',
         encouragementHigh: 'Wonderful! You have strong habits for staying safe online.',
-        encouragementMid: 'Good effort! Review any tricky topics in the guides above whenever you wish.',
+        answerToFinish: 'Answer this question to finish your quiz.',
+        encouragementMid: 'You can revisit any lesson from the senior learning page.',
       },
       helpSection: {
         title: 'What to Do If You Suspect Fraud',
@@ -357,7 +360,7 @@ export const translations = {
       },
       backHome: 'Back to Home',
     },
-    backToTop: 'Top',
+    backToTop: 'Back to top',
   },
 
   hi: {
@@ -377,6 +380,7 @@ export const translations = {
       languageLabel: 'भाषा चुनें',
       largerText: 'बड़ा टेक्स्ट',
       normalText: 'सामान्य टेक्स्ट',
+      navigationLabel: 'मुख्य नेविगेशन',
       menuOpen: 'मेनू खोलें',
       menuClose: 'मेनू बंद करें',
       skipToContent: 'मुख्य सामग्री पर जाएं',
@@ -384,6 +388,7 @@ export const translations = {
     tts: {
       readAloud: 'सुनें (Read Aloud)',
       stopSpeaking: 'बोलना बंद करें',
+      playbackError: 'आवाज़ नहीं चली। फिर से पढ़कर सुनाने का बटन दबाएँ।',
       unsupported: 'इस ब्राउज़र में टेक्स्ट-टू-स्पीच उपलब्ध नहीं है।',
     },
     home: {
@@ -699,7 +704,8 @@ export const translations = {
         summaryOutOf: 'में से',
         summaryRight: 'प्रश्नों के सुरक्षित उत्तर दिए।',
         encouragementHigh: 'शानदार! ऑनलाइन सुरक्षित रहने की आपकी आदतें बहुत अच्छी हैं।',
-        encouragementMid: 'अच्छा प्रयास! जब चाहें ऊपर दिए गए गाइड में कठिन विषय दोबारा देखें।',
+        answerToFinish: 'क्विज़ पूरी करने के लिए इस सवाल का जवाब दें।',
+        encouragementMid: 'सीखने के केंद्र पर जाकर आप कोई भी पाठ फिर से पढ़ सकते हैं।',
       },
       helpSection: {
         title: 'धोखाधड़ी का संदेह होने पर क्या करें',
@@ -714,7 +720,7 @@ export const translations = {
       },
       backHome: 'होम पर वापस जाएं',
     },
-    backToTop: 'ऊपर',
+    backToTop: 'पेज के शीर्ष पर जाएँ',
   },
 
   gu: {
@@ -734,6 +740,7 @@ export const translations = {
       languageLabel: 'ભાષા પસંદ કરો',
       largerText: 'મોટા અક્ષરો',
       normalText: 'સામાન્ય અક્ષરો',
+      navigationLabel: 'મુખ્ય નેવિગેશન',
       menuOpen: 'મેનુ ખોલો',
       menuClose: 'મેનુ બંધ કરો',
       skipToContent: 'મુખ્ય સામગ્રી પર જાઓ',
@@ -741,6 +748,7 @@ export const translations = {
     tts: {
       readAloud: 'સાંભળો (Read Aloud)',
       stopSpeaking: 'બોલવાનું બંધ કરો',
+      playbackError: 'અવાજ સંભળાયો નહીં. ફરીથી વાંચી સંભળાવવાનું બટન દબાવો.',
       unsupported: 'આ બ્રાઉઝરમાં ટેક્સ્ટ-ટુ-સ્પીચ ઉપલબ્ધ નથી.',
     },
     home: {
@@ -1056,7 +1064,8 @@ export const translations = {
         summaryOutOf: 'માંથી',
         summaryRight: 'પ્રશ્નોના સુરક્ષિત જવાબ આપ્યા.',
         encouragementHigh: 'અદ્ભુત! ઓનલાઇન સુરક્ષિત રહેવાની તમારી ટેવો ખૂબ સારી છે.',
-        encouragementMid: 'સારો પ્રયાસ! જ્યારે ઈચ્છો ત્યારે ઉપરની માર્ગદર્શિકામાં કોઈપણ વિષય ફરીથી જોઈ શકો છો.',
+        answerToFinish: 'ક્વિઝ પૂરી કરવા આ સવાલનો જવાબ આપો.',
+        encouragementMid: 'શિક્ષણ કેન્દ્ર પર જઈને તમે કોઈ પણ પાઠ ફરી વાંચી શકો છો.',
       },
       helpSection: {
         title: 'છેતરપિંડીની શંકા હોય તો શું કરવું',
@@ -1071,6 +1080,6 @@ export const translations = {
       },
       backHome: 'હોમ પર પાછા જાઓ',
     },
-    backToTop: 'ઉપર',
+    backToTop: 'પાનાની ટોચ પર જાઓ',
   },
 };

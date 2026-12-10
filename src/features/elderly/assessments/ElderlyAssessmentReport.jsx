@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Printer,
   BookOpen,
@@ -39,7 +40,6 @@ export default function ElderlyAssessmentReport({
   copy,
   trainingExposure,
   storageAvailable,
-  onOpenLesson,
   onSaveFeedback,
   onStartPost,
 }) {
@@ -365,14 +365,13 @@ export default function ElderlyAssessmentReport({
                       {copy.report.domains[rec.domain]}
                     </span>
                   </div>
-                  <button
-                    type="button"
+                  <Link
                     className="btn btn-primary elderly-no-print"
-                    onClick={() => onOpenLesson(rec.lessonId)}
+                    to={`?activity=lessons&lesson=${rec.lessonId}`}
                   >
                     <span>{copy.report.openGuideBtn}</span>
                     <ArrowRight size={17} aria-hidden="true" />
-                  </button>
+                  </Link>
                 </div>
               );
             })}

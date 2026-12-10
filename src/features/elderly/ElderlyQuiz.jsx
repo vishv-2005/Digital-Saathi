@@ -20,16 +20,15 @@ export default function ElderlyQuiz({ onRecordQuizScore }) {
 
   const summaryHeadingRef = useRef(null);
   const questionHeadingRef = useRef(null);
-  const previousShowSummaryRef = useRef(false);
+  const [showMissingAnswer, setShowMissingAnswer] = useState(false);
+  const previousView = useRef({ currentIdx, showSummary });
 
   useEffect(() => {
-    if (showSummary && !previousShowSummaryRef.current) {
-      summaryHeadingRef.current?.focus();
-    } else if (!showSummary && previousShowSummaryRef.current) {
-      questionHeadingRef.current?.focus();
+    if (previousView.current.currentIdx !== currentIdx || previousView.current.showSummary !== showSummary) {
+      (showSummary ? summaryHeadingRef : questionHeadingRef).current?.focus();
     }
-    previousShowSummaryRef.current = showSummary;
-  }, [showSummary]);
+    previousView.current = { currentIdx, showSummary };
+  }, [currentIdx, showSummary]);
 
   const total = ELDERLY_QUIZ_QUESTIONS.length;
   const question = ELDERLY_QUIZ_QUESTIONS[currentIdx];
@@ -38,17 +37,24 @@ export default function ElderlyQuiz({ onRecordQuizScore }) {
   const isAnswered = selectedId !== null;
   const isCorrect = selectedId === question.correctChoiceId;
 
-  const answeredCount = Object.keys(selectedAnswers).length;
   const correctCount = ELDERLY_QUIZ_QUESTIONS.filter(
     (item) => selectedAnswers[item.id] === item.correctChoiceId
   ).length;
 
   const handlePickOption = (optionId) => {
     if (isAnswered) return;
+    setShowMissingAnswer(false);
     setSelectedAnswers((prev) => ({ ...prev, [question.id]: optionId }));
   };
 
   const handleFinish = () => {
+    const missing = ELDERLY_QUIZ_QUESTIONS.findIndex(item => !selectedAnswers[item.id]);
+    if (missing >= 0) {
+      setShowMissingAnswer(true);
+      setCurrentIdx(missing);
+      if (missing === currentIdx) questionHeadingRef.current?.focus();
+      return;
+    }
     onRecordQuizScore(correctCount, total);
     setShowSummary(true);
   };
@@ -126,8 +132,7 @@ export default function ElderlyQuiz({ onRecordQuizScore }) {
                 }}
               >
                 <span style={{ fontWeight: 800, color: 'var(--elderly-teal)' }}>
-                  {t('elderly.quizSection.questionLabel')} {currentIdx + 1} / {total} •{' '}
-                  {answeredCount} / {total}
+                  {t('elderly.quizSection.questionLabel')} {currentIdx + 1} / {total}
                 </span>
                 <SpeechButton
                   text={`${copy.q}. ${copy.options.map((opt) => opt.label).join('. ')}`}
@@ -142,6 +147,9 @@ export default function ElderlyQuiz({ onRecordQuizScore }) {
                 {copy.q}
               </h3>
 
+              {showMissingAnswer && !isAnswered && (
+                <p role="alert">{t('elderly.quizSection.answerToFinish')}</p>
+              )}
               <div className="elderly-choice-grid">
                 {copy.options.map((opt) => {
                   let cls = 'elderly-choice-btn';
@@ -158,7 +166,9 @@ export default function ElderlyQuiz({ onRecordQuizScore }) {
                       key={opt.id}
                       type="button"
                       className={cls}
-                      disabled={isAnswered}
+                      aria-disabled={isAnswered || undefined}
+                      aria-pressed={isAnswered ? opt.id === selectedId : undefined}
+                      tabIndex={isAnswered && opt.id !== selectedId ? -1 : 0}
                       onClick={() => handlePickOption(opt.id)}
                     >
                       {isAnswered && opt.id === question.correctChoiceId && (

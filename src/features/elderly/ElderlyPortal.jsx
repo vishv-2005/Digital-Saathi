@@ -1,5 +1,10 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { ArrowLeft, ChevronRight, LifeBuoy } from 'lucide-react';
 import './elderly.css';
+import './learningGuide.css';
+import { GUIDE_COPY } from './guideCopy';
+import { ELDERLY_LESSONS } from './elderlyData';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useElderlyProgress } from './useElderlyProgress';
 import { useElderlyAssessment } from './assessments/useElderlyAssessment';
@@ -16,23 +21,30 @@ import ElderlyAssessmentReport from './assessments/ElderlyAssessmentReport';
 
 const SmartphoneLearningSection = React.lazy(() => import('./smartphone/SmartphoneLearningSection'));
 
-const SECTION_IDS = [
-  'elderly-overview',
-  'elderly-assessment',
-  'elderly-lessons',
-  'elderly-practice',
-  'elderly-smartphone',
-  'elderly-quiz',
-  'elderly-report',
-  'elderly-help',
-];
+const ACTIVITY_IDS = ['lessons', 'practice', 'smartphone', 'assessment', 'quiz', 'report', 'help'];
+
+// Keep unfinished answers and simulator steps when the learner visits another activity.
+function Activity({ active, children }) {
+  const [visited, setVisited] = useState(active);
+  useEffect(() => {
+    if (active) setVisited(true);
+  }, [active]);
+  return <div hidden={!active}>{(active || visited) && children}</div>;
+}
 
 export default function ElderlyPortal() {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
+  const copy = GUIDE_COPY[language];
+  const location = useLocation();
+  const navigate = useNavigate();
+  const activityId = new URLSearchParams(location.search).get('activity') ||
+    location.hash.replace(/^#elderly-/, '');
+  const active = ACTIVITY_IDS.includes(activityId) ? activityId : 'overview';
+  const previousActivity = useRef(active);
+  const enteredFromStart = useRef(false);
+  const pageRef = useRef(null);
   const assessmentCopy = getAssessmentCopy(language);
-  const [activeSection, setActiveSection] = useState('elderly-overview');
   const [resetGeneration, setResetGeneration] = useState(0);
-  const [requestedLessonSelection, setRequestedLessonSelection] = useState(null);
   const [runnerActive, setRunnerActive] = useState(false);
   const speechOwnerRef = useRef(null);
 
@@ -55,75 +67,30 @@ export default function ElderlyPortal() {
   const assessment = useElderlyAssessment(trainingExposure);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return undefined;
-
-    let rafId = null;
-    const updateActiveFromScroll = () => {
-      rafId = null;
-      const offset = 210;
-      let current = SECTION_IDS[0];
-
-      for (const id of SECTION_IDS) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= offset) {
-          current = id;
-        }
-      }
-
-      setActiveSection((prev) => (prev === current ? prev : current));
-    };
-
-    const handleScroll = () => {
-      if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(updateActiveFromScroll);
-    };
-
-    updateActiveFromScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-      }
-    };
-  }, []);
-
-  const scrollToElementById = (sectionId) => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const scrollRun = () => {
-      const target = document.getElementById(sectionId);
-      if (target) {
-        target.scrollIntoView({
-          behavior: prefersReduced ? 'auto' : 'smooth',
-          block: 'start',
-        });
-      }
-    };
-    if (typeof window !== 'undefined' && window.requestAnimationFrame) {
-      window.requestAnimationFrame(scrollRun);
+    const from = previousActivity.current;
+    if (from === active) return;
+    previousActivity.current = active;
+    stopSpeaking();
+    speechOwnerRef.current = null;
+    const homeSelector = from === 'lessons' && enteredFromStart.current
+      ? '.guide-start'
+      : `a[href$="?activity=${from}"]`;
+    const focusTarget = active === 'overview'
+      ? pageRef.current?.querySelector(homeSelector)
+      : pageRef.current?.querySelector('.guide-current');
+    if (active === 'overview') enteredFromStart.current = false;
+    focusTarget?.focus({ preventScroll: true });
+    if (active === 'overview' && focusTarget) {
+      focusTarget.scrollIntoView({ behavior: 'instant', block: 'nearest' });
     } else {
-      scrollRun();
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
-  };
+  }, [active]);
 
   const handleNavigateSection = (sectionId) => {
-    setActiveSection(sectionId);
-    if (sectionId === 'elderly-report' && runnerActive) {
-      setRunnerActive(false);
-    }
-    scrollToElementById(sectionId);
-  };
-
-  const handleOpenRecommendedLesson = (lessonId) => {
-    setActiveSection('elderly-lessons');
-    setRequestedLessonSelection({ lessonId, requestId: Date.now() });
-    scrollToElementById('elderly-lessons');
+    const id = sectionId.replace('elderly-', '');
+    if (id === 'report') setRunnerActive(false);
+    navigate({ search: '?activity=' + id });
   };
 
   const handleStartPostFromReport = () => {
@@ -171,51 +138,72 @@ export default function ElderlyPortal() {
     }
   };
 
+  const nextLesson = ELDERLY_LESSONS.find(lesson => !progress.completedLessons.includes(lesson.id));
+  const startLabel = progress.completedLessons.length === 0 ? copy.start : nextLesson ? copy.resume : copy.review;
+
   return (
-    <div className="elderly-page" onClickCapture={handlePageClickCapture}>
-      <ElderlyHero
-        activeSection={activeSection}
-        onNavigateSection={handleNavigateSection}
-      />
-      <ElderlyAssessmentSection
-        assessment={assessment}
-        trainingExposure={trainingExposure}
-        runnerActive={runnerActive}
-        onSetRunnerActive={setRunnerActive}
-        onNavigateSection={handleNavigateSection}
-        onClearSpeechOwner={handleClearSpeechOwner}
-      />
-      <ElderlyProgress progress={progress} onResetProgress={handleResetAll} />
-      <ElderlyLessons
-        key={`elderly-lessons-${resetGeneration}`}
-        completedLessons={progress.completedLessons}
-        onMarkComplete={completeLesson}
-        requestedLessonSelection={requestedLessonSelection}
-      />
-      <ElderlyPracticeLab
-        key={`elderly-practice-${resetGeneration}`}
-        completedSimulators={progress.completedSimulators}
-        onCompleteSimulator={completeSimulator}
-        onBeforeLeaveTab={handleBeforeLeaveSimTab}
-      />
-      <React.Suspense fallback={null}>
-        <SmartphoneLearningSection />
-      </React.Suspense>
-      <ElderlyQuiz
-        key={`elderly-quiz-${resetGeneration}`}
-        onRecordQuizScore={recordQuizScore}
-      />
-      <ElderlyAssessmentReport
-        state={assessment.state}
-        language={language}
-        copy={assessmentCopy}
-        trainingExposure={trainingExposure}
-        storageAvailable={assessment.storageAvailable}
-        onOpenLesson={handleOpenRecommendedLesson}
-        onSaveFeedback={assessment.saveFeedback}
-        onStartPost={handleStartPostFromReport}
-      />
-      <ElderlyEmergencyHelp />
+    <div className="elderly-page learning-guide" ref={pageRef} onClickCapture={handlePageClickCapture}>
+      <div className="guide-bar elderly-no-print">
+        <div className="container guide-bar-inner">
+          {active === 'overview' ? (
+            <div className="guide-breadcrumb">
+              <Link to="/">{t('nav.home')}</Link>
+              <ChevronRight size={16} aria-hidden="true" />
+              <span>{copy.home}</span>
+            </div>
+          ) : (
+            <Link className="guide-back" to="/elderly"><ArrowLeft size={20} aria-hidden="true" />{copy.back}</Link>
+          )}
+          {active !== 'help' && (
+            <Link className="guide-help" to="?activity=help">
+              <LifeBuoy size={20} aria-hidden="true" />{copy.help}
+            </Link>
+          )}
+        </div>
+      </div>
+      {active === 'overview' ? (
+        <ElderlyHero copy={copy} startLabel={startLabel}
+          startLessonId={(nextLesson || ELDERLY_LESSONS[0]).id}
+          onStartLesson={() => { enteredFromStart.current = true; }} />
+      ) : (
+        <div className="guide-chapter container elderly-no-print">
+          <h1 className="guide-current" tabIndex={-1}>{copy[active]}</h1>
+        </div>
+      )}
+      <Activity active={active === 'assessment'}>
+        <ElderlyAssessmentSection assessment={assessment} trainingExposure={trainingExposure}
+          runnerActive={runnerActive} onSetRunnerActive={setRunnerActive}
+          onNavigateSection={handleNavigateSection} onClearSpeechOwner={handleClearSpeechOwner} />
+      </Activity>
+      <Activity active={active === 'lessons'}>
+        <ElderlyLessons key={resetGeneration} completedLessons={progress.completedLessons}
+          onMarkComplete={completeLesson} />
+      </Activity>
+      <Activity active={active === 'practice'}>
+        <ElderlyPracticeLab key={resetGeneration} completedSimulators={progress.completedSimulators}
+          onCompleteSimulator={completeSimulator} onBeforeLeaveTab={handleBeforeLeaveSimTab} />
+      </Activity>
+      <Activity active={active === 'smartphone'}>
+        <React.Suspense fallback={<p className="container" role="status">{copy.loading}</p>}>
+          <SmartphoneLearningSection />
+        </React.Suspense>
+      </Activity>
+      <Activity active={active === 'quiz'}>
+        <ElderlyQuiz key={resetGeneration} onRecordQuizScore={recordQuizScore} />
+      </Activity>
+      <Activity active={active === 'report'}>
+        <ElderlyProgress progress={progress} onResetProgress={handleResetAll} />
+        <ElderlyAssessmentReport state={assessment.state} language={language} copy={assessmentCopy}
+          trainingExposure={trainingExposure} storageAvailable={assessment.storageAvailable}
+          onSaveFeedback={assessment.saveFeedback}
+          onStartPost={handleStartPostFromReport} />
+      </Activity>
+      <Activity active={active === 'help'}><ElderlyEmergencyHelp /></Activity>
+      {active !== 'overview' && (
+        <div className="container guide-end elderly-no-print">
+          <Link className="guide-back" to="/elderly"><ArrowLeft size={20} aria-hidden="true" />{copy.back}</Link>
+        </div>
+      )}
     </div>
   );
 }

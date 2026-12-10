@@ -13,13 +13,14 @@ export default function LanguageSelector({ id = 'lang-select' }) {
       </label>
       <select
         id={id}
+        name="language"
         className="lang-select"
         value={language}
         onChange={(e) => setLanguage(e.target.value)}
         aria-label={t('nav.languageLabel')}
       >
         {SUPPORTED_LANGUAGES.map((lang) => (
-          <option key={lang.code} value={lang.code}>
+          <option key={lang.code} lang={lang.code} value={lang.code}>
             {lang.label}
           </option>
         ))}

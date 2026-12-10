@@ -1,124 +1,68 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Users,
-  BookOpen,
-  ShieldCheck,
-  Award,
-  LifeBuoy,
-  Home,
-  ArrowDown,
-  ArrowLeft,
-  ClipboardCheck,
-  FileBarChart2,
-  Smartphone,
+  ArrowRight, BookOpen, ChartColumnIncreasing, ClipboardCheck,
+  ListChecks, ShieldCheck, Smartphone,
 } from 'lucide-react';
-import { useLanguage } from '../../hooks/useLanguage';
 import SpeechButton from '../../components/SpeechButton';
-import { getAssessmentCopy } from './assessments/assessmentUtils';
 
-export default function ElderlyHero({ activeSection, onNavigateSection }) {
-  const { language, t } = useLanguage();
-  const assessmentCopy = getAssessmentCopy(language);
-
-  const subnavItems = [
-    { id: 'elderly-overview', label: t('elderly.subnav.overview'), icon: Home },
-    { id: 'elderly-assessment', label: assessmentCopy.subnavLabel, icon: ClipboardCheck },
-    { id: 'elderly-lessons', label: t('elderly.subnav.lessons'), icon: BookOpen },
-    { id: 'elderly-practice', label: t('elderly.subnav.practice'), icon: ShieldCheck },
-    { id: 'elderly-smartphone', label: { en: 'Practice phone', hi: 'अभ्यास फ़ोन', gu: 'અભ્યાસ ફોન' }[language], icon: Smartphone },
-    { id: 'elderly-quiz', label: t('elderly.subnav.quiz'), icon: Award },
-    { id: 'elderly-report', label: assessmentCopy.reportNavLabel, icon: FileBarChart2 },
-    { id: 'elderly-help', label: t('elderly.subnav.help'), icon: LifeBuoy },
+export default function ElderlyHero({ copy, startLabel, startLessonId, onStartLesson }) {
+  const activities = [
+    { id: 'lessons', icon: BookOpen },
+    { id: 'smartphone', icon: Smartphone },
+    { id: 'practice', icon: ShieldCheck },
+  ];
+  const checks = [
+    { id: 'assessment', icon: ClipboardCheck },
+    { id: 'quiz', icon: ListChecks },
+    { id: 'report', icon: ChartColumnIncreasing },
   ];
 
   return (
-    <>
-      <section id="elderly-overview" className="elderly-hero">
-        <div className="container elderly-hero-grid">
-          <div>
-            <span className="home-hero-pill">
-              <Users size={18} aria-hidden="true" />
-              {t('elderly.badge')}
-            </span>
-            <h1 className="home-hero-title">{t('elderly.title')}</h1>
-            <p className="home-hero-subtitle">{t('elderly.subtitle')}</p>
-
-            <div className="elderly-hero-actions">
-              <button
-                type="button"
-                className="btn btn-yellow"
-                onClick={() => onNavigateSection('elderly-lessons')}
-              >
-                <BookOpen size={18} aria-hidden="true" />
-                <span>{t('elderly.startLearningBtn')}</span>
-                <ArrowDown size={18} aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                className="btn btn-outline-light"
-                onClick={() => onNavigateSection('elderly-practice')}
-              >
-                <ShieldCheck size={18} aria-hidden="true" />
-                <span>{t('elderly.practiceBtn')}</span>
-              </button>
-
-              <button
-                type="button"
-                className="btn btn-outline-light"
-                onClick={() => onNavigateSection('elderly-help')}
-              >
-                <LifeBuoy size={18} aria-hidden="true" />
-                <span>{t('elderly.subnav.help')}</span>
-              </button>
-
-              <Link to="/" className="btn btn-outline-light">
-                <ArrowLeft size={18} aria-hidden="true" />
-                <span>{t('elderly.backHome')}</span>
+    <div id="elderly-overview" className="guide-home">
+      <section className="guide-intro">
+        <div className="container guide-spread">
+          <div className="guide-lead">
+            <h1>{copy.title} <em>{copy.emphasis}</em></h1>
+            <p>{copy.intro}</p>
+            <div className="guide-actions">
+              <Link to={`?activity=lessons&lesson=${startLessonId}`} className="guide-start" onClick={onStartLesson}>
+                {startLabel} <ArrowRight size={21} aria-hidden="true" />
               </Link>
-            </div>
-
-            <div className="elderly-hero-tts-wrap">
-              <SpeechButton text={t('elderly.readHeroAloud')} />
+              <SpeechButton text={[copy.title, copy.emphasis + '.', copy.intro, copy.explore,
+                ...activities.map(({ id }) => copy[id])].join(' ')} />
             </div>
           </div>
-
-          <aside className="elderly-emblem-card" aria-label={t('elderly.emblemCaption')}>
-            <img
-              src={`${import.meta.env.BASE_URL}images/elderly/elderly-emblem.svg`}
-              alt={t('elderly.emblemCaption')}
-            />
-            <strong>{t('elderly.emblemCaption')}</strong>
-            <p style={{ margin: '8px 0 0', color: 'var(--ds-text-muted)' }}>
-              {t('elderly.noticeTitle')}
-            </p>
-          </aside>
+          <img className="guide-art" src={import.meta.env.BASE_URL + 'images/elderly/phone-guide.webp'}
+            width="900" height="600" alt="" fetchPriority="high" />
         </div>
       </section>
-
-      <div className="elderly-subnav-wrap">
-        <div className="container">
-          <nav className="elderly-subnav" aria-label={`${t('nav.elderly')} — ${t('elderly.subnav.overview')}`}>
-            {subnavItems.map((item) => {
-              const IconComp = item.icon;
-              const isActive = activeSection === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`elderly-subnav-btn ${isActive ? 'active' : ''}`}
-                  aria-current={isActive ? 'location' : undefined}
-                  onClick={() => onNavigateSection(item.id)}
-                >
-                  <IconComp size={18} aria-hidden="true" />
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-        </div>
+      <div className="container guide-directory">
+        <section aria-labelledby="guide-activities-title">
+          <h2 id="guide-activities-title">{copy.explore}</h2>
+          <div className="guide-activities">
+            {activities.map(({ id, icon: Icon }) => (
+              <Link className={'guide-activity guide-' + id} key={id} to={'?activity=' + id}>
+                <Icon size={32} strokeWidth={1.6} aria-hidden="true" />
+                <h3>{copy[id]}</h3>
+                <p>{copy[id + 'Detail']}</p>
+                <ArrowRight className="guide-card-arrow" size={22} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section className="guide-record" aria-labelledby="guide-record-title">
+          <h2 id="guide-record-title">{copy.record}</h2>
+          <div>
+            {checks.map(({ id, icon: Icon }) => (
+              <Link key={id} to={'?activity=' + id}>
+                <Icon size={20} aria-hidden="true" /> {copy[id]}
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
-    </>
+    </div>
   );
 }
