@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Smartphone,
   MessageCircle,
@@ -37,24 +38,23 @@ const ELDERLY_ICON_MAP = {
 export default function ElderlyLessons({
   completedLessons,
   onMarkComplete,
-  requestedLessonSelection,
 }) {
   const { language, t } = useLanguage();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [params, setParams] = useSearchParams();
+  const [lastIndex, setLastIndex] = useState(0);
+  const linkedIndex = ELDERLY_LESSONS.findIndex(lesson => lesson.id === params.get('lesson'));
+  const activeIndex = linkedIndex >= 0 ? linkedIndex : lastIndex;
   const [selectedChoicesByLesson, setSelectedChoicesByLesson] = useState({});
   const tabRefs = useRef([]);
   const panelHeadingRef = useRef(null);
 
   useEffect(() => {
-    if (!requestedLessonSelection?.lessonId) return;
-    const foundIdx = ELDERLY_LESSONS.findIndex(
-      (lesson) => lesson.id === requestedLessonSelection.lessonId
-    );
-    if (foundIdx >= 0) {
-      setActiveIndex(foundIdx);
-      panelHeadingRef.current?.focus({ preventScroll: true });
-    }
-  }, [requestedLessonSelection]);
+    if (linkedIndex >= 0) setLastIndex(linkedIndex);
+  }, [linkedIndex]);
+
+  const selectLesson = (index) => {
+    setParams({ activity: 'lessons', lesson: ELDERLY_LESSONS[index].id }, { replace: true });
+  };
 
   const currentLesson = ELDERLY_LESSONS[activeIndex];
   const content = currentLesson[language] || currentLesson.en;
@@ -90,13 +90,13 @@ export default function ElderlyLessons({
     }
     if (nextIdx !== null) {
       event.preventDefault();
-      setActiveIndex(nextIdx);
+      selectLesson(nextIdx);
       tabRefs.current[nextIdx]?.focus();
     }
   };
 
   const goToLesson = (nextIdx) => {
-    setActiveIndex(nextIdx);
+    selectLesson(nextIdx);
     panelHeadingRef.current?.focus();
   };
 
@@ -117,6 +117,17 @@ export default function ElderlyLessons({
         </div>
 
         <div className="elderly-lessons-layout">
+          <label className="guide-lesson-picker">
+            <span>{t('elderly.subnav.lessons')}</span>
+            <select value={activeIndex} onChange={event => selectLesson(Number(event.target.value))}>
+              {ELDERLY_LESSONS.map((lesson, index) => (
+                <option key={lesson.id} value={index}>
+                  {lesson.number}. {(lesson[language] || lesson.en).title}
+                  {completedLessons.includes(lesson.id) ? ' — ' + t('elderly.lessonsSection.completedBadge') : ''}
+                </option>
+              ))}
+            </select>
+          </label>
           <div
             className="elderly-lessons-sidebar"
             role="tablist"
@@ -140,7 +151,7 @@ export default function ElderlyLessons({
                   aria-controls="elderly-lesson-panel"
                   tabIndex={active ? 0 : -1}
                   className={`elderly-lesson-tab ${active ? 'active' : ''}`}
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => selectLesson(idx)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
                 >
                   <span className="elderly-lesson-num">{lesson.number}</span>

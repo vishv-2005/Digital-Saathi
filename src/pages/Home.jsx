@@ -38,7 +38,7 @@ export default function Home() {
   };
 
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       {/* A. Hero Section */}
       <section className="home-hero">
         <div className="container home-hero-grid">

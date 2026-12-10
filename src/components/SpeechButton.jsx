@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Volume2, Square } from 'lucide-react';
 import { isSpeechSupported, speakText, stopSpeaking } from '../utils/speech';
 import { useLanguage } from '../hooks/useLanguage';
@@ -6,65 +6,50 @@ import { useLanguage } from '../hooks/useLanguage';
 export default function SpeechButton({ text }) {
   const { language, t } = useLanguage();
   const [speaking, setSpeaking] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
+  const [failed, setFailed] = useState(false);
+  const owner = useRef(Symbol());
   const supported = isSpeechSupported();
 
   useEffect(() => {
-    return () => {
-      stopSpeaking();
-    };
+    const buttonOwner = owner.current;
+    setFailed(false);
+    return () => stopSpeaking(buttonOwner);
   }, [text, language]);
 
-  const handleRead = () => {
-    setErrorMsg('');
-    if (!supported) {
-      setErrorMsg(t('tts.unsupported'));
+  const handleClick = () => {
+    if (speaking) {
+      stopSpeaking(owner.current);
       return;
     }
+    setFailed(false);
+    setSpeaking(true);
     speakText(text, language, {
-      onStart: () => setSpeaking(true),
+      owner: owner.current,
       onEnd: () => setSpeaking(false),
-      onError: (msg) => {
+      onError: () => {
         setSpeaking(false);
-        setErrorMsg(msg || t('tts.unsupported'));
+        setFailed(true);
       },
     });
   };
-
-  const handleStop = () => {
-    stopSpeaking();
-    setSpeaking(false);
-  };
+  const Icon = speaking ? Square : Volume2;
 
   return (
     <div>
       <div className="tts-controls">
         <button
           type="button"
-          className="tts-btn"
-          onClick={handleRead}
+          className={speaking ? 'tts-stop-btn' : 'tts-btn'}
+          onClick={handleClick}
           disabled={!supported}
-          aria-label={t('tts.readAloud')}
         >
-          <Volume2 size={18} aria-hidden="true" />
-          <span>{t('tts.readAloud')}</span>
+          <Icon size={18} aria-hidden="true" />
+          <span>{t(speaking ? 'tts.stopSpeaking' : 'tts.readAloud')}</span>
         </button>
-
-        {speaking && (
-          <button
-            type="button"
-            className="tts-stop-btn"
-            onClick={handleStop}
-            aria-label={t('tts.stopSpeaking')}
-          >
-            <Square size={15} aria-hidden="true" />
-            <span>{t('tts.stopSpeaking')}</span>
-          </button>
-        )}
       </div>
-      {(!supported || errorMsg) && (
+      {(!supported || failed) && (
         <p className="tts-notice" role="status">
-          {errorMsg || t('tts.unsupported')}
+          {t(supported ? 'tts.playbackError' : 'tts.unsupported')}
         </p>
       )}
     </div>
