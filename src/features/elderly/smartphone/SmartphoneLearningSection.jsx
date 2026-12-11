@@ -67,7 +67,7 @@ export default function SmartphoneLearningSection() {
   const narration = task && [task.objective, session.complete ? task.success : '',
     session.complete ? task.reminder : feedback,
     !session.complete && (mode === 'guided' || showHint) ? instruction : '',
-    showHint && mode === 'guided' ? c.hints[control] : ''].filter(Boolean).join(' ');
+    showHint && mode === 'guided' ? c.hints[control] : ''].filter(Boolean);
 
   return (
     <section id="elderly-smartphone" className="elderly-section ds-phone-module" ref={section} aria-labelledby="practice-phone-title">

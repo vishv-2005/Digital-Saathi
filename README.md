@@ -137,7 +137,7 @@ Digital-Saathi/
 | Kids | Implemented portal composed of lessons, games, scam simulator, quizzes, progress, and help sections. The existing README reports 8 lessons, 4 interactive games, a scam simulator, and 40 quiz questions; preserve these while validating content changes. |
 | Women and Elderly | Each route currently renders a single placeholder component in its own `src/features/<audience>/` directory. These are not completed portals. |
 | Localization | `src/hooks/useLanguage.js` provides a global React context, stores the selected code, updates `document.documentElement.lang`, and looks up strings in `src/data/translations.js` with English fallback. |
-| Text to speech | `src/utils/speech.js` uses the browser SpeechSynthesis API, maps `en`, `hi`, and `gu` to Indian locales, selects a matching available voice when possible, and has unsupported/error paths. Voice availability depends on browser and device. |
+| Text to speech | `src/utils/speech.js` plays locally hosted Indian English, Hindi, and Gujarati recordings. New or unavailable recordings can use a matching browser voice. |
 | Accessibility preference | `src/App.jsx` stores the larger-text preference and toggles the `large-text` document class. `AccessibilityToolbar` and `accessibility.css` provide the related UI/style. |
 | Progress | `src/hooks/useProgress.js` currently stores Kids-only progress: completed lessons/games/challenge levels, best scam score, quiz scores, stars, and derived badges. Its reset removes only the Kids progress key. |
 | Persistence | `src/utils/storage.js` prefixes keys with `digital_saathi_khj227_`, JSON encodes values, and catches storage errors. Current logical keys include `language`, `large_text`, and `kids_progress`. |
@@ -293,7 +293,7 @@ flowchart TD
   Shared --> Language[src/hooks/useLanguage.js + src/data/translations.js]
   Shared --> Progress[src/hooks/useProgress.js · Kids progress today]
   Shared --> Storage[src/utils/storage.js · localStorage]
-  Shared --> Speech[src/utils/speech.js · browser voices]
+  Shared --> Speech[src/utils/speech.js · recorded narration and browser fallback]
   Content[src/data/ · lessons, quizzes, games] --> KidsFeatures
 ```
 
@@ -584,7 +584,9 @@ Rules for new work:
 
 Conceptual key examples: `common.next`, `common.back`, `common.tryAgain`, `kids.password.title`, `elderly.upi.title`, `women.shopping.title`, `safety.neverShareOtp`. New files or scripts for catalog validation are **proposed**; none currently appears in `package.json`. Until automated validation is approved, reviewers should compare the nested keys in all three catalog objects and keep a translation checklist on each content/UI issue. Missing required translations block release.
 
-The current speech helper sets `en-IN`, `hi-IN`, or `gu-IN` and selects an exact or language-prefix voice if the browser offers one. Voice support and quality vary. When the requested language voice is unavailable or speech fails, keep the text readable and provide a clear failure state; never promise universal voice availability. Test actual target devices and headsets at the exhibition.
+Read Aloud loads an MP3 on demand from `public/narration/`. Interactive exercises play a sequence of recorded phrases. A changed script or unavailable recording falls back to browser speech, with preference for the selected Indian locale and natural or enhanced voices. The credits file lists the voice models and source datasets. Fluent-speaker listening checks on the exhibition devices are still useful for accents and technical words.
+
+To update recordings, download the three pinned Indic Tiny TTS models listed in [the credits](public/narration/CREDITS.txt) into `english/`, `hindi/`, and `gujarati/` under a local models directory. Include each model’s `config.json` and `onnx/` directory and the Gujarati release’s shared `indic_tiny_tts/` Python package. Install NumPy, ONNX Runtime and ffmpeg on the generation machine, then run `python scripts/narration/render.py /path/to/models`. The script reads the curriculum from the repository and updates the recordings and playback index.
 
 ## Lesson and quiz content contracts
 
@@ -737,7 +739,7 @@ The components listed below are verified by path and component declaration. The 
 | `Footer` — `src/components/Footer.jsx` | no declared props | Shared footer; reads shared app context as needed. |
 | `LanguageSelector` — `src/components/LanguageSelector.jsx` | `{ id = 'lang-select' }` | Language selection control; optional DOM ID. |
 | `AccessibilityToolbar` — `src/components/AccessibilityToolbar.jsx` | `{ largeText, onToggleLargeText }` | Larger-text control; shared state passed by caller. |
-| `SpeechButton` — `src/components/SpeechButton.jsx` | `{ text }` | Requests browser speech for supplied text; availability is browser-dependent. |
+| `SpeechButton` — `src/components/SpeechButton.jsx` | `{ text }` | Plays recorded text or phrase sequences, with a browser speech fallback. |
 | `LessonCard` — `src/components/LessonCard.jsx` | Required: `lesson` (object), `isCompleted` (boolean), `onMarkComplete` (function). Optional: `onPrev`, `onNext` (functions), `hasPrev`, `hasNext` (booleans). | Reads current language with English fallback; current lesson data needs `id`, `number`, `icon`, and language content including `knowledgeCheck`. Callback details are determined by use in the file. |
 | `QuizCard` — `src/components/QuizCard.jsx` | Required: `questionObj` (question object), `questionNumber`/`totalQuestions` (numbers), `selectedOption` (number or `null`), `onSelectOption` (function), `questionLabel`, `correctText`, `wrongText` (strings). | Current question object needs `q`, `options`, `correctIndex`, `explanation`. Displays answer feedback and read-aloud. |
 | `ProgressBar` — `src/components/ProgressBar.jsx` | Optional: `value` (number, default `0`), `max` (number, default `100`), `label` (string, default empty). | Progress display. Keep label meaningful and preserve accessible value reporting from current implementation. |

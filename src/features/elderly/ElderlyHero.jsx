@@ -4,6 +4,7 @@ import {
   ArrowRight, BookOpen, ChartColumnIncreasing, ClipboardCheck,
   ListChecks, ShieldCheck, Smartphone,
 } from 'lucide-react';
+import { guideNarration } from './guideCopy';
 import SpeechButton from '../../components/SpeechButton';
 
 export default function ElderlyHero({ copy, startLabel, startLessonId, onStartLesson }) {
@@ -29,8 +30,7 @@ export default function ElderlyHero({ copy, startLabel, startLessonId, onStartLe
               <Link to={`?activity=lessons&lesson=${startLessonId}`} className="guide-start" onClick={onStartLesson}>
                 {startLabel} <ArrowRight size={21} aria-hidden="true" />
               </Link>
-              <SpeechButton text={[copy.title, copy.emphasis + '.', copy.intro, copy.explore,
-                ...activities.map(({ id }) => copy[id])].join(' ')} />
+              <SpeechButton text={guideNarration(copy)} />
             </div>
           </div>
           <img className="guide-art" src={import.meta.env.BASE_URL + 'images/elderly/phone-guide.webp'}
