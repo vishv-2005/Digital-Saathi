@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Saathi - TTS Diagnostic Test</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1 { color: #0284c7; }
+    h2 { color: #0369a1; margin-top: 30px; }
+    .test-section {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    button {
+      background: #0284c7;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 5px;
+    }
+    button:hover { background: #0369a1; }
+    button:disabled {
+      background: #cbd5e1;
+      cursor: not-allowed;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 8px;
+      background: white;
+      border: 1px solid #cbd5e1;
+    }
+    .success { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
+    .error { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .info { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+    .voices-list {
+      max-height: 300px;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .voice-item {
+      padding: 8px;
+      margin: 4px 0;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+    }
+    .voice-lang { font-weight: bold; color: #0369a1; }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔊 Digital Saathi TTS Diagnostic Test</h1>
+  <p>This page helps diagnose text-to-speech issues, particularly for Gujarati language support.</p>
+
+  <!-- Browser Support -->
+  <div class="test-section">
+    <h2>1. Browser Support Check</h2>
+    <button onclick="checkBrowserSupport()">Check TTS Support</button>
+    <div id="browserResult" class="result" style="display:none;"></div>
+  </div>
+
+  <!-- Available Voices -->
+  <div class="test-section">
+    <h2>2. Available Voices</h2>
+    <button onclick="listAvailableVoices()">List All Voices</button>
+    <div id="voicesResult" class="result" style="display:none;"></div>
+  </div>
+
+  <!-- Language Tests -->
+  <div class="test-section">
+    <h2>3. Test Speech by Language</h2>
+    <p>Click each button to test text-to-speech in that language:</p>
+
+    <div style="margin: 15px 0;">
+      <strong>English:</strong><br>
+      <button onclick="testSpeech('en', 'Hello! This is a test of English text to speech for Digital Saathi.')">
+        🔊 Test English (en-IN)
+      </button>
+    </div>
+
+    <div style="margin: 15px 0;">
+      <strong>Hindi:</strong><br>
+      <button onclick="testSpeech('hi', 'नमस्ते! यह डिजिटल साथी के लिए हिंदी टेक्स्ट टू स्पीच का परीक्षण है।')">
+        🔊 Test Hindi (hi-IN)
+      </button>
+    </div>
+
+    <div style="margin: 15px 0;">
+      <strong>Gujarati:</strong><br>
+      <button onclick="testSpeech('gu', 'નમસ્તે! આ ડિજિટલ સાથી માટે ગુજરાતી ટેક્સ્ટ ટુ સ્પીચનું પરીક્ષણ છે.')">
+        🔊 Test Gujarati (gu-IN)
+      </button>
+    </div>
+
+    <button onclick="stopAllSpeech()" style="background:#dc2626;">⏹️ Stop Speech</button>
+    <div id="speechResult" class="result" style="display:none;"></div>
+  </div>
+
+  <!-- Specific Gujarati Test -->
+  <div class="test-section">
+    <h2>4. Gujarati Sample Questions</h2>
+    <p>Test with actual questions that would be asked in the AI assistant:</p>
+
+    <button onclick="testSpeech('gu', 'UPI નો સુરક્ષિત ઉપયોગ કેવી રીતે કરવો?')">
+      🔊 "UPI નો સુરક્ષિત ઉપયોગ કેવી રીતે કરવો?"
+    </button>
+
+    <button onclick="testSpeech('gu', 'ઓનલાઇન ધોખાધડી શું છે?')">
+      🔊 "ઓનલાઇન ધોખાધડી શું છે?"
+    </button>
+
+    <button onclick="testSpeech('gu', 'મજબૂત પાસવર્ડ કેવી રીતે બનાવવો?')">
+      🔊 "મજબૂત પાસવર્ડ કેવી રીતે બનાવવો?"
+    </button>
+  </div>
+
+  <!-- Instructions -->
+  <div class="test-section info">
+    <h2>📋 Troubleshooting Guide</h2>
+    <h3>If Gujarati voice is not available:</h3>
+    <ul>
+      <li><strong>Windows 10/11:</strong> Go to Settings → Time & Language → Speech → Add voices → Download Gujarati voice pack</li>
+      <li><strong>macOS:</strong> System Preferences → Accessibility → Speech → System Voice → Customize → Download Gujarati voice</li>
+      <li><strong>Android:</strong> Settings → System → Languages & input → Text-to-speech → Preferred engine → Install Gujarati</li>
+      <li><strong>Chrome/Edge:</strong> Uses system voices - install Gujarati at OS level</li>
+      <li><strong>Firefox:</strong> Limited TTS support - may need OS-level voices</li>
+    </ul>
+
+    <h3>Expected Behavior:</h3>
+    <ul>
+      <li>When Gujarati language is selected and Gujarati voice is available → <strong>Gujarati speech</strong></li>
+      <li>When Gujarati voice is NOT available → <strong>Clear error message</strong> (not English fallback)</li>
+      <li>Console should log: <code>[TTS] Speaking text in language: gu -> gu-IN</code></li>
+    </ul>
+  </div>
+
+  <script>
+    const LANG_TO_LOCALE = {
+      en: 'en-IN',
+      hi: 'hi-IN',
+      gu: 'gu-IN',
+    };
+
+    let currentUtterance = null;
+
+    function checkBrowserSupport() {
+      const result = document.getElementById('browserResult');
+      result.style.display = 'block';
+
+      const supported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+
+      if (supported) {
+        result.className = 'result success';
+        result.innerHTML = `
+          ✅ <strong>Speech Synthesis is SUPPORTED</strong><br>
+          Browser: ${navigator.userAgent.match(/(Firefox|Chrome|Safari|Edge)\/[\d.]+/)?.[0] || 'Unknown'}<br>
+          Platform: ${navigator.platform}
+        `;
+      } else {
+        result.className = 'result error';
+        result.innerHTML = '❌ <strong>Speech Synthesis is NOT supported</strong> in this browser.';
+      }
+    }
+
+    async function listAvailableVoices() {
+      const result = document.getElementById('voicesResult');
+      result.style.display = 'block';
+      result.className = 'result info';
+      result.innerHTML = 'Loading voices...';
+
+      await new Promise(resolve => {
+        const voices = speechSynthesis.getVoices();
+        if (voices.length > 0) {
+          resolve(voices);
+        } else {
+          speechSynthesis.addEventListener('voiceschanged', () => {
+            resolve(speechSynthesis.getVoices());
+          }, { once: true });
+        }
+      });
+
+      const voices = speechSynthesis.getVoices();
+
+      const enVoices = voices.filter(v => v.lang.toLowerCase().startsWith('en'));
+      const hiVoices = voices.filter(v => v.lang.toLowerCase().startsWith('hi'));
+      const guVoices = voices.filter(v => v.lang.toLowerCase().startsWith('gu'));
+      const otherVoices = voices.filter(v =>
+        !v.lang.toLowerCase().startsWith('en') &&
+        !v.lang.toLowerCase().startsWith('hi') &&
+        !v.lang.toLowerCase().startsWith('gu')
+      );
+
+      let html = `<strong>Total Voices Found: ${voices.length}</strong><div class="voices-list">`;
+
+      if (enVoices.length > 0) {
+        html += `<div style="margin-top:10px;"><strong>✅ English Voices (${enVoices.length}):</strong></div>`;
+        enVoices.forEach(v => {
+          html += `<div class="voice-item"><span class="voice-lang">${v.lang}</span> - ${v.name} ${v.default ? '(default)' : ''}</div>`;
+        });
+      }
+
+      if (hiVoices.length > 0) {
+        html += `<div style="margin-top:10px;"><strong>✅ Hindi Voices (${hiVoices.length}):</strong></div>`;
+        hiVoices.forEach(v => {
+          html += `<div class="voice-item"><span class="voice-lang">${v.lang}</span> - ${v.name} ${v.default ? '(default)' : ''}</div>`;
+        });
+      }
+
+      if (guVoices.length > 0) {
+        html += `<div style="margin-top:10px;"><strong>✅ Gujarati Voices (${guVoices.length}):</strong></div>`;
+        guVoices.forEach(v => {
+          html += `<div class="voice-item"><span class="voice-lang">${v.lang}</span> - ${v.name} ${v.default ? '(default)' : ''}</div>`;
+        });
+      } else {
+        html += `<div style="margin-top:10px;"><strong>❌ No Gujarati Voices Found</strong></div>`;
+        html += `<div class="voice-item error">Gujarati text-to-speech will NOT work without a Gujarati voice installed on your system.</div>`;
+      }
+
+      if (otherVoices.length > 0) {
+        html += `<div style="margin-top:10px;"><strong>Other Voices (${otherVoices.length}):</strong></div>`;
+        otherVoices.slice(0, 5).forEach(v => {
+          html += `<div class="voice-item"><span class="voice-lang">${v.lang}</span> - ${v.name}</div>`;
+        });
+        if (otherVoices.length > 5) {
+          html += `<div style="padding:8px;color:#64748b;">...and ${otherVoices.length - 5} more</div>`;
+        }
+      }
+
+      html += '</div>';
+      result.innerHTML = html;
+    }
+
+    function selectVoice(voices, targetLocale) {
+      console.log(`[TTS Test] Selecting voice for: ${targetLocale}`);
+
+      // Exact match
+      const exactVoice = voices.find(v => v.lang.toLowerCase() === targetLocale.toLowerCase());
+      if (exactVoice) {
+        console.log(`[TTS Test] Found exact match: ${exactVoice.name} (${exactVoice.lang})`);
+        return exactVoice;
+      }
+
+      // Partial match
+      const langPrefix = targetLocale.split('-')[0].toLowerCase();
+      const partialVoice = voices.find(v => v.lang.toLowerCase().startsWith(langPrefix));
+      if (partialVoice) {
+        console.log(`[TTS Test] Found partial match: ${partialVoice.name} (${partialVoice.lang})`);
+        return partialVoice;
+      }
+
+      console.warn(`[TTS Test] No voice found for ${targetLocale}`);
+      return null;
+    }
+
+    async function testSpeech(lang, text) {
+      const result = document.getElementById('speechResult');
+      result.style.display = 'block';
+      result.className = 'result info';
+      result.innerHTML = `🔄 <strong>Testing ${lang.toUpperCase()}...</strong><br>Text: "${text}"`;
+
+      await new Promise(resolve => {
+        const voices = speechSynthesis.getVoices();
+        if (voices.length > 0) {
+          resolve();
+        } else {
+          speechSynthesis.addEventListener('voiceschanged', resolve, { once: true });
+        }
+      });
+
+      const voices = speechSynthesis.getVoices();
+      const targetLocale = LANG_TO_LOCALE[lang] || 'en-IN';
+      const selectedVoice = selectVoice(voices, targetLocale);
+
+      if (!selectedVoice) {
+        result.className = 'result error';
+        result.innerHTML = `
+          ❌ <strong>No ${lang.toUpperCase()} voice available</strong><br>
+          Target locale: <code>${targetLocale}</code><br>
+          Please install ${lang.toUpperCase()} voice in your system settings.
+        `;
+        return;
+      }
+
+      try {
+        currentUtterance = new SpeechSynthesisUtterance(text);
+        currentUtterance.lang = targetLocale;
+        currentUtterance.voice = selectedVoice;
+        currentUtterance.rate = 0.9;
+
+        result.innerHTML = `
+          🔊 <strong>Speaking in ${lang.toUpperCase()}...</strong><br>
+          Voice: <code>${selectedVoice.name}</code><br>
+          Locale: <code>${selectedVoice.lang}</code><br>
+          Text: "${text}"
+        `;
+
+        currentUtterance.onend = () => {
+          result.className = 'result success';
+          result.innerHTML = `
+            ✅ <strong>Speech completed successfully</strong><br>
+            Language: ${lang.toUpperCase()}<br>
+            Voice: <code>${selectedVoice.name} (${selectedVoice.lang})</code>
+          `;
+        };
+
+        currentUtterance.onerror = (event) => {
+          result.className = 'result error';
+          result.innerHTML = `
+            ❌ <strong>Speech error:</strong> ${event.error}<br>
+            Language: ${lang.toUpperCase()}<br>
+            Voice: <code>${selectedVoice.name}</code>
+          `;
+        };
+
+        speechSynthesis.speak(currentUtterance);
+      } catch (error) {
+        result.className = 'result error';
+        result.innerHTML = `❌ <strong>Exception:</strong> ${error.message}`;
+      }
+    }
+
+    function stopAllSpeech() {
+      speechSynthesis.cancel();
+      const result = document.getElementById('speechResult');
+      if (result.style.display !== 'none') {
+        result.className = 'result info';
+        result.innerHTML = '⏹️ Speech stopped';
+      }
+    }
+
+    // Auto-check on load
+    window.addEventListener('load', () => {
+      console.log('[TTS Test] Page loaded. Ready for testing.');
+      listAvailableVoices();
+    });
+  </script>
+</body>
+</html>

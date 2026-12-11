@@ -102,3 +102,67 @@
   color: var(--ds-text-muted);
   margin: 6px 0 0;
 }
+
+/* High Contrast Mode */
+html.high-contrast body {
+  background: #ffffff;
+  color: #000000;
+}
+
+html.high-contrast .kids-hero,
+html.high-contrast .help-banner {
+  background: #0f172a !important;
+  color: #ffffff !important;
+}
+
+html.high-contrast .kids-progress-panel,
+html.high-contrast .lesson-detail-card,
+html.high-contrast .game-arena,
+html.high-contrast .scam-sim-box,
+html.high-contrast .quiz-card-box,
+html.high-contrast .ds-card,
+html.high-contrast .article-card,
+html.high-contrast .sim-shell,
+html.high-contrast .ai-chat-card,
+html.high-contrast .gov-service-card {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2.5px solid #0f172a !important;
+  box-shadow: none !important;
+}
+
+html.high-contrast .btn-primary,
+html.high-contrast .game-tab-btn.active,
+html.high-contrast .kids-subnav-btn.active,
+html.high-contrast .lesson-list-btn.active,
+html.high-contrast .quiz-topic-btn.active {
+  background: #000000 !important;
+  color: #fde047 !important;
+  border-color: #000000 !important;
+}
+
+html.high-contrast :focus-visible {
+  outline: 4px solid #dc2626 !important;
+  outline-offset: 3px !important;
+}
+
+/* Simplified View Mode */
+html.simplified-nav .kids-highlights,
+html.simplified-nav .ds-nonessential-decor {
+  display: none !important;
+}
+
+html.simplified-nav .kids-subnav {
+  gap: 10px;
+}
+
+html.simplified-nav .kids-subnav-btn {
+  padding: 12px 18px;
+  font-size: 1rem;
+}
+
+@media (max-width: 1080px) {
+  .a11y-btn-hide-sm {
+    display: none;
+  }
+}

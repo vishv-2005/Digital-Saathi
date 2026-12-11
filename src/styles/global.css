@@ -68,7 +68,11 @@ html {
 }
 
 html.large-text {
-  font-size: 19px;
+  font-size: 18.5px;
+}
+
+html.xlarge-text {
+  font-size: 21px;
 }
 
 body {

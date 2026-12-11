@@ -1,3 +1,5 @@
+import { kidsExtraTranslations } from './kidsTranslations';
+
 export const translations = {
   en: {
     brand: {
@@ -792,3 +794,25 @@ export const translations = {
     backToTop: 'ઉપર',
   },
 };
+
+['en', 'hi', 'gu'].forEach((lang) => {
+  const extra = kidsExtraTranslations[lang];
+  if (!extra) return;
+  translations[lang].nav = { ...translations[lang].nav, ...extra.nav };
+  translations[lang].kids = {
+    ...translations[lang].kids,
+    subnav: { ...translations[lang].kids.subnav, ...extra.subnav },
+    progress: {
+      ...translations[lang].kids.progress,
+      badges: { ...translations[lang].kids.progress.badges, ...extra.badges },
+    },
+    dashboard: extra.dashboard,
+    articlesSection: extra.articlesSection,
+    lessonsExtra: extra.lessonsExtra,
+    quizExtra: extra.quizExtra,
+    practiceCentre: extra.practiceCentre,
+    aiAssistant: extra.aiAssistant,
+    govServices: extra.govServices,
+    helpExtra: extra.helpExtra,
+  };
+});

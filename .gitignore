@@ -1,5 +1,8 @@
 # Dependencies
 node_modules/
+.venv/
+backend/node_modules/
+backend/.env
 .pnp
 .pnp.js
 

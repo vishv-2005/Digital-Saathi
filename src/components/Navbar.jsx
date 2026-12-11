@@ -5,7 +5,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import LanguageSelector from './LanguageSelector';
 import AccessibilityToolbar from './AccessibilityToolbar';
 
-export default function Navbar({ largeText, onToggleLargeText }) {
+export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { t } = useLanguage();
 
@@ -59,10 +59,7 @@ export default function Navbar({ largeText, onToggleLargeText }) {
 
           <div className="navbar-controls">
             <LanguageSelector id="desktop-lang-select" />
-            <AccessibilityToolbar
-              largeText={largeText}
-              onToggleLargeText={onToggleLargeText}
-            />
+            <AccessibilityToolbar />
           </div>
         </nav>
 
@@ -102,10 +99,7 @@ export default function Navbar({ largeText, onToggleLargeText }) {
         </nav>
         <div className="mobile-controls">
           <LanguageSelector id="mobile-lang-select" />
-          <AccessibilityToolbar
-            largeText={largeText}
-            onToggleLargeText={onToggleLargeText}
-          />
+          <AccessibilityToolbar />
         </div>
       </div>
     </header>

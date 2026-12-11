@@ -14,7 +14,7 @@ import ProgressBar from '../../components/ProgressBar';
 import GameFeedback from '../../components/GameFeedback';
 import SpeechButton from '../../components/SpeechButton';
 
-export default function ScamSimulator() {
+export default function ScamSimulator({ embedded = false }) {
   const { language, t } = useLanguage();
   const { recordScamScore } = useProgress();
 
@@ -53,20 +53,21 @@ export default function ScamSimulator() {
     setFinished(false);
   };
 
-  return (
-    <section id="kids-scam" className="kids-section">
-      <div className="container">
-        <div className="kids-section-header">
-          <div>
-            <h2 className="kids-section-title">{t('kids.scamSection.title')}</h2>
-            <p className="kids-section-desc">{t('kids.scamSection.subtitle')}</p>
-          </div>
-          <SpeechButton
-            text={`${t('kids.scamSection.title')}. ${t('kids.scamSection.subtitle')}`}
-          />
+  const inner = (
+    <>
+      <div className="kids-section-header">
+        <div>
+          <h2 className="kids-section-title" style={embedded ? { fontSize: '1.35rem' } : undefined}>
+            {t('kids.scamSection.title')}
+          </h2>
+          <p className="kids-section-desc">{t('kids.scamSection.subtitle')}</p>
         </div>
+        <SpeechButton
+          text={`${t('kids.scamSection.title')}. ${t('kids.scamSection.subtitle')}`}
+        />
+      </div>
 
-        <div className="scam-sim-box">
+      <div className="scam-sim-box">
           {finished ? (
             <div>
               <h3 style={{ marginTop: 0 }}>{t('kids.scamSection.finishTitle')}</h3>
@@ -192,7 +193,16 @@ export default function ScamSimulator() {
             </>
           )}
         </div>
-      </div>
+    </>
+  );
+
+  if (embedded) {
+    return <div id="kids-scam">{inner}</div>;
+  }
+
+  return (
+    <section id="kids-scam" className="kids-section">
+      <div className="container">{inner}</div>
     </section>
   );
 }
