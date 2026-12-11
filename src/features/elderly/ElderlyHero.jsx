@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight, BookOpen, ChartColumnIncreasing, ClipboardCheck,
-  ListChecks, ShieldCheck, Smartphone,
+  ListChecks, ShieldAlert, ShieldCheck, Smartphone, Wallet,
 } from 'lucide-react';
 import { guideNarration } from './guideCopy';
 import SpeechButton from '../../components/SpeechButton';
@@ -12,8 +12,11 @@ export default function ElderlyHero({ copy, startLabel, startLessonId, onStartLe
     { id: 'lessons', icon: BookOpen },
     { id: 'smartphone', icon: Smartphone },
     { id: 'practice', icon: ShieldCheck },
+    { id: 'payment', icon: Wallet },
+    { id: 'cyber-safety', icon: ShieldAlert },
   ];
   const checks = [
+    { id: 'safety-checkup', icon: ShieldCheck },
     { id: 'assessment', icon: ClipboardCheck },
     { id: 'quiz', icon: ListChecks },
     { id: 'report', icon: ChartColumnIncreasing },
