@@ -8,13 +8,14 @@ export default function SpeechButton({ text }) {
   const [speaking, setSpeaking] = useState(false);
   const [failed, setFailed] = useState(false);
   const owner = useRef(Symbol());
-  const supported = isSpeechSupported();
+  const script = Array.isArray(text) ? text.filter(Boolean).join('\n') : text;
+  const supported = isSpeechSupported(script, language);
 
   useEffect(() => {
     const buttonOwner = owner.current;
     setFailed(false);
     return () => stopSpeaking(buttonOwner);
-  }, [text, language]);
+  }, [script, language]);
 
   const handleClick = () => {
     if (speaking) {
@@ -23,7 +24,7 @@ export default function SpeechButton({ text }) {
     }
     setFailed(false);
     setSpeaking(true);
-    speakText(text, language, {
+    speakText(script, language, {
       owner: owner.current,
       onEnd: () => setSpeaking(false),
       onError: () => {

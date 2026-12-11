@@ -93,13 +93,9 @@ export default function ElderlyAssessmentReport({
   const reportSpeechSummary = [
     copy.report.title,
     `${copy.report.beforeLabel}: ${baseline.percentage}% (${baseline.score} ${copy.report.correctOutOf} ${baseline.totalQuestions}).`,
-    improvement
-      ? `${copy.report.afterLabel}: ${improvement.postPercentage}%. ${copy.report.changeLabel}: ${formatDelta(
-          improvement.percentagePointChange,
-          copy.report.percentagePointsUnit
-        )}.`
-      : copy.report.baselineOnlyNotice,
-  ].join(' ');
+    improvement ? `${copy.report.afterLabel}: ${improvement.postPercentage}%.` : copy.report.baselineOnlyNotice,
+    improvement && `${copy.report.changeLabel}: ${formatDelta(improvement.percentagePointChange, copy.report.percentagePointsUnit)}.`,
+  ].filter(Boolean);
 
   const handleFeedbackSubmit = () => {
     if (Object.keys(feedbackDraft).length === 0) return;

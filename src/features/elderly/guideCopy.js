@@ -69,3 +69,12 @@ export const GUIDE_COPY = {
     loading: 'અભ્યાસ માટેનો ફોન ખૂલી રહ્યો છે…',
   },
 };
+
+export function guideNarration(copy) {
+  return [
+    copy.title + ' ' + copy.emphasis + '.',
+    copy.intro,
+    copy.explore,
+    [copy.lessons, copy.smartphone, copy.practice].join(', ') + '.',
+  ].join(' ');
+}

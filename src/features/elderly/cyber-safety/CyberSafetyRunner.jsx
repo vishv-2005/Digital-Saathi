@@ -42,8 +42,7 @@ export default function CyberSafetyRunner({
     feedbackBanner?.explanation || '',
     showHint ? tr.hint : '',
   ]
-    .filter(Boolean)
-    .join(' ');
+    .filter(Boolean);
 
   const customScreen = CyberSafetyPhoneScreen({
     state,

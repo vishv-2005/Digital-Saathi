@@ -32,8 +32,7 @@ export default function PaymentPracticeRunner({
     errorText || '',
     showHint ? tr.hint : '',
   ]
-    .filter(Boolean)
-    .join(' ');
+    .filter(Boolean);
 
   const customScreen = PaymentPhoneScreen({
     state,
