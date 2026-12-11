@@ -18,11 +18,21 @@ import ElderlyQuiz from './ElderlyQuiz';
 import ElderlyEmergencyHelp from './ElderlyEmergencyHelp';
 import ElderlyAssessmentSection from './assessments/ElderlyAssessmentSection';
 import ElderlyAssessmentReport from './assessments/ElderlyAssessmentReport';
+import ElderlyHelpNow from './assistance/ElderlyHelpNow';
+import { AssistanceErrorBoundary } from './assistance/EmergencyHelpFallback';
+import {
+  getBrowserStorage as getAssistanceStorage,
+  loadAssistanceProgress,
+  resetAssistanceProgress,
+  saveAssistanceCompletion,
+} from './assistance/progress/assistanceProgress';
 
 const SmartphoneLearningSection = React.lazy(() => import('./smartphone/SmartphoneLearningSection'));
 const ElderlyPaymentLearning = React.lazy(() => import('./payment-learning/ElderlyPaymentLearning'));
 const ElderlyCyberSafety = React.lazy(() => import('./cyber-safety/ElderlyCyberSafety'));
 const ElderlySafetyCheckup = React.lazy(() => import('./safety-checkup/ElderlySafetyCheckup'));
+const ElderlyGovernmentServices = React.lazy(() => import('./assistance/government-services/ElderlyGovernmentServices'));
+const ElderlyFamilySafety = React.lazy(() => import('./assistance/family-safety/ElderlyFamilySafety'));
 
 const ACTIVITY_IDS = [
   'lessons',
@@ -31,6 +41,9 @@ const ACTIVITY_IDS = [
   'payment',
   'cyber-safety',
   'safety-checkup',
+  'help-now',
+  'government-services',
+  'family-safety',
   'assessment',
   'quiz',
   'report',
@@ -60,6 +73,9 @@ export default function ElderlyPortal() {
   const assessmentCopy = getAssessmentCopy(language);
   const [resetGeneration, setResetGeneration] = useState(0);
   const [runnerActive, setRunnerActive] = useState(false);
+  const [assistanceRecord, setAssistanceRecord] = useState(() =>
+    loadAssistanceProgress(getAssistanceStorage())
+  );
   const speechOwnerRef = useRef(null);
 
   const {
@@ -169,8 +185,8 @@ export default function ElderlyPortal() {
             <Link className="guide-back" to="/elderly"><ArrowLeft size={20} aria-hidden="true" />{copy.back}</Link>
           )}
           {active !== 'help' && (
-            <Link className="guide-help" to="?activity=help">
-              <LifeBuoy size={20} aria-hidden="true" />{copy.help}
+            <Link className="guide-help" to="?activity=help-now">
+              <LifeBuoy size={20} aria-hidden="true" />{copy['help-now'] || copy.help}
             </Link>
           )}
         </div>
@@ -215,6 +231,48 @@ export default function ElderlyPortal() {
       <Activity active={active === 'safety-checkup'}>
         <React.Suspense fallback={<p className="container" role="status">{copy.loading}</p>}>
           <ElderlySafetyCheckup onNavigateSection={handleNavigateSection} />
+        </React.Suspense>
+      </Activity>
+      <Activity active={active === 'help-now' || active === 'help'}>
+        <AssistanceErrorBoundary language={language}>
+          <ElderlyHelpNow />
+        </AssistanceErrorBoundary>
+      </Activity>
+      <Activity active={active === 'government-services'}>
+        <React.Suspense fallback={<p className="container" role="status">{copy.loading}</p>}>
+          <ElderlyGovernmentServices
+            completedIds={assistanceRecord.progress.completedGovernmentTaskIds}
+            storageAvailable={assistanceRecord.available}
+            onCompleteTask={(cat, id) => {
+              const res = saveAssistanceCompletion(
+                getAssistanceStorage(),
+                assistanceRecord.progress,
+                cat,
+                id
+              );
+              setAssistanceRecord(res);
+            }}
+            onResetProgress={() => {
+              const res = resetAssistanceProgress(getAssistanceStorage());
+              setAssistanceRecord({ progress: res.progress, available: res.available });
+            }}
+          />
+        </React.Suspense>
+      </Activity>
+      <Activity active={active === 'family-safety'}>
+        <React.Suspense fallback={<p className="container" role="status">{copy.loading}</p>}>
+          <ElderlyFamilySafety
+            completedIds={assistanceRecord.progress.completedFamilyTaskIds}
+            onCompleteTask={(cat, id) => {
+              const res = saveAssistanceCompletion(
+                getAssistanceStorage(),
+                assistanceRecord.progress,
+                cat,
+                id
+              );
+              setAssistanceRecord(res);
+            }}
+          />
         </React.Suspense>
       </Activity>
       <Activity active={active === 'quiz'}>

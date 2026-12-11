@@ -1,0 +1,193 @@
+.ds-help-section {
+  color: var(--ds-navy, #0f172a);
+  overflow-wrap: anywhere;
+}
+
+.ds-help-urgent-bar {
+  background: #fef2f2;
+  border: 2px solid #dc2626;
+  border-radius: var(--radius-md, 16px);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ds-help-urgent-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ds-help-num-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 2px solid #b91c1c;
+  color: #7f1d1d;
+  font-weight: 800;
+}
+
+.ds-help-badge-real {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: #14532d;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.84rem;
+}
+
+.ds-help-badge-practice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: #854d0e;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.84rem;
+}
+
+.ds-help-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--radius-lg, 24px);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.ds-help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.ds-help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ds-help-btn-primary {
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 2px solid #0f766e;
+  background: #0f766e;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.96rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.ds-help-btn-secondary {
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 2px solid #64748b;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: left;
+  text-decoration: none;
+}
+
+.ds-help-btn-secondary[aria-pressed='true'] {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+.ds-help-warning-box {
+  background: #fff7ed;
+  border: 2px solid #f97316;
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: #7c2d12;
+  font-weight: 700;
+}
+
+.ds-help-sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  gap: 20px;
+  align-items: start;
+}
+
+.ds-help-phone-tag {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #fef08a;
+  color: #713f12;
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.ds-help-phone-card {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ds-help-floating-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #fef2f2;
+  border-bottom: 2px solid #fecaca;
+}
+
+.ds-help-section :is(button, a, [tabindex]):focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .ds-help-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .ds-help-sim-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-help-section * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
