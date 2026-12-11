@@ -22,8 +22,20 @@ import ElderlyAssessmentReport from './assessments/ElderlyAssessmentReport';
 const SmartphoneLearningSection = React.lazy(() => import('./smartphone/SmartphoneLearningSection'));
 const ElderlyPaymentLearning = React.lazy(() => import('./payment-learning/ElderlyPaymentLearning'));
 const ElderlyCyberSafety = React.lazy(() => import('./cyber-safety/ElderlyCyberSafety'));
+const ElderlySafetyCheckup = React.lazy(() => import('./safety-checkup/ElderlySafetyCheckup'));
 
-const ACTIVITY_IDS = ['lessons', 'practice', 'smartphone', 'assessment', 'quiz', 'report', 'help'];
+const ACTIVITY_IDS = [
+  'lessons',
+  'practice',
+  'smartphone',
+  'payment',
+  'cyber-safety',
+  'safety-checkup',
+  'assessment',
+  'quiz',
+  'report',
+  'help',
+];
 
 // Keep unfinished answers and simulator steps when the learner visits another activity.
 function Activity({ active, children }) {
@@ -188,6 +200,21 @@ export default function ElderlyPortal() {
       <Activity active={active === 'smartphone'}>
         <React.Suspense fallback={<p className="container" role="status">{copy.loading}</p>}>
           <SmartphoneLearningSection />
+        </React.Suspense>
+      </Activity>
+      <Activity active={active === 'payment'}>
+        <React.Suspense fallback={<p className="container" role="status">{copy.loading}</p>}>
+          <ElderlyPaymentLearning />
+        </React.Suspense>
+      </Activity>
+      <Activity active={active === 'cyber-safety'}>
+        <React.Suspense fallback={<p className="container" role="status">{copy.loading}</p>}>
+          <ElderlyCyberSafety />
+        </React.Suspense>
+      </Activity>
+      <Activity active={active === 'safety-checkup'}>
+        <React.Suspense fallback={<p className="container" role="status">{copy.loading}</p>}>
+          <ElderlySafetyCheckup onNavigateSection={handleNavigateSection} />
         </React.Suspense>
       </Activity>
       <Activity active={active === 'quiz'}>
