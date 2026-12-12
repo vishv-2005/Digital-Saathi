@@ -15,10 +15,25 @@ import {
   Target,
   Lightbulb,
   BookOpen,
+  ChevronDown,
+  FileText,
 } from 'lucide-react';
 import SpeechButton from './SpeechButton';
 import GameFeedback from './GameFeedback';
+import TopicIllustration from './TopicIllustration';
+import { kidsArticles } from '../data/articles';
 import { useLanguage } from '../hooks/useLanguage';
+
+const LESSON_ILLUSTRATIONS = {
+  1: 'internet',
+  2: 'safety',
+  3: 'safety',
+  4: 'communication',
+  5: 'social',
+  6: 'gaming',
+  7: 'payments',
+  8: 'ai',
+};
 
 const ICON_MAP = {
   Globe,
@@ -39,14 +54,19 @@ export default function LessonCard({
   onNext,
   hasPrev,
   hasNext,
+  onOpenArticle,
 }) {
   const { language, t } = useLanguage();
   const content = lesson[language] || lesson.en;
   const [selectedOption, setSelectedOption] = useState(null);
+  const [justCompleted, setJustCompleted] = useState(false);
 
   useEffect(() => {
     setSelectedOption(null);
+    setJustCompleted(false);
   }, [lesson.id]);
+
+  const relatedArticles = kidsArticles.filter((a) => a.relatedLessonId === lesson.id);
 
   const IconComp = ICON_MAP[lesson.icon] || BookOpen;
   const check = content.knowledgeCheck;
@@ -56,7 +76,8 @@ export default function LessonCard({
   const handleSelectOption = (idx) => {
     setSelectedOption(idx);
     if (idx === check.correctIndex && !isCompleted) {
-      onMarkComplete(lesson.id);
+      onMarkComplete(lesson.id, content.title);
+      setJustCompleted(true);
     }
   };
 
@@ -122,15 +143,38 @@ export default function LessonCard({
         </ul>
       </div>
 
-      <div className="lesson-block">
-        <h4>
-          <BookOpen size={18} color="#0f766e" aria-hidden="true" />
-          {t('kids.lessonsSection.explanation')}
-        </h4>
-        <p style={{ margin: 0, fontSize: '1.03rem', color: 'var(--ds-navy)' }}>
-          {content.explanation}
-        </p>
+      <div className="article-split-grid" style={{ marginTop: 14 }}>
+        <div className="lesson-block" style={{ margin: 0 }}>
+          <h4>
+            <BookOpen size={18} color="#0f766e" aria-hidden="true" />
+            {t('kids.lessonsSection.explanation')}
+          </h4>
+          <p style={{ margin: 0, fontSize: '1.03rem', color: 'var(--ds-navy)' }}>
+            {content.explanation}
+          </p>
+        </div>
+
+        <TopicIllustration
+          variant={LESSON_ILLUSTRATIONS[lesson.id] || 'internet'}
+          caption={content.title}
+          compact
+        />
       </div>
+
+      <details className="lesson-expandable">
+        <summary>
+          <span>{t('kids.lessonsExtra.expandDeepDive')}</span>
+          <ChevronDown size={18} aria-hidden="true" />
+        </summary>
+        <div className="lesson-expandable-body">
+          <p style={{ margin: '0 0 8px' }}>
+            <strong>{t('kids.lessonsSection.objectives')}:</strong> {content.objectives.join(' • ')}
+          </p>
+          <p style={{ margin: 0 }}>
+            <strong>{t('kids.lessonsSection.quickCheck')}:</strong> {check.explanation}
+          </p>
+        </div>
+      </details>
 
       <div className="lesson-block">
         <h4>
@@ -209,10 +253,47 @@ export default function LessonCard({
                 ? t('kids.lessonsSection.correctLabel')
                 : t('kids.lessonsSection.incorrectLabel')
             }
-            explanation={isCorrect ? check.explanation : undefined}
+            explanation={
+              isCorrect
+                ? check.explanation
+                : `${t('kids.lessonsExtra.whyWrongPrefix')} ${check.explanation}`
+            }
           />
         )}
       </div>
+
+      {justCompleted && (
+        <div className="lesson-completion-banner" role="status">
+          <CheckCircle2 size={20} aria-hidden="true" />
+          <span>{t('kids.lessonsExtra.completionToast')}</span>
+        </div>
+      )}
+
+      {relatedArticles.length > 0 && onOpenArticle && (
+        <div className="lesson-block" style={{ marginTop: 18 }}>
+          <h4>
+            <FileText size={18} color="#0284c7" aria-hidden="true" />
+            {t('kids.lessonsExtra.relatedArticles')}
+          </h4>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            {relatedArticles.map((art) => {
+              const artContent = art[language] || art.en;
+              return (
+                <button
+                  key={art.id}
+                  type="button"
+                  className="btn btn-secondary"
+                  style={{ fontSize: '0.88rem', padding: '8px 14px' }}
+                  onClick={() => onOpenArticle(art.id)}
+                >
+                  <FileText size={15} aria-hidden="true" />
+                  <span>{artContent.title}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       <div className="lesson-nav-footer">
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -241,7 +322,10 @@ export default function LessonCard({
           <button
             type="button"
             className="btn btn-yellow"
-            onClick={() => onMarkComplete(lesson.id)}
+            onClick={() => {
+              onMarkComplete(lesson.id, content.title);
+              setJustCompleted(true);
+            }}
           >
             <CheckCircle2 size={18} aria-hidden="true" />
             <span>{t('kids.lessonsSection.markComplete')}</span>

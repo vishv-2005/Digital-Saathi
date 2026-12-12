@@ -3,7 +3,13 @@ import { test, afterEach } from 'node:test';
 import index from './narrationIndex.json' with { type: 'json' };
 import { GUIDE_COPY, guideNarration } from '../features/elderly/guideCopy.js';
 import { getPhoneCopy } from '../features/elderly/smartphone/copy.js';
-import { speakText, stopSpeaking, isSpeechSupported } from './speech.js';
+import {
+  createSpeechRecognition,
+  isSpeechRecognitionSupported,
+  speakText,
+  stopSpeaking,
+  isSpeechSupported,
+} from './speech.js';
 
 afterEach(() => {
   stopSpeaking();
@@ -93,4 +99,34 @@ test('a media failure falls back at the current phrase and ignores late playback
   assert.equal(spoken[0].text, c.correct);
   spoken[0].onend();
   assert.equal(ended, 1);
+});
+
+test('kids voice recognition retains Gujarati locale and transcript callbacks', () => {
+  let recognition;
+  globalThis.window = {
+    SpeechRecognition: class {
+      constructor() {
+        recognition = this;
+      }
+    },
+  };
+  const interim = [];
+  const final = [];
+
+  assert.ok(isSpeechRecognitionSupported());
+  createSpeechRecognition('gu', {
+    onInterim: (transcript) => interim.push(transcript),
+    onFinal: (transcript) => final.push(transcript),
+  });
+
+  assert.equal(recognition.lang, 'gu-IN');
+  recognition.onresult({
+    resultIndex: 0,
+    results: [
+      Object.assign([{ transcript: 'હેલો' }], { isFinal: false }),
+      Object.assign([{ transcript: ' દુનિયા ' }], { isFinal: true }),
+    ],
+  });
+  assert.deepEqual(interim, ['હેલો']);
+  assert.deepEqual(final, ['દુનિયા']);
 });

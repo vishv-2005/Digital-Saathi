@@ -8,6 +8,9 @@ import {
   Search,
   HelpCircle,
   Home,
+  FileText,
+  Landmark,
+  Bot,
 } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 
@@ -17,9 +20,11 @@ export default function KidsHero({ activeTab, onNavigateSection }) {
   const subnavItems = [
     { id: 'kids-home', label: t('kids.subnav.home'), icon: Home },
     { id: 'kids-learn', label: t('kids.subnav.learn'), icon: BookOpen },
+    { id: 'kids-articles', label: t('kids.subnav.articles'), icon: FileText },
     { id: 'kids-play', label: t('kids.subnav.play'), icon: Gamepad2 },
-    { id: 'kids-scam', label: t('kids.subnav.scam'), icon: Search },
     { id: 'kids-quiz', label: t('kids.subnav.quiz'), icon: Award },
+    { id: 'kids-ai', label: t('kids.subnav.assistant'), icon: Bot },
+    { id: 'kids-services', label: t('kids.subnav.services'), icon: Landmark },
     { id: 'kids-help', label: t('kids.subnav.help'), icon: HelpCircle },
   ];
 
