@@ -5,12 +5,19 @@ import { useLanguage } from '../../hooks/useLanguage';
 import { useProgress } from '../../hooks/useProgress';
 import LessonCard from '../../components/LessonCard';
 
-export default function KidsLessons() {
+export default function KidsLessons({
+  activeIndex: controlledIndex,
+  onChangeIndex,
+  onOpenArticle,
+}) {
   const { language, t } = useLanguage();
   const { progress, completeLesson } = useProgress();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [internalIndex, setInternalIndex] = useState(0);
 
-  const currentLesson = kidsLessons[activeIndex];
+  const activeIndex = controlledIndex !== undefined ? controlledIndex : internalIndex;
+  const setActiveIndex = onChangeIndex || setInternalIndex;
+
+  const currentLesson = kidsLessons[activeIndex] || kidsLessons[0];
 
   return (
     <section id="kids-learn" className="kids-section">
@@ -56,10 +63,11 @@ export default function KidsLessons() {
             lesson={currentLesson}
             isCompleted={progress.completedLessons.includes(currentLesson.id)}
             onMarkComplete={completeLesson}
-            onPrev={() => setActiveIndex((i) => Math.max(0, i - 1))}
-            onNext={() => setActiveIndex((i) => Math.min(kidsLessons.length - 1, i + 1))}
+            onPrev={() => setActiveIndex(Math.max(0, activeIndex - 1))}
+            onNext={() => setActiveIndex(Math.min(kidsLessons.length - 1, activeIndex + 1))}
             hasPrev={activeIndex > 0}
             hasNext={activeIndex < kidsLessons.length - 1}
+            onOpenArticle={onOpenArticle}
           />
         </div>
       </div>

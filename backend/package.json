@@ -1,0 +1,21 @@
+{
+  "name": "digital-saathi-backend",
+  "version": "1.0.0",
+  "description": "Node.js + Express + PostgreSQL REST API for Digital Saathi Kids Platform",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/rag.test.js",
+    "migrate": "node src/db/migrate.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.3"
+  }
+}

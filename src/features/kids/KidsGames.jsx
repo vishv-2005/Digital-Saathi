@@ -27,47 +27,55 @@ const GAME_TABS = {
   ],
 };
 
-export default function KidsGames() {
+export default function KidsGames({ embedded = false }) {
   const { language, t } = useLanguage();
   const [activeGame, setActiveGame] = useState('real-fake');
   const tabs = GAME_TABS[language] || GAME_TABS.en;
 
-  return (
-    <section id="kids-play" className="kids-section">
-      <div className="container">
+  const content = (
+    <>
+      {!embedded && (
         <div className="kids-section-header">
           <div>
             <h2 className="kids-section-title">{t('kids.gamesSection.title')}</h2>
             <p className="kids-section-desc">{t('kids.gamesSection.subtitle')}</p>
           </div>
         </div>
+      )}
 
-        <div className="games-tabs" role="tablist" aria-label={t('kids.gamesSection.title')}>
-          {tabs.map((tab) => {
-            const IconComp = tab.icon;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={activeGame === tab.id}
-                className={`game-tab-btn ${activeGame === tab.id ? 'active' : ''}`}
-                onClick={() => setActiveGame(tab.id)}
-              >
-                <IconComp size={18} aria-hidden="true" />
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="game-arena">
-          {activeGame === 'real-fake' && <RealOrFakeGame />}
-          {activeGame === 'password' && <PasswordBuilder />}
-          {activeGame === 'safe-unsafe' && <SafeUnsafeGame />}
-          {activeGame === 'challenge' && <CyberChallengeGame />}
-        </div>
+      <div className="games-tabs" role="tablist" aria-label={t('kids.gamesSection.title')}>
+        {tabs.map((tab) => {
+          const IconComp = tab.icon;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeGame === tab.id}
+              className={`game-tab-btn ${activeGame === tab.id ? 'active' : ''}`}
+              onClick={() => setActiveGame(tab.id)}
+            >
+              <IconComp size={18} aria-hidden="true" />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
       </div>
+
+      <div className="game-arena">
+        {activeGame === 'real-fake' && <RealOrFakeGame />}
+        {activeGame === 'password' && <PasswordBuilder />}
+        {activeGame === 'safe-unsafe' && <SafeUnsafeGame />}
+        {activeGame === 'challenge' && <CyberChallengeGame />}
+      </div>
+    </>
+  );
+
+  if (embedded) return content;
+
+  return (
+    <section id="kids-play" className="kids-section">
+      <div className="container">{content}</div>
     </section>
   );
 }
