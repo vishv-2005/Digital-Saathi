@@ -33,6 +33,9 @@ const ElderlyCyberSafety = React.lazy(() => import('./cyber-safety/ElderlyCyberS
 const ElderlySafetyCheckup = React.lazy(() => import('./safety-checkup/ElderlySafetyCheckup'));
 const ElderlyGovernmentServices = React.lazy(() => import('./assistance/government-services/ElderlyGovernmentServices'));
 const ElderlyFamilySafety = React.lazy(() => import('./assistance/family-safety/ElderlyFamilySafety'));
+const ElderlyVideoLearning = React.lazy(() => import('./video-learning/ElderlyVideoLearning'));
+const ElderlyCommunityWorkshops = React.lazy(() => import('./community-learning/ElderlyCommunityWorkshops'));
+const ElderlyVolunteerToolkit = React.lazy(() => import('./community-learning/ElderlyVolunteerToolkit'));
 
 const ACTIVITY_IDS = [
   'lessons',
@@ -44,6 +47,9 @@ const ACTIVITY_IDS = [
   'help-now',
   'government-services',
   'family-safety',
+  'video-lessons',
+  'community-workshops',
+  'volunteer-toolkit',
   'assessment',
   'quiz',
   'report',
@@ -101,6 +107,7 @@ export default function ElderlyPortal() {
     if (from === active) return;
     previousActivity.current = active;
     stopSpeaking();
+    pageRef.current?.querySelectorAll('video').forEach((v) => v.pause?.());
     speechOwnerRef.current = null;
     const homeSelector = from === 'lessons' && enteredFromStart.current
       ? '.guide-start'
@@ -273,6 +280,21 @@ export default function ElderlyPortal() {
               setAssistanceRecord(res);
             }}
           />
+        </React.Suspense>
+      </Activity>
+      <Activity active={active === 'video-lessons'}>
+        <React.Suspense fallback={<p className="container" role="status">{copy.loading}</p>}>
+          <ElderlyVideoLearning onNavigateSection={handleNavigateSection} />
+        </React.Suspense>
+      </Activity>
+      <Activity active={active === 'community-workshops'}>
+        <React.Suspense fallback={<p className="container" role="status">{copy.loading}</p>}>
+          <ElderlyCommunityWorkshops onNavigateSection={handleNavigateSection} />
+        </React.Suspense>
+      </Activity>
+      <Activity active={active === 'volunteer-toolkit'}>
+        <React.Suspense fallback={<p className="container" role="status">{copy.loading}</p>}>
+          <ElderlyVolunteerToolkit onNavigateSection={handleNavigateSection} />
         </React.Suspense>
       </Activity>
       <Activity active={active === 'quiz'}>
