@@ -20,8 +20,10 @@ export default function BackToTop() {
     <button
       type="button"
       className="back-to-top-btn"
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      aria-label="Back to top"
+      onClick={() => {
+        document.getElementById('site-brand')?.focus({ preventScroll: true });
+        window.scrollTo({ top: 0 });
+      }}
     >
       <ArrowUp size={18} aria-hidden="true" />
       <span>{t('backToTop')}</span>

@@ -1,0 +1,252 @@
+{
+  "A": "Section, six tasks and subnavigation render.",
+  "B": "Settings followed by Back or Home completes navigation. Restart clears task.",
+  "C/G": "Both Wi-Fi tasks complete. Wrong network, Home and hint alone do not complete the objective; correct choice recovers.",
+  "D": "Mobile data on in status bar.",
+  "E": "45% remains in practice, 65% completes with changed preview.",
+  "F": "Display text size increases in preview without changing global Larger Text.",
+  "H": "All six objectives completed independently, including alternate routes; no guided highlights.",
+  "I": "en → hi → gu → en changed step instructions while retaining network screen, Wi-Fi, task and final step.",
+  "J": "Refresh preserved six distinct completions per mode; repeated guided completion did not duplicate.",
+  "K": "Reset deleted only phone progress and preserved each sibling value including language, size, Kids, Women, Elderly and assessment fixtures.",
+  "M/O": "Tabs reached Quick Settings and Wi-Fi, Enter completed task, focus moved to success and returned through Exit, with reduced motion enabled.",
+  "N": "Larger Text display controls remained within section, with no clipped control text across all 18 viewport-language cases.",
+  "layout": [
+    [
+      320,
+      640,
+      "en",
+      {
+        "pageWidth": 349,
+        "viewport": 305,
+        "localWidth": 305,
+        "box": 305,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      320,
+      640,
+      "hi",
+      {
+        "pageWidth": 350,
+        "viewport": 305,
+        "localWidth": 305,
+        "box": 305,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      320,
+      640,
+      "gu",
+      {
+        "pageWidth": 359,
+        "viewport": 305,
+        "localWidth": 305,
+        "box": 305,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      375,
+      812,
+      "en",
+      {
+        "pageWidth": 360,
+        "viewport": 360,
+        "localWidth": 360,
+        "box": 360,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      375,
+      812,
+      "hi",
+      {
+        "pageWidth": 360,
+        "viewport": 360,
+        "localWidth": 360,
+        "box": 360,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      375,
+      812,
+      "gu",
+      {
+        "pageWidth": 360,
+        "viewport": 360,
+        "localWidth": 360,
+        "box": 360,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      425,
+      900,
+      "en",
+      {
+        "pageWidth": 410,
+        "viewport": 410,
+        "localWidth": 410,
+        "box": 410,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      425,
+      900,
+      "hi",
+      {
+        "pageWidth": 410,
+        "viewport": 410,
+        "localWidth": 410,
+        "box": 410,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      425,
+      900,
+      "gu",
+      {
+        "pageWidth": 410,
+        "viewport": 410,
+        "localWidth": 410,
+        "box": 410,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      768,
+      1024,
+      "en",
+      {
+        "pageWidth": 753,
+        "viewport": 753,
+        "localWidth": 753,
+        "box": 753,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      768,
+      1024,
+      "hi",
+      {
+        "pageWidth": 753,
+        "viewport": 753,
+        "localWidth": 753,
+        "box": 753,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      768,
+      1024,
+      "gu",
+      {
+        "pageWidth": 753,
+        "viewport": 753,
+        "localWidth": 753,
+        "box": 753,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      1024,
+      768,
+      "en",
+      {
+        "pageWidth": 1009,
+        "viewport": 1009,
+        "localWidth": 1009,
+        "box": 1009,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      1024,
+      768,
+      "hi",
+      {
+        "pageWidth": 1009,
+        "viewport": 1009,
+        "localWidth": 1009,
+        "box": 1009,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      1024,
+      768,
+      "gu",
+      {
+        "pageWidth": 1009,
+        "viewport": 1009,
+        "localWidth": 1009,
+        "box": 1009,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      1440,
+      900,
+      "en",
+      {
+        "pageWidth": 1425,
+        "viewport": 1425,
+        "localWidth": 1425,
+        "box": 1425,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      1440,
+      900,
+      "hi",
+      {
+        "pageWidth": 1425,
+        "viewport": 1425,
+        "localWidth": 1425,
+        "box": 1425,
+        "outside": 0,
+        "clipped": 0
+      }
+    ],
+    [
+      1440,
+      900,
+      "gu",
+      {
+        "pageWidth": 1425,
+        "viewport": 1425,
+        "localWidth": 1425,
+        "box": 1425,
+        "outside": 0,
+        "clipped": 0
+      }
+    ]
+  ],
+  "L": "Quota failure retained in-memory completion and showed storage warning; removal failure showed reset warning.",
+  "diagnostics": []
+}

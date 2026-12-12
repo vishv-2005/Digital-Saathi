@@ -1,0 +1,405 @@
+/* Scoped Phase 3 Assessment Styles for Elderly Portal (.elderly-page .elderly-assessment) */
+
+.elderly-page .elderly-assessment {
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 340px);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.elderly-page .elderly-assessment-card {
+  background: #ffffff;
+  border: 2px solid #86efac;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+  overflow-wrap: break-word;
+}
+
+.elderly-page #elderly-report {
+  scroll-margin-top: 205px;
+}
+
+html.large-text .elderly-page #elderly-report {
+  scroll-margin-top: 230px;
+}
+
+.elderly-page .elderly-assessment-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1.5px solid var(--ds-border);
+}
+
+.elderly-page .elderly-assessment-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--elderly-green-soft);
+  color: #14532d;
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.elderly-page .elderly-assessment-heading {
+  margin: 0 0 8px;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  color: var(--ds-navy);
+  line-height: 1.28;
+}
+
+.elderly-page .elderly-assessment-info-box {
+  background: #f8fafc;
+  border: 1.5px solid var(--ds-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  margin: 18px 0;
+}
+
+.elderly-page .elderly-assessment-privacy {
+  background: #f0fdf4;
+  border: 1.5px solid #bbf7d0;
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.elderly-page .elderly-assessment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* Native accessible radio & checkbox cards */
+.elderly-page .elderly-question-fieldset,
+.elderly-page .elderly-confidence-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.elderly-page .elderly-confidence-fieldset {
+  background: #f8fafc;
+  border: 1.5px solid var(--ds-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+
+.elderly-page .elderly-question-legend {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--ds-navy);
+  line-height: 1.38;
+  margin-bottom: 10px;
+  padding: 0;
+}
+
+.elderly-page .elderly-confidence-legend {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--ds-navy);
+  margin-bottom: 12px;
+  padding: 0;
+  float: left;
+  width: 100%;
+}
+
+.elderly-page .elderly-confidence-fieldset::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+.elderly-page .elderly-confidence-list,
+.elderly-page .elderly-feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.elderly-page .elderly-confidence-scale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  clear: both;
+}
+
+.elderly-page .elderly-feedback-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  clear: both;
+}
+
+.elderly-page .elderly-radio-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--ds-border);
+  background: #ffffff;
+  color: var(--ds-navy);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.elderly-page .elderly-radio-card:hover {
+  background: #f0fdf4;
+  border-color: var(--elderly-teal);
+}
+
+.elderly-page .elderly-radio-card.is-selected {
+  background: var(--elderly-green-soft);
+  border-color: var(--elderly-teal);
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.25);
+}
+
+.elderly-page .elderly-radio-card:focus-within {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.elderly-page .elderly-native-radio,
+.elderly-page .elderly-native-checkbox {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--elderly-teal);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.elderly-page .elderly-scale-option {
+  font-size: 0.94rem;
+  padding: 12px;
+}
+
+.elderly-page .elderly-confirm-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 14px 18px;
+  margin-top: 18px;
+  border-radius: var(--radius-md);
+  border: 2px solid #bbf7d0;
+  background: #f0fdf4;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Review chips */
+.elderly-page .elderly-review-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.elderly-page .elderly-review-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--ds-border);
+  background: #ffffff;
+  color: var(--ds-navy);
+  font-weight: 700;
+  text-align: left;
+}
+
+.elderly-page .elderly-review-chip.is-answered {
+  background: var(--elderly-green-soft);
+  border-color: #86efac;
+  color: #14532d;
+}
+
+.elderly-page .elderly-review-chip.is-missing {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+
+.elderly-page .elderly-review-chip-status {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Report sections */
+.elderly-page .elderly-report-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.elderly-page .elderly-report-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #14532d;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.elderly-page .elderly-report-badge.is-warn {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.elderly-page .elderly-report-block {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1.5px solid var(--ds-border);
+}
+
+.elderly-page .elderly-report-block h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  color: var(--ds-navy);
+}
+
+.elderly-page .elderly-domain-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.elderly-page .elderly-domain-card {
+  background: #f8fafc;
+  border: 1.5px solid var(--ds-border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.elderly-page .elderly-domain-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.elderly-page .elderly-exposure-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.elderly-page .elderly-rec-list,
+.elderly-page .elderly-explanations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.elderly-page .elderly-rec-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 2px solid #bbf7d0;
+  background: #f0fdf4;
+}
+
+.elderly-page .elderly-explanation-item {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--ds-border);
+  background: #ffffff;
+}
+
+.elderly-page .elderly-explanation-item.is-safe {
+  border-left: 5px solid var(--success-border);
+}
+
+.elderly-page .elderly-explanation-item.is-review {
+  border-left: 5px solid var(--warning-border);
+  background: #fffbeb;
+}
+
+.elderly-print-only-header {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .elderly-page .elderly-confidence-scale {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .elderly-page .elderly-review-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .elderly-page #elderly-report {
+    scroll-margin-top: 108px;
+  }
+
+  .elderly-page .elderly-confidence-scale,
+  .elderly-page .elderly-feedback-options,
+  .elderly-page .elderly-exposure-grid,
+  .elderly-page .elderly-review-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .elderly-page .elderly-assessment-card {
+    padding: 18px;
+  }
+}
+
+/* Scoped print rules affecting only pages rendering .elderly-page */
+@media print {
+  body:has(.elderly-page) .site-navbar,
+  body:has(.elderly-page) .site-footer,
+  body:has(.elderly-page) .back-to-top-btn,
+  body:has(.elderly-page) .elderly-hero,
+  body:has(.elderly-page) .elderly-subnav-wrap,
+  body:has(.elderly-page) #elderly-lessons,
+  body:has(.elderly-page) #elderly-practice,
+  body:has(.elderly-page) #elderly-quiz,
+  body:has(.elderly-page) #elderly-help,
+  body:has(.elderly-page) .elderly-no-print {
+    display: none !important;
+  }
+
+  body:has(.elderly-page) .elderly-printable-report {
+    border: 1px solid #0f172a;
+    box-shadow: none;
+  }
+
+  body:has(.elderly-page) .elderly-print-only-header {
+    display: block;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+}
