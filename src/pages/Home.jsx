@@ -128,7 +128,7 @@ export default function Home() {
             />
             <SectionCard
               variant="women"
-              activePortal={false}
+              activePortal
               tag={t('home.womenCardTag')}
               title={t('home.womenCardTitle')}
               description={t('home.womenCardDesc')}
