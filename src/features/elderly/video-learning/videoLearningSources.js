@@ -121,6 +121,20 @@ export const VIDEO_RIGHTS_MANIFEST = {
     attributionText: 'Created by Digital Saathi (KHJ227) using fictional practice screens and local hi_IN speech synthesis.',
     approvalStatus: 'technically_verified_pending_human_review',
   },
+  'rights-ds-original-gu': {
+    assetId: 'rights-ds-original-gu',
+    assetTitle: 'Digital Saathi Original P0 Educational Video (Gujarati)',
+    creator: 'Digital Saathi Elderly Team (KHJ227)',
+    originalSource: 'Original Python/Pillow Gujarati UI slides + local Indic Tiny TTS Gujarati (AI4Bharat Rasa, CC BY 4.0)',
+    rightsStatus: 'original_team_created_with_cc_by_4_tts',
+    licenseName: 'Digital Saathi Educational Project Asset / CC BY 4.0 (TTS model)',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    permittedUse: 'Educational display within Digital Saathi platform with attribution',
+    adaptationPermission: true,
+    attributionText:
+      'Created by Digital Saathi (KHJ227). Gujarati narration synthesized locally using sulabhkatiyar/indic-tiny-tts-gujarati (AI4Bharat Rasa, CC BY 4.0) and Vocos (MIT).',
+    approvalStatus: 'technically_verified_pending_human_review',
+  },
   'rights-ds-script-gu': {
     assetId: 'rights-ds-script-gu',
     assetTitle: 'Digital Saathi P0 Educational Script & Transcript (Gujarati)',

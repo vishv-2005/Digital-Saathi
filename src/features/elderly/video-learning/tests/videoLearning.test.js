@@ -34,20 +34,19 @@ test('Stage 9.1 & 9.4: video manifest, official sources, and rights metadata are
   assert.equal(res.valid, true, res.errors.join('; '));
   assert.equal(VIDEO_LESSONS.length, 3);
   for (const lesson of VIDEO_LESSONS) {
-    assert.equal(lesson.languageVariants.en.technicalStatus, 'technical_review_passed');
-    assert.equal(lesson.languageVariants.en.publicationStatus, 'human_review_pending');
-    assert.equal(lesson.languageVariants.hi.technicalStatus, 'technical_review_passed');
-    assert.equal(lesson.languageVariants.hi.publicationStatus, 'human_review_pending');
-    assert.equal(lesson.languageVariants.gu.publicationStatus, 'script_ready_audio_pending');
+    for (const lang of ['en', 'hi', 'gu']) {
+      assert.equal(lesson.languageVariants[lang].technicalStatus, 'technical_review_passed');
+      assert.equal(lesson.languageVariants[lang].publicationStatus, 'human_review_pending');
+    }
   }
 });
 
-test('Stage 9.2 & 9.3: all 6 playable P0 MP4 videos, 3 posters, and 6 VTT caption files exist and pass ffprobe + VTT checks', () => {
+test('Stage 9.2, 9.3 & 9F.2: all 9 playable P0 MP4 videos, 3 posters, and 9 VTT caption files exist and pass ffprobe + VTT checks', () => {
   for (const lesson of VIDEO_LESSONS) {
     const posterPath = path.join(REPO_ROOT, 'public', lesson.posterSource);
     assert.equal(fs.existsSync(posterPath), true, `Missing poster: ${posterPath}`);
 
-    for (const lang of ['en', 'hi']) {
+    for (const lang of ['en', 'hi', 'gu']) {
       const variant = lesson.languageVariants[lang];
       const mp4Path = path.join(REPO_ROOT, 'public', variant.videoSource);
       const vttPath = path.join(REPO_ROOT, 'public', variant.captionSource);

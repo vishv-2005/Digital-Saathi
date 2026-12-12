@@ -146,7 +146,7 @@ export default function AccessibleVideoPlayer({
           onEnded={handleEnded}
           onError={handleError}
         >
-          <source src={videoSrc} type="video/mp4" />
+          <source src={videoSrc} type="video/mp4" onError={handleError} />
           {captionSrc && (
             <track
               kind="captions"
