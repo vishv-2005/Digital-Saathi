@@ -23,9 +23,9 @@ export function AccessibilityProvider({ children }) {
     setStoredItem('text_size', textSize);
     setStoredItem('large_text', textSize !== 'normal');
     const root = document.documentElement;
-    root.classList.remove('large-text', 'xlarge-text');
-    if (textSize === 'large') root.classList.add('large-text');
-    if (textSize === 'xlarge') root.classList.add('xlarge-text');
+    root.classList.remove('large-text', 'xlarge-text', 'text-scale-lg');
+    if (textSize === 'large') root.classList.add('large-text', 'text-scale-lg');
+    if (textSize === 'xlarge') root.classList.add('xlarge-text', 'text-scale-lg');
   }, [textSize]);
 
   useEffect(() => {
@@ -36,6 +36,7 @@ export function AccessibilityProvider({ children }) {
   useEffect(() => {
     setStoredItem('simplified_nav', simplifiedNav);
     document.documentElement.classList.toggle('simplified-nav', simplifiedNav);
+    document.documentElement.classList.toggle('simple-view', simplifiedNav);
   }, [simplifiedNav]);
 
   const cycleTextSize = () => {

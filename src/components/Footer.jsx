@@ -14,16 +14,14 @@ export default function Footer() {
             <div className="footer-brand">
               <img
                 src="/images/logo/digital-saathi-logo.svg"
-                alt={`${t('brand.name')} logo`}
-                width="42"
-                height="42"
+                alt=""
+                width="40"
+                height="40"
                 style={{ borderRadius: '10px' }}
               />
               <div>
                 <h3>{t('brand.name')}</h3>
-                <span style={{ fontSize: '0.85rem', color: '#5eead4', fontWeight: 600 }}>
-                  {t('brand.subtitle')}
-                </span>
+                <span className="footer-brand-sub">{t('brand.subtitle')}</span>
               </div>
             </div>
             <p className="footer-desc">{t('home.aboutDesc')}</p>
@@ -45,8 +43,8 @@ export default function Footer() {
               <p><strong>{t('brand.exhibition')}</strong></p>
               <p>{t('brand.university')}</p>
               <p className="footer-safety-note">
-                <ShieldCheck size={16} style={{ display: 'inline', verticalAlign: 'middle', marginRight: 6 }} aria-hidden="true" />
-                {t('brand.safetyNote')}
+                <ShieldCheck size={16} aria-hidden="true" />
+                <span>{t('brand.safetyNote')}</span>
               </p>
             </div>
           </div>

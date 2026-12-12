@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  ShieldCheck,
   Sparkles,
   Shield,
   Users,
@@ -8,15 +7,10 @@ import {
   Lock,
   AlertOctagon,
   Globe,
-  Compass,
-  Gamepad2,
-  Award,
-  Volume2,
-  Briefcase,
 } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import SectionCard from '../components/SectionCard';
-import HomeHeroIllustration from '../components/HomeHeroIllustration';
+import QuickSafetyCheck from '../components/QuickSafetyCheck';
 
 const WHY_ICONS = {
   literacy: BookOpen,
@@ -25,10 +19,19 @@ const WHY_ICONS = {
   usage: Globe,
 };
 
-const LEARN_ICONS = [BookOpen, Compass, Gamepad2, Award, Volume2];
+const EYEBROW_COPY = {
+  en: 'FREE PUBLIC DIGITAL LITERACY INITIATIVE',
+  hi: 'निःशुल्क सार्वजनिक डिजिटल साक्षरता पहल',
+  gu: 'મફત જાહેર ડિજિટલ સાક્ષરતા પહેલ',
+};
+
+function stripLeadingNumber(str) {
+  if (typeof str !== 'string') return '';
+  return str.replace(/^(8\+|3|4\+|100%)\s+/, '');
+}
 
 export default function Home() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const whyCards = t('home.whyCards');
   const learnItems = t('home.learnItems');
 
@@ -38,28 +41,27 @@ export default function Home() {
   };
 
   return (
-    <main id="main-content" tabIndex={-1}>
-      {/* A. Hero Section */}
+    <main id="main-content" tabIndex={-1} className="home-editorial">
+      {/* B. Editorial Split Hero */}
       <section className="home-hero">
         <div className="container home-hero-grid">
-          <div>
-            <span className="home-hero-pill">
-              <ShieldCheck size={17} aria-hidden="true" />
-              {t('home.heroBadge')}
+          <div className="home-hero-copy">
+            <span className="home-eyebrow">
+              {EYEBROW_COPY[language] || EYEBROW_COPY.en}
             </span>
             <h1 className="home-hero-title">{t('home.heroTitle')}</h1>
             <p className="home-hero-subtitle">{t('home.heroSubtitle')}</p>
             <div className="home-hero-actions">
               <button
                 type="button"
-                className="btn btn-yellow"
+                className="ds-btn-primary"
                 onClick={() => scrollToId('explore-sections')}
               >
                 {t('home.exploreSectionsBtn')}
               </button>
               <button
                 type="button"
-                className="btn btn-outline-light"
+                className="ds-btn-outline"
                 onClick={() => scrollToId('why-safety')}
               >
                 {t('home.discoverSafetyBtn')}
@@ -67,58 +69,56 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="home-hero-illustration">
-            <HomeHeroIllustration />
+          <div className="home-hero-widget">
+            <QuickSafetyCheck />
           </div>
         </div>
       </section>
 
-      {/* B. About Digital Saathi */}
-      <section className="section-pad">
+      {/* C. Mission & Impact Strip */}
+      <section className="home-section">
         <div className="container">
-          <div className="about-box">
-            <div>
-              <span className="section-badge">
-                <Briefcase size={15} aria-hidden="true" />
-                KHJ227 • {t('brand.university')}
-              </span>
+          <div className="mission-card">
+            <div className="mission-copy">
+              <span className="mission-meta">KHJ227 • {t('brand.university')}</span>
               <h2>{t('home.aboutTitle')}</h2>
               <p>{t('home.aboutDesc')}</p>
             </div>
 
-            <div className="about-highlights">
-              <div className="about-stat">
+            <div className="mission-metrics">
+              <div className="metric-cell">
                 <strong>8+</strong>
-                <span>{t('home.statTopics')}</span>
+                <span>{stripLeadingNumber(t('home.statTopics'))}</span>
               </div>
-              <div className="about-stat">
+              <div className="metric-cell">
                 <strong>3</strong>
-                <span>{t('home.statLanguages')}</span>
+                <span>{stripLeadingNumber(t('home.statLanguages'))}</span>
               </div>
-              <div className="about-stat">
+              <div className="metric-cell">
                 <strong>4+</strong>
-                <span>{t('home.statGames')}</span>
+                <span>{stripLeadingNumber(t('home.statGames'))}</span>
               </div>
-              <div className="about-stat">
+              <div className="metric-cell">
                 <strong>100%</strong>
-                <span>{t('home.statAccess')}</span>
+                <span>{stripLeadingNumber(t('home.statAccess'))}</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* C. Explore Our Sections */}
-      <section id="explore-sections" className="section-pad" style={{ paddingTop: 16 }}>
+      {/* D. Tailored Learning Portals */}
+      <section id="explore-sections" className="home-section">
         <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">{t('home.sectionsHeading')}</h2>
-            <p className="section-subtitle">{t('home.sectionsSubheading')}</p>
+          <div className="editorial-section-head">
+            <h2>{t('home.sectionsHeading')}</h2>
+            <p>{t('home.sectionsSubheading')}</p>
           </div>
 
-          <div className="sections-grid">
+          <div className="portals-grid">
             <SectionCard
               variant="kids"
+              activePortal
               tag={t('home.kidsCardTag')}
               title={t('home.kidsCardTitle')}
               description={t('home.kidsCardDesc')}
@@ -128,6 +128,7 @@ export default function Home() {
             />
             <SectionCard
               variant="women"
+              activePortal={false}
               tag={t('home.womenCardTag')}
               title={t('home.womenCardTitle')}
               description={t('home.womenCardDesc')}
@@ -137,6 +138,7 @@ export default function Home() {
             />
             <SectionCard
               variant="elderly"
+              activePortal
               tag={t('home.elderlyCardTag')}
               title={t('home.elderlyCardTitle')}
               description={t('home.elderlyCardDesc')}
@@ -148,55 +150,52 @@ export default function Home() {
         </div>
       </section>
 
-      {/* D. Why Digital Safety Matters */}
-      <section id="why-safety" className="section-pad">
+      {/* E. Four Pillars */}
+      <section id="why-safety" className="home-section">
         <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">{t('home.whyHeading')}</h2>
-            <p className="section-subtitle">{t('home.whySubheading')}</p>
+          <div className="editorial-section-head">
+            <h2>{t('home.whyHeading')}</h2>
+            <p>{t('home.whySubheading')}</p>
           </div>
 
-          <div className="why-grid">
-            {Array.isArray(whyCards) &&
-              whyCards.map((item) => {
-                const IconComp = WHY_ICONS[item.id] || ShieldCheck;
-                return (
-                  <article key={item.id} className="why-card">
-                    <div className="why-icon-wrap" aria-hidden="true">
-                      <IconComp size={26} />
-                    </div>
-                    <h3>{item.title}</h3>
-                    <p>{item.desc}</p>
-                  </article>
-                );
-              })}
+          <div className="pillars-grid">
+            {whyCards.map((card) => {
+              const IconComp = WHY_ICONS[card.id] || BookOpen;
+              return (
+                <article key={card.id} className="pillar-card">
+                  <div className="pillar-icon-box">
+                    <IconComp size={22} strokeWidth={1.75} aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3>{card.title}</h3>
+                    <p>{card.desc}</p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* E. What You Can Learn */}
-      <section className="section-pad learn-overview-band">
+      {/* F. Practical Learning Features (01 to 05) */}
+      <section className="home-section home-section-last">
         <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">{t('home.learnHeading')}</h2>
-            <p className="section-subtitle">{t('home.learnSubheading')}</p>
+          <div className="editorial-section-head">
+            <h2>{t('home.learnHeading')}</h2>
+            <p>{t('home.learnSubheading')}</p>
           </div>
 
-          <div className="learn-features-grid">
-            {Array.isArray(learnItems) &&
-              learnItems.map((item, idx) => {
-                const IconComp = LEARN_ICONS[idx % LEARN_ICONS.length];
-                return (
-                  <article key={idx} className="learn-feature-tile">
-                    <div className="learn-feature-icon" aria-hidden="true">
-                      <IconComp size={24} />
-                    </div>
-                    <h3>{item.title}</h3>
-                    <p>{item.desc}</p>
-                  </article>
-                );
-              })}
-          </div>
+          <ol className="learn-bento-list">
+            {learnItems.map((item, idx) => (
+              <li key={idx} className="learn-bento-item">
+                <span className="learn-num" aria-hidden="true">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
     </main>
