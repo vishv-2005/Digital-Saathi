@@ -150,8 +150,13 @@ html.high-contrast :focus-visible {
 
 /* Simplified View Mode */
 html.simplified-nav .kids-highlights,
-html.simplified-nav .ds-nonessential-decor {
+html.simplified-nav .ds-nonessential-decor,
+html.simple-view .ds-nonessential-decor {
   display: none !important;
+}
+
+html.simple-view body {
+  line-height: 1.85;
 }
 
 html.simplified-nav .kids-subnav {
