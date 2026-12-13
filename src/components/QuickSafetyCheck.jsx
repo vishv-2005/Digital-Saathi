@@ -4,8 +4,8 @@ import { useLanguage } from '../hooks/useLanguage';
 
 const WIDGET_COPY = {
   en: {
-    eyebrow: 'Quick Safety Check',
-    sender: 'Unknown SMS • +91 98XXX XXXXX',
+    eyebrow: 'Would you trust this message?',
+    sender: 'Practice SMS · +91 98XXX XXXXX',
     message: '“Your KYC is expired! Click bit.ly/verify-now within 10 mins to avoid account block.”',
     safeBtn: "It's Safe",
     scamBtn: "It's a Scam",
@@ -13,8 +13,8 @@ const WIDGET_COPY = {
     safeFeedback: 'Careful — urgent KYC threats and shortened links (bit.ly) are strong signs of a phishing scam.',
   },
   hi: {
-    eyebrow: 'त्वरित सुरक्षा जांच',
-    sender: 'अनजान SMS • +91 98XXX XXXXX',
+    eyebrow: 'क्या आप इस संदेश पर भरोसा करेंगे?',
+    sender: 'अभ्यास का संदेश · +91 98XXX XXXXX',
     message: '“आपका KYC समाप्त हो गया है! खाता बंद होने से बचाने के लिए 10 मिनट में bit.ly/verify-now पर क्लिक करें।”',
     safeBtn: 'यह सुरक्षित है',
     scamBtn: 'यह स्कैम है',
@@ -22,8 +22,8 @@ const WIDGET_COPY = {
     safeFeedback: 'सावधान — KYC बंद होने का डर और छोटे लिंक (bit.ly) फ़िशिंग स्कैम के स्पष्ट संकेत हैं।',
   },
   gu: {
-    eyebrow: 'ઝડપી સુરક્ષા તપાસ',
-    sender: 'અજાણ્યો SMS • +91 98XXX XXXXX',
+    eyebrow: 'શું તમે આ સંદેશ પર ભરોસો કરશો?',
+    sender: 'પ્રેક્ટિસ માટેનો સંદેશ · +91 98XXX XXXXX',
     message: '“તમારું KYC સમાપ્ત થઈ ગયું છે! ખાતું બંધ થતું બચાવવા 10 મિનિટમાં bit.ly/verify-now પર ક્લિક કરો.”',
     safeBtn: 'આ સુરક્ષિત છે',
     scamBtn: 'આ સ્કેમ છે',
@@ -41,7 +41,7 @@ export default function QuickSafetyCheck() {
     <aside className="qsc-card" aria-label={copy.eyebrow}>
       <div className="qsc-header">
         <MessageSquareWarning size={18} strokeWidth={1.75} aria-hidden="true" />
-        <span>{copy.eyebrow}</span>
+        <h2>{copy.eyebrow}</h2>
       </div>
 
       <div className="qsc-mock-sms">
@@ -68,20 +68,20 @@ export default function QuickSafetyCheck() {
         </button>
       </div>
 
-      {choice && (
-        <div
-          className={`qsc-feedback ${choice === 'scam' ? 'is-ok' : 'is-warn'}`}
-          role="status"
-          aria-live="polite"
-        >
-          {choice === 'scam' ? (
-            <CheckCircle2 size={18} strokeWidth={1.75} aria-hidden="true" />
-          ) : (
-            <AlertTriangle size={18} strokeWidth={1.75} aria-hidden="true" />
-          )}
+      <div role="status">
+        {choice && (
+          <div
+            className={`qsc-feedback ${choice === 'scam' ? 'is-ok' : 'is-warn'}`}
+          >
+            {choice === 'scam' ? (
+              <CheckCircle2 size={18} strokeWidth={1.75} aria-hidden="true" />
+            ) : (
+              <AlertTriangle size={18} strokeWidth={1.75} aria-hidden="true" />
+            )}
           <span>{choice === 'scam' ? copy.scamFeedback : copy.safeFeedback}</span>
         </div>
       )}
+      </div>
     </aside>
   );
 }

@@ -62,6 +62,8 @@
   border-color: var(--ds-navy);
 }
 
+.tts-btn, .tts-stop-btn { min-height: 48px; }
+
 .tts-controls {
   display: inline-flex;
   flex-wrap: wrap;
@@ -166,10 +168,4 @@ html.simplified-nav .kids-subnav {
 html.simplified-nav .kids-subnav-btn {
   padding: 12px 18px;
   font-size: 1rem;
-}
-
-@media (max-width: 1080px) {
-  .a11y-btn-hide-sm {
-    display: none;
-  }
 }
