@@ -34,6 +34,7 @@ export default function SmsChecker({ audience = 'general', headingLevel = 'h2' }
   const [validationError, setValidationError] = useState(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
 
+  const inputRef = useRef(null);
   const inputId = useId();
   const privacyId = useId();
   const errorId = useId();
@@ -94,6 +95,7 @@ export default function SmsChecker({ audience = 'general', headingLevel = 'h2' }
     stopSpeaking(speechOwnerRef.current);
     setIsSpeaking(false);
     setMessage(sampleText);
+    inputRef.current?.focus();
     setValidationError(null);
     setResult(null);
   };
@@ -129,10 +131,6 @@ export default function SmsChecker({ audience = 'general', headingLevel = 'h2' }
   return (
     <section className="sms-suraksha" aria-label={st('sms.title')}>
       <header className="sms-suraksha-header">
-        <span className="sms-suraksha-badge">
-          <ShieldCheck size={16} aria-hidden="true" />
-          {st('sms.brand')}
-        </span>
         <HeadingTag className="sms-suraksha-title">{st('sms.title')}</HeadingTag>
         <p className="sms-suraksha-subtitle">{st('sms.subtitle')}</p>
       </header>
@@ -147,12 +145,15 @@ export default function SmsChecker({ audience = 'general', headingLevel = 'h2' }
           {st('sms.input.label')}
         </label>
         <textarea
+          ref={inputRef}
+          spellCheck={false}
+          autoComplete="off"
           id={inputId}
           className="sms-suraksha-textarea"
           value={message}
           onChange={handleMessageChange}
           placeholder={st('sms.input.placeholder')}
-          aria-describedby={validationError ? `${privacyId} ${errorId}` : privacyId}
+          aria-describedby={validationError || isTooLong ? `${privacyId} ${errorId}` : privacyId}
           aria-invalid={Boolean(validationError || isTooLong)}
           rows={4}
         />
@@ -191,33 +192,6 @@ export default function SmsChecker({ audience = 'general', headingLevel = 'h2' }
           </button>
         </div>
       </form>
-
-      <div className="sms-samples">
-        <p className="sms-samples-title">{st('sms.action.trySamples')}</p>
-        <div className="sms-samples-grid">
-          {samples.map((sample) => (
-            <button
-              key={sample.id}
-              type="button"
-              className="sms-sample-chip"
-              onClick={() => handleSelectSample(sample.text)}
-            >
-              <span
-                className={`sms-sample-tag ${
-                  sample.kind === 'scam' ? 'is-scam' : 'is-safe'
-                }`}
-              >
-                {st(
-                  sample.kind === 'scam'
-                    ? 'sms.action.sampleBadgeScam'
-                    : 'sms.action.sampleBadgeSafe'
-                )}
-              </span>
-              <span>{sample.label}</span>
-            </button>
-          ))}
-        </div>
-      </div>
 
       <div role="status" aria-live="polite">
         {result && (
@@ -294,6 +268,33 @@ export default function SmsChecker({ audience = 'general', headingLevel = 'h2' }
           </article>
         )}
       </div>
+
+      <details className="sms-samples">
+        <summary className="sms-samples-title">{st('sms.action.trySamples')}</summary>
+        <div className="sms-samples-grid">
+          {samples.map((sample) => (
+            <button
+              key={sample.id}
+              type="button"
+              className="sms-sample-chip"
+              onClick={() => handleSelectSample(sample.text)}
+            >
+              <span
+                className={`sms-sample-tag ${
+                  sample.kind === 'scam' ? 'is-scam' : 'is-safe'
+                }`}
+              >
+                {st(
+                  sample.kind === 'scam'
+                    ? 'sms.action.sampleBadgeScam'
+                    : 'sms.action.sampleBadgeSafe'
+                )}
+              </span>
+              <span>{sample.label}</span>
+            </button>
+          ))}
+        </div>
+      </details>
 
       <aside className="sms-resources" aria-label={st('sms.result.resourcesHeading')}>
         <h3>{st('sms.result.resourcesHeading')}</h3>

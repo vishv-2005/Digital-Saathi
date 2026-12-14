@@ -179,9 +179,9 @@ export default function WomenDashboard({ stats, onNavigate }) {
           <button type="button" className="wsa-btn wsa-btn-quiet" onClick={() => onNavigate('practice')}>
             <WomenIcon name="Dumbbell" size={18} /> {wt('nav.practice')}
           </button>
-          <Link to="/cyber-safety/sms-checker" className="wsa-btn wsa-btn-primary" style={{ textDecoration: 'none' }}>
+          <Link to="/cyber-safety/message-checker" className="wsa-btn wsa-btn-primary" style={{ textDecoration: 'none' }}>
             <WomenIcon name="ScanSearch" size={18} />{' '}
-            {getSmsText(language, 'sms.title')}
+            {getSmsText(language, 'sms.open')}
           </Link>
         </div>
       </section>

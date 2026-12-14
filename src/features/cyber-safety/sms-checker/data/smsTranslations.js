@@ -1,13 +1,14 @@
 export const SMS_TRANSLATIONS = {
   en: {
     sms: {
-      brand: 'SMS Suraksha',
+      children: 'Check a suspicious message or game reward with an adult you trust.',
+      open: 'Open Message Safety Checker',
       title: 'Message Safety Checker',
-      subtitle: 'Received a suspicious message? Paste it below to check for common signs of fraud.',
+      subtitle: 'Check an SMS, WhatsApp chat, email or other text for signs of fraud.',
       privacyNotice: 'Privacy First: Your message is checked only on your device. Nothing is saved or sent to any server.',
       input: {
-        label: 'Paste an SMS, WhatsApp message or email here',
-        placeholder: 'Example: URGENT: Your KYC has expired. Share OTP to avoid account block...',
+        label: 'Message text',
+        placeholder: 'Paste your message here. For email, include the subject and body.',
         charCount: 'characters',
       },
       action: {
@@ -15,13 +16,13 @@ export const SMS_TRANSLATIONS = {
         clear: 'Clear',
         readGuidance: 'Read Result Aloud',
         stopReading: 'Stop Reading',
-        trySamples: 'Try a Practice Example (Educational)',
+        trySamples: 'Try a sample message',
         sampleBadgeScam: 'Scam Example',
         sampleBadgeSafe: 'Safe Example',
       },
       error: {
-        empty: 'Please paste or type an SMS message before checking.',
-        invalidInput: 'Please enter valid text for the SMS message.',
+        empty: 'Please paste or type a message before checking.',
+        invalidInput: 'Please enter valid text for the message.',
         tooLong: 'This message is longer than 5,000 characters. Please shorten it and try again.',
       },
       risk: {
@@ -46,7 +47,7 @@ export const SMS_TRANSLATIONS = {
         portalLinkLabel: 'National Cyber Crime Reporting Portal',
         helplineLabel: 'Financial Cyber Fraud Helpline',
         emergencyLabel: 'Police Emergency',
-        urlNotice: 'Links inside suspicious SMS messages are never made clickable here for your safety.',
+        urlNotice: 'Links inside suspicious messages are never made clickable here for your safety.',
       },
       category: {
         payment_request: 'Suspicious payment request',
@@ -95,14 +96,14 @@ export const SMS_TRANSLATIONS = {
       },
       advice: {
         neverShareOtp: 'Never share your OTP, UPI PIN, ATM PIN, CVV, or passwords with anyone.',
-        doNotClickLinks: 'Do not tap or open links in unexpected SMS messages.',
+        doNotClickLinks: 'Do not tap or open links in unexpected messages.',
         verifyOfficialSource: 'Verify directly using the official app, bank passbook number, or official website.',
         doNotPayUnderPressure: 'Never send money or scan a QR code under urgent pressure.',
         contactBankOfficial: 'If it mentions your bank or UPI, call your bank using the number on the back of your card.',
         askTrustedPerson: 'Ask a trusted family member, teacher, or friend to double-check before acting.',
         report1930: 'If you suspect fraud or lost money, call 1930 immediately or report on cybercrime.gov.in.',
-        stayAlertAlways: 'Stay alert: legitimate banks and government offices never ask for your PIN or OTP over SMS.',
-        checkInputAndRetry: 'Enter a valid SMS message (up to 5,000 characters) and check again.',
+        stayAlertAlways: 'Stay alert: legitimate banks and government offices never ask for your PIN or OTP in a message.',
+        checkInputAndRetry: 'Enter a valid message (up to 5,000 characters) and check again.',
       },
       disclaimer:
         'This tool checks for common signs of fraud. It cannot guarantee that a message is genuine or fraudulent. Verify suspicious messages independently.',
@@ -110,13 +111,14 @@ export const SMS_TRANSLATIONS = {
   },
   hi: {
     sms: {
-      brand: 'SMS सुरक्षा',
+      children: 'संदिग्ध संदेश या गेम के इनाम की जाँच किसी भरोसेमंद बड़े के साथ करें।',
+      open: 'संदेश सुरक्षा जाँच खोलें',
       title: 'संदेश सुरक्षा जाँच',
-      subtitle: 'क्या आपको कोई संदिग्ध संदेश मिला है? धोखाधड़ी के संकेतों की जाँच के लिए नीचे पेस्ट करें।',
+      subtitle: 'SMS, WhatsApp चैट, ईमेल या किसी अन्य संदेश में धोखाधड़ी के संकेत जाँचें।',
       privacyNotice: 'गोपनीयता सुरक्षित: आपका संदेश केवल आपके डिवाइस पर जाँचा जाता है। कुछ भी सेव या सर्वर पर नहीं भेजा जाता।',
       input: {
-        label: 'SMS, WhatsApp संदेश या ईमेल यहाँ पेस्ट करें या लिखें',
-        placeholder: 'उदाहरण: चेतावनी: आपका KYC समाप्त हो गया है। खाता बंद होने से बचाने के लिए OTP भेजें...',
+        label: 'संदेश का टेक्स्ट',
+        placeholder: 'यहाँ संदेश पेस्ट करें। ईमेल के लिए विषय और पूरा संदेश शामिल करें।',
         charCount: 'अक्षर',
       },
       action: {
@@ -124,13 +126,13 @@ export const SMS_TRANSLATIONS = {
         clear: 'साफ़ करें',
         readGuidance: 'परिणाम सुनें',
         stopReading: 'पढ़ना रोकें',
-        trySamples: 'अभ्यास उदाहरण आज़माएँ (शैक्षिक)',
+        trySamples: 'उदाहरण आज़माएँ',
         sampleBadgeScam: 'स्कैम उदाहरण',
         sampleBadgeSafe: 'सुरक्षित उदाहरण',
       },
       error: {
-        empty: 'कृपया जाँचने से पहले कोई SMS संदेश लिखें या पेस्ट करें।',
-        invalidInput: 'कृपया SMS संदेश के लिए सही टेक्स्ट दर्ज करें।',
+        empty: 'कृपया जाँचने से पहले कोई संदेश लिखें या पेस्ट करें।',
+        invalidInput: 'कृपया संदेश के लिए सही टेक्स्ट दर्ज करें।',
         tooLong: 'यह संदेश 5,000 अक्षरों से अधिक लंबा है। कृपया इसे छोटा करके फिर से प्रयास करें।',
       },
       risk: {
@@ -155,7 +157,7 @@ export const SMS_TRANSLATIONS = {
         portalLinkLabel: 'राष्ट्रीय साइबर अपराध रिपोर्टिंग पोर्टल',
         helplineLabel: 'वित्तीय साइबर धोखाधड़ी हेल्पलाइन',
         emergencyLabel: 'पुलिस आपातकालीन सेवा',
-        urlNotice: 'आपकी सुरक्षा के लिए संदिग्ध SMS के लिंक को यहाँ क्लिक करने योग्य नहीं बनाया जाता है।',
+        urlNotice: 'आपकी सुरक्षा के लिए संदिग्ध संदेश के लिंक को यहाँ क्लिक करने योग्य नहीं बनाया जाता है।',
       },
       category: {
         payment_request: 'संदिग्ध भुगतान अनुरोध',
@@ -204,14 +206,14 @@ export const SMS_TRANSLATIONS = {
       },
       advice: {
         neverShareOtp: 'अपना OTP, UPI PIN, ATM PIN, CVV या पासवर्ड किसी के साथ साझा न करें।',
-        doNotClickLinks: 'अनजान SMS में आए लिंक पर क्लिक न करें।',
+        doNotClickLinks: 'अनजान संदेश में आए लिंक पर क्लिक न करें।',
         verifyOfficialSource: 'सीधे आधिकारिक ऐप, बैंक पासबुक नंबर या आधिकारिक वेबसाइट से पुष्टि करें।',
         doNotPayUnderPressure: 'जल्दबाज़ी या डर के दबाव में पैसे न भेजें और न ही QR कोड स्कैन करें।',
         contactBankOfficial: 'यदि संदेश बैंक या UPI के बारे में है, तो अपने कार्ड के पीछे दिए नंबर पर कॉल करें।',
         askTrustedPerson: 'किसी भी कदम से पहले परिवार के किसी भरोसेमंद सदस्य या मित्र से सलाह लें।',
         report1930: 'धोखाधड़ी या पैसे कटने पर तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर रिपोर्ट करें।',
-        stayAlertAlways: 'सावधान रहें: असली बैंक या सरकारी कार्यालय SMS से कभी PIN या OTP नहीं मांगते।',
-        checkInputAndRetry: 'सही SMS संदेश (5,000 अक्षरों तक) दर्ज करें और फिर से जाँचें।',
+        stayAlertAlways: 'सावधान रहें: असली बैंक या सरकारी कार्यालय संदेश में कभी PIN या OTP नहीं मांगते।',
+        checkInputAndRetry: 'सही संदेश (5,000 अक्षरों तक) दर्ज करें और फिर से जाँचें।',
       },
       disclaimer:
         'यह टूल धोखाधड़ी के सामान्य संकेतों की जाँच करता है। यह गारंटी नहीं दे सकता कि कोई संदेश असली है या नकली। संदिग्ध संदेशों की स्वतंत्र रूप से पुष्टि करें।',
@@ -219,13 +221,14 @@ export const SMS_TRANSLATIONS = {
   },
   gu: {
     sms: {
-      brand: 'SMS સુરક્ષા',
+      children: 'શંકાસ્પદ સંદેશ કે ગેમના ઇનામની તપાસ કોઈ વિશ્વાસુ વડીલ સાથે કરો.',
+      open: 'સંદેશ સુરક્ષા તપાસ ખોલો',
       title: 'સંદેશ સુરક્ષા તપાસ',
-      subtitle: 'શું તમને કોઈ શંકાસ્પદ સંદેશ મળ્યો છે? છેતરપિંડીના સંકેતો તપાસવા નીચે પેસ્ટ કરો.',
+      subtitle: 'SMS, WhatsApp ચેટ, ઈમેલ કે અન્ય લખાણમાં છેતરપિંડીનાં ચિહ્નો તપાસો.',
       privacyNotice: 'ગોપનીયતા સુરક્ષિત: તમારો સંદેશ ફક્ત તમારા ઉપકરણ પર જ તપાસાય છે. કંઈપણ સેવ કે સર્વર પર મોકલાતું નથી.',
       input: {
-        label: 'SMS, WhatsApp સંદેશ અથવા ઈમેલ અહીં પેસ્ટ કરો અથવા લખો',
-        placeholder: 'ઉદાહરણ: તાત્કાલિક: તમારું KYC બંધ થઈ જશે. ચાલુ રાખવા OTP આપો...',
+        label: 'સંદેશનું લખાણ',
+        placeholder: 'અહીં સંદેશ પેસ્ટ કરો. ઈમેલ માટે વિષય અને આખો સંદેશ ઉમેરો.',
         charCount: 'અક્ષરો',
       },
       action: {
@@ -233,13 +236,13 @@ export const SMS_TRANSLATIONS = {
         clear: 'સાફ કરો',
         readGuidance: 'પરિણામ સાંભળો',
         stopReading: 'વાંચવાનું બંધ કરો',
-        trySamples: 'પ્રેક્ટિસ ઉદાહરણ અજમાવો (શૈક્ષણિક)',
+        trySamples: 'નમૂનાનો સંદેશ અજમાવો',
         sampleBadgeScam: 'સ્કેમ ઉદાહરણ',
         sampleBadgeSafe: 'સુરક્ષિત ઉદાહરણ',
       },
       error: {
-        empty: 'કૃપા કરીને તપાસતાં પહેલાં SMS સંદેશ લખો અથવા પેસ્ટ કરો.',
-        invalidInput: 'કૃપા કરીને SMS સંદેશ માટે યોગ્ય લખાણ દાખલ કરો.',
+        empty: 'કૃપા કરીને તપાસતાં પહેલાં સંદેશ લખો અથવા પેસ્ટ કરો.',
+        invalidInput: 'કૃપા કરીને સંદેશ માટે યોગ્ય લખાણ દાખલ કરો.',
         tooLong: 'આ સંદેશ 5,000 અક્ષરોથી વધુ લાંબો છે. કૃપા કરીને ટૂંકો કરીને ફરી પ્રયાસ કરો.',
       },
       risk: {
@@ -264,7 +267,7 @@ export const SMS_TRANSLATIONS = {
         portalLinkLabel: 'રાષ્ટ્રીય સાયબર ક્રાઈમ રિપોર્ટિંગ પોર્ટલ',
         helplineLabel: 'નાણાકીય સાયબર છેતરપિંડી હેલ્પલાઇન',
         emergencyLabel: 'પોલીસ ઇમરજન્સી',
-        urlNotice: 'તમારી સુરક્ષા માટે શંકાસ્પદ SMS ની લિંક્સ અહીં ક્લિક કરી શકાય તેવી બનાવવામાં આવતી નથી.',
+        urlNotice: 'તમારી સુરક્ષા માટે શંકાસ્પદ સંદેશની લિંક્સ અહીં ક્લિક કરી શકાય તેવી બનાવવામાં આવતી નથી.',
       },
       category: {
         payment_request: 'શંકાસ્પદ ચુકવણી વિનંતી',
@@ -313,14 +316,14 @@ export const SMS_TRANSLATIONS = {
       },
       advice: {
         neverShareOtp: 'તમારો OTP, UPI PIN, ATM PIN, CVV અથવા પાસવર્ડ ક્યારેય કોઈને ન આપો.',
-        doNotClickLinks: 'અજાણ્યા SMS માં આવેલી લિંક પર ક્લિક ન કરો.',
+        doNotClickLinks: 'અજાણ્યા સંદેશમાં આવેલી લિંક પર ક્લિક ન કરો.',
         verifyOfficialSource: 'સીધા સત્તાવાર એપ, બેંક પાસબુક નંબર અથવા સત્તાવાર વેબસાઇટ પરથી ખાતરી કરો.',
         doNotPayUnderPressure: 'ઉતાવળ કે ડરના દબાણમાં પૈસા ન મોકલો અને QR કોડ સ્કેન ન કરો.',
         contactBankOfficial: 'જો સંદેશ બેંક કે UPI વિશે હોય, તો તમારા કાર્ડની પાછળ આપેલા નંબર પર કોલ કરો.',
         askTrustedPerson: 'કોઈપણ પગલું ભરતાં પહેલાં પરિવારના વિશ્વાસુ સભ્ય કે મિત્રની સલાહ લો.',
         report1930: 'છેતરપિંડી કે પૈસા કપાવાની શંકા હોય તો તરત 1930 પર કોલ કરો અથવા cybercrime.gov.in પર ફરિયાદ કરો.',
-        stayAlertAlways: 'સાવધાન રહો: અસલી બેંક કે સરકારી કચેરી SMS દ્વારા ક્યારેય PIN કે OTP માંગતી નથી.',
-        checkInputAndRetry: 'યોગ્ય SMS સંદેશ (5,000 અક્ષરો સુધી) દાખલ કરીને ફરી તપાસો.',
+        stayAlertAlways: 'સાવધાન રહો: અસલી બેંક કે સરકારી કચેરી સંદેશ દ્વારા ક્યારેય PIN કે OTP માંગતી નથી.',
+        checkInputAndRetry: 'યોગ્ય સંદેશ (5,000 અક્ષરો સુધી) દાખલ કરીને ફરી તપાસો.',
       },
       disclaimer:
         'આ સાધન છેતરપિંડીના સામાન્ય સંકેતો તપાસે છે. તે સંદેશ અસલી છે કે નકલી તેની ખાતરી આપી શકતું નથી. શંકાસ્પદ સંદેશાઓની સ્વતંત્ર રીતે ચકાસણી કરો.',

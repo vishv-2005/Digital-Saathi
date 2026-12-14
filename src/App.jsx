@@ -42,7 +42,8 @@ export default function App() {
                         <Route path="/kids" element={<Kids />} />
                         <Route path="/women" element={<Women />} />
                         <Route path="/elderly" element={<Elderly />} />
-                        <Route path="/cyber-safety/sms-checker" element={<SmsSuraksha />} />
+                        <Route path="/cyber-safety/sms-checker" element={<Navigate replace to="/cyber-safety/message-checker" />} />
+                        <Route path="/cyber-safety/message-checker" element={<SmsSuraksha />} />
                         <Route path="*" element={<Navigate to="/" replace />} />
                       </Routes>
                     </div>
