@@ -36,6 +36,54 @@ export async function loadDigitalSaathiArticlesAdapter() {
   const articles = mod.kidsArticles || [];
 
   const records = [];
+  const reportingGuides = [
+    {
+      external_id: 'ds-scam-reporting-guide:en',
+      category_id: 'safety',
+      title: 'Steps to Report a Cyber Scam or Online Fraud (Helpline 1930)',
+      summary: 'Step-by-step instructions to stop cyber fraud, preserve evidence, call 1930, and report on cybercrime.gov.in.',
+      raw_text:
+        'Steps to report a scam or cyber fraud safely: Step 1: Stop replying immediately and never share OTPs, UPI PINs, passwords, or remote-access codes. Step 2: If money or a bank card is involved, call your bank official helpline immediately to freeze your card or UPI account. Step 3: Call the National Cybercrime Helpline 1930 right away to help block fraudulent money transfers. Step 4: File a complaint online at cybercrime.gov.in with screenshots, transaction IDs, UTR numbers, phone numbers, and suspicious URLs. Step 5: Preserve all evidence such as chat logs and SMS, inform a parent, guardian, or teacher if you are a student, and change compromised passwords.',
+      source_url: 'https://cybercrime.gov.in/',
+      original_language: 'en',
+    },
+    {
+      external_id: 'ds-scam-reporting-guide:hi',
+      category_id: 'safety',
+      title: 'साइबर धोखाधड़ी (स्कैम) की रिपोर्ट करने के चरण (हेल्पलाइन 1930)',
+      summary: 'साइबर ठगी रोकने, सबूत सहेजने, 1930 पर कॉल करने और cybercrime.gov.in पर शिकायत दर्ज करने के चरण।',
+      raw_text:
+        'स्कैम या साइबर धोखाधड़ी की रिपोर्ट करने के चरण: 1) तुरंत जवाब देना बंद करें और कभी OTP, UPI पिन या पासवर्ड साझा न करें। 2) यदि पैसे कटे हैं तो कार्ड या UPI ब्लॉक करने के लिए तुरंत अपने बैंक को कॉल करें। 3) राष्ट्रीय साइबर क्राइम हेल्पलाइन 1930 पर तुरंत कॉल करें। 4) cybercrime.gov.in पर स्क्रीनशॉट, ट्रांज़ैक्शन ID/UTR, फोन नंबर और संदिग्ध लिंक के साथ शिकायत दर्ज करें। 5) चैट व SMS के सबूत सुरक्षित रखें, माता-पिता या शिक्षक को बताएं और पासवर्ड बदलें।',
+      source_url: 'https://cybercrime.gov.in/',
+      original_language: 'hi',
+    },
+    {
+      external_id: 'ds-scam-reporting-guide:gu',
+      category_id: 'safety',
+      title: 'સાયબર છેતરપિંડી (સ્કેમ) ની ફરિયાદ કરવાના પગલાં (હેલ્પલાઇન 1930)',
+      summary: 'સાયબર છેતરપિંડી અટકાવવા, પુરાવા સાચવવા, 1930 પર કોલ કરવા અને cybercrime.gov.in પર ફરિયાદ કરવાના પગલાં.',
+      raw_text:
+        'સ્કેમ કે સાયબર છેતરપિંડીની ફરિયાદ કરવાના પગલાં: 1) તરત વાત બંધ કરો અને ક્યારેય OTP, UPI પિન કે પાસવર્ડ શેર ન કરો. 2) જો પૈસા કપાયા હોય તો કાર્ડ કે UPI બ્લોક કરવા તરત તમારી બેંકને ફોન કરો. 3) રાષ્ટ્રીય સાયબર ક્રાઇમ હેલ્પલાઇન 1930 પર તરત કોલ કરો. 4) cybercrime.gov.in પર સ્ક્રીનશોટ, ટ્રાન્ઝેક્શન ID/UTR, ફોન નંબર અને શંકાસ્પદ લિંક સાથે ફરિયાદ કરો. 5) ચેટ અને SMS ના પુરાવા સાચવો, માતા-પિતા કે શિક્ષકને જણાવો અને પાસવર્ડ બદલો.',
+      source_url: 'https://cybercrime.gov.in/',
+      original_language: 'gu',
+    },
+  ];
+
+  for (const guide of reportingGuides) {
+    records.push({
+      ...guide,
+      source_id: 'src-digital-saathi-articles',
+      source_type: 'educational_article',
+      audience: 'kids',
+      published_at: new Date().toISOString(),
+      page_count: 1,
+      autoApprove: true,
+      metadata: {
+        sourceReference: 'Digital Saathi Safety Guide & I4C 1930',
+      },
+    });
+  }
+
   for (const art of articles) {
     for (const lang of ['en', 'hi', 'gu']) {
       const c = art[lang];
