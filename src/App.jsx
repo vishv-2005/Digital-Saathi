@@ -12,6 +12,7 @@ import Kids from './pages/Kids';
 import Women from './pages/Women';
 import Elderly from './pages/Elderly';
 import Admin from './pages/Admin';
+import SmsSuraksha from './pages/SmsSuraksha';
 
 function ScrollToTopOnRoute() {
   const { pathname } = useLocation();
@@ -41,6 +42,7 @@ export default function App() {
                         <Route path="/kids" element={<Kids />} />
                         <Route path="/women" element={<Women />} />
                         <Route path="/elderly" element={<Elderly />} />
+                        <Route path="/cyber-safety/sms-checker" element={<SmsSuraksha />} />
                         <Route path="*" element={<Navigate to="/" replace />} />
                       </Routes>
                     </div>

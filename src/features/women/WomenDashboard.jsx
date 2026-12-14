@@ -1,5 +1,7 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import SpeechButton from '../../components/SpeechButton';
+import { getSmsText } from '../cyber-safety/sms-checker/data/smsTranslations';
 import { useWomenUi } from './i18n/useWomenUi';
 import WomenIcon from './WomenIcon';
 import { homeNarration } from './womenNarration';
@@ -44,7 +46,7 @@ const FEATURE_DEFS = [
 ];
 
 export default function WomenDashboard({ stats, onNavigate }) {
-  const { wt } = useWomenUi();
+  const { language, wt } = useWomenUi();
   const nextLesson = stats.nextLesson;
 
   return (
@@ -177,6 +179,10 @@ export default function WomenDashboard({ stats, onNavigate }) {
           <button type="button" className="wsa-btn wsa-btn-quiet" onClick={() => onNavigate('practice')}>
             <WomenIcon name="Dumbbell" size={18} /> {wt('nav.practice')}
           </button>
+          <Link to="/cyber-safety/sms-checker" className="wsa-btn wsa-btn-primary" style={{ textDecoration: 'none' }}>
+            <WomenIcon name="ScanSearch" size={18} />{' '}
+            {getSmsText(language, 'sms.title')}
+          </Link>
         </div>
       </section>
     </div>
