@@ -1,79 +1,201 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import {
+  Sparkles,
+  Shield,
+  Users,
+  BookOpen,
+  Lock,
+  AlertOctagon,
+  Globe,
+} from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
+import SectionCard from '../components/SectionCard';
 import QuickSafetyCheck from '../components/QuickSafetyCheck';
 
-const homeCopy = {
-  en: {
-    title: 'Everyday skills for life online',
-    intro: 'Learn in your own language. Try everyday phone tasks and practise spotting a scam.',
-    choose: 'Choose your learning guide',
-    exercise: 'Try a safety exercise',
-    kids: ['Children', 'Play a game about sharing safely.'],
-    women: ['Women', 'Explore online services and payment safety.'],
-    elderly: ['Older adults', 'Use your phone and recognise suspicious messages.'],
-  },
-  hi: {
-    title: 'रोज़मर्रा के काम ऑनलाइन करना सीखें',
-    intro: 'अपनी भाषा में सीखें। फ़ोन चलाने और धोखाधड़ी पहचानने का अभ्यास करें।',
-    choose: 'अपनी सीखने की गाइड चुनें',
-    exercise: 'सुरक्षा का अभ्यास करें',
-    kids: ['बच्चे', 'खेल के ज़रिए सीखें कि ऑनलाइन क्या साझा करना सुरक्षित है।'],
-    women: ['महिलाएँ', 'ऑनलाइन सेवाओं और सुरक्षित भुगतान के बारे में जानें।'],
-    elderly: ['वरिष्ठ नागरिक', 'फ़ोन चलाना और संदिग्ध संदेश पहचानना सीखें।'],
-  },
-  gu: {
-    title: 'રોજિંદાં કામ ઑનલાઇન કરતાં શીખો',
-    intro: 'તમારી ભાષામાં શીખો. ફોન વાપરવાની અને છેતરપિંડી ઓળખવાની પ્રેક્ટિસ કરો.',
-    choose: 'તમારા માટે માર્ગદર્શિકા પસંદ કરો',
-    exercise: 'સુરક્ષાની પ્રેક્ટિસ કરો',
-    kids: ['બાળકો', 'રમત દ્વારા શીખો કે ઑનલાઇન શું શેર કરવું સલામત છે.'],
-    women: ['મહિલાઓ', 'ઑનલાઇન સેવાઓ અને સુરક્ષિત ચુકવણી વિશે જાણો.'],
-    elderly: ['વડીલો', 'ફોન વાપરતાં અને શંકાસ્પદ સંદેશા ઓળખતાં શીખો.'],
-  },
+const WHY_ICONS = {
+  literacy: BookOpen,
+  privacy: Lock,
+  fraud: AlertOctagon,
+  usage: Globe,
 };
+
+const EYEBROW_COPY = {
+  en: 'FREE PUBLIC DIGITAL LITERACY INITIATIVE',
+  hi: 'निःशुल्क सार्वजनिक डिजिटल साक्षरता पहल',
+  gu: 'મફત જાહેર ડિજિટલ સાક્ષરતા પહેલ',
+};
+
+function stripLeadingNumber(str) {
+  if (typeof str !== 'string') return '';
+  return str.replace(/^(8\+|3|4\+|100%)\s+/, '');
+}
 
 export default function Home() {
   const { language, t } = useLanguage();
-  const copy = homeCopy[language] || homeCopy.en;
+  const whyCards = t('home.whyCards');
+  const learnItems = t('home.learnItems');
+
+  const scrollToId = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <main id="main-content" tabIndex={-1} className="home-editorial">
+      {/* B. Editorial Split Hero */}
       <section className="home-hero">
         <div className="container home-hero-grid">
-          <div>
-            <h1 className="home-hero-title">{copy.title}</h1>
-            <p className="home-hero-subtitle">{copy.intro}</p>
-            <a className="home-start" href="#explore-sections">{copy.choose} <ArrowRight size={20} aria-hidden="true" /></a>
+          <div className="home-hero-copy">
+            <span className="home-eyebrow">
+              {EYEBROW_COPY[language] || EYEBROW_COPY.en}
+            </span>
+            <h1 className="home-hero-title">{t('home.heroTitle')}</h1>
+            <p className="home-hero-subtitle">{t('home.heroSubtitle')}</p>
+            <div className="home-hero-actions">
+              <button
+                type="button"
+                className="ds-btn-primary"
+                onClick={() => scrollToId('explore-sections')}
+              >
+                {t('home.exploreSectionsBtn')}
+              </button>
+              <button
+                type="button"
+                className="ds-btn-outline"
+                onClick={() => scrollToId('why-safety')}
+              >
+                {t('home.discoverSafetyBtn')}
+              </button>
+            </div>
           </div>
-          <img className="home-scene" src="/images/home/community-learning.webp" width="1000" height="667" alt="" fetchPriority="high" />
+
+          <div className="home-hero-widget">
+            <QuickSafetyCheck />
+          </div>
         </div>
       </section>
-      <nav id="explore-sections" className="container home-guides" aria-labelledby="guide-choice-title">
-        <h2 id="guide-choice-title">{copy.choose}</h2>
-        <div className="home-guide-cards">
-          {Object.entries({
-            kids: 'kids/cyber-buddy.svg',
-            women: 'women/women-emblem.svg',
-            elderly: 'elderly/elderly-emblem.svg',
-          }).map(([portal, image]) => (
-            <Link className={'home-guide-link audience-' + portal} key={portal} to={'/' + portal}>
-              <img src={'/images/' + image} width="76" height="76" alt="" />
-              <strong>{copy[portal][0]}</strong>
-              <span>{copy[portal][1]}</span>
-              <ArrowRight size={22} aria-hidden="true" />
-            </Link>
-          ))}
-        </div>
-      </nav>
-      <section className="home-practice">
-        <div className="container home-practice-inner">
-          <div>
-            <h2>{copy.exercise}</h2>
-            <p>{t('home.whyCards').find(card => card.id === 'fraud')?.desc}</p>
+
+      {/* C. Mission & Impact Strip */}
+      <section className="home-section">
+        <div className="container">
+          <div className="mission-card">
+            <div className="mission-copy">
+              <span className="mission-meta">KHJ227 • {t('brand.university')}</span>
+              <h2>{t('home.aboutTitle')}</h2>
+              <p>{t('home.aboutDesc')}</p>
+            </div>
+
+            <div className="mission-metrics">
+              <div className="metric-cell">
+                <strong>8+</strong>
+                <span>{stripLeadingNumber(t('home.statTopics'))}</span>
+              </div>
+              <div className="metric-cell">
+                <strong>3</strong>
+                <span>{stripLeadingNumber(t('home.statLanguages'))}</span>
+              </div>
+              <div className="metric-cell">
+                <strong>4+</strong>
+                <span>{stripLeadingNumber(t('home.statGames'))}</span>
+              </div>
+              <div className="metric-cell">
+                <strong>100%</strong>
+                <span>{stripLeadingNumber(t('home.statAccess'))}</span>
+              </div>
+            </div>
           </div>
-          <QuickSafetyCheck />
+        </div>
+      </section>
+
+      {/* D. Tailored Learning Portals */}
+      <section id="explore-sections" className="home-section">
+        <div className="container">
+          <div className="editorial-section-head">
+            <h2>{t('home.sectionsHeading')}</h2>
+            <p>{t('home.sectionsSubheading')}</p>
+          </div>
+
+          <div className="portals-grid">
+            <SectionCard
+              variant="kids"
+              activePortal
+              tag={t('home.kidsCardTag')}
+              title={t('home.kidsCardTitle')}
+              description={t('home.kidsCardDesc')}
+              buttonText={t('home.kidsCardBtn')}
+              to="/kids"
+              icon={Sparkles}
+            />
+            <SectionCard
+              variant="women"
+              activePortal
+              tag={t('home.womenCardTag')}
+              title={t('home.womenCardTitle')}
+              description={t('home.womenCardDesc')}
+              buttonText={t('home.womenCardBtn')}
+              to="/women"
+              icon={Shield}
+            />
+            <SectionCard
+              variant="elderly"
+              activePortal
+              tag={t('home.elderlyCardTag')}
+              title={t('home.elderlyCardTitle')}
+              description={t('home.elderlyCardDesc')}
+              buttonText={t('home.elderlyCardBtn')}
+              to="/elderly"
+              icon={Users}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* E. Four Pillars */}
+      <section id="why-safety" className="home-section">
+        <div className="container">
+          <div className="editorial-section-head">
+            <h2>{t('home.whyHeading')}</h2>
+            <p>{t('home.whySubheading')}</p>
+          </div>
+
+          <div className="pillars-grid">
+            {whyCards.map((card) => {
+              const IconComp = WHY_ICONS[card.id] || BookOpen;
+              return (
+                <article key={card.id} className="pillar-card">
+                  <div className="pillar-icon-box">
+                    <IconComp size={22} strokeWidth={1.75} aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3>{card.title}</h3>
+                    <p>{card.desc}</p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* F. Practical Learning Features (01 to 05) */}
+      <section className="home-section home-section-last">
+        <div className="container">
+          <div className="editorial-section-head">
+            <h2>{t('home.learnHeading')}</h2>
+            <p>{t('home.learnSubheading')}</p>
+          </div>
+
+          <ol className="learn-bento-list">
+            {learnItems.map((item, idx) => (
+              <li key={idx} className="learn-bento-item">
+                <span className="learn-num" aria-hidden="true">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
     </main>

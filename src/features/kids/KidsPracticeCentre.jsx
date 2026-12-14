@@ -7,7 +7,7 @@ import PaymentSimulator from './PaymentSimulator';
 import ScamSimulator from './ScamSimulator';
 import DigitalSafetyAdventure from './DigitalSafetyAdventure';
 
-export default function KidsPracticeCentre({ activeTab: controlledTab, onChangeTab, game, onChangeGame }) {
+export default function KidsPracticeCentre({ activeTab: controlledTab, onChangeTab }) {
   const { t } = useLanguage();
   const [internalTab, setInternalTab] = useState('games');
 
@@ -51,7 +51,7 @@ export default function KidsPracticeCentre({ activeTab: controlledTab, onChangeT
           })}
         </div>
 
-        {activeTab === 'games' && <KidsGames embedded game={game} onChangeGame={onChangeGame} />}
+        {activeTab === 'games' && <KidsGames embedded />}
         {activeTab === 'smartphone' && <SmartphoneSimulator />}
         {activeTab === 'payment' && <PaymentSimulator />}
         {activeTab === 'scam' && <ScamSimulator embedded />}

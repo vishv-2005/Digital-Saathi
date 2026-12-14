@@ -1,7 +1,4 @@
 :root {
-  --frame-forest: #193e32;
-  --frame-paper: #faf7ef;
-  --frame-rule: #c9cbbd;
   /* Core Digital Saathi Brand Palette */
   --ds-navy: #111827;
   --ds-navy-mid: #1f2937;
@@ -56,7 +53,7 @@
   --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 16px 38px rgba(15, 23, 42, 0.12);
 
-  --font-sans: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, sans-serif;
 }
 
@@ -294,10 +291,10 @@ button {
 
 /* Footer */
 .site-footer {
-  background: var(--frame-forest);
-  color: #f3f4ea;
+  background: var(--ds-navy);
+  color: #e2e8f0;
   padding: 48px 0 28px;
-  border-top: 4px solid #bd9761;
+  margin-top: 64px;
 }
 
 .footer-grid {
@@ -323,7 +320,7 @@ button {
 
 .footer-brand-sub {
   font-size: 0.85rem;
-  color: #e1c79c;
+  color: #a7f3d0;
   font-weight: 600;
 }
 
@@ -335,7 +332,7 @@ button {
 
 .footer-desc {
   margin: 0;
-  color: #e0e9df;
+  color: #cbd5e1;
   font-size: 0.95rem;
   max-width: 380px;
 }
@@ -353,21 +350,21 @@ button {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 10px;
 }
 
 .footer-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
-  min-width: 48px;
-  color: #e0e9df;
+  min-height: 44px;
+  min-width: 44px;
+  color: #cbd5e1;
   font-weight: 500;
   transition: color 0.15s ease;
 }
 
 .footer-links a:hover {
-  color: #f2dab2;
+  color: #5eead4;
 }
 
 .footer-exhibition-card {
@@ -384,7 +381,7 @@ button {
 
 .footer-safety-note {
   margin-top: 12px !important;
-  color: #f2dab2;
+  color: #5eead4;
   font-weight: 600;
   font-size: 0.9rem !important;
 }
@@ -397,7 +394,7 @@ button {
   gap: 12px;
   padding-top: 20px;
   font-size: 0.88rem;
-  color: #c4d2c6;
+  color: #94a3b8;
 }
 
 /* Back to Top */
@@ -434,6 +431,3 @@ button {
   html { scroll-behavior: auto; }
   .progress-fill, .back-to-top-btn { transition: none; }
 }
-
-.footer-info summary { padding-block: 12px; min-height: 48px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.footer-info p { margin: 0 0 12px; }

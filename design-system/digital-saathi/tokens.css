@@ -8,22 +8,22 @@
 
 /* === SEMANTIC === */
 :root {
-  --color-primary: #0F4C3A;
+  --color-primary: #0369A1;
   --color-on-primary: #FFFFFF;
-  --color-secondary: #DCEAE2;
+  --color-secondary: #38BDF8;
   --color-on-secondary: #0F172A;
-  --color-accent: #075985;
-  --color-on-accent: #FFFFFF;
-  --color-background: #FAF9F6;
-  --color-foreground: #111827;
+  --color-accent: #16A34A;
+  --color-on-accent: #000000;
+  --color-background: #F0F9FF;
+  --color-foreground: #0C4A6E;
   --color-card: #FFFFFF;
-  --color-card-foreground: #111827;
+  --color-card-foreground: #0C4A6E;
   --color-muted: #E7EFF5;
   --color-muted-foreground: #475569;
-  --color-border: #C7CFC8;
+  --color-border: #E0F2FE;
   --color-destructive: #DC2626;
   --color-on-destructive: #FFFFFF;
-  --color-ring: #0F4C3A;
+  --color-ring: #0369A1;
   --font-heading: "Atkinson Hyperlegible", sans-serif;
   --font-body: "Atkinson Hyperlegible", sans-serif;
 }

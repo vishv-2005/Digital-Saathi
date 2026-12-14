@@ -9,7 +9,6 @@ export default function ElderlyPracticeLab({
   completedSimulators,
   onCompleteSimulator,
   onBeforeLeaveTab,
-  requestedTab,
 }) {
   const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState('upi-safety');
@@ -23,10 +22,6 @@ export default function ElderlyPracticeLab({
     }
     previousTabRef.current = activeTab;
   }, [activeTab, onBeforeLeaveTab]);
-
-  useEffect(() => {
-    if (requestedTab === 'scam-triage') setActiveTab(requestedTab);
-  }, [requestedTab]);
 
   const tabs = [
     { id: 'upi-safety', label: t('elderly.practiceSection.tabs.upi'), icon: QrCode },
