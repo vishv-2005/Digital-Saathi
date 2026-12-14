@@ -78,6 +78,8 @@ export function analyzeSms({ message } = {}) {
   }
 
   const { normalized } = normalizeSmsText(message);
+  // Keep the original classifier available for parity checks, but only use
+  // bounded, context-aware expressions for credential and KYC requests.
   const original = evaluateOriginalRules(normalized);
   const extended = evaluateExtendedRules(normalized);
   const urlAnalysis = analyzeUrlsLocally(normalized);
@@ -87,7 +89,7 @@ export function analyzeSms({ message } = {}) {
   const categories = new Set(extended.categories);
 
   const addIndicator = (ind) => {
-    // Deduplicate identical warning messageKeys while preserving highest severity
+    // Keep one explanation per translated warning.
     if (seenMessageKeys.has(ind.messageKey)) return;
     seenMessageKeys.add(ind.messageKey);
     indicators.push(ind);
@@ -104,9 +106,8 @@ export function analyzeSms({ message } = {}) {
     categories.add('phishing_link');
   }
 
-  // Add original regex indicators (respecting defensive advice suppression for ORIG-RX-04)
   for (const origRule of original.matchedRegexes) {
-    if (origRule.id === 'ORIG-RX-04' && extended.defensive) {
+    if (['ORIG-RX-01', 'ORIG-RX-04'].includes(origRule.id)) {
       continue;
     }
     const meta = ORIGINAL_SCAM_PATTERNS.find((r) => r.id === origRule.id);
@@ -128,18 +129,13 @@ export function analyzeSms({ message } = {}) {
     if (original.messageType === 'identity') categories.add('identity_theft');
   }
 
-  const highCount = indicators.filter((i) => i.severity === 'high').length;
-  const mediumCount = indicators.filter((i) => i.severity === 'medium').length;
-  const distinctTypes = new Set(indicators.map((i) => i.type)).size;
-
+  // Several URL warnings can describe the same link. Treat them as one
+  // signal unless a different kind of warning corroborates the risk.
+  const signals = new Set(indicators.map(i => i.source === 'url' ? 'url' : i.type));
   let riskLevel = RISK_LEVELS.LOW;
-  if (
-    highCount >= 1 ||
-    mediumCount >= 2 ||
-    (mediumCount >= 1 && urlAnalysis.hasSuspiciousUrl && distinctTypes >= 2)
-  ) {
+  if (indicators.some(i => i.severity === 'high') || signals.size >= 2) {
     riskLevel = RISK_LEVELS.HIGH;
-  } else if (mediumCount >= 1) {
+  } else if (indicators.length) {
     riskLevel = RISK_LEVELS.MEDIUM;
   }
 

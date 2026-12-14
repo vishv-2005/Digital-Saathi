@@ -1,5 +1,5 @@
 const URL_CANDIDATE_RE =
-  /(?:https?|javascript|data|vbscript):\/\/[^\s<>"']+|(?:javascript|data|vbscript):[^\s<>"']+|(?:www\.)[^\s<>"']+|(?:bit\.ly|tinyurl\.com|t\.co|goo\.gl|rb\.gy|cutt\.ly|is\.gd|ow\.ly|shorturl\.at)\/[^\s<>"']*/gi;
+  /(?<![\w@.-])(?:[a-z0-9-]{1,63}\.){1,6}(?:xyz|top|click|vip|icu|buzz|tk|work)\b(?:\/[^\s<>"\x27]*)?|(?:https?|javascript|data|vbscript):\/\/[^\s<>"']+|(?:javascript|data|vbscript):[^\s<>"']+|(?:www\.)[^\s<>"']+|(?:bit\.ly|tinyurl\.com|t\.co|goo\.gl|rb\.gy|cutt\.ly|is\.gd|ow\.ly|shorturl\.at)\/[^\s<>"']*/gi;
 
 const SHORTENER_HOSTS = new Set([
   'bit.ly',
@@ -74,7 +74,7 @@ export function analyzeUrlsLocally(normalizedText) {
     indicators.push(indicator);
   };
 
-  for (const raw of rawMatches.slice(0, 20)) {
+  for (const raw of rawMatches) {
     const cleaned = raw.replace(/[.,!?;:)]+$/, '');
     const lowerRaw = cleaned.toLowerCase();
 
