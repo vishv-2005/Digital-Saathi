@@ -1,3 +1,5 @@
+import { getSmsText } from '../cyber-safety/sms-checker/data/smsTranslations';
+import { Link } from 'react-router-dom';
 import React from 'react';
 import { useWomenUi } from './i18n/useWomenUi';
 import WomenIcon from './WomenIcon';
@@ -41,7 +43,7 @@ const FEATURE_DEFS = [
 ];
 
 export default function WomenDashboard({ stats, onNavigate, onVoiceEntry }) {
-  const { wt } = useWomenUi();
+  const { language, wt } = useWomenUi();
   const nextLesson = stats.nextLesson;
   const voiceHints = [wt('dashboard.hint1'), wt('dashboard.hint2'), wt('dashboard.hint3')];
 
@@ -177,13 +179,10 @@ export default function WomenDashboard({ stats, onNavigate, onVoiceEntry }) {
           <button type="button" className="wsa-btn wsa-btn-quiet" onClick={() => onNavigate('assistant')}>
             <WomenIcon name="MessageCircle" size={18} /> {wt('dashboard.askSaathi')}
           </button>
-<<<<<<< Updated upstream
-=======
           <Link to="/cyber-safety/message-checker" className="wsa-btn wsa-btn-primary" style={{ textDecoration: 'none' }}>
             <WomenIcon name="ScanSearch" size={18} />{' '}
             {getSmsText(language, 'sms.open')}
           </Link>
->>>>>>> Stashed changes
         </div>
       </section>
     </div>

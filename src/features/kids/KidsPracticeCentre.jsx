@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom';
 import { getSmsText } from '../cyber-safety/sms-checker/data/smsTranslations';
 import React, { useState } from 'react';
-import { Gamepad2, Smartphone, Wallet, Search, Compass } from 'lucide-react';
+import { Gamepad2, Smartphone, Wallet, Search, Compass, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import KidsGames from './KidsGames';
 import SmartphoneSimulator from './SmartphoneSimulator';
@@ -55,9 +56,6 @@ export default function KidsPracticeCentre({ activeTab: controlledTab, onChangeT
         {activeTab === 'games' && <KidsGames embedded game={game} onChangeGame={onChangeGame} />}
         {activeTab === 'smartphone' && <SmartphoneSimulator />}
         {activeTab === 'payment' && <PaymentSimulator />}
-<<<<<<< Updated upstream
-        {activeTab === 'scam' && <ScamSimulator embedded />}
-=======
         {activeTab === 'scam' && (
           <>
             <ScamSimulator embedded />
@@ -74,7 +72,6 @@ export default function KidsPracticeCentre({ activeTab: controlledTab, onChangeT
             </div>
           </>
         )}
->>>>>>> Stashed changes
         {activeTab === 'adventure' && <DigitalSafetyAdventure />}
       </div>
     </section>

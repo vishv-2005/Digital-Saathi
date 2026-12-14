@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { getSmsText } from '../../cyber-safety/sms-checker/data/smsTranslations';
 import React, { useState } from 'react';
 import {
@@ -204,8 +205,6 @@ export default function CyberSafetyDashboard({
         </p>
       </div>
 
-<<<<<<< Updated upstream
-=======
       <div className="ds-cs-fact-card" style={{ marginBottom: 16 }}>
         <h3 style={{ margin: '0 0 6px' }}>
           {getSmsText(language, 'sms.title')}
@@ -221,7 +220,6 @@ export default function CyberSafetyDashboard({
         </Link>
       </div>
 
->>>>>>> Stashed changes
       <div className="ds-cs-reset-box">
         {!confirmingReset ? (
           <button
