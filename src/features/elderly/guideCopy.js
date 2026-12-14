@@ -1,5 +1,10 @@
 export const GUIDE_COPY = {
   en: {
+    smartphoneAction: 'Use my phone',
+    paymentAction: 'Practise a payment',
+    practiceAction: 'Check a suspicious message',
+    more: 'More ways to learn',
+    community: 'Learn with others',
     home: 'Senior learning',
     back: 'Back to senior learning',
     title: 'Your everyday',
@@ -39,6 +44,11 @@ export const GUIDE_COPY = {
     loading: 'Opening the practice phone…',
   },
   hi: {
+    smartphoneAction: 'फ़ोन चलाना सीखें',
+    paymentAction: 'भुगतान का अभ्यास करें',
+    practiceAction: 'संदिग्ध संदेश की जाँच करें',
+    more: 'सीखने के और तरीके',
+    community: 'साथ मिलकर सीखें',
     home: 'वरिष्ठों के लिए सीखने का केंद्र',
     back: 'सीखने के केंद्र पर वापस जाएँ',
     title: 'रोज़मर्रा के लिए',
@@ -78,6 +88,11 @@ export const GUIDE_COPY = {
     loading: 'अभ्यास वाला फ़ोन खुल रहा है…',
   },
   gu: {
+    smartphoneAction: 'ફોન વાપરતાં શીખો',
+    paymentAction: 'ચુકવણીની પ્રેક્ટિસ કરો',
+    practiceAction: 'શંકાસ્પદ સંદેશ તપાસો',
+    more: 'શીખવાની બીજી રીતો',
+    community: 'સાથે મળીને શીખો',
     home: 'વડીલો માટેનું શિક્ષણ કેન્દ્ર',
     back: 'શિક્ષણ કેન્દ્ર પર પાછા જાઓ',
     title: 'રોજિંદા ઉપયોગ માટે',
