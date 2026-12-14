@@ -54,13 +54,9 @@ export default function Home() {
       <nav id="explore-sections" className="container home-guides" aria-labelledby="guide-choice-title">
         <h2 id="guide-choice-title">{copy.choose}</h2>
         <div className="home-guide-cards">
-          {Object.entries({
-            kids: 'kids/cyber-buddy.svg',
-            women: 'women/women-emblem.svg',
-            elderly: 'elderly/elderly-emblem.svg',
-          }).map(([portal, image]) => (
-            <Link className={'home-guide-link audience-' + portal} key={portal} to={'/' + portal}>
-              <img src={'/images/' + image} width="76" height="76" alt="" />
+          {['kids', 'women', 'elderly'].map(portal => (
+            <Link className="home-guide-link" key={portal} to={'/' + portal}>
+              <img src={`/images/home/guide-${portal}.webp`} width="400" height="400" alt="" />
               <strong>{copy[portal][0]}</strong>
               <span>{copy[portal][1]}</span>
               <ArrowRight size={22} aria-hidden="true" />

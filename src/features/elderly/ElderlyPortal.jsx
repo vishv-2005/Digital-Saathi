@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ChevronRight, LifeBuoy } from 'lucide-react';
+import { ElderlyTextSize } from '../../components/AccessibilityToolbar';
 import './elderly.css';
 import './learningGuide.css';
 import { GUIDE_COPY } from './guideCopy';
@@ -191,6 +192,7 @@ export default function ElderlyPortal() {
           ) : (
             <Link className="guide-back" to="/elderly"><ArrowLeft size={20} aria-hidden="true" />{copy.back}</Link>
           )}
+          <ElderlyTextSize />
           {active !== 'help' && active !== 'help-now' && (
             <Link className="guide-help" to="?activity=help-now">
               <LifeBuoy size={20} aria-hidden="true" />{copy['help-now'] || copy.help}

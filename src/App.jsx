@@ -25,9 +25,9 @@ function ScrollToTopOnRoute() {
 export default function App() {
   return (
     <LanguageProvider>
-      <AccessibilityProvider>
+      <BrowserRouter>
         <ProgressProvider>
-          <BrowserRouter>
+          <AccessibilityProvider>
             <ScrollToTopOnRoute />
             <Routes>
               <Route path="/admin/knowledge" element={<Admin />} />
@@ -54,9 +54,9 @@ export default function App() {
                 }
               />
             </Routes>
-          </BrowserRouter>
+          </AccessibilityProvider>
         </ProgressProvider>
-      </AccessibilityProvider>
+      </BrowserRouter>
     </LanguageProvider>
   );
 }
