@@ -1,39 +1,36 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../hooks/useLanguage';
+import { stopSpeaking } from '../../utils/speech';
 import { useWomenUi } from './i18n/useWomenUi';
 import { useWomenProgress } from './useWomenProgress';
-import { useWomenSpeech } from './useWomenSpeech';
-import { setCheckerPrefill } from './checker/checkerPrefill';
 import WomenIcon from './WomenIcon';
 import WomenDashboard from './WomenDashboard';
-import WomenAssistant from './WomenAssistant';
 import WomenLearn from './WomenLearn';
 import WomenPractice from './WomenPractice';
-import WomenChecker from './WomenChecker';
 import WomenHelp from './WomenHelp';
+import WomenGovServices from './services/WomenGovServices';
 import WomenProgress from './WomenProgress';
 import './women.css';
 
 const VIEW_DEFS = [
   { id: 'home', labelKey: 'nav.home', shortKey: 'nav.homeShort', icon: 'Home' },
-  { id: 'assistant', labelKey: 'nav.assistant', shortKey: 'nav.assistantShort', icon: 'Mic' },
   { id: 'learn', labelKey: 'nav.learn', shortKey: 'nav.learnShort', icon: 'BookOpen' },
   { id: 'practice', labelKey: 'nav.practice', shortKey: 'nav.practiceShort', icon: 'Dumbbell' },
-  { id: 'checker', labelKey: 'nav.checker', shortKey: 'nav.checkerShort', icon: 'ScanSearch' },
+  { id: 'services', labelKey: 'nav.services', shortKey: 'nav.servicesShort', icon: 'Landmark' },
   { id: 'help', labelKey: 'nav.help', shortKey: 'nav.helpShort', icon: 'LifeBuoy' },
   { id: 'progress', labelKey: 'nav.progress', shortKey: 'nav.progressShort', icon: 'BarChart3' },
 ];
 
 const VALID_VIEWS = new Set(VIEW_DEFS.map((item) => item.id));
-const BOTTOM_ITEMS = ['home', 'assistant', 'learn', 'practice', 'checker'];
-const ACTION_PARAM_KEYS = ['module', 'lesson', 'scenario', 'guide', 'tab'];
+const BOTTOM_ITEMS = ['home', 'learn', 'practice', 'help', 'progress'];
+const ACTION_PARAM_KEYS = ['module', 'lesson', 'scenario', 'guide'];
 
 export default function WomenPortal() {
   const location = useLocation();
   const navigate = useNavigate();
   const { t } = useLanguage();
-  const { language, wt } = useWomenUi();
+  const { wt } = useWomenUi();
   const params = new URLSearchParams(location.search);
 
   const rawView = params.get('view') || 'home';
@@ -42,13 +39,9 @@ export default function WomenPortal() {
   const lessonId = params.get('lesson') || '';
   const scenarioId = params.get('scenario') || '';
   const guideId = params.get('guide') || '';
-  const tab = params.get('tab') === 'link' ? 'link' : 'message';
-  const autoListen = params.get('listen') === '1';
 
   const { progress, stats, completeLesson, recordScenarioAnswer, resetProgress } =
     useWomenProgress();
-  const speech = useWomenSpeech(language);
-  const { stop: stopSpeech } = speech;
 
   const [resetGeneration, setResetGeneration] = useState(0);
   const mainRef = useRef(null);
@@ -72,7 +65,7 @@ export default function WomenPortal() {
   useEffect(() => {
     if (previousSearchRef.current === location.search) return undefined;
     previousSearchRef.current = location.search;
-    stopSpeech();
+    stopSpeaking();
     const main = mainRef.current;
     if (main) main.scrollTop = 0;
     const frame = window.requestAnimationFrame(() => {
@@ -80,14 +73,14 @@ export default function WomenPortal() {
       heading?.focus({ preventScroll: true });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [location.search, stopSpeech]);
+  }, [location.search]);
 
   const go = useCallback(
     (nextView, nextParams = {}) => {
       const next = new URLSearchParams();
       if (nextView && nextView !== 'home') next.set('view', nextView);
       for (const [key, value] of Object.entries(nextParams)) {
-        if (value !== undefined && value !== null && value !== '') {
+        if (ACTION_PARAM_KEYS.includes(key) && value !== undefined && value !== null && value !== '') {
           next.set(key, String(value));
         }
       }
@@ -97,26 +90,11 @@ export default function WomenPortal() {
     [location.pathname, navigate]
   );
 
-  const handleAssistantAction = useCallback(
-    (action) => {
-      if (!action || action.type !== 'navigate') return;
-      if (action.prefill) setCheckerPrefill(action.prefill);
-      const nextParams = {};
-      for (const key of ACTION_PARAM_KEYS) {
-        if (action[key]) nextParams[key] = action[key];
-      }
-      go(action.view || 'home', nextParams);
-    },
-    [go]
-  );
-
   const handleReset = useCallback(() => {
     resetProgress();
-    stopSpeech();
+    stopSpeaking();
     setResetGeneration((value) => value + 1);
-  }, [resetProgress, stopSpeech]);
-
-  const handleVoiceEntry = () => go('assistant', { listen: 1 });
+  }, [resetProgress]);
 
   const activeLabel =
     viewItems.find((item) => item.id === view)?.label ||
@@ -234,27 +212,12 @@ export default function WomenPortal() {
         <div
           id="women-main"
           ref={mainRef}
-          className={`wsa-main ${view === 'assistant' ? 'wsa-main--chat' : ''}`}
+          className="wsa-main"
           tabIndex={-1}
           role="region"
           aria-label={wt('portal.mainLabel', { view: activeLabel })}
         >
-          {view === 'home' && (
-            <WomenDashboard
-              stats={stats}
-              onNavigate={go}
-              onVoiceEntry={handleVoiceEntry}
-            />
-          )}
-          {view === 'assistant' && (
-            <WomenAssistant
-              stats={stats}
-              speech={speech}
-              onNavigate={go}
-              onAction={handleAssistantAction}
-              autoListen={autoListen}
-            />
-          )}
+          {view === 'home' && <WomenDashboard stats={stats} onNavigate={go} />}
           {view === 'learn' && (
             <WomenLearn
               key={`learn-${resetGeneration}`}
@@ -262,7 +225,6 @@ export default function WomenPortal() {
               lessonId={lessonId}
               progress={progress}
               stats={stats}
-              speech={speech}
               onNavigate={go}
               onCompleteLesson={completeLesson}
             />
@@ -273,15 +235,12 @@ export default function WomenPortal() {
               scenarioId={scenarioId}
               progress={progress}
               stats={stats}
-              speech={speech}
               onNavigate={go}
               onRecord={recordScenarioAnswer}
             />
           )}
-          {view === 'checker' && (
-            <WomenChecker initialTab={tab} speech={speech} />
-          )}
           {view === 'help' && <WomenHelp guideId={guideId} onNavigate={go} />}
+          {view === 'services' && <WomenGovServices />}
           {view === 'progress' && (
             <WomenProgress
               stats={stats}
