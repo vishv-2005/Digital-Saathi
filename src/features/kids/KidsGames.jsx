@@ -27,9 +27,11 @@ const GAME_TABS = {
   ],
 };
 
-export default function KidsGames({ embedded = false }) {
+export default function KidsGames({ embedded = false, game, onChangeGame }) {
   const { language, t } = useLanguage();
-  const [activeGame, setActiveGame] = useState('real-fake');
+  const [localGame, setLocalGame] = useState('real-fake');
+  const activeGame = game || localGame;
+  const setActiveGame = onChangeGame || setLocalGame;
   const tabs = GAME_TABS[language] || GAME_TABS.en;
 
   const content = (
