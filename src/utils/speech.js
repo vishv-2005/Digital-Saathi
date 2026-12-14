@@ -55,7 +55,7 @@ function useSystemVoice(read, text, lang) {
   }
   const synth = window.speechSynthesis;
   // Short sentences also avoid device limits on long utterances.
-  const sentences = text.trim().split(/(?<=[.!?।])\s+|\n+/u).filter(Boolean);
+  const sentences = text.trim().split(/(?<=[.!?।॥])\s+|\n+/u).filter(Boolean);
   let current = 0;
   let utterance;
   let timer;
@@ -73,7 +73,7 @@ function useSystemVoice(read, text, lang) {
       utterance = new window.SpeechSynthesisUtterance(sentences[current++].trim());
       utterance.lang = voice?.lang || locales[lang];
       if (voice) utterance.voice = voice;
-      utterance.rate = 0.96;
+      utterance.rate = 0.86;
       utterance.onstart = () => { if (current === 1 && activeRead === read) read.onStart?.(); };
       utterance.onend = () => next(voice);
       utterance.onerror = () => finish(read, 'Speech playback failed');
@@ -100,12 +100,14 @@ function useSystemVoice(read, text, lang) {
   if (synth.getVoices().length) start();
   else {
     synth.addEventListener?.('voiceschanged', start);
-    timer = setTimeout(start, 500);
+    timer = setTimeout(start, 1000);
   }
 }
 
 function playRecordings(read, urls, script, lang) {
   const audio = new window.Audio();
+  audio.defaultPlaybackRate = 0.92;
+  audio.preservesPitch = true;
   let current = 0;
   let failed = false;
   const detach = () => {
@@ -126,6 +128,7 @@ function playRecordings(read, urls, script, lang) {
   function play() {
     if (read !== activeRead) return;
     audio.src = urls[current];
+    audio.playbackRate = audio.defaultPlaybackRate;
     audio.play()?.catch(fallback);
   }
   audio.onplaying = () => { if (current === 0 && activeRead === read) read.onStart?.(); };
