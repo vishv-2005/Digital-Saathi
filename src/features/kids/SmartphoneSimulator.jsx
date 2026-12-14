@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Smartphone, Wifi, ShieldCheck, Lock, Download, CheckCircle2, AlertTriangle } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Smartphone, Wifi, ShieldCheck, Lock, Download, CheckCircle2, AlertTriangle, Signal, BatteryFull, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useProgress } from '../../hooks/useProgress';
 import GameFeedback from '../../components/GameFeedback';
@@ -175,6 +175,31 @@ export default function SmartphoneSimulator() {
   const [activeTaskIdx, setActiveTaskIdx] = useState(0);
   const [selectedIdx, setSelectedIdx] = useState(null);
   const [solvedIds, setSolvedIds] = useState([]);
+  const tabsRef = useRef(null);
+  const tabRefs = useRef([]);
+
+  // Keep the active tab visible when the strip overflows (desktop and mobile).
+  useEffect(() => {
+    const bar = tabsRef.current;
+    const btn = tabRefs.current[activeTaskIdx];
+    if (!bar || !btn) return;
+    const left = btn.offsetLeft - (bar.clientWidth - btn.offsetWidth) / 2;
+    bar.scrollLeft = Math.max(0, left);
+  }, [activeTaskIdx]);
+
+  const handleTabKeyDown = (event, idx) => {
+    const last = content.tasks.length - 1;
+    let next = null;
+    if (event.key === 'ArrowRight') next = idx === last ? 0 : idx + 1;
+    else if (event.key === 'ArrowLeft') next = idx === 0 ? last : idx - 1;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = last;
+    if (next === null) return;
+    event.preventDefault();
+    setActiveTaskIdx(next);
+    setSelectedIdx(null);
+    tabRefs.current[next]?.focus();
+  };
 
   const task = content.tasks[activeTaskIdx];
   const IconComp = TASK_ICONS[task.id] || Smartphone;
@@ -194,89 +219,116 @@ export default function SmartphoneSimulator() {
 
   return (
     <div className="sim-shell">
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+      <div className="sim-shell-head">
         <div>
-          <h3 style={{ margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Smartphone size={22} color="#0284c7" aria-hidden="true" />
+          <h3 className="sim-title">
+            <Smartphone size={22} aria-hidden="true" />
             {content.title}
           </h3>
-          <p style={{ margin: 0, color: 'var(--ds-text-muted)', fontSize: '0.94rem' }}>{content.subtitle}</p>
+          <p className="sim-subtitle">{content.subtitle}</p>
         </div>
-        <span className="section-badge" style={{ marginBottom: 0 }}>
+        <span className="section-badge sim-count-badge">
           {content.completedLabel}: {solvedIds.length} / {content.tasks.length}
         </span>
       </div>
 
-      <div className="sim-phone-frame">
-        <div className="sim-phone-notch" aria-hidden="true">
-          <span>Digital Saathi Virtual Phone</span>
-          <span>10:30 AM • Demo</span>
-        </div>
+      <div className="sim-stage">
+        <div className="sim-phone" role="group" aria-label={content.title}>
+          <span className="sim-side-btn sim-side-btn--vol-up" aria-hidden="true" />
+          <span className="sim-side-btn sim-side-btn--vol-down" aria-hidden="true" />
+          <span className="sim-side-btn sim-side-btn--power" aria-hidden="true" />
 
-        <div className="sim-phone-tabs" role="tablist" aria-label={content.title}>
-          {content.tasks.map((tItem, idx) => {
-            const TabIcon = TASK_ICONS[tItem.id] || Smartphone;
-            const isDone = solvedIds.includes(tItem.id);
-            return (
-              <button
-                key={tItem.id}
-                type="button"
-                role="tab"
-                aria-selected={activeTaskIdx === idx}
-                className={`sim-phone-tab ${activeTaskIdx === idx ? 'active' : ''}`}
-                onClick={() => {
-                  setActiveTaskIdx(idx);
-                  setSelectedIdx(null);
-                }}
-              >
-                <TabIcon size={15} aria-hidden="true" />
-                <span>{tItem.tab}</span>
-                {isDone && <CheckCircle2 size={14} color="#16a34a" aria-hidden="true" />}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="sim-phone-screen">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-            <div style={{ width: 40, height: 40, borderRadius: 12, background: '#e0f2fe', color: '#0284c7', display: 'grid', placeItems: 'center' }}>
-              <IconComp size={20} aria-hidden="true" />
+          <div className="sim-phone-inner">
+            <div className="sim-status-bar" aria-hidden="true">
+              <span className="sim-status-time">9:41</span>
+              <span className="sim-island" />
+              <span className="sim-status-icons">
+                <Signal size={14} strokeWidth={2.6} />
+                <Wifi size={14} strokeWidth={2.6} />
+                <BatteryFull size={18} strokeWidth={2} />
+              </span>
             </div>
-            <strong style={{ fontSize: '1.05rem', color: 'var(--ds-navy)' }}>{task.prompt}</strong>
-          </div>
 
-          <div className="option-btn-grid">
-            {task.options.map((opt, idx) => {
-              let cls = 'option-choice-btn';
-              if (selectedIdx === idx) {
-                cls += opt.safe ? ' selected-correct' : ' selected-wrong';
-              }
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  className={cls}
-                  onClick={() => handleSelectOption(idx)}
-                >
-                  {selectedIdx === idx &&
-                    (opt.safe ? (
-                      <CheckCircle2 size={18} aria-hidden="true" />
-                    ) : (
-                      <AlertTriangle size={18} aria-hidden="true" />
-                    ))}
-                  <span>{opt.label}</span>
-                </button>
-              );
-            })}
-          </div>
+            <div className="sim-app">
+              <div className="sim-app-header">
+                <span className="sim-app-icon"><IconComp size={20} aria-hidden="true" /></span>
+                <div className="sim-app-heading">
+                  <strong>{task.tab}</strong>
+                  <span>{content.completedLabel} {solvedIds.length}/{content.tasks.length}</span>
+                </div>
+              </div>
 
-          {chosen && (
-            <GameFeedback
-              type={chosen.safe ? 'success' : 'danger'}
-              title={chosen.safe ? 'Safe Choice!' : 'Risky Choice!'}
-              explanation={chosen.safe ? task.successMsg : task.failMsg}
-            />
-          )}
+              <div className="sim-phone-tabs" role="tablist" aria-label={content.title} ref={tabsRef}>
+                {content.tasks.map((tItem, idx) => {
+                  const TabIcon = TASK_ICONS[tItem.id] || Smartphone;
+                  const isDone = solvedIds.includes(tItem.id);
+                  return (
+                    <button
+                      key={tItem.id}
+                      type="button"
+                      role="tab"
+                      id={`sim-tab-${tItem.id}`}
+                      aria-selected={activeTaskIdx === idx}
+                      aria-controls="sim-task-panel"
+                      tabIndex={activeTaskIdx === idx ? 0 : -1}
+                      ref={(el) => { tabRefs.current[idx] = el; }}
+                      onKeyDown={(event) => handleTabKeyDown(event, idx)}
+                      className={`sim-phone-tab ${activeTaskIdx === idx ? 'active' : ''} ${isDone ? 'done' : ''}`}
+                      onClick={() => {
+                        setActiveTaskIdx(idx);
+                        setSelectedIdx(null);
+                      }}
+                    >
+                      <TabIcon size={16} aria-hidden="true" />
+                      <span>{tItem.tab}</span>
+                      {isDone && <CheckCircle2 size={13} className="sim-tab-done" aria-hidden="true" />}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="sim-phone-screen" id="sim-task-panel" role="tabpanel" aria-labelledby={`sim-tab-${task.id}`}>
+                <div className="sim-task-card">
+                  <span className="sim-task-label">{task.tab}</span>
+                  <h4>{task.prompt}</h4>
+                </div>
+
+                <div className="sim-choice-list">
+                  {task.options.map((opt, idx) => {
+                    const isSelected = selectedIdx === idx;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        className={`sim-choice ${isSelected ? (opt.safe ? 'is-safe' : 'is-risk') : ''}`}
+                        aria-pressed={isSelected}
+                        onClick={() => handleSelectOption(idx)}
+                      >
+                        <span className="sim-choice-radio" aria-hidden="true">
+                          {isSelected &&
+                            (opt.safe ? <CheckCircle2 size={16} /> : <AlertTriangle size={16} />)}
+                        </span>
+                        <span className="sim-choice-label">{opt.label}</span>
+                        <ChevronRight size={17} className="sim-choice-chevron" aria-hidden="true" />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {chosen && (
+                  <div className="sim-feedback">
+                    <GameFeedback
+                      type={chosen.safe ? 'success' : 'danger'}
+                      title={chosen.safe ? 'Safe Choice!' : 'Risky Choice!'}
+                      explanation={chosen.safe ? task.successMsg : task.failMsg}
+                    />
+                  </div>
+                )}
+              </div>
+
+              <div className="sim-home-indicator" aria-hidden="true" />
+            </div>
+          </div>
         </div>
       </div>
     </div>

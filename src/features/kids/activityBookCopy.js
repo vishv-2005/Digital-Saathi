@@ -11,6 +11,15 @@ export const activityBookCopy = {
     finish: 'You spotted two clues. The badge identifies your school, and your teammates should have a say before their photo is shared.',
     covers: ['Spot the fake message', 'Build a practice password', 'Choose your own adventure'],
     learn: 'Explore a lesson', next: 'Continue learning', progress: 'My progress',
+    videos: 'Video Learning',
+    cardDescriptions: {
+      learn: 'Learn how to create strong and secure passwords.',
+      quiz: 'Test your knowledge with interactive quizzes.',
+      progress: 'See your learning progress, stars and achievements.',
+      articles: 'Read useful digital safety guides for children and families.',
+      services: 'Explore useful digital services and learn how to use them safely.',
+      videos: 'Watch educational videos and learn about digital literacy and online safety.',
+    },
   },
   hi: {
     clues: ['स्कूल का नाम', 'स्कूल के बैज'],
@@ -24,6 +33,15 @@ export const activityBookCopy = {
     finish: 'आपने दोनों बातें पहचानीं। बैज से स्कूल का पता चलता है। फ़ोटो साझा करने से पहले टीम के साथियों से भी पूछें।',
     covers: ['नकली संदेश पहचानें', 'अभ्यास के लिए पासवर्ड बनाएँ', 'कहानी का अगला कदम चुनें'],
     learn: 'एक पाठ पढ़ें', next: 'सीखना जारी रखें', progress: 'मेरी प्रगति',
+    videos: 'वीडियो से सीखें',
+    cardDescriptions: {
+      learn: 'मज़बूत और सुरक्षित पासवर्ड बनाना सीखें।',
+      quiz: 'इंटरैक्टिव क्विज़ के साथ अपने ज्ञान की जाँच करें।',
+      progress: 'अपनी सीखने की प्रगति, स्टार और उपलब्धियाँ देखें।',
+      articles: 'बच्चों और परिवारों के लिए उपयोगी डिजिटल सुरक्षा गाइड पढ़ें।',
+      services: 'उपयोगी डिजिटल सेवाओं को जानें और उन्हें सुरक्षित रूप से इस्तेमाल करना सीखें।',
+      videos: 'शैक्षिक वीडियो देखें और डिजिटल साक्षरता व ऑनलाइन सुरक्षा के बारे में सीखें।',
+    },
   },
   gu: {
     clues: ['શાળાનું નામ', 'શાળાનો બેજ'],
@@ -37,5 +55,14 @@ export const activityBookCopy = {
     finish: 'તમે બંને બાબતો ઓળખી. બેજ શાળાની ઓળખ આપે છે. ફોટો શેર કરતાં પહેલાં ટીમના સાથીઓને પણ પૂછો.',
     covers: ['ખોટો સંદેશ ઓળખો', 'પ્રેક્ટિસ માટે પાસવર્ડ બનાવો', 'વાર્તાનું આગળનું પગલું પસંદ કરો'],
     learn: 'એક પાઠ વાંચો', next: 'શીખવાનું ચાલુ રાખો', progress: 'મારી પ્રગતિ',
+    videos: 'વિડિયો દ્વારા શીખો',
+    cardDescriptions: {
+      learn: 'મજબૂત અને સુરક્ષિત પાસવર્ડ બનાવવાનું શીખો.',
+      quiz: 'ઇન્ટરેક્ટિવ ક્વિઝ દ્વારા તમારા જ્ઞાનની ચકાસણી કરો.',
+      progress: 'તમારી શીખવાની પ્રગતિ, સ્ટાર્સ અને સિદ્ધિઓ જુઓ.',
+      articles: 'બાળકો અને પરિવારો માટે ઉપયોગી ડિજિટલ સુરક્ષા માર્ગદર્શિકા વાંચો.',
+      services: 'ઉપયોગી ડિજિટલ સેવાઓ જાણો અને તેનો સુરક્ષિત ઉપયોગ કેવી રીતે કરવો તે શીખો.',
+      videos: 'શૈક્ષણિક વિડિયો જુઓ અને ડિજિટલ સાક્ષરતા અને ઓનલાઇન સુરક્ષા વિશે શીખો.',
+    },
   },
 };

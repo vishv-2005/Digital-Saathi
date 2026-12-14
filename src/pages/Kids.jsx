@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { Suspense, lazy, useEffect, useRef } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, LifeBuoy } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
@@ -16,7 +16,9 @@ import KidsGovServices from '../features/kids/KidsGovServices';
 import KidsHelp from '../features/kids/KidsHelp';
 import '../features/kids/activityBook.css';
 
-const sections = ['kids-progress', 'kids-learn', 'kids-articles', 'kids-play', 'kids-quiz', 'kids-ai', 'kids-services', 'kids-help'];
+const KidsVideoLearning = lazy(() => import('../features/kids/video-learning/KidsVideoLearning'));
+
+const sections = ['kids-progress', 'kids-learn', 'kids-articles', 'kids-play', 'kids-quiz', 'kids-ai', 'kids-services', 'kids-help', 'kids-videos'];
 const practiceTabs = ['games', 'smartphone', 'payment', 'scam', 'adventure'];
 
 export default function Kids() {
@@ -25,7 +27,8 @@ export default function Kids() {
   const [params, setParams] = useSearchParams();
   const { hash } = useLocation();
   const requested = params.get('section') || hash.slice(1);
-  const section = sections.includes(requested) ? requested : 'kids-home';
+  const normalizedRequested = requested === 'videos' ? 'kids-videos' : requested;
+  const section = sections.includes(normalizedRequested) ? normalizedRequested : 'kids-home';
   const main = useRef(null);
   const prevSection = useRef(section);
   useEffect(() => {
@@ -63,6 +66,11 @@ export default function Kids() {
       {section === 'kids-ai' && <KidsAIAssistant onNavigateSection={go} onJumpToLesson={openLesson} onOpenPracticeTab={openPractice} />}
       {section === 'kids-services' && <KidsGovServices />}
       {section === 'kids-help' && <KidsHelp />}
+      {section === 'kids-videos' && (
+        <Suspense fallback={<div className="container" style={{ paddingBlock: 48 }}>Loading...</div>}>
+          <KidsVideoLearning onNavigateSection={go} />
+        </Suspense>
+      )}
     </main>
   );
 }
