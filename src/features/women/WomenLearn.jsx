@@ -1,4 +1,5 @@
 import React from 'react';
+import SpeechButton from '../../components/SpeechButton';
 import {
   findWomenLesson,
   findWomenModule,
@@ -6,6 +7,8 @@ import {
 } from './learn/womenLearnData';
 import { useWomenUi } from './i18n/useWomenUi';
 import WomenIcon from './WomenIcon';
+import WomenReadAloud from './WomenReadAloud';
+import { learnListNarration, lessonNarration, moduleNarration } from './womenNarration';
 
 function moduleTone(module) {
   return `wsa-tone-${module.tone || 'rose'}`;
@@ -51,6 +54,8 @@ function ModuleListView({ modules, progress, stats, onNavigate, wt }) {
           </div>
         </div>
       </header>
+
+      <WomenReadAloud text={learnListNarration(wt)} />
 
       <div className="wsa-module-grid">
         {modules.map((module) => {
@@ -160,6 +165,8 @@ function ModuleView({ module, progress, onNavigate, wt }) {
         </div>
       </header>
 
+      <WomenReadAloud text={moduleNarration(wt, module, done)} />
+
       <div className="wsa-lesson-list">
         {module.lessons.map((lesson) => {
           const complete = progress.completedLessons.includes(lesson.id);
@@ -225,32 +232,15 @@ function LessonView({
   modules,
   language,
   progress,
-  speech,
   onNavigate,
   onCompleteLesson,
   wt,
 }) {
   const completed = progress.completedLessons.includes(lesson.id);
-  const activeId = `lesson-${lesson.id}`;
-  const isActive = speech.activeId === activeId;
-  const speaking = isActive && speech.isSpeaking;
-  const paused = isActive && speech.isPaused;
   const nextTarget = nextLessonTarget(module, lesson, modules);
   const nextLesson = nextTarget
     ? findWomenLesson(nextTarget.moduleId, nextTarget.lessonId, language)
     : null;
-
-  const play = () => {
-    if (speaking) {
-      speech.pause();
-      return;
-    }
-    if (paused) {
-      speech.resume();
-      return;
-    }
-    speech.speak(`${lesson.title}. ${lesson.transcript.join(' ')}`, { id: activeId });
-  };
 
   return (
     <div className={`wsa-view wsa-lesson-view ${moduleTone(module)}`}>
@@ -287,60 +277,8 @@ function LessonView({
             <p className="wsa-kicker">{wt('learn.narration')}</p>
             <h2 id="wsa-narration-title">{wt('learn.listenFollow')}</h2>
           </div>
-          <div className="wsa-audio-controls">
-            <button
-              type="button"
-              className="wsa-icon-btn wsa-icon-btn-solid"
-              onClick={play}
-              aria-label={
-                speaking
-                  ? wt('learn.pauseNarration')
-                  : paused
-                    ? wt('learn.resumeNarration')
-                    : wt('learn.playNarration')
-              }
-              aria-pressed={speaking}
-            >
-              <WomenIcon name={speaking ? 'Pause' : 'Play'} size={19} />
-            </button>
-            <button
-              type="button"
-              className="wsa-icon-btn"
-              onClick={() => {
-                speech.stop();
-              }}
-              disabled={!isActive}
-              aria-label={wt('learn.stopNarration')}
-            >
-              <WomenIcon name="Square" size={17} />
-            </button>
-            <button
-              type="button"
-              className="wsa-icon-btn"
-              onClick={() => {
-                speech.stop();
-                speech.speak(`${lesson.title}. ${lesson.transcript.join(' ')}`, {
-                  id: activeId,
-                });
-              }}
-              aria-label={wt('learn.replayNarration')}
-            >
-              <WomenIcon name="RotateCcw" size={17} />
-            </button>
-          </div>
+          <SpeechButton text={lessonNarration(lesson)} />
         </div>
-        <p className="wsa-audio-status" role="status" aria-live="polite">
-          {speaking
-            ? wt('learn.speakingStatus')
-            : paused
-              ? wt('learn.pausedStatus')
-              : wt('learn.playStatus')}
-        </p>
-        {speech.error && (
-          <p className="wsa-error-text" role="alert">
-            {speech.error}
-          </p>
-        )}
         <div className="wsa-transcript">
           {lesson.transcript.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
@@ -437,7 +375,6 @@ export default function WomenLearn({
   lessonId,
   progress,
   stats,
-  speech,
   onNavigate,
   onCompleteLesson,
 }) {
@@ -454,7 +391,6 @@ export default function WomenLearn({
         modules={modules}
         language={language}
         progress={progress}
-        speech={speech}
         onNavigate={onNavigate}
         onCompleteLesson={onCompleteLesson}
         wt={wt}

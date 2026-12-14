@@ -404,7 +404,7 @@ button {
 .back-to-top-btn {
   position: fixed;
   right: 22px;
-  bottom: 24px;
+  bottom: 92px;
   z-index: 900;
   display: inline-flex;
   align-items: center;

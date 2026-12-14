@@ -7,6 +7,7 @@ import './styles/accessibility.css';
 import './styles/home.css';
 import './styles/kids.css';
 import './styles/sections.css';
+import './styles/chatbot.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

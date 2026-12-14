@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useLanguage } from '../../hooks/useLanguage';
+import SpeechButton from '../../components/SpeechButton';
+import { getSmsText } from '../cyber-safety/sms-checker/data/smsTranslations';
 import { useWomenUi } from './i18n/useWomenUi';
 import WomenIcon from './WomenIcon';
+import { homeNarration } from './womenNarration';
 
 const FEATURE_DEFS = [
   {
@@ -20,11 +22,12 @@ const FEATURE_DEFS = [
     descKey: 'dashboard.featurePracticeDesc',
   },
   {
-    view: 'checker',
-    icon: 'ScanSearch',
+    view: 'services',
+    icon: 'Landmark',
     tone: 'gold',
-    titleKey: 'dashboard.featureCheckerTitle',
-    descKey: 'dashboard.featureCheckerDesc',
+    wide: true,
+    titleKey: 'dashboard.featureServicesTitle',
+    descKey: 'dashboard.featureServicesDesc',
   },
   {
     view: 'help',
@@ -42,11 +45,9 @@ const FEATURE_DEFS = [
   },
 ];
 
-export default function WomenDashboard({ stats, onNavigate, onVoiceEntry }) {
-  const { language } = useLanguage();
-  const { wt } = useWomenUi();
+export default function WomenDashboard({ stats, onNavigate }) {
+  const { language, wt } = useWomenUi();
   const nextLesson = stats.nextLesson;
-  const voiceHints = [wt('dashboard.hint1'), wt('dashboard.hint2'), wt('dashboard.hint3')];
 
   return (
     <div className="wsa-view wsa-dashboard">
@@ -78,9 +79,9 @@ export default function WomenDashboard({ stats, onNavigate, onVoiceEntry }) {
             <button
               type="button"
               className="wsa-btn wsa-btn-quiet"
-              onClick={() => onNavigate('checker', { tab: 'message' })}
+              onClick={() => onNavigate('practice')}
             >
-              <WomenIcon name="ScanSearch" size={18} /> {wt('dashboard.checkMessage')}
+              <WomenIcon name="Dumbbell" size={18} /> {wt('nav.practice')}
             </button>
           </div>
 
@@ -97,29 +98,27 @@ export default function WomenDashboard({ stats, onNavigate, onVoiceEntry }) {
           </div>
         </div>
 
-        <div className="wsa-hero-voice">
-          <button
-            type="button"
-            className="wsa-hero-mic"
-            onClick={onVoiceEntry}
-          >
-            <span className="wsa-hero-mic-glow" aria-hidden="true" />
-            <span className="wsa-hero-mic-ring" aria-hidden="true" />
-            <span className="wsa-hero-mic-core">
-              <WomenIcon name="Mic" size={36} />
-            </span>
-            <span className="wsa-hero-mic-label">{wt('dashboard.tapToSpeak')}</span>
-            <span className="wsa-visually-hidden"> {wt('dashboard.voiceHidden')}</span>
-          </button>
-          <p className="wsa-hero-voice-copy">
-            {wt('dashboard.voiceCopyBefore')} <strong>{wt('portal.brandName')}</strong>{' '}
-            {wt('dashboard.voiceCopyAfter')}
-          </p>
-          <div className="wsa-voice-hints" aria-label={wt('dashboard.voiceExamplesLabel')}>
-            {voiceHints.map((hint) => (
-              <span key={hint}>“{hint}”</span>
-            ))}
-          </div>
+        <figure className="wsa-hero-art">
+          <img
+            src={import.meta.env.BASE_URL + 'images/women/women-cyber-safety.png'}
+            width="1152"
+            height="864"
+            alt=""
+            fetchpriority="high"
+          />
+        </figure>
+      </section>
+
+      <section className="wsa-hero-guide" aria-labelledby="wsa-guide-title">
+        <span className="wsa-hero-guide-icon" aria-hidden="true">
+          <WomenIcon name="Volume2" size={24} />
+        </span>
+        <div className="wsa-hero-guide-copy">
+          <h2 id="wsa-guide-title">{wt('dashboard.guideTitle')}</h2>
+          <p>{wt('dashboard.guideText')}</p>
+        </div>
+        <div className="wsa-hero-guide-action">
+          <SpeechButton text={homeNarration(wt)} />
         </div>
       </section>
 
@@ -150,7 +149,7 @@ export default function WomenDashboard({ stats, onNavigate, onVoiceEntry }) {
             <button
               key={feature.view}
               type="button"
-              className={`wsa-feature-card wsa-tone-${feature.tone}`}
+              className={`wsa-feature-card wsa-tone-${feature.tone} ${feature.wide ? 'is-wide' : ''}`}
               onClick={() => onNavigate(feature.view)}
             >
               <span className="wsa-feature-icon">
@@ -177,16 +176,12 @@ export default function WomenDashboard({ stats, onNavigate, onVoiceEntry }) {
             <h2 id="wsa-confidence-title">{wt('dashboard.confidenceTitle')}</h2>
             <p>{wt('dashboard.confidenceText')}</p>
           </div>
-          <button type="button" className="wsa-btn wsa-btn-quiet" onClick={() => onNavigate('assistant')}>
-            <WomenIcon name="MessageCircle" size={18} /> {wt('dashboard.askSaathi')}
+          <button type="button" className="wsa-btn wsa-btn-quiet" onClick={() => onNavigate('practice')}>
+            <WomenIcon name="Dumbbell" size={18} /> {wt('nav.practice')}
           </button>
           <Link to="/cyber-safety/sms-checker" className="wsa-btn wsa-btn-primary" style={{ textDecoration: 'none' }}>
             <WomenIcon name="ScanSearch" size={18} />{' '}
-            {language === 'hi'
-              ? 'SMS सुरक्षा जाँच'
-              : language === 'gu'
-                ? 'SMS સુરક્ષા તપાસ'
-                : 'SMS Safety Checker'}
+            {getSmsText(language, 'sms.title')}
           </Link>
         </div>
       </section>
