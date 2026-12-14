@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
 import { getSmsText } from '../cyber-safety/sms-checker/data/smsTranslations';
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Gamepad2, Smartphone, Wallet, Search, Compass, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import KidsGames from './KidsGames';

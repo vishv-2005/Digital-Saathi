@@ -10,6 +10,8 @@ import {
 } from './help/womenHelpData';
 import { useWomenUi } from './i18n/useWomenUi';
 import WomenIcon from './WomenIcon';
+import WomenReadAloud from './WomenReadAloud';
+import { guideNarration, helpHomeNarration } from './womenNarration';
 
 function HelplineStrip({ ids, language }) {
   const helplines = ids
@@ -111,6 +113,8 @@ function HelpHome({ onNavigate, language, wt }) {
         </span>
       </header>
 
+      <WomenReadAloud text={helpHomeNarration(wt, guides)} />
+
       <section className="wsa-helpline-section" aria-labelledby="wsa-helpline-title">
         <div className="wsa-section-label">
           <h2 id="wsa-helpline-title">{wt('help.callRight')}</h2>
@@ -196,6 +200,17 @@ function HelpHome({ onNavigate, language, wt }) {
         </div>
       </section>
 
+      <button type="button" className="wsa-services-cta" onClick={() => onNavigate('services')}>
+        <span className="wsa-services-cta-icon" aria-hidden="true">
+          <WomenIcon name="Landmark" size={21} />
+        </span>
+        <span className="wsa-services-cta-copy">
+          <strong>{wt('help.govTitle')}</strong>
+          <span>{wt('help.govText')}</span>
+        </span>
+        <WomenIcon name="ArrowRight" size={18} />
+      </button>
+
       <section className="wsa-portal-section" aria-labelledby="wsa-portal-title">
         <div className="wsa-section-label">
           <h2 id="wsa-portal-title">{wt('help.official')}</h2>
@@ -227,6 +242,8 @@ function GuideDetail({ guide, onNavigate, language, wt }) {
           <p className="wsa-page-sub">{guide.summary}</p>
         </div>
       </header>
+
+      <WomenReadAloud text={guideNarration(wt, guide)} />
 
       <HelplineStrip ids={guide.helplineIds} language={language} />
 
@@ -304,13 +321,6 @@ function GuideDetail({ guide, onNavigate, language, wt }) {
       </section>
 
       <footer className="wsa-button-row">
-        <button
-          type="button"
-          className="wsa-btn wsa-btn-quiet"
-          onClick={() => onNavigate('checker', { tab: 'message' })}
-        >
-          <WomenIcon name="MessageCircle" size={17} /> {wt('dashboard.checkMessage')}
-        </button>
         <button
           type="button"
           className="wsa-btn wsa-btn-quiet"

@@ -17,6 +17,12 @@ export function identifyIntentAndCategory(queryText = '') {
   const q = String(queryText || '').toLowerCase();
 
   // Cross-lingual keyword matching (EN + HI + GU)
+  if (
+    /(report|complaint|helpline|1930|cyber\s*crime|steps?|freeze|stolen|hacked|रिपोर्ट|शिकायत|ફરિયાદ)/.test(q) &&
+    /(scam|scanm|fraud|cyber|phish|upi|money|bank|hack|arrest|fake|धोखा|ठगी|છેતરપિંડી|સાયબર|साइबर)/.test(q)
+  ) {
+    return { intent: 'scam_reporting', category: 'safety', relatedLessonIndex: 3 };
+  }
   if (/upi|pay|qr|pin|otp|bank|refund|पेमेंट|पैसे|भुगतान|પૈસા|ચુકવણી|પેમેન્ટ/.test(q)) {
     return { intent: 'digital_payment_safety', category: 'payments', relatedLessonIndex: 6 };
   }

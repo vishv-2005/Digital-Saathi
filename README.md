@@ -852,3 +852,38 @@ Maintain important architectural decisions in a proposed common decision log (fo
 | Kids / Elderly / Women leads | `[confirm]` | `[@username]` |
 
 **Constitution maintenance:** the team leads and repository maintainer should review this document when architecture, ownership, safety, or release policy changes. Keep the implementation inventory factual and date each material update. A policy change requires an issue, review from affected teams, and a README update in the same approved change.
+
+
+---
+
+## Phase 10 — SMS Suraksha (SMS Safety Checker)
+
+### Overview
+**SMS Suraksha** is a native, client-side, privacy-preserving SMS fraud detection and cyber safety intelligence feature integrated into Digital Saathi at `/cyber-safety/sms-checker`. It helps Elderly, Kids, Women, and general learners check suspicious SMS messages in **English**, **Hindi (हिंदी)**, and **Gujarati (ગુજરાતી)** without sending any message content to external servers or AI providers.
+
+### KHOJ Exhibition Summary
+Digital Saathi integrates a privacy-preserving SMS fraud detection feature that analyzes suspicious messages directly on the user's device. It identifies common fraud indicators and explains possible risks in English, Hindi and Gujarati without transmitting private messages to external servers.
+
+### Architecture & Privacy Model
+- **Client-Side Engine (`src/features/cyber-safety/sms-checker/engine/`):** Deterministic, zero-dependency JavaScript detection pipeline (`analyzeSms({ message, locale })`) running strictly in browser memory.
+- **Original Source Migration & Attribution:** Migrated from [Fake SMS Detection System](https://github.com/securitywithhem/Fake-SMS-Detection-System.git) (Commit `f66092f6ba77d683233c2eff301e4899ba541e5c`, Author: Hem Nikesh Gabhawala). Original Python rules (`GOVERNMENT_KEYWORDS` and `SCAM_PATTERNS`) are preserved and parity-tested against `final_script.py`.
+- **Enhanced Multilingual & Context-Aware Rules:** Supports English, Hindi, Gujarati, and common transliterated scam phrases across OTP theft, KYC threats, UPI PIN traps, fake lotteries, job scams, electricity disconnection threats, government impersonation, delivery scams, gaming rewards, shopping refunds, and investment scams, with defensive-advice suppression to reduce false positives.
+- **Local URL Structural Inspection:** Inspects URLs locally for IP hosts, embedded `@` userinfo, URL shorteners, Punycode/mixed-script domains, dangerous schemes (`javascript:`, `data:`), and risky TLDs without ever fetching, resolving, or rendering extracted URLs as clickable links.
+- **Privacy Guarantee:** Real SMS text is never sent to Gemini, backend APIs, PostgreSQL, `localStorage`, `sessionStorage`, URL query parameters, or speech synthesis.
+- **Shared Portal Integration:** Accessible from `/cyber-safety/sms-checker`, Home (`src/pages/Home.jsx`), Elderly Cyber Safety (`src/features/elderly/cyber-safety/CyberSafetyDashboard.jsx`), Kids Practice Centre (`src/features/kids/KidsPracticeCentre.jsx`), and Women Portal (`src/features/women/WomenDashboard.jsx`).
+
+### Limitations
+- Rule-based detection can produce false positives and false negatives.
+- Sender authenticity cannot be verified from SMS text alone.
+- URLs are analyzed structurally on-device; external URL reputation is not queried.
+- Results provide educational guidance and do not guarantee a message is genuine or safe.
+
+### Developer Commands
+- **Install dependencies:** `npm install`
+- **Start dev server:** `npm run dev`
+- **Open feature:** Navigate to `/cyber-safety/sms-checker`
+- **Run SMS Suraksha tests:** `node --test src/features/cyber-safety/sms-checker/tests/*.test.js`
+- **Run all unit tests:** `node --test $(find src -name "*.test.js" | sort)`
+- **Production build:** `npm run build`
+
+See `docs/phase-10-sms-suraksha/` for full architecture decisions, source attribution, verification logs, and completion report.

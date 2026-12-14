@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { getWomenModules } from './learn/womenLearnData';
 import { useWomenUi } from './i18n/useWomenUi';
 import WomenIcon from './WomenIcon';
+import WomenReadAloud from './WomenReadAloud';
+import { progressNarration } from './womenNarration';
 
 function ProgressRing({ value, label, tone = 'rose', ariaLabel }) {
   return (
@@ -43,6 +45,8 @@ export default function WomenProgress({ stats, progress, onReset, onNavigate }) 
           <WomenIcon name="Lock" size={17} /> {wt('progress.badge')}
         </span>
       </header>
+
+      <WomenReadAloud text={progressNarration(wt, stats)} />
 
       <section className="wsa-progress-hero" aria-label={wt('progress.summaryLabel')}>
         <div className="wsa-progress-rings">

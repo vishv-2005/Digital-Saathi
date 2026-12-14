@@ -6,12 +6,13 @@ import { AccessibilityProvider } from './hooks/useAccessibility';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
+import ChatbotWidget from './components/ChatbotWidget';
 import Home from './pages/Home';
 import Kids from './pages/Kids';
 import Women from './pages/Women';
 import Elderly from './pages/Elderly';
-import SmsSuraksha from './pages/SmsSuraksha';
 import Admin from './pages/Admin';
+import SmsSuraksha from './pages/SmsSuraksha';
 
 function ScrollToTopOnRoute() {
   const { pathname } = useLocation();
@@ -48,6 +49,7 @@ export default function App() {
                     </div>
                     <Footer />
                     <BackToTop />
+                    <ChatbotWidget />
                   </div>
                 }
               />
