@@ -22,9 +22,56 @@ function buildGroundedPrompt({ question, language, contexts }) {
   };
 }
 
+function cleanChunkSnippet(text = '', maxLen = 320) {
+  let clean = String(text || '').trim();
+  // If chunk starts mid-sentence (lowercase or punctuation), advance to next sentence start when possible
+  if (/^[a-z]/.test(clean)) {
+    const nextSentence = clean.indexOf('. ');
+    if (nextSentence > 0 && nextSentence < 90) {
+      clean = clean.slice(nextSentence + 2).trim();
+    }
+  }
+  return clean.length > maxLen ? `${clean.slice(0, maxLen).trim()}...` : clean;
+}
+
 function synthesizeGroundedDemoReply({ language, contexts, intentInfo }) {
   const top = contexts[0];
-  const snippet = top.chunkText.length > 260 ? `${top.chunkText.slice(0, 260)}...` : top.chunkText;
+
+  if (intentInfo?.intent === 'scam_reporting') {
+    if (language === 'gu') {
+      return [
+        `"${top.title}" ના આધારે સાયબર છેતરપિંડી (સ્કેમ) ની ફરિયાદ કરવાના પગલાં [Source 1]:`,
+        '',
+        '1. **તરત અટકો અને વિગતો શેર ન કરો:** સ્કેમરને જવાબ આપવાનું બંધ કરો અને ક્યારેય OTP, UPI પિન કે પાસવર્ડ શેર ન કરો.',
+        '2. **બેંકને તરત કોલ કરો (પૈસા/કાર્ડ માટે):** કાર્ડ, UPI કે ખાતું ફ્રીઝ કરવા બેંકની સત્તાવાર હેલ્પલાઇન પર ફોન કરો.',
+        '3. **હેલ્પલાઇન `1930` ડાયલ કરો:** છેતરપિંડીના પૈસા અટકાવવા તરત **1930** પર કોલ કરો.',
+        '4. **ઓનલાઇન ફરિયાદ કરો:** **https://cybercrime.gov.in/** પર સ્ક્રીનશોટ, ટ્રાન્ઝેક્શન ID/UTR, ફોન નંબર અને શંકાસ્પદ લિંક સાથે રિપોર્ટ નોંધાવો.',
+        '5. **પુરાવા સાચવો અને વડીલોને જણાવો:** ચેટ, SMS અને રસીદ સાચવો, માતા-પિતા કે શિક્ષકને જણાવો અને અસરગ્રસ્ત પાસવર્ડ બદલો.',
+      ].join('\n');
+    }
+    if (language === 'hi') {
+      return [
+        `"${top.title}" के आधार पर साइबर धोखाधड़ी (स्कैम) की रिपोर्ट करने के चरण [Source 1]:`,
+        '',
+        '1. **तुरंत रुकें और जानकारी साझा न करें:** स्कैमर को जवाब देना बंद करें और कभी OTP, UPI पिन या पासवर्ड साझा न करें।',
+        '2. **बैंक को तुरंत कॉल करें (पैसे/कार्ड के लिए):** कार्ड, UPI या खाता फ्रीज़ कराने के लिए बैंक के आधिकारिक हेल्पलाइन नंबर पर कॉल करें।',
+        '3. **हेल्पलाइन `1930` डायल करें:** धोखाधड़ी के पैसे रोकने के लिए जितनी जल्दी हो सके **1930** पर कॉल करें।',
+        '4. **ऑनलाइन शिकायत दर्ज करें:** **https://cybercrime.gov.in/** पर स्क्रीनशॉट, ट्रांज़ैक्शन ID/UTR, फोन नंबर और संदिग्ध लिंक के साथ रिपोर्ट करें।',
+        '5. **सबूत सहेजें और बड़ों को बताएं:** चैट, SMS और रसीद सुरक्षित रखें, माता-पिता या शिक्षक को बताएं और प्रभावित पासवर्ड बदलें।',
+      ].join('\n');
+    }
+    return [
+      `Based on "${top.title}" [Source 1], here are the **steps to report a scam**:`,
+      '',
+      '1. **Stop & Protect Your Details:** Stop replying immediately. Never share OTPs, UPI PINs, passwords, or screen-sharing codes.',
+      '2. **Call Your Bank (for financial fraud):** Contact your bank’s official helpline right away to freeze your card, UPI, or bank account.',
+      '3. **Call National Cybercrime Helpline `1930`:** Dial **1930** immediately—early reporting helps freeze fraudulent transfers.',
+      '4. **Report Online at `cybercrime.gov.in`:** Submit a complaint at **https://cybercrime.gov.in/** with screenshots, transaction IDs/UTR numbers, phone numbers, and URLs.',
+      '5. **Save Evidence & Inform Trusted Adults:** Keep chat logs, SMS, and payment receipts, inform a parent, guardian, or teacher, and change compromised passwords.',
+    ].join('\n');
+  }
+
+  const snippet = cleanChunkSnippet(top.chunkText);
 
   if (language === 'gu') {
     return `ચાલો "${top.title}" ના આધારે સમજીએ [Source 1]: ${snippet} યાદ રાખો: ક્યારેય OTP, UPI પિન કે પાસવર્ડ શેર કરશો નહીં અને શંકા હોય ત્યારે માતા-પિતા કે શિક્ષકને પૂછો.`;

@@ -11,12 +11,15 @@ export default function VideoLessonView({
   copy,
   isReviewed,
   savedPosition,
+  sources = [],
   initialShowTranscript = false,
   onBack,
   onMarkReviewed,
   onMarkTranscriptRead,
   onSavePosition,
   onNavigateSection,
+  onOpenPractice,
+  onOpenHelp,
 }) {
   const [mediaLang, setMediaLang] = useState(uiLang);
   const [showTranscript, setShowTranscript] = useState(initialShowTranscript);
@@ -36,6 +39,12 @@ export default function VideoLessonView({
   const title = lesson.titleByLanguage?.[mediaLang] || lesson.titleByLanguage?.[uiLang] || lesson.titleByLanguage?.en;
   const desc = lesson.descriptionByLanguage?.[uiLang] || lesson.descriptionByLanguage?.en;
   const practiceLabel = lesson.practiceLabel?.[uiLang] || lesson.practiceLabel?.en;
+
+  // Callers can supply their own routes; the defaults preserve the elderly portal behavior.
+  const openPractice = onOpenPractice
+    ? () => onOpenPractice(lesson)
+    : () => onNavigateSection?.(`elderly-${lesson.practiceActivityId}`);
+  const openHelp = onOpenHelp || (() => onNavigateSection?.('elderly-help-now'));
 
   const handleToggleTranscript = () => {
     const next = !showTranscript;
@@ -103,9 +112,9 @@ export default function VideoLessonView({
           onSavePosition={(pos) => onSavePosition?.(lesson.lessonId, mediaLang, lesson.contentVersion, pos)}
           onToggleTranscript={handleToggleTranscript}
           transcriptOpen={showTranscript}
-          onOpenPractice={() => onNavigateSection?.(`elderly-${lesson.practiceActivityId}`)}
+          onOpenPractice={openPractice}
           practiceLabel={practiceLabel}
-          onOpenHelpNow={() => onNavigateSection?.('elderly-help-now')}
+          onOpenHelpNow={openHelp}
         />
       ) : (
         <div className="vl-unavailable-box" role="region" aria-label={copy.unavailableNoticeTitle}>
@@ -138,17 +147,13 @@ export default function VideoLessonView({
           <CheckCircle2 size={18} aria-hidden="true" />{' '}
           {isReviewed ? copy.reviewedStatus : copy.markReviewed}
         </button>
-        <button
-          type="button"
-          className="vl-btn vl-btn-practice"
-          onClick={() => onNavigateSection?.(`elderly-${lesson.practiceActivityId}`)}
-        >
+        <button type="button" className="vl-btn vl-btn-practice" onClick={openPractice}>
           {practiceLabel}
         </button>
       </div>
 
       {(showTranscript || !isPlayable) && (
-        <VideoTranscript lesson={lesson} lang={mediaLang} copy={copy} />
+        <VideoTranscript lesson={lesson} lang={mediaLang} copy={copy} sources={sources} />
       )}
     </div>
   );

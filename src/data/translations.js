@@ -1,4 +1,4 @@
-import { kidsExtraTranslations } from './kidsTranslations';
+import { kidsExtraTranslations } from './kidsTranslations.js';
 
 export const translations = {
   en: {

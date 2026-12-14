@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ChevronRight, LifeBuoy } from 'lucide-react';
+import { ElderlyTextSize } from '../../components/AccessibilityToolbar';
 import './elderly.css';
 import './learningGuide.css';
 import { GUIDE_COPY } from './guideCopy';
@@ -176,7 +177,7 @@ export default function ElderlyPortal() {
   };
 
   const nextLesson = ELDERLY_LESSONS.find(lesson => !progress.completedLessons.includes(lesson.id));
-  const startLabel = progress.completedLessons.length === 0 ? copy.start : nextLesson ? copy.resume : copy.review;
+  const startLabel = progress.completedLessons.length === 0 ? copy.start : nextLesson ? copy.resume + " · " + nextLesson[language].title : copy.review;
 
   return (
     <div className="elderly-page learning-guide" ref={pageRef} onClickCapture={handlePageClickCapture}>
@@ -191,7 +192,8 @@ export default function ElderlyPortal() {
           ) : (
             <Link className="guide-back" to="/elderly"><ArrowLeft size={20} aria-hidden="true" />{copy.back}</Link>
           )}
-          {active !== 'help' && (
+          <ElderlyTextSize />
+          {active !== 'help' && active !== 'help-now' && (
             <Link className="guide-help" to="?activity=help-now">
               <LifeBuoy size={20} aria-hidden="true" />{copy['help-now'] || copy.help}
             </Link>
@@ -217,7 +219,8 @@ export default function ElderlyPortal() {
           onMarkComplete={completeLesson} />
       </Activity>
       <Activity active={active === 'practice'}>
-        <ElderlyPracticeLab key={resetGeneration} completedSimulators={progress.completedSimulators}
+        <ElderlyPracticeLab key={resetGeneration}
+          requestedTab={active === 'practice' ? new URLSearchParams(location.search).get('tab') : null} completedSimulators={progress.completedSimulators}
           onCompleteSimulator={completeSimulator} onBeforeLeaveTab={handleBeforeLeaveSimTab} />
       </Activity>
       <Activity active={active === 'smartphone'}>

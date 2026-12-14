@@ -3,7 +3,6 @@ import { NavLink, Link } from 'react-router-dom';
 import { Menu, X, Home, Sparkles, Shield, Users } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import LanguageSelector from './LanguageSelector';
-import AccessibilityToolbar from './AccessibilityToolbar';
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -33,25 +32,11 @@ export default function Navbar() {
         {t('nav.skipToContent')}
       </a>
 
-      {/* Tier 1: Top Utility Bar */}
-      <div className="utility-bar">
-        <div className="container utility-bar-inner">
-          <span className="utility-bar-org">
-            {t('home.heroBadge')} • {t('brand.university')}
-          </span>
-          <div className="utility-bar-controls">
-            <LanguageSelector id="desktop-lang-select" />
-            <AccessibilityToolbar />
-          </div>
-        </div>
-      </div>
-
-      {/* Tier 2: Main Navbar */}
       <div className="site-navbar">
         <div className="container navbar-inner">
           <Link to="/" id="site-brand" className="navbar-brand" onClick={closeMenu}>
             <img
-              src="/images/logo/digital-saathi-logo.svg"
+              src="/images/logo/saathi-book.png"
               alt=""
               width="40"
               height="40"
@@ -81,6 +66,7 @@ export default function Navbar() {
             </ul>
           </nav>
 
+          <LanguageSelector id="header-language" />
           <button
             type="button"
             ref={menuButton}
@@ -118,10 +104,6 @@ export default function Navbar() {
             })}
           </ul>
         </nav>
-        <div className="mobile-controls">
-          <LanguageSelector id="mobile-lang-select" />
-          <AccessibilityToolbar />
-        </div>
       </div>
     </header>
   );

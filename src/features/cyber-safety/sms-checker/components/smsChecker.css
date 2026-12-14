@@ -1,0 +1,423 @@
+.sms-suraksha {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 1.5rem;
+  color: var(--ds-text);
+  max-width: 100%;
+}
+
+.sms-suraksha-page {
+  padding: 2rem 0 3.5rem;
+}
+
+.sms-suraksha-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.sms-suraksha-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  line-height: 1.25;
+  color: var(--ds-navy);
+}
+
+.sms-suraksha-subtitle {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--ds-text-muted);
+}
+
+.sms-suraksha-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--ds-teal-soft);
+  border: 1px solid #bbf7d0;
+  color: var(--ds-teal-bright);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.sms-suraksha-privacy svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.sms-suraksha-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sms-suraksha-label {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ds-navy);
+}
+
+.sms-suraksha-textarea {
+  scroll-margin-top: 11rem;
+  width: 100%;
+  min-height: 8.5rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--ds-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ds-text);
+  background: var(--ds-surface);
+  resize: vertical;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sms-suraksha-textarea:focus-visible {
+  outline: 3px solid var(--ds-teal);
+  outline-offset: 2px;
+  border-color: var(--ds-teal);
+}
+
+.sms-suraksha-textarea[aria-invalid='true'] {
+  border-color: var(--danger-border);
+}
+
+.sms-suraksha-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--ds-text-muted);
+}
+
+.sms-suraksha-error {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.sms-suraksha-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.sms-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.sms-btn:focus-visible {
+  outline: 3px solid var(--ds-navy);
+  outline-offset: 2px;
+}
+
+.sms-btn-primary {
+  background: var(--ds-teal);
+  color: #ffffff;
+}
+
+.sms-btn-primary:hover:not(:disabled) {
+  background: var(--ds-teal-bright);
+}
+
+.sms-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sms-btn-secondary {
+  background: var(--ds-surface);
+  color: var(--ds-navy);
+  border-color: var(--ds-border);
+}
+
+.sms-btn-secondary:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.sms-samples {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ds-border);
+}
+
+.sms-samples-title {
+  cursor: pointer;
+  min-height: 48px;
+  padding-block: 10px;
+  margin: 0 0 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ds-text-muted);
+}
+
+.sms-samples-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.sms-sample-chip {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--ds-border);
+  background: #f9fafb;
+  color: var(--ds-navy);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  max-width: 100%;
+}
+
+.sms-sample-chip:hover {
+  background: var(--ds-teal-soft);
+  border-color: var(--ds-teal);
+}
+
+.sms-sample-chip:focus-visible {
+  outline: 3px solid var(--ds-teal);
+  outline-offset: 2px;
+}
+
+.sms-sample-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius-pill);
+}
+
+.sms-sample-tag.is-scam {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.sms-sample-tag.is-safe {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.sms-result-card {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--ds-border);
+  background: var(--ds-surface);
+}
+
+.sms-result-card.is-high {
+  border-color: var(--danger-border);
+  background: #fffafa;
+}
+
+.sms-result-card.is-medium {
+  border-color: var(--warning-border);
+  background: #fffdf5;
+}
+
+.sms-result-card.is-low {
+  border-color: var(--success-border);
+  background: #f8fff9;
+}
+
+.sms-result-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.sms-risk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.sms-risk-badge.is-high {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
+}
+
+.sms-risk-badge.is-medium {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border: 1px solid var(--warning-border);
+}
+
+.sms-risk-badge.is-low {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
+}
+
+.sms-risk-badge.is-unknown {
+  background: #f3f4f6;
+  color: var(--ds-navy);
+  border: 1px solid var(--ds-border);
+}
+
+.sms-result-explanation {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  color: var(--ds-text);
+}
+
+.sms-result-section {
+  margin-top: 1rem;
+}
+
+.sms-result-section h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ds-navy);
+}
+
+.sms-category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sms-category-pill {
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: #eef2ff;
+  color: #1e3a8a;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.sms-bullet-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sms-url-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ds-text-muted);
+  font-style: italic;
+}
+
+.sms-resources {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+  border: 1px solid var(--ds-border);
+}
+
+.sms-resources h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1rem;
+  color: var(--ds-navy);
+}
+
+.sms-resources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.sms-resource-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+}
+
+.sms-resource-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ds-teal);
+  font-weight: 700;
+  text-decoration: underline;
+  word-break: break-word;
+}
+
+.sms-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: #f3f4f6;
+  color: var(--ds-text-muted);
+  font-size: 0.9rem;
+}
+
+.sms-disclaimer svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+html.high-contrast .sms-suraksha,
+html.high-contrast .sms-result-card,
+html.high-contrast .sms-resources,
+html.high-contrast .sms-resource-item {
+  border-color: #000000;
+  background: #ffffff;
+  color: #000000;
+}
+
+@media (max-width: 480px) {
+  .sms-suraksha {
+    padding: 1rem;
+  }
+  .sms-btn {
+    width: 100%;
+  }
+}

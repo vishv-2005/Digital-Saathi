@@ -1,5 +1,7 @@
+import { getSmsText } from '../cyber-safety/sms-checker/data/smsTranslations';
 import React, { useState } from 'react';
-import { Gamepad2, Smartphone, Wallet, Search, Compass } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Gamepad2, Smartphone, Wallet, Search, Compass, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import KidsGames from './KidsGames';
 import SmartphoneSimulator from './SmartphoneSimulator';
@@ -7,8 +9,8 @@ import PaymentSimulator from './PaymentSimulator';
 import ScamSimulator from './ScamSimulator';
 import DigitalSafetyAdventure from './DigitalSafetyAdventure';
 
-export default function KidsPracticeCentre({ activeTab: controlledTab, onChangeTab }) {
-  const { t } = useLanguage();
+export default function KidsPracticeCentre({ activeTab: controlledTab, onChangeTab, game, onChangeGame }) {
+  const { language, t } = useLanguage();
   const [internalTab, setInternalTab] = useState('games');
 
   const activeTab = controlledTab || internalTab;
@@ -51,10 +53,25 @@ export default function KidsPracticeCentre({ activeTab: controlledTab, onChangeT
           })}
         </div>
 
-        {activeTab === 'games' && <KidsGames embedded />}
+        {activeTab === 'games' && <KidsGames embedded game={game} onChangeGame={onChangeGame} />}
         {activeTab === 'smartphone' && <SmartphoneSimulator />}
         {activeTab === 'payment' && <PaymentSimulator />}
-        {activeTab === 'scam' && <ScamSimulator embedded />}
+        {activeTab === 'scam' && (
+          <>
+            <ScamSimulator embedded />
+            <div style={{ marginTop: '1.25rem', padding: '1rem 1.25rem', borderRadius: '16px', background: 'var(--ds-teal-soft)', border: '1px solid #bbf7d0', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                <ShieldCheck size={22} color="var(--ds-teal)" aria-hidden="true" />
+                <span>
+                  {getSmsText(language, 'sms.children')}
+                </span>
+              </div>
+              <Link to="/cyber-safety/message-checker" className="sms-btn sms-btn-primary" style={{ textDecoration: 'none' }}>
+                {getSmsText(language, 'sms.open')}
+              </Link>
+            </div>
+          </>
+        )}
         {activeTab === 'adventure' && <DigitalSafetyAdventure />}
       </div>
     </section>

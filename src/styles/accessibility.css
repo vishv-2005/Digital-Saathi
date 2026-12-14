@@ -62,6 +62,8 @@
   border-color: var(--ds-navy);
 }
 
+.tts-btn, .tts-stop-btn { min-height: 48px; }
+
 .tts-controls {
   display: inline-flex;
   flex-wrap: wrap;
@@ -168,8 +170,6 @@ html.simplified-nav .kids-subnav-btn {
   font-size: 1rem;
 }
 
-@media (max-width: 1080px) {
-  .a11y-btn-hide-sm {
-    display: none;
-  }
-}
+.footer-info .a11y-toolbar { flex-wrap: wrap; margin-bottom: 12px; }
+.footer-info .a11y-btn { white-space: normal; }
+.guide-bar .a11y-btn { border-radius: 8px; border-color: var(--forest); }
