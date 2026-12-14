@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { useLanguage } from '../../hooks/useLanguage';
 import { useWomenUi } from './i18n/useWomenUi';
 import WomenIcon from './WomenIcon';
 
@@ -41,6 +43,7 @@ const FEATURE_DEFS = [
 ];
 
 export default function WomenDashboard({ stats, onNavigate, onVoiceEntry }) {
+  const { language } = useLanguage();
   const { wt } = useWomenUi();
   const nextLesson = stats.nextLesson;
   const voiceHints = [wt('dashboard.hint1'), wt('dashboard.hint2'), wt('dashboard.hint3')];
@@ -177,6 +180,14 @@ export default function WomenDashboard({ stats, onNavigate, onVoiceEntry }) {
           <button type="button" className="wsa-btn wsa-btn-quiet" onClick={() => onNavigate('assistant')}>
             <WomenIcon name="MessageCircle" size={18} /> {wt('dashboard.askSaathi')}
           </button>
+          <Link to="/cyber-safety/sms-checker" className="wsa-btn wsa-btn-primary" style={{ textDecoration: 'none' }}>
+            <WomenIcon name="ScanSearch" size={18} />{' '}
+            {language === 'hi'
+              ? 'SMS सुरक्षा जाँच'
+              : language === 'gu'
+                ? 'SMS સુરક્ષા તપાસ'
+                : 'SMS Safety Checker'}
+          </Link>
         </div>
       </section>
     </div>

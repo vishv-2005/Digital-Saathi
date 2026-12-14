@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Gamepad2, Smartphone, Wallet, Search, Compass } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Gamepad2, Smartphone, Wallet, Search, Compass, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import KidsGames from './KidsGames';
 import SmartphoneSimulator from './SmartphoneSimulator';
@@ -54,7 +55,30 @@ export default function KidsPracticeCentre({ activeTab: controlledTab, onChangeT
         {activeTab === 'games' && <KidsGames embedded game={game} onChangeGame={onChangeGame} />}
         {activeTab === 'smartphone' && <SmartphoneSimulator />}
         {activeTab === 'payment' && <PaymentSimulator />}
-        {activeTab === 'scam' && <ScamSimulator embedded />}
+        {activeTab === 'scam' && (
+          <>
+            <ScamSimulator embedded />
+            <div style={{ marginTop: '1.25rem', padding: '1rem 1.25rem', borderRadius: '16px', background: 'var(--ds-teal-soft)', border: '1px solid #bbf7d0', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                <ShieldCheck size={22} color="var(--ds-teal)" aria-hidden="true" />
+                <span>
+                  {t('nav.home') === 'होम'
+                    ? 'किसी संदिग्ध गेम इनाम या लिंक वाले SMS को अपने माता-पिता या बड़ों के साथ जाँचें।'
+                    : t('nav.home') === 'હોમ'
+                      ? 'કોઈ શંકાસ્પદ ગેમ ઇનામ કે લિંકવાળા SMS ને તમારા માતા-પિતા કે વડીલો સાથે તપાસો.'
+                      : 'Check a suspicious game reward or link SMS together with a trusted adult.'}
+                </span>
+              </div>
+              <Link to="/cyber-safety/sms-checker" className="sms-btn sms-btn-primary" style={{ textDecoration: 'none' }}>
+                {t('nav.home') === 'होम'
+                  ? 'SMS सुरक्षा जाँच खोलें'
+                  : t('nav.home') === 'હોમ'
+                    ? 'SMS સુરક્ષા તપાસ ખોલો'
+                    : 'Open SMS Safety Checker'}
+              </Link>
+            </div>
+          </>
+        )}
         {activeTab === 'adventure' && <DigitalSafetyAdventure />}
       </div>
     </section>
