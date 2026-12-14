@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
-import {
-  getWomenScenarios,
-  parseScenarioVoiceAnswer,
-} from './practice/womenPracticeData';
+import SpeechButton from '../../components/SpeechButton';
+import { getWomenScenarios } from './practice/womenPracticeData';
 import { useWomenUi } from './i18n/useWomenUi';
-import { useWomenRecognition } from './useWomenSpeech';
 import WomenIcon from './WomenIcon';
+import WomenReadAloud from './WomenReadAloud';
+import {
+  practiceListNarration,
+  scenarioFeedbackNarration,
+  scenarioNarration,
+} from './womenNarration';
 
 function PracticeListView({ scenarios, progress, stats, onNavigate, wt }) {
   return (
@@ -34,6 +37,8 @@ function PracticeListView({ scenarios, progress, stats, onNavigate, wt }) {
           </div>
         </div>
       </header>
+
+      <WomenReadAloud text={practiceListNarration(wt)} />
 
       <div className="wsa-scenario-grid">
         {scenarios.map((scenario) => {
@@ -77,69 +82,25 @@ function PracticeListView({ scenarios, progress, stats, onNavigate, wt }) {
       </div>
 
       <div className="wsa-inline-note">
-        <WomenIcon name="Mic" size={18} />
-        <p>{wt('practice.voiceNote')}</p>
+        <WomenIcon name="Volume2" size={18} />
+        <p>{wt('practice.note')}</p>
       </div>
     </div>
   );
 }
 
-function ScenarioView({ scenario, scenarios, speech, onNavigate, onRecord, language, wt }) {
+function ScenarioView({ scenario, scenarios, onNavigate, onRecord, wt }) {
   const [selectedId, setSelectedId] = useState(null);
-  const [voiceNote, setVoiceNote] = useState('');
-  const [spokenAnswer, setSpokenAnswer] = useState('');
 
   const selected = scenario.options.find((option) => option.id === selectedId) || null;
   const answered = Boolean(selected);
   const correct = selected?.id === scenario.correctOptionId;
 
-  const recognition = useWomenRecognition(language, {
-    onFinal: (transcript) => {
-      setSpokenAnswer(transcript);
-      const option = parseScenarioVoiceAnswer(transcript, scenario);
-      if (option) {
-        setVoiceNote(
-          wt('practice.heard', { transcript, letter: option.letter })
-        );
-        handleAnswer(option);
-      } else {
-        setVoiceNote(wt('practice.notMatched', { transcript }));
-      }
-    },
-  });
-
   function handleAnswer(option) {
     if (selectedId) return;
-    recognition.stop();
     setSelectedId(option.id);
     onRecord(scenario.id, option.id === scenario.correctOptionId);
-    const feedback =
-      option.id === scenario.correctOptionId
-        ? wt('practice.feedbackCorrect')
-        : wt('practice.feedbackWrong');
-    speech.stop();
-    speech.speak(feedback, { id: `scenario-feedback-${scenario.id}` });
   }
-
-  const startVoice = () => {
-    if (answered) return;
-    speech.stop();
-    setVoiceNote('');
-    setSpokenAnswer('');
-    recognition.start();
-  };
-
-  const readQuestion = () => {
-    const optionsSpoken = scenario.options
-      .map((option) =>
-        wt('practice.speakOption', { letter: option.letter, label: option.label })
-      )
-      .join(' ');
-    speech.speak(
-      `${scenario.title}. ${scenario.situation}. ${wt('practice.speakOptions')} ${optionsSpoken}`,
-      { id: `scenario-question-${scenario.id}` }
-    );
-  };
 
   const nextScenario =
     scenarios[scenarios.findIndex((item) => item.id === scenario.id) + 1] || null;
@@ -166,6 +127,10 @@ function ScenarioView({ scenario, scenarios, speech, onNavigate, onRecord, langu
         </h1>
       </header>
 
+      <WomenReadAloud
+        text={scenarioNarration(wt, { ...scenario, total: scenarios.length })}
+      />
+
       <section className="wsa-situation-card" aria-labelledby="wsa-situation-label">
         <div className="wsa-situation-top">
           <span className="wsa-icon-box">
@@ -174,14 +139,6 @@ function ScenarioView({ scenario, scenarios, speech, onNavigate, onRecord, langu
           <span id="wsa-situation-label" className="wsa-kicker">
             {wt('practice.situation')}
           </span>
-          <button
-            type="button"
-            className="wsa-icon-btn"
-            onClick={readQuestion}
-            aria-label={wt('practice.readAloud')}
-          >
-            <WomenIcon name="Volume2" size={18} />
-          </button>
         </div>
         <p>{scenario.situation}</p>
       </section>
@@ -189,29 +146,7 @@ function ScenarioView({ scenario, scenarios, speech, onNavigate, onRecord, langu
       <section className="wsa-answer-section" aria-labelledby="wsa-answer-title">
         <div className="wsa-answer-head">
           <h2 id="wsa-answer-title">{wt('practice.choose')}</h2>
-          <button
-            type="button"
-            className={`wsa-voice-answer ${recognition.listening ? 'is-listening' : ''}`}
-            onClick={startVoice}
-            disabled={answered}
-          >
-            <WomenIcon name={recognition.listening ? 'MicOff' : 'Mic'} size={18} />
-            {recognition.listening ? wt('practice.listening') : wt('practice.answerVoice')}
-          </button>
         </div>
-
-        {(recognition.interim || recognition.error || voiceNote || spokenAnswer) && (
-          <div className="wsa-voice-feedback" role="status" aria-live="polite">
-            {recognition.listening && (
-              <p className="wsa-listening-text">
-                <span className="wsa-live-dot" aria-hidden="true" />
-                {recognition.interim || wt('practice.listeningHint')}
-              </p>
-            )}
-            {recognition.error && <p className="wsa-error-text">{recognition.error}</p>}
-            {voiceNote && <p>{voiceNote}</p>}
-          </div>
-        )}
 
         <div className="wsa-option-list">
           {scenario.options.map((option) => {
@@ -261,19 +196,9 @@ function ScenarioView({ scenario, scenarios, speech, onNavigate, onRecord, langu
                 {correct ? wt('practice.wellSpotted') : wt('practice.commonTrap')}
               </h2>
             </div>
-            <button
-              type="button"
-              className="wsa-icon-btn"
-              onClick={() =>
-                speech.speak(
-                  `${scenario.explanation} ${scenario.learningPoints.join(' ')}`,
-                  { id: `scenario-explanation-${scenario.id}` }
-                )
-              }
-              aria-label={wt('practice.readExplanation')}
-            >
-              <WomenIcon name="Volume2" size={18} />
-            </button>
+            <SpeechButton
+              text={scenarioFeedbackNarration(wt, scenario, correct)}
+            />
           </div>
           <p className="wsa-feedback-explanation">{scenario.explanation}</p>
           <div className="wsa-learning-points">
@@ -323,7 +248,6 @@ export default function WomenPractice({
   scenarioId,
   progress,
   stats,
-  speech,
   onNavigate,
   onRecord,
 }) {
@@ -339,10 +263,8 @@ export default function WomenPractice({
         key={scenario.id}
         scenario={scenario}
         scenarios={scenarios}
-        speech={speech}
         onNavigate={onNavigate}
         onRecord={onRecord}
-        language={language}
         wt={wt}
       />
     );
