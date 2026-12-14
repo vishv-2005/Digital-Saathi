@@ -177,6 +177,13 @@ export default function WomenDashboard({ stats, onNavigate, onVoiceEntry }) {
           <button type="button" className="wsa-btn wsa-btn-quiet" onClick={() => onNavigate('assistant')}>
             <WomenIcon name="MessageCircle" size={18} /> {wt('dashboard.askSaathi')}
           </button>
+<<<<<<< Updated upstream
+=======
+          <Link to="/cyber-safety/message-checker" className="wsa-btn wsa-btn-primary" style={{ textDecoration: 'none' }}>
+            <WomenIcon name="ScanSearch" size={18} />{' '}
+            {getSmsText(language, 'sms.open')}
+          </Link>
+>>>>>>> Stashed changes
         </div>
       </section>
     </div>

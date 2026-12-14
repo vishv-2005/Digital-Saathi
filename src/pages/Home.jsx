@@ -1,3 +1,4 @@
+import { getSmsText } from '../features/cyber-safety/sms-checker/data/smsTranslations';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -71,7 +72,14 @@ export default function Home() {
         <div className="container home-practice-inner">
           <div>
             <h2>{copy.exercise}</h2>
+<<<<<<< Updated upstream
             <p>{t('home.whyCards').find(card => card.id === 'fraud')?.desc}</p>
+=======
+            <p>{getSmsText(language, 'sms.subtitle')}</p>
+            <Link className="home-start" to="/cyber-safety/message-checker" style={{ marginTop: '1rem' }}>
+              {getSmsText(language, 'sms.open')} <ArrowRight size={20} aria-hidden="true" />
+            </Link>
+>>>>>>> Stashed changes
           </div>
           <QuickSafetyCheck />
         </div>
