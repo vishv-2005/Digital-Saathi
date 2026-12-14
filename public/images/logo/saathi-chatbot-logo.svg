@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="saathiChatBg" x1="8" y1="6" x2="72" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F4C3A" />
+      <stop offset="100%" stop-color="#075985" />
+    </linearGradient>
+    <linearGradient id="saathiShieldGlow" x1="22" y1="16" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded badge base -->
+  <rect width="80" height="80" rx="22" fill="url(#saathiChatBg)" />
+  <!-- Speech bubble silhouette -->
+  <path
+    d="M17 24C17 18.477 21.477 14 27 14H53C58.523 14 63 18.477 63 24V46C63 51.523 58.523 56 53 56H35L23 65V56H27C21.477 56 17 51.523 17 46V24Z"
+    fill="rgba(255,255,255,0.12)"
+    stroke="url(#saathiShieldGlow)"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <!-- Cyber-safety shield inside bubble -->
+  <path
+    d="M40 21L28 26V35.5C28 43.2 33.1 49.4 40 51.2C46.9 49.4 52 43.2 52 35.5V26L40 21Z"
+    fill="#FFFFFF"
+    fill-opacity="0.16"
+    stroke="#FACC15"
+    stroke-width="2.4"
+    stroke-linejoin="round"
+  />
+  <!-- Friendly bot eyes / safety check -->
+  <circle cx="35.5" cy="34.5" r="2.3" fill="#FACC15" />
+  <circle cx="44.5" cy="34.5" r="2.3" fill="#FACC15" />
+  <path
+    d="M35.5 40.5C37 42.3 43 42.3 44.5 40.5"
+    stroke="#FFFFFF"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+  <!-- AI sparkle beacon -->
+  <circle cx="62" cy="18" r="5" fill="#FACC15" />
+</svg>
