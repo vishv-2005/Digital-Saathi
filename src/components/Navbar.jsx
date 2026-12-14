@@ -81,6 +81,7 @@ export default function Navbar() {
             </ul>
           </nav>
 
+          <div className="navbar-mobile-language"><LanguageSelector id="mobile-lang-select" /></div>
           <button
             type="button"
             ref={menuButton}
@@ -119,7 +120,6 @@ export default function Navbar() {
           </ul>
         </nav>
         <div className="mobile-controls">
-          <LanguageSelector id="mobile-lang-select" />
           <AccessibilityToolbar />
         </div>
       </div>

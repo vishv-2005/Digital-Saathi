@@ -1,31 +1,33 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight, BookOpen, ChartColumnIncreasing, ClipboardCheck, HeartHandshake,
-  Landmark, LifeBuoy, ListChecks, MapPin, PlayCircle, ShieldAlert, ShieldCheck, Smartphone, Users, Wallet,
+  ArrowRight, BookOpen, ClipboardCheck, Wallet, MessageCircle, Users,
 } from 'lucide-react';
 import { guideNarration } from './guideCopy';
+import PhoneReadingPractice from './PhoneReadingPractice';
 import SpeechButton from '../../components/SpeechButton';
 
 export default function ElderlyHero({ copy, startLabel, startLessonId, onStartLesson }) {
   const activities = [
-    { id: 'lessons', icon: BookOpen },
-    { id: 'smartphone', icon: Smartphone },
-    { id: 'practice', icon: ShieldCheck },
     { id: 'payment', icon: Wallet },
-    { id: 'cyber-safety', icon: ShieldAlert },
-    { id: 'government-services', icon: Landmark },
-    { id: 'family-safety', icon: Users },
-    { id: 'video-lessons', icon: PlayCircle },
-    { id: 'community-workshops', icon: MapPin },
-    { id: 'volunteer-toolkit', icon: HeartHandshake },
+    { id: 'practice', icon: MessageCircle, query: '&tab=scam-triage' },
+  ];
+  const lessons = [
+    'lessons',
+    'cyber-safety',
+    'government-services',
+    'family-safety',
+    'video-lessons',
+  ];
+  const community = [
+    'community-workshops',
+    'volunteer-toolkit',
   ];
   const checks = [
-    { id: 'help-now', icon: LifeBuoy },
-    { id: 'safety-checkup', icon: ShieldCheck },
-    { id: 'assessment', icon: ClipboardCheck },
-    { id: 'quiz', icon: ListChecks },
-    { id: 'report', icon: ChartColumnIncreasing },
+    'safety-checkup',
+    'assessment',
+    'quiz',
+    'report',
   ];
 
   return (
@@ -47,30 +49,29 @@ export default function ElderlyHero({ copy, startLabel, startLessonId, onStartLe
         </div>
       </section>
       <div className="container guide-directory">
-        <section aria-labelledby="guide-activities-title">
+        <PhoneReadingPractice />
+        <section className="guide-other-practice" aria-labelledby="guide-activities-title">
           <h2 id="guide-activities-title">{copy.explore}</h2>
-          <div className="guide-activities">
-            {activities.map(({ id, icon: Icon }) => (
-              <Link className={'guide-activity guide-' + id} key={id} to={'?activity=' + id}>
-                <Icon size={32} strokeWidth={1.6} aria-hidden="true" />
-                <h3>{copy[id]}</h3>
-                <p>{copy[id + 'Detail']}</p>
-                <ArrowRight className="guide-card-arrow" size={22} aria-hidden="true" />
+          <div className="guide-practice-pair">
+            {activities.map(({ id, icon: Icon, query = '' }) => (
+              <Link key={id} className={'guide-task guide-' + id} to={'?activity=' + id + query}>
+                <Icon size={30} aria-hidden="true" />
+                <span><strong>{copy[id + 'Action']}</strong><span>{copy[id + 'Detail']}</span></span>
+                <ArrowRight size={22} aria-hidden="true" />
               </Link>
             ))}
           </div>
         </section>
-        <section className="guide-record" aria-labelledby="guide-record-title">
-          <h2 id="guide-record-title">{copy.record}</h2>
-          <div>
-            {checks.map(({ id, icon: Icon }) => (
-              <Link key={id} to={'?activity=' + id}>
-                <Icon size={20} aria-hidden="true" /> {copy[id]}
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            ))}
-          </div>
-        </section>
+        <div className="guide-shelves">
+          {[[copy.more, lessons, BookOpen], [copy.record, checks, ClipboardCheck], [copy.community, community, Users]].map(([heading, links, GroupIcon]) => (
+            <details key={links[0]}>
+              <summary><GroupIcon size={22} aria-hidden="true" /><span>{heading}</span></summary>
+              <ul>{links.map((id) => (
+                <li key={id}><Link to={'?activity=' + id}>{copy[id]}</Link></li>
+              ))}</ul>
+            </details>
+          ))}
+        </div>
       </div>
     </div>
   );
