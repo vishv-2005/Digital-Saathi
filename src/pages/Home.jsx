@@ -13,6 +13,7 @@ const homeCopy = {
     kids: ['Children', 'Play a game about sharing safely.'],
     women: ['Women', 'Explore online services and payment safety.'],
     elderly: ['Older adults', 'Use your phone and recognise suspicious messages.'],
+    smsCta: 'Open SMS Safety Checker',
   },
   hi: {
     title: 'रोज़मर्रा के काम ऑनलाइन करना सीखें',
@@ -22,6 +23,7 @@ const homeCopy = {
     kids: ['बच्चे', 'खेल के ज़रिए सीखें कि ऑनलाइन क्या साझा करना सुरक्षित है।'],
     women: ['महिलाएँ', 'ऑनलाइन सेवाओं और सुरक्षित भुगतान के बारे में जानें।'],
     elderly: ['वरिष्ठ नागरिक', 'फ़ोन चलाना और संदिग्ध संदेश पहचानना सीखें।'],
+    smsCta: 'SMS सुरक्षा जाँच खोलें',
   },
   gu: {
     title: 'રોજિંદાં કામ ઑનલાઇન કરતાં શીખો',
@@ -31,6 +33,7 @@ const homeCopy = {
     kids: ['બાળકો', 'રમત દ્વારા શીખો કે ઑનલાઇન શું શેર કરવું સલામત છે.'],
     women: ['મહિલાઓ', 'ઑનલાઇન સેવાઓ અને સુરક્ષિત ચુકવણી વિશે જાણો.'],
     elderly: ['વડીલો', 'ફોન વાપરતાં અને શંકાસ્પદ સંદેશા ઓળખતાં શીખો.'],
+    smsCta: 'SMS સુરક્ષા તપાસ ખોલો',
   },
 };
 
@@ -72,6 +75,9 @@ export default function Home() {
           <div>
             <h2>{copy.exercise}</h2>
             <p>{t('home.whyCards').find(card => card.id === 'fraud')?.desc}</p>
+            <Link className="home-start" to="/cyber-safety/sms-checker" style={{ marginTop: '1rem' }}>
+              {copy.smsCta} <ArrowRight size={20} aria-hidden="true" />
+            </Link>
           </div>
           <QuickSafetyCheck />
         </div>
