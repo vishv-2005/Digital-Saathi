@@ -169,14 +169,6 @@ html:not(:lang(en)) .guide-lead em { font-style: normal; }
 }
 html.large-text body:has(.learning-guide) .navbar-right { flex-wrap: wrap; justify-content: flex-end; }
 
-@media (max-width: 1060px) {
-  body:has(.learning-guide) .site-navbar { position: static; }
-  body:has(.learning-guide) .mobile-drawer { display: block; padding: 6px 20px; }
-  body:has(.learning-guide) .mobile-drawer:not(.open) nav { display: none; }
-  body:has(.learning-guide) .mobile-controls { padding: 0; border: 0; }
-  body:has(.learning-guide) .mobile-controls :is(button, select) { min-height: 48px; }
-}
-
 .learning-guide :is(button, a, select, label) {
   touch-action: manipulation;
   -webkit-tap-highlight-color: rgb(36 83 62 / 20%);

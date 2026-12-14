@@ -169,3 +169,7 @@ html.simplified-nav .kids-subnav-btn {
   padding: 12px 18px;
   font-size: 1rem;
 }
+
+.footer-info .a11y-toolbar { flex-wrap: wrap; margin-bottom: 12px; }
+.footer-info .a11y-btn { white-space: normal; }
+.guide-bar .a11y-btn { border-radius: 8px; border-color: var(--forest); }
