@@ -1,4 +1,4 @@
-import { kidsExtraTranslations } from './kidsTranslations';
+import { kidsExtraTranslations } from './kidsTranslations.js';
 
 export const translations = {
   en: {
@@ -8,11 +8,11 @@ export const translations = {
       exhibition: 'KHOJ Exhibition – KHJ227',
       university: 'Navrachna University',
       safetyNote: 'Safe technology starts with awareness. Learn, verify, and stay confident online.',
-      copyright: '© 2026 Digital Saathi (KHJ227) — Navrachna University KHOJ Exhibition Prototype',
+      copyright: '© 2026 Digital Saathi',
     },
     nav: {
       home: 'Home',
-      kids: 'Kids',
+      kids: 'Children',
       women: 'Women',
       elderly: 'Elderly People',
       languageLabel: 'Select language',
@@ -99,7 +99,7 @@ export const translations = {
     },
     footer: {
       quickLinks: 'Quick Links',
-      projectInfo: 'Exhibition Details',
+      projectInfo: 'Navrachana University Educational Project',
     },
     kids: {
       heroBadge: 'Kids Cyber Safety Portal (Ages 8–14)',
@@ -372,7 +372,7 @@ export const translations = {
       exhibition: 'खोज प्रदर्शनी – KHJ227',
       university: 'नवरचना विश्वविद्यालय',
       safetyNote: 'सुरक्षित तकनीक जागरूकता से शुरू होती है। सीखें, जांचें और ऑनलाइन सुरक्षित रहें।',
-      copyright: '© 2026 डिजिटल साथी (KHJ227) — नवरचना विश्वविद्यालय खोज प्रदर्शनी प्रोटोटाइप',
+      copyright: '© 2026 डिजिटल साथी',
     },
     nav: {
       home: 'होम',
@@ -460,7 +460,7 @@ export const translations = {
     },
     footer: {
       quickLinks: 'त्वरित लिंक',
-      projectInfo: 'प्रदर्शनी विवरण',
+      projectInfo: 'नवरचना विश्वविद्यालय की शैक्षिक परियोजना',
     },
     kids: {
       heroBadge: 'बच्चों का साइबर सुरक्षा पोर्टल (आयु 8–14)',
@@ -732,7 +732,7 @@ export const translations = {
       exhibition: 'ખોજ પ્રદર્શન – KHJ227',
       university: 'નવરચના યુનિવર્સિટી',
       safetyNote: 'સુરક્ષિત ટેકનોલોજી જાગૃતિથી શરૂ થાય છે. શીખો, ચકાસો અને ઓનલાઇન સુરક્ષિત રહો.',
-      copyright: '© 2026 ડિજિટલ સાથી (KHJ227) — નવરચના યુનિવર્સિટી ખોજ પ્રદર્શન પ્રોટોટાઇપ',
+      copyright: '© 2026 ડિજિટલ સાથી',
     },
     nav: {
       home: 'હોમ',
@@ -820,7 +820,7 @@ export const translations = {
     },
     footer: {
       quickLinks: 'ઝડપી લિંક્સ',
-      projectInfo: 'પ્રદર્શન વિગતો',
+      projectInfo: 'નવરચના યુનિવર્સિટીનો શૈક્ષણિક પ્રોજેક્ટ',
     },
     kids: {
       heroBadge: 'બાળકોનું સાયબર સુરક્ષા પોર્ટલ (ઉંમર 8–14)',

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, LifeBuoy } from 'lucide-react';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../hooks/useLanguage';
+import { getEmergencyHelpCopy } from '../data/emergencyHelp';
 import { kidsLessons } from '../data/lessons';
 import KidsActivityBook from '../features/kids/KidsActivityBook';
 import { activityBookCopy } from '../features/kids/activityBookCopy';
@@ -14,27 +14,32 @@ import KidsQuiz from '../features/kids/KidsQuiz';
 import KidsAIAssistant from '../features/kids/KidsAIAssistant';
 import KidsGovServices from '../features/kids/KidsGovServices';
 import KidsHelp from '../features/kids/KidsHelp';
+import { GuideBar } from '../components/ModuleGuide';
+import LessonVideoLibrary from '../features/lesson-videos/LessonVideoLibrary';
+import { kidsVideoLessons, kidsVideoTitles } from '../features/lesson-videos/lessonVideos';
 import '../features/kids/activityBook.css';
 
-const sections = ['kids-progress', 'kids-learn', 'kids-articles', 'kids-play', 'kids-quiz', 'kids-ai', 'kids-services', 'kids-help'];
+const sections = ['kids-progress', 'kids-learn', 'kids-videos', 'kids-articles', 'kids-play', 'kids-quiz', 'kids-ai', 'kids-services', 'kids-help'];
 const practiceTabs = ['games', 'smartphone', 'payment', 'scam', 'adventure'];
 
 export default function Kids() {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const copy = activityBookCopy[language];
   const [params, setParams] = useSearchParams();
   const { hash } = useLocation();
   const requested = params.get('section') || hash.slice(1);
   const section = sections.includes(requested) ? requested : 'kids-home';
   const main = useRef(null);
-  const prevSection = useRef(section);
+  const video = section === 'kids-videos' ? params.get('video') : null;
+  const previousScreen = useRef({ section, video });
   useEffect(() => {
-    if (section !== prevSection.current) {
-      main.current.focus({ preventScroll: true });
+    if (section !== previousScreen.current.section || video !== previousScreen.current.video) {
+      const heading = main.current.querySelector('.lesson-video-library h1, #emergency-title');
+      (heading || main.current).focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-    prevSection.current = section;
-  }, [section]);
+    previousScreen.current = { section, video };
+  }, [section, video]);
 
   const go = (sectionId, extra = {}) => setParams({ section: sectionId, ...extra });
   const openLesson = index => go('kids-learn', { lesson: kidsLessons[index]?.id || kidsLessons[0].id });
@@ -45,18 +50,18 @@ export default function Kids() {
   const game = ['password', 'challenge', 'safe-unsafe'].includes(params.get('game')) ? params.get('game') : 'real-fake';
 
   return (
-    <main id="main-content" ref={main} tabIndex={-1} className="kids-page activity-book">
-      <div className="book-bar"><div className="container">
-        {section === 'kids-home' ? <strong>{copy.home}</strong> :
-          <Link to="/kids"><ArrowLeft size={19} aria-hidden="true" />{copy.home}</Link>}
-      </div></div>
-      {section !== 'kids-help' && <Link className="book-help" to="?section=kids-help"><LifeBuoy size={20} aria-hidden="true" />{copy.help}</Link>}
+    <main id="main-content" ref={main} tabIndex={-1} className="kids-page activity-book module-guide module-guide-kids">
+      <GuideBar home={t('nav.home')} name={copy.home} backTo={section === 'kids-home' ? undefined : '/kids'}
+        helpTo={section === 'kids-help' ? undefined : '?section=kids-help'} help={getEmergencyHelpCopy(language).title} />
       {section === 'kids-home' && <KidsActivityBook />}
       {section === 'kids-progress' && <>
         <KidsProgress onJumpToLesson={openLesson} onNavigateSection={go} />
         <KidsHomeDashboard onJumpToLesson={openLesson} onOpenArticle={openArticle} onOpenPracticeTab={openPractice} onNavigateSection={go} />
       </>}
       {section === 'kids-learn' && <KidsLessons activeIndex={lessonIndex} onChangeIndex={openLesson} onOpenArticle={openArticle} />}
+      {section === 'kids-videos' && <LessonVideoLibrary
+        getLessons={kidsVideoLessons} selectedVideo={video} heading={kidsVideoTitles[language]}
+        libraryTo="?section=kids-videos" />}
       {section === 'kids-articles' && <KidsArticles selectedArticleId={params.get('article')} onSelectArticleId={openArticle} onNavigateSection={go} />}
       {section === 'kids-play' && <KidsPracticeCentre activeTab={tab} onChangeTab={openPractice} game={game} onChangeGame={id => go('kids-play', { tab: 'games', game: id })} />}
       {section === 'kids-quiz' && <KidsQuiz onJumpToLesson={openLesson} />}

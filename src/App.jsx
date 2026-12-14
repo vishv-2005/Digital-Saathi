@@ -9,7 +9,7 @@ import BackToTop from './components/BackToTop';
 import ChatbotWidget from './components/ChatbotWidget';
 import Home from './pages/Home';
 import Kids from './pages/Kids';
-import Women from './pages/Women';
+import Adults from './pages/Adults';
 import Elderly from './pages/Elderly';
 import Admin from './pages/Admin';
 import SmsSuraksha from './pages/SmsSuraksha';
@@ -20,6 +20,11 @@ function ScrollToTopOnRoute() {
     window.scrollTo(0, 0);
   }, [pathname]);
   return null;
+}
+
+function AdultsRedirect() {
+  const { search, hash } = useLocation();
+  return <Navigate replace to={{ pathname: '/adults', search, hash }} />;
 }
 
 export default function App() {
@@ -40,7 +45,8 @@ export default function App() {
                       <Routes>
                         <Route path="/" element={<Home />} />
                         <Route path="/kids" element={<Kids />} />
-                        <Route path="/women" element={<Women />} />
+                        <Route path="/adults" element={<Adults />} />
+                        <Route path="/women" element={<AdultsRedirect />} />
                         <Route path="/elderly" element={<Elderly />} />
                         <Route path="/cyber-safety/sms-checker" element={<Navigate replace to="/cyber-safety/message-checker" />} />
                         <Route path="/cyber-safety/message-checker" element={<SmsSuraksha />} />

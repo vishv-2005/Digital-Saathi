@@ -3,16 +3,17 @@ import { NavLink, Link } from 'react-router-dom';
 import { Menu, X, Home, Sparkles, Shield, Users } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import LanguageSelector from './LanguageSelector';
+import { getAdultCopy } from '../features/adults/adultPaths';
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef(null);
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   const navItems = [
     { to: '/', label: t('nav.home'), icon: Home },
     { to: '/kids', label: t('nav.kids'), icon: Sparkles },
-    { to: '/women', label: t('nav.women'), icon: Shield },
+    { to: '/adults', label: getAdultCopy(language).name, icon: Shield },
     { to: '/elderly', label: t('nav.elderly'), icon: Users },
   ];
 
