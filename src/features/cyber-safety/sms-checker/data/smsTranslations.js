@@ -2,11 +2,11 @@ export const SMS_TRANSLATIONS = {
   en: {
     sms: {
       brand: 'SMS Suraksha',
-      title: 'SMS Safety Checker',
+      title: 'Message Safety Checker',
       subtitle: 'Received a suspicious message? Paste it below to check for common signs of fraud.',
       privacyNotice: 'Privacy First: Your message is checked only on your device. Nothing is saved or sent to any server.',
       input: {
-        label: 'Paste or type the SMS message here',
+        label: 'Paste an SMS, WhatsApp message or email here',
         placeholder: 'Example: URGENT: Your KYC has expired. Share OTP to avoid account block...',
         charCount: 'characters',
       },
@@ -49,6 +49,9 @@ export const SMS_TRANSLATIONS = {
         urlNotice: 'Links inside suspicious SMS messages are never made clickable here for your safety.',
       },
       category: {
+        payment_request: 'Suspicious payment request',
+        account_phishing: 'Account phishing',
+        impersonation: 'Possible impersonation',
         otp_theft: 'OTP / Password Theft',
         kyc_fraud: 'KYC / Account Block Scam',
         upi_fraud: 'UPI / Payment Trap',
@@ -66,6 +69,9 @@ export const SMS_TRANSLATIONS = {
         banking_fraud: 'Banking Fraud',
       },
       warning: {
+        paymentChange: 'The message mentions changed payment details or asks for gift card codes.',
+        accountLure: 'An account warning or link asks you to sign in or verify details.',
+        newNumber: 'A request for money follows a claim about a new number or a lost phone.',
         otpRequest: 'Asks you to share, send, or enter an OTP, PIN, CVV, or password.',
         kycThreat: 'Threatens that your KYC, bank account, SIM, or Aadhaar will be blocked or suspended.',
         upiFraud: 'Asks you to enter your UPI PIN or scan a QR code to receive money.',
@@ -105,11 +111,11 @@ export const SMS_TRANSLATIONS = {
   hi: {
     sms: {
       brand: 'SMS सुरक्षा',
-      title: 'SMS सुरक्षा जाँच',
+      title: 'संदेश सुरक्षा जाँच',
       subtitle: 'क्या आपको कोई संदिग्ध संदेश मिला है? धोखाधड़ी के संकेतों की जाँच के लिए नीचे पेस्ट करें।',
       privacyNotice: 'गोपनीयता सुरक्षित: आपका संदेश केवल आपके डिवाइस पर जाँचा जाता है। कुछ भी सेव या सर्वर पर नहीं भेजा जाता।',
       input: {
-        label: 'संदिग्ध SMS संदेश यहाँ पेस्ट करें या लिखें',
+        label: 'SMS, WhatsApp संदेश या ईमेल यहाँ पेस्ट करें या लिखें',
         placeholder: 'उदाहरण: चेतावनी: आपका KYC समाप्त हो गया है। खाता बंद होने से बचाने के लिए OTP भेजें...',
         charCount: 'अक्षर',
       },
@@ -152,6 +158,9 @@ export const SMS_TRANSLATIONS = {
         urlNotice: 'आपकी सुरक्षा के लिए संदिग्ध SMS के लिंक को यहाँ क्लिक करने योग्य नहीं बनाया जाता है।',
       },
       category: {
+        payment_request: 'संदिग्ध भुगतान अनुरोध',
+        account_phishing: 'खाते के नाम पर धोखा',
+        impersonation: 'पहचान की नकल',
         otp_theft: 'OTP / पासवर्ड चोरी',
         kyc_fraud: 'KYC / खाता बंद करने का डर',
         upi_fraud: 'UPI / भुगतान जाल',
@@ -169,6 +178,9 @@ export const SMS_TRANSLATIONS = {
         banking_fraud: 'बैंकिंग धोखाधड़ी',
       },
       warning: {
+        paymentChange: 'संदेश में भुगतान का विवरण बदलने या गिफ़्ट कार्ड का कोड भेजने की बात है।',
+        accountLure: 'खाते की चेतावनी या लिंक के ज़रिए लॉग इन या जाँच करने को कहा गया है।',
+        newNumber: 'नंबर बदलने या फ़ोन खोने की बात कहकर पैसे माँगे गए हैं।',
         otpRequest: 'यह आपसे OTP, PIN, CVV या पासवर्ड साझा करने या दर्ज करने के लिए कह रहा है।',
         kycThreat: 'यह धमकी देता है कि आपका KYC, बैंक खाता, सिम या आधार बंद कर दिया जाएगा।',
         upiFraud: 'यह पैसे पाने के लिए UPI PIN दर्ज करने या QR कोड स्कैन करने को कहता है।',
@@ -208,11 +220,11 @@ export const SMS_TRANSLATIONS = {
   gu: {
     sms: {
       brand: 'SMS સુરક્ષા',
-      title: 'SMS સુરક્ષા તપાસ',
+      title: 'સંદેશ સુરક્ષા તપાસ',
       subtitle: 'શું તમને કોઈ શંકાસ્પદ સંદેશ મળ્યો છે? છેતરપિંડીના સંકેતો તપાસવા નીચે પેસ્ટ કરો.',
       privacyNotice: 'ગોપનીયતા સુરક્ષિત: તમારો સંદેશ ફક્ત તમારા ઉપકરણ પર જ તપાસાય છે. કંઈપણ સેવ કે સર્વર પર મોકલાતું નથી.',
       input: {
-        label: 'શંકાસ્પદ SMS સંદેશ અહીં પેસ્ટ કરો અથવા લખો',
+        label: 'SMS, WhatsApp સંદેશ અથવા ઈમેલ અહીં પેસ્ટ કરો અથવા લખો',
         placeholder: 'ઉદાહરણ: તાત્કાલિક: તમારું KYC બંધ થઈ જશે. ચાલુ રાખવા OTP આપો...',
         charCount: 'અક્ષરો',
       },
@@ -255,6 +267,9 @@ export const SMS_TRANSLATIONS = {
         urlNotice: 'તમારી સુરક્ષા માટે શંકાસ્પદ SMS ની લિંક્સ અહીં ક્લિક કરી શકાય તેવી બનાવવામાં આવતી નથી.',
       },
       category: {
+        payment_request: 'શંકાસ્પદ ચુકવણી વિનંતી',
+        account_phishing: 'ખાતાના નામે છેતરપિંડી',
+        impersonation: 'ખોટી ઓળખ',
         otp_theft: 'OTP / પાસવર્ડ ચોરી',
         kyc_fraud: 'KYC / ખાતું બંધ થવાનો ડર',
         upi_fraud: 'UPI / ચુકવણી જાળ',
@@ -272,6 +287,9 @@ export const SMS_TRANSLATIONS = {
         banking_fraud: 'બેંકિંગ છેતરપિંડી',
       },
       warning: {
+        paymentChange: 'સંદેશમાં ચુકવણીની વિગતો બદલવાની કે ગિફ્ટ કાર્ડનો કોડ મોકલવાની વાત છે.',
+        accountLure: 'ખાતાની ચેતવણી અથવા લિંક દ્વારા લૉગ ઇન કે ચકાસણી કરવા કહેવાયું છે.',
+        newNumber: 'નંબર બદલાયો કે ફોન ખોવાયો હોવાનું કહી પૈસા માગ્યા છે.',
         otpRequest: 'તે તમને OTP, PIN, CVV અથવા પાસવર્ડ શેર કરવા કે દાખલ કરવા કહે છે.',
         kycThreat: 'તે ધમકી આપે છે કે તમારું KYC, બેંક ખાતું, સિમ અથવા આધાર બંધ થઈ જશે.',
         upiFraud: 'તે પૈસા મેળવવા માટે UPI PIN દાખલ કરવા અથવા QR કોડ સ્કેન કરવા કહે છે.',

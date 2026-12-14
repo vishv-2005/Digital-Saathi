@@ -21,7 +21,7 @@ export function validateSmsInput(input) {
   }
 
   const trimmed = input.trim();
-  if (!trimmed) {
+  if (!/[\p{L}\p{N}]/u.test(trimmed)) {
     return {
       ok: false,
       status: 'invalid_input',
@@ -37,11 +37,14 @@ export function validateSmsInput(input) {
 }
 
 export function normalizeSmsText(input) {
-  const nfc = String(input ?? '').normalize('NFC');
-  const withoutInvisible = nfc.replace(ZERO_WIDTH_RE, '').replace(CONTROL_CHARS_RE, ' ');
+  const canonical = String(input ?? '').normalize('NFKC');
+  const withoutInvisible = canonical.replace(ZERO_WIDTH_RE, '').replace(CONTROL_CHARS_RE, ' ');
   const normalized = withoutInvisible
     .replace(/\r\n?/g, '\n')
     .replace(/[ \t]+/g, ' ')
+    .replace(/[’‘]/g, "'")
+    .replace(/\b[oO][ .-]?[tT][ .-]?[pP]\b/g, 'OTP')
+    .replace(/\b(k)[ .-]?[y][ .-]?[c]\b/gi, 'KYC')
     .trim();
 
   return {
