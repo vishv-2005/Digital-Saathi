@@ -5,13 +5,37 @@
  * All regexes are bounded and free of nested quantifiers to prevent ReDoS.
  */
 
+const REQUEST_VERB = '(?:share|give|tell|disclose|forward|send|provide|enter|reply|scan|click|update|verify|ask)';
+const NEGATED_ACTION = new RegExp(
+  `\\b(?:never|do not|don't|dont|must not|should not|will never)\\s+${REQUEST_VERB}\\b(?:\\s+or\\s+${REQUEST_VERB}\\b)*`,
+  'gi'
+);
+
 // Mask only the negated action. A safety disclaimer can accompany a real request.
 function maskAdvice(text) {
   return text
     .replace(/\b(?:never|do not|don't|dont) click[^.!\n]{0,28}\bto (?:update|verify)\b/gi, '.')
-    .replace(/\b(?:never|do not|don't|dont|must not|should not|will never)\s+(?:share|give|tell|disclose|forward|send|provide|enter|reply|scan|click|update|verify|ask)\b/gi, '.')
+    .replace(NEGATED_ACTION, '.')
     .replace(/(?:न|मत|नहीं)\s*(?:बताएं|बताएँ|भेजें|दें|करें|डालें|साझा करें|शेयर करें)|(?:ન|નહીં)\s*(?:આપો|મોકલો|જણાવો|કરો|શેર કરો)/gu, '.')
     .replace(/\b(?:mat|nahi|na)\s+(?:karo|karna|bhejo|aapo|moklo|batana)\b/gi, '.');
+}
+
+const OUTAGE_NOTICE_CONTEXT =
+  /\b(?:maintenance|repairs?|outage|scheduled to be disconnected|(?:scheduled|planned)\s+(?:(?:power|electricity|service)\s+)?(?:cut|interruption|disconnection|shutdown))\b|रखरखाव|मरम्मत|निर्धारित कटौती|સમારકામ|જાળવણી|આયોજિત વીજકાપ/i;
+const OUTAGE_TIME_WINDOW =
+  /\b(?:from|between)\s+\d{1,2}(?::\d{2})?\s*(?:[ap]m)?\s+(?:to|until|and)\s+(?:\d{1,2}|noon|midnight)/i;
+
+const UTILITY_COLLECTION_CUES = [
+  /\b(?:unpaid|overdue|arrears|non[- ]?payment|outstanding dues)\b/i,
+  /\b(?:unless you pay|pay(?:ing)?\s+(?:here|through|via|using|at|on|now|online|by|your|the|to)|make (?:a |the )?payment|payment (?:link|is made)|call immediately)\b/i,
+  /\bpay\s+(?:₹|rs\.?|inr)?\s*\d/i,
+  /बकाया|भुगतान करें|भुगतान करना|पैसे भेज|बिल (?:भरें|चुकाएं)|तुरंत कॉल/i,
+  /બાકી બિલ|બિલ બાકી|ચુકવણી કરો|ચૂકવણી કરો|પૈસા મોકલ|બિલ ભરો|તરત કૉલ/i,
+];
+
+function isRoutineOutageNotice(text) {
+  const describesOutage = OUTAGE_NOTICE_CONTEXT.test(text) || OUTAGE_TIME_WINDOW.test(text);
+  return describesOutage && !UTILITY_COLLECTION_CUES.some((cue) => cue.test(text));
 }
 
 export const EXTENDED_RULES = Object.freeze([
@@ -74,6 +98,7 @@ export const EXTENDED_RULES = Object.freeze([
     severity: 'high',
     messageKey: 'sms.warning.kycThreat',
     patterns: [
+      /\b(?:verify|update)\s+(?:(?:your|my|the)\s+)?(?:aadhaar|pan|kyc)\s+online\b/i,
       /\b(?:verify|update|reactivate|complete)\b[^.!?]{0,30}\b(?:aadhaar|pan|kyc)\b[^!?]{0,65}\b(?:https?|click|link|online now|immediately|avoid|urgent)\b/i,
       /\b(?:kyc|aadhaar|pan)\b.{0,50}\b(?:click|tap|https?|bit\.ly)\b/i,
 
@@ -128,7 +153,8 @@ export const EXTENDED_RULES = Object.freeze([
     severity: 'high',
     messageKey: 'sms.warning.electricityScam',
     patterns: [
-      /\b(?:electricity|power|bijli)\b[^.\n]{0,45}\b(?:disconnect|disconnected|cut\s*off|tonight|unpaid)\b/i,
+      /\b(?:electricity|power|bijli)\b[^.\n]{0,45}\b(?:disconnect(?:ed|ion)?|be cut|cut\s*off|shut off|tonight|unpaid)\b/i,
+      /\b(?:disconnect(?:ed|ion)?|cut(?:\s*off)?|shut off)\b[^.\n]{0,45}\b(?:electricity|power|bijli)\b/i,
       /(?:बिजली|लाइट).{0,35}(?:कट|काट|बंद|कनेक्शन)/i,
       /(?:વીજળી|લાઈટ).{0,35}(?:કપાઈ|કાપી|બંધ|કનેક્શન)/i,
     ],
@@ -223,6 +249,9 @@ export function evaluateExtendedRules(normalizedText) {
   const categories = new Set();
 
   for (const rule of EXTENDED_RULES) {
+    if (rule.type === 'electricity_bill_threat' && isRoutineOutageNotice(requestText)) {
+      continue;
+    }
     if (rule.patterns.some((re) => re.test(requestText))) {
       indicators.push({
         ruleId: rule.id,
