@@ -18,7 +18,6 @@ import { useLanguage } from '../../hooks/useLanguage';
 import { useProgress } from '../../hooks/useProgress';
 import { kidsLessons } from '../../data/lessons';
 import SpeechButton from '../../components/SpeechButton';
-import { GuideHero } from '../../components/ModuleGuide';
 import { activityBookCopy, kidsGuideTitle, kidsIntroNarration } from './activityBookCopy';
 
 const CARD_THEMES = {
@@ -80,45 +79,46 @@ export default function KidsActivityBook() {
 
   return (
     <>
-      <div className="kids-hero-split container">
-        <div className="kids-hero-col">
-          <GuideHero title={<>{title} <em>{emphasis}</em></>} intro={t('kids.heroSubtitle')}
-            image="images/kids/prize-story.webp" imageSize={[900, 600]} actionsClass="guide-actions">
+      <div className="container book-opening">
+        <header className="book-intro">
+          <h1 tabIndex={-1} data-wsa-heading>{title} <em>{emphasis}</em></h1>
+          <p>{t('kids.heroSubtitle')}</p>
+          <div className="guide-actions">
             <a href="#kids-safety-story" className="guide-start">{t('kids.subnav.play')} <ArrowRight size={21} aria-hidden="true" /></a>
             <Link to="?section=kids-videos" className="guide-secondary">
               <CirclePlay size={20} aria-hidden="true" /> {copy.watchStories}
             </Link>
             <SpeechButton text={kidsIntroNarration(language, t('kids.heroSubtitle'))} />
-          </GuideHero>
-        </div>
-        <aside className="kids-challenge-col">
-          <section className="book-story" id="kids-safety-story" aria-labelledby="kids-safety-heading" tabIndex={-1}>
-            <div className="book-story-panel">
-              <header className="book-story-header">
-                <h2 id="kids-safety-heading">{copy.storyTitle}</h2>
-                <p>{copy.storyIntro}</p>
-              </header>
-              <div className="book-picture">
-                <MessageCircleMore size={30} aria-hidden="true" />
-                <blockquote>{hint || answer ? <>{before}<mark>{markedWords}</mark>{after}</> : message}</blockquote>
+          </div>
+        </header>
+        <div className="book-story">
+          <img className="book-scene" src={import.meta.env.BASE_URL + 'images/kids/prize-story.webp'}
+            width="900" height="600" alt="" fetchPriority="high" />
+          <section className="book-story-panel" id="kids-safety-story" aria-labelledby="kids-safety-heading" tabIndex={-1}>
+            <header className="book-story-header">
+              <h2 id="kids-safety-heading">{copy.storyTitle}</h2>
+              <p>{copy.storyIntro}</p>
+            </header>
+            <div className="book-picture">
+              <MessageCircleMore size={30} aria-hidden="true" />
+              <blockquote>{hint || answer ? <>{before}<mark>{markedWords}</mark>{after}</> : message}</blockquote>
+            </div>
+            <div className="book-question">
+              <h3>{question}</h3>
+              <div className="book-answers">
+                <button aria-pressed={answer === 'share'} onClick={() => setAnswer('share')}>{harder ? copy.send : copy.share}</button>
+                <button aria-pressed={answer === 'safe'} onClick={() => setAnswer('safe')}>{harder ? copy.wait : copy.keep}</button>
               </div>
-              <div className="book-question">
-                <h3>{question}</h3>
-                <div className="book-answers">
-                  <button aria-pressed={answer === 'share'} onClick={() => setAnswer('share')}>{harder ? copy.send : copy.share}</button>
-                  <button aria-pressed={answer === 'safe'} onClick={() => setAnswer('safe')}>{harder ? copy.wait : copy.keep}</button>
-                </div>
-                <div className="book-tools">
-                  <SpeechButton text={message + ' ' + question} />
-                  <button className="book-hint" aria-expanded={hint} onClick={() => setHint(!hint)}><Lightbulb size={19} aria-hidden="true" />{copy.hint}</button>
-                </div>
-                {hint && <p className="book-clue">{clue}</p>}
-                <div role="status">{answer && <p className="book-feedback">{response}</p>}</div>
-                {answer === 'safe' && <button className="book-next" onClick={changeStory}>{harder ? copy.again : copy.harder} <ArrowRight size={18} aria-hidden="true" /></button>}
+              <div className="book-tools">
+                <SpeechButton text={message + ' ' + question} />
+                <button className="book-hint" aria-expanded={hint} onClick={() => setHint(!hint)}><Lightbulb size={19} aria-hidden="true" />{copy.hint}</button>
               </div>
+              {hint && <p className="book-clue">{clue}</p>}
+              <div role="status">{answer && <p className="book-feedback">{response}</p>}</div>
+              {answer === 'safe' && <button className="book-next" onClick={changeStory}>{harder ? copy.again : copy.harder} <ArrowRight size={18} aria-hidden="true" /></button>}
             </div>
           </section>
-        </aside>
+        </div>
       </div>
       <section className="book-games">
         <div className="container"><h2>{copy.games}</h2>
