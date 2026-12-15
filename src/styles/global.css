@@ -370,24 +370,20 @@ button {
   color: #f2dab2;
 }
 
-.footer-exhibition-card {
+.footer-safety-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-md);
   padding: 16px;
-}
-
-.footer-exhibition-card p {
-  margin: 0 0 6px;
-  font-size: 0.95rem;
-}
-
-.footer-safety-note {
-  margin-top: 12px !important;
+  margin: 0 0 12px;
   color: #f2dab2;
   font-weight: 600;
-  font-size: 0.9rem !important;
+  font-size: 0.9rem;
 }
+.footer-safety-note svg { flex: none; }
 
 .footer-bottom {
   display: flex;
@@ -404,7 +400,7 @@ button {
 .back-to-top-btn {
   position: fixed;
   right: 22px;
-  bottom: 24px;
+  bottom: 92px;
   z-index: 900;
   display: inline-flex;
   align-items: center;
@@ -434,6 +430,3 @@ button {
   html { scroll-behavior: auto; }
   .progress-fill, .back-to-top-btn { transition: none; }
 }
-
-.footer-info summary { padding-block: 12px; min-height: 48px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.footer-info p { margin: 0 0 12px; }

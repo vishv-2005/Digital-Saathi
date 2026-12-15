@@ -10,6 +10,7 @@ export const kidsExtraTranslations = {
       articles: 'Article Library',
       services: 'Digital Services',
       assistant: 'AI Assistant',
+      videos: 'Video Learning',
     },
     badges: {
       'article-reader': 'Article Explorer (3+ Articles)',
@@ -158,6 +159,7 @@ export const kidsExtraTranslations = {
       articles: 'लेख पुस्तकालय',
       services: 'डिजिटल सेवाएं',
       assistant: 'AI सहायक',
+      videos: 'वीडियो से सीखें',
     },
     badges: {
       'article-reader': 'लेख अन्वेषक (3+ लेख)',
@@ -306,6 +308,7 @@ export const kidsExtraTranslations = {
       articles: 'લેખ પુસ્તકાલય',
       services: 'ડિજિટલ સેવાઓ',
       assistant: 'AI સહાયક',
+      videos: 'વિડિયો દ્વારા શીખો',
     },
     badges: {
       'article-reader': 'લેખ સંશોધક (3+ લેખો)',

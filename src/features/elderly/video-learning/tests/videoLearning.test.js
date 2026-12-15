@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 
 import { VIDEO_LESSONS } from '../videoLearningData.js';
 import { VIDEO_LEARNING_SOURCES, VIDEO_RIGHTS_MANIFEST } from '../videoLearningSources.js';
-import { VIDEO_LEARNING_TRANSLATIONS } from '../videoLearningTranslations.js';
+import { VIDEO_LEARNING_TRANSLATIONS } from '../../../../components/video-learning/videoLearningCopy.js';
 import { validateVideoManifest, validateWebVtt } from '../mediaValidation.js';
 import {
   VIDEO_LEARNING_STORAGE_KEY,

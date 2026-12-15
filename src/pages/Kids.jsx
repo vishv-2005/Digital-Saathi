@@ -1,7 +1,7 @@
-import React, { useEffect, useRef } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, LifeBuoy } from 'lucide-react';
+import React, { Suspense, lazy, useEffect, useRef } from 'react';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../hooks/useLanguage';
+import { getEmergencyHelpCopy } from '../data/emergencyHelp';
 import { kidsLessons } from '../data/lessons';
 import KidsActivityBook from '../features/kids/KidsActivityBook';
 import { activityBookCopy } from '../features/kids/activityBookCopy';
@@ -14,26 +14,31 @@ import KidsQuiz from '../features/kids/KidsQuiz';
 import KidsAIAssistant from '../features/kids/KidsAIAssistant';
 import KidsGovServices from '../features/kids/KidsGovServices';
 import KidsHelp from '../features/kids/KidsHelp';
+import { GuideBar } from '../components/ModuleGuide';
 import '../features/kids/activityBook.css';
 
-const sections = ['kids-progress', 'kids-learn', 'kids-articles', 'kids-play', 'kids-quiz', 'kids-ai', 'kids-services', 'kids-help'];
+const KidsVideoLearning = lazy(() => import('../features/kids/video-learning/KidsVideoLearning'));
+
+const sections = ['kids-progress', 'kids-learn', 'kids-videos', 'kids-articles', 'kids-play', 'kids-quiz', 'kids-ai', 'kids-services', 'kids-help'];
 const practiceTabs = ['games', 'smartphone', 'payment', 'scam', 'adventure'];
 
 export default function Kids() {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const copy = activityBookCopy[language];
   const [params, setParams] = useSearchParams();
   const { hash } = useLocation();
   const requested = params.get('section') || hash.slice(1);
-  const section = sections.includes(requested) ? requested : 'kids-home';
+  const normalizedRequested = requested === 'videos' ? 'kids-videos' : requested;
+  const section = sections.includes(normalizedRequested) ? normalizedRequested : 'kids-home';
   const main = useRef(null);
-  const prevSection = useRef(section);
+  const previousScreen = useRef(section);
   useEffect(() => {
-    if (section !== prevSection.current) {
-      main.current.focus({ preventScroll: true });
+    if (section !== previousScreen.current) {
+      const heading = main.current?.querySelector('#kv-main-heading, .lesson-video-library h1, #emergency-title');
+      (heading || main.current)?.focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-    prevSection.current = section;
+    previousScreen.current = section;
   }, [section]);
 
   const go = (sectionId, extra = {}) => setParams({ section: sectionId, ...extra });
@@ -45,12 +50,9 @@ export default function Kids() {
   const game = ['password', 'challenge', 'safe-unsafe'].includes(params.get('game')) ? params.get('game') : 'real-fake';
 
   return (
-    <main id="main-content" ref={main} tabIndex={-1} className="kids-page activity-book">
-      <div className="book-bar"><div className="container">
-        {section === 'kids-home' ? <strong>{copy.home}</strong> :
-          <Link to="/kids"><ArrowLeft size={19} aria-hidden="true" />{copy.home}</Link>}
-      </div></div>
-      {section !== 'kids-help' && <Link className="book-help" to="?section=kids-help"><LifeBuoy size={20} aria-hidden="true" />{copy.help}</Link>}
+    <main id="main-content" ref={main} tabIndex={-1} className="kids-page activity-book module-guide module-guide-kids">
+      <GuideBar home={t('nav.home')} name={copy.home} backTo={section === 'kids-home' ? undefined : '/kids'}
+        helpTo={section === 'kids-help' ? undefined : '?section=kids-help'} help={getEmergencyHelpCopy(language).title} />
       {section === 'kids-home' && <KidsActivityBook />}
       {section === 'kids-progress' && <>
         <KidsProgress onJumpToLesson={openLesson} onNavigateSection={go} />
@@ -63,6 +65,11 @@ export default function Kids() {
       {section === 'kids-ai' && <KidsAIAssistant onNavigateSection={go} onJumpToLesson={openLesson} onOpenPracticeTab={openPractice} />}
       {section === 'kids-services' && <KidsGovServices />}
       {section === 'kids-help' && <KidsHelp />}
+      {section === 'kids-videos' && (
+        <Suspense fallback={<div className="container" style={{ paddingBlock: 48 }}>Loading...</div>}>
+          <KidsVideoLearning onNavigateSection={go} />
+        </Suspense>
+      )}
     </main>
   );
 }

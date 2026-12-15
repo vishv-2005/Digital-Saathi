@@ -1,0 +1,137 @@
+{
+  "phone-lock": {
+    "en": 11.38,
+    "hi": 13.75,
+    "gu": 14.0
+  },
+  "app-permissions": {
+    "en": 11.5,
+    "hi": 13.75,
+    "gu": 13.88
+  },
+  "web-basics": {
+    "en": 11.75,
+    "hi": 14.0,
+    "gu": 13.88
+  },
+  "game-friends": {
+    "en": 12.38,
+    "hi": 12.0,
+    "gu": 14.0
+  },
+  "passwords": {
+    "en": 13.12,
+    "hi": 14.0,
+    "gu": 15.25
+  },
+  "fake-links": {
+    "en": 12.62,
+    "hi": 13.75,
+    "gu": 14.75
+  },
+  "ai-check": {
+    "en": 15.12,
+    "hi": 16.12,
+    "gu": 17.38
+  },
+  "upi-qr": {
+    "en": 13.62,
+    "hi": 16.0,
+    "gu": 16.75
+  },
+  "payment-codes": {
+    "en": 13.75,
+    "hi": 15.75,
+    "gu": 16.75
+  },
+  "digilocker": {
+    "en": 14.62,
+    "hi": 15.75,
+    "gu": 15.88
+  },
+  "umang": {
+    "en": 14.38,
+    "hi": 15.75,
+    "gu": 16.25
+  },
+  "myscheme": {
+    "en": 11.88,
+    "hi": 13.38,
+    "gu": 13.88
+  },
+  "school-portal": {
+    "en": 12.75,
+    "hi": 14.12,
+    "gu": 14.88
+  },
+  "official-portals": {
+    "en": 13.62,
+    "hi": 15.12,
+    "gu": 15.62
+  },
+  "harassment": {
+    "en": 17.88,
+    "hi": 18.38,
+    "gu": 20.0
+  },
+  "deepfakes": {
+    "en": 17.0,
+    "hi": 18.12,
+    "gu": 19.75
+  },
+  "impersonation": {
+    "en": 15.5,
+    "hi": 16.25,
+    "gu": 18.25
+  },
+  "job-scams": {
+    "en": 17.12,
+    "hi": 17.12,
+    "gu": 18.12
+  },
+  "dating-grooming": {
+    "en": 17.75,
+    "hi": 19.25,
+    "gu": 19.5
+  },
+  "digital-surveillance": {
+    "en": 20.0,
+    "hi": 20.38,
+    "gu": 23.12
+  },
+  "sextortion": {
+    "en": 22.5,
+    "hi": 25.62,
+    "gu": 27.62
+  },
+  "cybercrime-reporting": {
+    "en": 27.25,
+    "hi": 27.62,
+    "gu": 30.12
+  },
+  "lottery-fee": {
+    "en": 17.0,
+    "hi": 15.75,
+    "gu": 16.88
+  },
+  "car-accessories": {
+    "en": 18.25,
+    "hi": 18.38,
+    "gu": 19.62
+  },
+  "lic-impersonation": {
+    "en": 18.0,
+    "hi": 18.12,
+    "gu": 18.62
+  },
+  "shopping-refunds": {
+    "en": 16.0,
+    "hi": 15.88,
+    "gu": 16.0
+  },
+  "teen-private-chats": {
+    "en": 19.0,
+    "hi": 18.5,
+    "gu": 19.75
+  }
+}

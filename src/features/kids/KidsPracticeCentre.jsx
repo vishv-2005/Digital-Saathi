@@ -1,3 +1,4 @@
+import { getSmsText } from '../cyber-safety/sms-checker/data/smsTranslations';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Gamepad2, Smartphone, Wallet, Search, Compass, ShieldCheck } from 'lucide-react';
@@ -9,7 +10,7 @@ import ScamSimulator from './ScamSimulator';
 import DigitalSafetyAdventure from './DigitalSafetyAdventure';
 
 export default function KidsPracticeCentre({ activeTab: controlledTab, onChangeTab, game, onChangeGame }) {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [internalTab, setInternalTab] = useState('games');
 
   const activeTab = controlledTab || internalTab;
@@ -62,19 +63,11 @@ export default function KidsPracticeCentre({ activeTab: controlledTab, onChangeT
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                 <ShieldCheck size={22} color="var(--ds-teal)" aria-hidden="true" />
                 <span>
-                  {t('nav.home') === 'होम'
-                    ? 'किसी संदिग्ध गेम इनाम या लिंक वाले SMS को अपने माता-पिता या बड़ों के साथ जाँचें।'
-                    : t('nav.home') === 'હોમ'
-                      ? 'કોઈ શંકાસ્પદ ગેમ ઇનામ કે લિંકવાળા SMS ને તમારા માતા-પિતા કે વડીલો સાથે તપાસો.'
-                      : 'Check a suspicious game reward or link SMS together with a trusted adult.'}
+                  {getSmsText(language, 'sms.children')}
                 </span>
               </div>
-              <Link to="/cyber-safety/sms-checker" className="sms-btn sms-btn-primary" style={{ textDecoration: 'none' }}>
-                {t('nav.home') === 'होम'
-                  ? 'SMS सुरक्षा जाँच खोलें'
-                  : t('nav.home') === 'હોમ'
-                    ? 'SMS સુરક્ષા તપાસ ખોલો'
-                    : 'Open SMS Safety Checker'}
+              <Link to="/cyber-safety/message-checker" className="sms-btn sms-btn-primary" style={{ textDecoration: 'none' }}>
+                {getSmsText(language, 'sms.open')}
               </Link>
             </div>
           </>

@@ -5,31 +5,65 @@
  * All regexes are bounded and free of nested quantifiers to prevent ReDoS.
  */
 
-export const DEFENSIVE_ADVICE_PATTERNS = [
-  /\b(?:never|do not|don't|dont)\s+(?:share|give|tell|disclose|forward)\b[^.\n]{0,40}\b(?:otp|pin|password|cvv)\b/i,
-  /\b(?:anyone|no one|bank)\s+(?:never\s+)?asks?\s+for\s+(?:your\s+)?(?:otp|pin|password|cvv)\b/i,
-  /(?:ओटीपी|otp|पिन|pin|पासवर्ड).{0,30}(?:किसी को न|कभी न|साझा न|शेयर न|मत बताएं|मत दें)/i,
-  /(?:ઓટીપી|otp|પિન|pin|પાસવર્ડ).{0,30}(?:કોઈને ન|ક્યારેય ન|શેર ન|ન આપો|ન જણાવો)/i,
-];
-
-export function isDefensiveSecurityAdvice(normalizedText) {
-  return DEFENSIVE_ADVICE_PATTERNS.some((re) => re.test(normalizedText));
+// Mask only the negated action. A safety disclaimer can accompany a real request.
+function maskAdvice(text) {
+  return text
+    .replace(/\b(?:never|do not|don't|dont) click[^.!\n]{0,28}\bto (?:update|verify)\b/gi, '.')
+    .replace(/\b(?:never|do not|don't|dont|must not|should not|will never)\s+(?:share|give|tell|disclose|forward|send|provide|enter|reply|scan|click|update|verify|ask)\b/gi, '.')
+    .replace(/(?:न|मत|नहीं)\s*(?:बताएं|बताएँ|भेजें|दें|करें|डालें|साझा करें|शेयर करें)|(?:ન|નહીં)\s*(?:આપો|મોકલો|જણાવો|કરો|શેર કરો)/gu, '.')
+    .replace(/\b(?:mat|nahi|na)\s+(?:karo|karna|bhejo|aapo|moklo|batana)\b/gi, '.');
 }
 
 export const EXTENDED_RULES = Object.freeze([
+  {
+    id: 'EXT-NEW-NUMBER',
+    category: 'impersonation',
+    type: 'money_request',
+    severity: 'high',
+    messageKey: 'sms.warning.newNumber',
+    patterns: [
+      /(?:new (?:phone|number|mobile|sim)|changed my number|lost my phone|phone (?:is )?broken|naya number|navo number|नया नंबर|नंबर बदल|ફોન ખોવાઈ|નંબર બદલ|નવો નંબર).{0,160}(?:send money|transfer|lend me|send me (?:money|cash|₹|rs|inr|\d)|pay (?:this|my)|send ₹|paise|paisa|pese|पैसे|रुपये|પૈસા|રૂપિયા)/i,
+    ],
+  },
+  {
+    id: 'EXT-ACCOUNT-LURE',
+    category: 'account_phishing',
+    type: 'account_lure',
+    severity: 'high',
+    messageKey: 'sms.warning.accountLure',
+    patterns: [
+      /\b(?:mailbox|password|email account|microsoft 365|account|inbox)\b.{0,65}\b(?:expir\w*|suspend\w*|locked|disabled|quota|full|unusual activity)\b.{0,120}\b(?:sign in|log in|login|verify|click|revalidate|https?|keep current password)\b/i,
+      /\b(?:click here|follow (?:this|the) link)\b.{0,45}\b(?:verify|confirm|restore|unlock)\b.{0,25}\b(?:account|password|mailbox|identity)\b/i,
+      /(?:ईमेल|खाता|એકાઉન્ટ|ઈમેલ).{0,50}(?:बंद|लॉक|સસ્પેન્ડ|બંધ).{0,70}(?:लिंक|क्लिक|લિંક|ક્લિક)/i,
+    ],
+  },
+  {
+    id: 'EXT-PAYMENT-CHANGE',
+    category: 'payment_request',
+    type: 'payment_change',
+    severity: 'high',
+    messageKey: 'sms.warning.paymentChange',
+    patterns: [
+      /\b(?:invoice|payment|wire|transfer|pay)\b.{0,100}\b(?:new|changed|updated|different)\s+(?:bank |payment )?(?:account|details|instructions)\b/i,
+      /\b(?:bank details|bank account)\b.{0,35}\b(?:changed|updated)\b.{0,85}\b(?:pay|wire|transfer|invoice)\b/i,
+      /\b(?:buy|purchase|get)\b.{0,28}\bgift cards?\b.{0,80}\b(?:send|share|email|text)\b.{0,35}\b(?:codes?|photos?|pictures?)\b/i,
+    ],
+  },
   {
     id: 'EXT-OTP-REQ',
     category: 'otp_theft',
     type: 'credential_request',
     severity: 'high',
     messageKey: 'sms.warning.otpRequest',
-    suppressWhenDefensive: true,
     patterns: [
+      /\b(?:send|share|forward|tell|provide|reply with)\b[^.!?]{0,36}\b(?:verification|login|security|one[- ]time|whatsapp)\s+(?:code|password)\b/i,
+      /\b(?:otp|pin|password|cvv)\b[^.!?]{0,24}\b(?:bhejo|batao|aapo|moklo|batavo|share karo)\b/i,
+      /(?:ओटीपी|पासवर्ड|પિન|ઓટીપી|otp).{0,24}(?:भेजो|बताओ|बताएँ|મોકલી આપો)/i,
       /\b(?:share|send|provide|enter|tell|forward|reply)\b[^.\n]{0,35}\b(?:otp|pin|cvv|password|passcode)\b/i,
       /\b(?:otp|pin|cvv|password)\b[^.\n]{0,35}\b(?:share|send|provide|enter|tell|forward)\b/i,
-      /(?:ओटीपी|otp|पिन|पासवर्ड|cvv).{0,25}(?:बताएं|भेजें|साझा करें|शेयर करें|दर्ज करें|दें)/i,
+      /(?:ओटीपी|otp|पिन|पासवर्ड|cvv)[^.!।]{0,25}(?:बताएं|भेजें|साझा करें|शेयर करें|दर्ज करें|दें)/i,
       /(?:शेयर|साझा|बताएं|भेजें).{0,25}(?:ओटीपी|otp|पिन|पासवर्ड)/i,
-      /(?:ઓટીપી|otp|પિન|પાસવર્ડ|cvv).{0,25}(?:આપો|મોકલો|જણાવો|શેર કરો|દાખલ કરો)/i,
+      /(?:ઓટીપી|otp|પિન|પાસવર્ડ|cvv)[^.!।]{0,25}(?:આપો|મોકલો|જણાવો|શેર કરો|દાખલ કરો)/i,
       /(?:શેર|મોકલો|આપો|જણાવો).{0,25}(?:ઓટીપી|otp|પિન|પાસવર્ડ)/i,
     ],
   },
@@ -40,6 +74,9 @@ export const EXTENDED_RULES = Object.freeze([
     severity: 'high',
     messageKey: 'sms.warning.kycThreat',
     patterns: [
+      /\b(?:verify|update|reactivate|complete)\b[^.!?]{0,30}\b(?:aadhaar|pan|kyc)\b[^!?]{0,65}\b(?:https?|click|link|online now|immediately|avoid|urgent)\b/i,
+      /\b(?:kyc|aadhaar|pan)\b.{0,50}\b(?:click|tap|https?|bit\.ly)\b/i,
+
       /\b(?:kyc|account|bank|sim|card|pan|aadhaar)\b[^.\n]{0,45}\b(?:block|blocked|suspend|suspended|deactivat|freeze|closed|expired)\b/i,
       /\b(?:block|blocked|suspend|suspended|deactivat|freeze|closed)\b[^.\n]{0,45}\b(?:kyc|account|sim|pan|aadhaar)\b/i,
       /(?:केवाईसी|kyc|खाता|बैंक|सिम|आधार|पैन).{0,35}(?:बंद|ब्लॉक|सस्पेंड|रद्द|निष्क्रिय)/i,
@@ -52,7 +89,6 @@ export const EXTENDED_RULES = Object.freeze([
     type: 'upi_pin_trap',
     severity: 'high',
     messageKey: 'sms.warning.upiFraud',
-    suppressWhenDefensive: true,
     patterns: [
       /\b(?:enter|type|confirm)\b[^.\n]{0,35}\bupi\s*pin\b[^.\n]{0,35}\b(?:receive|get|claim|accept)\b/i,
       /\b(?:upi\s*collect|collect\s*request|scan\s*qr)\b[^.\n]{0,35}\b(?:receive|get|refund|prize|cashback)\b/i,
@@ -79,6 +115,7 @@ export const EXTENDED_RULES = Object.freeze([
     severity: 'high',
     messageKey: 'sms.warning.jobScam',
     patterns: [
+      /\b(?:job|interview|hiring|recruitment|vacancy)\b.{0,80}\b(?:pay|send|deposit)\b.{0,36}\b(?:registration fee|security deposit|processing fee|joining fee)\b/i,
       /\b(?:part[\s-]*time|work\s*from\s*home|online\s*job|data\s*entry)\b[^.\n]{0,50}\b(?:earn|rs\.?|inr|daily|registration\s*fee|deposit)\b/i,
       /(?:घर\s*बैठे|पार्ट\s*टाइम|ऑनलाइन\s*नौकरी).{0,35}(?:कमाएं|रुपये|फीस|रजिस्ट्रेशन)/i,
       /(?:ઘરે\s*બેઠા|પાર્ટ\s*ટાઈમ|ઓનલાઈન\s*નોકરી).{0,35}(?:કમાઓ|રૂપિયા|ફી|રજીસ્ટ્રેશન)/i,
@@ -115,9 +152,10 @@ export const EXTENDED_RULES = Object.freeze([
     severity: 'medium',
     messageKey: 'sms.warning.deliveryScam',
     patterns: [
-      /\b(?:parcel|package|courier|customs|delivery)\b[^.\n]{0,45}\b(?:fee|charges|duty|pay|redelivery|address\s*update)\b/i,
-      /(?:पार्सल|कूरियर|डिलीवरी).{0,35}(?:शुल्क|चार्ज|कस्टम|पता\s*अपडेट)/i,
-      /(?:પાર્સલ|કુરિયર|ડિલિવરી).{0,35}(?:ચાર્જ|ફી|કસ્ટમ|સરનામું\s*અપડેટ)/i,
+      /\b(?:parcel|package|courier|customs|delivery|shipment)\b.{0,90}(?<![/.-])\b(?:pay\b(?!\s+on delivery)|redelivery|address\s*update|payment required|unpaid|fee due|charges due|bhugtan|bhejo|chukvo)\b/i,
+      /\b(?:pay|send)\b.{0,38}\b(?:redelivery|release your (?:parcel|package)|customs fee)\b/i,
+      /(?:पार्सल|कूरियर|डिलीवरी|parcel).{0,75}(?:शुल्क|चार्ज|कस्टम|पता\s*अपडेट|भेजें|भुगतान|जमा करें)/i,
+      /(?:પાર્સલ|કુરિયર|ડિલિવરી|parcel).{0,75}(?:ચાર્જ|ફી|કસ્ટમ|સરનામું\s*અપડેટ|મોકલો|ચૂકવો|ચુકવો)/i,
     ],
   },
   {
@@ -180,15 +218,12 @@ export const EXTENDED_RULES = Object.freeze([
 ]);
 
 export function evaluateExtendedRules(normalizedText) {
-  const defensive = isDefensiveSecurityAdvice(normalizedText);
+  const requestText = maskAdvice(normalizedText.replace(/\s+/g, ' '));
   const indicators = [];
   const categories = new Set();
 
   for (const rule of EXTENDED_RULES) {
-    if (rule.suppressWhenDefensive && defensive) {
-      continue;
-    }
-    if (rule.patterns.some((re) => re.test(normalizedText))) {
+    if (rule.patterns.some((re) => re.test(requestText))) {
       indicators.push({
         ruleId: rule.id,
         source: 'extended',
@@ -201,7 +236,6 @@ export function evaluateExtendedRules(normalizedText) {
   }
 
   return {
-    defensive,
     indicators,
     categories: Array.from(categories),
   };

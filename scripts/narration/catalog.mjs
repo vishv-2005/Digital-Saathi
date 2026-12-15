@@ -1,9 +1,14 @@
 // Render fixed narration once. Interactive exercises assemble their recorded phrases on demand.
 import { narrationKey } from '../../src/utils/narrationKey.js';
+import { homeCopy, homeIntroNarration } from '../../src/data/homeCopy.js';
+import { getAdultCopy } from '../../src/features/adults/adultPaths.js';
+import { kidsIntroNarration } from '../../src/features/kids/activityBookCopy.js';
 import { GUIDE_COPY, guideNarration } from '../../src/features/elderly/guideCopy.js';
 import { translations } from '../../src/data/translations.js';
 import { kidsLessons } from '../../src/data/lessons.js';
 import { kidsQuizzes } from '../../src/data/quizzes.js';
+import { kidsArticles } from '../../src/data/articles.js';
+import { activityBookCopy } from '../../src/features/kids/activityBookCopy.js';
 import { ELDERLY_LESSONS, ELDERLY_QUIZ_QUESTIONS, ELDERLY_EMERGENCY_STEPS,
   UPI_SIMULATOR_SCENARIOS, SCAM_CALL_SMS_SCENARIOS, WHATSAPP_PRACTICE_TASKS } from '../../src/features/elderly/elderlyData.js';
 import { ASSESSMENT_TRANSLATIONS } from '../../src/features/elderly/assessments/assessmentTranslations.js';
@@ -26,7 +31,9 @@ function scriptsFor(language) {
       lines.set(id, text);
     }
   }
-  add(guideNarration(g));
+  add(guideNarration(g), homeIntroNarration(homeCopy[language]), kidsIntroNarration(language, kids.heroSubtitle),
+    getAdultCopy(language).intro);
+  if (process.argv.includes('--intros')) return Object.fromEntries(lines);
   for (const lesson of ELDERLY_LESSONS) {
     const c = lesson[language];
     add([c.readAloud, c.steps.join('. '), c.safetyWarning].join(' '));
@@ -99,6 +106,14 @@ function scriptsFor(language) {
   add(kids.scamSection.title + '. ' + kids.scamSection.subtitle);
   add(kids.helpSection.title + '. ' + kids.helpSection.message + ' ' +
     kids.helpSection.steps.map((s,i) => `${i+1}. ${s}`).join(' '));
+  const book = activityBookCopy[language];
+  add(book.message + ' ' + book.question);
+  add(book.secondMessage + ' ' + book.second);
+  for (const article of kidsArticles) {
+    const c = article[language];
+    add(`${c.title}. ${c.intro}. ${c.explanation}. ${c.safetyInstructions.join('. ')}. ${c.keyTakeaways.join('. ')}`);
+  }
+  if (Array.isArray(kids.dashboard?.dailyTips)) add(...kids.dashboard.dailyTips);
   return Object.fromEntries(lines);
 }
 
