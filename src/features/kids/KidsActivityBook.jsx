@@ -7,7 +7,6 @@ import {
   ClipboardCheck,
   Landmark,
   Lightbulb,
-  MessageCircle,
   ShieldCheck,
   Trophy,
 } from 'lucide-react';
@@ -79,15 +78,19 @@ export default function KidsActivityBook() {
 
   return (
     <>
-      <GuideHero title={<>{title} <em>{emphasis}</em></>} intro={t('kids.heroSubtitle')}
-        image="images/kids/prize-story.webp" imageSize={[900, 600]} actionsClass="guide-actions">
-        <a href="#kids-safety-story" className="guide-start">{t('kids.subnav.play')} <ArrowRight size={21} aria-hidden="true" /></a>
-        <Link to="?section=kids-videos" className="guide-secondary">
-          <CirclePlay size={20} aria-hidden="true" /> {kidsVideoTitles[language]}
-        </Link>
-        <SpeechButton text={kidsIntroNarration(language, t('kids.heroSubtitle'))} />
-      </GuideHero>
-      <section className="book-story container" id="kids-safety-story" aria-labelledby="kids-safety-heading" tabIndex={-1}>
+      <div className="kids-hero-split container">
+        <div className="kids-hero-col">
+          <GuideHero title={<>{title} <em>{emphasis}</em></>} intro={t('kids.heroSubtitle')}
+            image="images/kids/prize-story.webp" imageSize={[900, 600]} actionsClass="guide-actions">
+            <a href="#kids-safety-story" className="guide-start">{t('kids.subnav.play')} <ArrowRight size={21} aria-hidden="true" /></a>
+            <Link to="?section=kids-videos" className="guide-secondary">
+              <CirclePlay size={20} aria-hidden="true" /> {kidsVideoTitles[language]}
+            </Link>
+            <SpeechButton text={kidsIntroNarration(language, t('kids.heroSubtitle'))} />
+          </GuideHero>
+        </div>
+        <aside className="kids-challenge-col">
+          <section className="book-story" id="kids-safety-story" aria-labelledby="kids-safety-heading" tabIndex={-1}>
         <div className="book-story-panel">
           <header className="book-story-header">
             <h2 id="kids-safety-heading">{copy.storyTitle}</h2>
@@ -110,7 +113,9 @@ export default function KidsActivityBook() {
             {answer === 'safe' && <button className="book-next" onClick={changeStory}>{harder ? copy.again : copy.harder} <ArrowRight size={18} aria-hidden="true" /></button>}
           </div>
         </div>
-      </section>
+          </section>
+        </aside>
+      </div>
       <section className="book-games">
         <div className="container"><h2>{copy.games}</h2>
           <div className="book-covers">{games.map(([art, url], i) => (
@@ -163,12 +168,6 @@ export default function KidsActivityBook() {
               description={copy.cardDescriptions.services}
               icon={Landmark}
               theme="green"
-            />
-            <ActivityCard
-              to="?section=kids-ai"
-              title={t('kids.subnav.assistant')}
-              icon={MessageCircle}
-              theme="blue"
             />
             <ActivityCard
               to="?section=kids-videos"
