@@ -28,7 +28,7 @@ export default function WomenPlaceholder() {
 
           <div className="women-emblem-card">
             <img
-              src="/images/women/women-emblem.svg"
+              src={`${import.meta.env.BASE_URL}images/women/women-emblem.svg`}
               alt="Women digital safety and confidence emblem"
             />
             <strong>{t('brand.name')} — {t('nav.women')}</strong>

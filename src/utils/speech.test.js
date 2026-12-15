@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { statSync } from 'node:fs';
 import { test, afterEach } from 'node:test';
+import { scriptsFor } from '../../scripts/narration/catalog.mjs';
 import index from './narrationIndex.json' with { type: 'json' };
 import { GUIDE_COPY, guideNarration } from '../features/elderly/guideCopy.js';
 import { getPhoneCopy } from '../features/elderly/smartphone/copy.js';
@@ -31,6 +33,17 @@ function mediaBrowser() {
 }
 
 for (const lang of ['en','hi','gu']) {
+  test(lang + ' published narration matches the current curriculum', () => {
+    const scripts = scriptsFor(lang);
+    const published = new Set(index[lang]);
+    for (const [key, text] of Object.entries(scripts)) {
+      if (lang === 'gu') assert.doesNotMatch(text, /[\u0900-\u0963]/u, 'Unexpected Devanagari in ' + key);
+      assert.ok(published.has(key), `Missing ${lang} narration for ${text.slice(0, 60)}`);
+      const file = new URL(`../../public/narration/${lang}/${key}.mp3`, import.meta.url);
+      assert.ok(statSync(file).size > 0, `Empty recording at ${file}`);
+    }
+  });
+
   test(lang + ' guide plays without installed speech voices', () => {
     const instances = mediaBrowser();
     const text = guideNarration(GUIDE_COPY[lang]);
@@ -129,4 +142,99 @@ test('kids voice recognition retains Gujarati locale and transcript callbacks', 
   });
   assert.deepEqual(interim, ['હેલો']);
   assert.deepEqual(final, ['દુનિયા']);
+});
+
+function installVoice(lang) {
+  const spoken = [];
+  window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  window.speechSynthesis = {
+    getVoices: () => [{ lang, name: 'Natural' }],
+    speak: utterance => spoken.push(utterance),
+    cancel() {},
+  };
+  return spoken;
+}
+
+test('a missing phrase uses the device voice once, then resumes recordings', () => {
+  const players = mediaBrowser();
+  const spoken = installVoice('gu-IN');
+  const c = getPhoneCopy('gu');
+  let starts = 0;
+  let ends = 0;
+  speakText([c.recovery, 'તમારો OTP અને PIN', c.correct].join('\n'), 'gu', {
+    onStart: () => starts++,
+    onEnd: () => ends++,
+  });
+  const audio = players[0];
+  audio.onplaying();
+  audio.onplaying();
+  audio.onended();
+  assert.equal(spoken.length, 1);
+  assert.equal(spoken[0].text, 'તમારો ઓ ટી પી અને પિન');
+  spoken[0].onstart();
+  spoken[0].onend();
+  assert.equal(audio.urls.length, 2);
+  assert.notEqual(audio.urls[0], audio.urls[1]);
+  audio.onplaying();
+  audio.onended();
+  assert.equal(starts, 1);
+  assert.equal(ends, 1);
+});
+
+test('a broken recording does not discard subsequent recorded phrases', () => {
+  const players = mediaBrowser();
+  const spoken = installVoice('en-IN');
+  const c = getPhoneCopy('en');
+  speakText(c.correct + '\n' + c.recovery, 'en');
+  const audio = players[0];
+  audio.onerror();
+  assert.equal(spoken[0].text, c.correct);
+  spoken[0].onend();
+  assert.equal(audio.urls.length, 2);
+  audio.onended();
+  assert.equal(spoken.length, 1);
+});
+
+test('voice conversation can still check device speech without a script', () => {
+  mediaBrowser();
+  assert.equal(isSpeechSupported(), false);
+  installVoice('en-IN');
+  assert.equal(isSpeechSupported(), true);
+});
+
+for (const [lang, word] of [['gu', 'ચુકવણી'], ['hi', 'भुगतान'], ['en', 'payment']]) {
+  test(lang + ' long browser speech keeps all words and stops cleanly', () => {
+    mediaBrowser();
+    const spoken = installVoice(lang + '-IN');
+    const text = Array(100).fill(word).join(' ');
+    let ended = 0;
+    speakText(text, lang, { onEnd: () => ended++ });
+    for (let i = 0; i < spoken.length; i++) spoken[i].onend();
+    assert.ok(spoken.length > 1);
+    assert.ok(spoken.every(u => u.text.length <= 160));
+    assert.equal(spoken.map(u => u.text).join(' '), text);
+    assert.equal(ended, 1);
+    speakText(text, lang);
+    stopSpeaking();
+    assert.equal(spoken.at(-1).onend, null);
+  });
+}
+
+test('generated chatbot replies can play without an installed device voice', () => {
+  const players = mediaBrowser();
+  const speechUrl = '/api/ai/speech/test';
+  assert.equal(speakText('નવો જવાબ', 'gu', { speechUrl }), true);
+  assert.deepEqual(players[0].urls, [speechUrl]);
+  players[0].onended();
+  speakText(guideNarration(GUIDE_COPY.gu), 'gu', { speechUrl });
+  assert.match(players[1].urls[0], /^\/narration\/gu\//);
+});
+
+test('a failed live voice request can fall back to the same language', () => {
+  const players = mediaBrowser();
+  const spoken = installVoice('hi-IN');
+  speakText('नया जवाब', 'hi', { speechUrl: '/api/ai/speech/test' });
+  players[0].onerror();
+  assert.equal(spoken[0].text, 'नया जवाब');
+  assert.equal(spoken[0].lang, 'hi-IN');
 });

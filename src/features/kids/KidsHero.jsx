@@ -67,7 +67,7 @@ export default function KidsHero({ activeTab, onNavigateSection }) {
 
           <aside className="kids-mascot-card" aria-label={t('kids.mascotName')}>
             <img
-              src="/images/logo/digital-saathi-logo.svg"
+              src={`${import.meta.env.BASE_URL}images/logo/digital-saathi-logo.svg`}
               alt=""
               className="kids-mascot-img"
             />

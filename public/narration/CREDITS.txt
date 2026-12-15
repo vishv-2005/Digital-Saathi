@@ -3,7 +3,7 @@ Digital Saathi lesson narration
 These are synthetic recordings of Digital Saathi's English, Hindi, and Gujarati learning materials.
 Generated locally with Sulabh Katiyar's Indic Tiny TTS models.
 The generator adjusts speaking speed and acronym pronunciation, normalizes loudness, and encodes mono MP3.
-The app serves these recordings as static assets. Only the selected narration is loaded.
+The app serves these recordings as static assets. Only the selected narration is loaded. Gujarati clips use a pronunciation glossary for common technology terms.
 
 Indian English model
 https://huggingface.co/sulabhkatiyar/indic-tiny-tts-english/tree/c2b1dd7607a2198483a7373a4d861e6663cc1c7c
@@ -20,4 +20,8 @@ The acoustic model weights and training datasets above are licensed under CC BY 
 https://creativecommons.org/licenses/by/4.0/
 Vocoder: https://huggingface.co/charactr/vocos-mel-24khz (MIT).
 
-The homepage and the Children, Adults & Teens, and Older Adults introductions use the male voice in each language. Other lesson narration uses the female voice. Introduction clips are normalised to a target of −16 LUFS.
+The homepage and the Children, Adults, and Elderly People introductions use the male voice in each language. Other lesson narration uses the female voice. Introduction clips are normalised to a target of −16 LUFS.
+
+The Adults short videos and the profile-safety lesson use the same local voice models.
+Built-in chatbot answers have saved recordings. New AI replies can use the optional
+local speech renderer when it is configured on the server.

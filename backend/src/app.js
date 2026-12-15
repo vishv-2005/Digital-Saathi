@@ -17,6 +17,8 @@ import knowledgeRoutes from './routes/knowledge.routes.js';
 import adminKnowledgeRoutes from './routes/adminKnowledge.routes.js';
 
 const app = express();
+// The single-server deployment exposes only Caddy to the public.
+if (process.env.BEHIND_CADDY === 'true') app.set('trust proxy', 1);
 
 app.use(helmet());
 app.use(

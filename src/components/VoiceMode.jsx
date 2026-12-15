@@ -93,7 +93,7 @@ export default function VoiceMode({
         <div className="voice-mode-header">
           <div className="voice-mode-title">
             <img
-              src="/images/logo/digital-saathi-logo.svg"
+              src={`${import.meta.env.BASE_URL}images/logo/digital-saathi-logo.svg`}
               alt="Digital Saathi"
               className="voice-mode-avatar"
             />

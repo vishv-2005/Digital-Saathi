@@ -4,7 +4,7 @@ import { ArrowRight, BarChart3, BookOpen, Landmark, PlayCircle, Shield, Smartpho
 import { GuideDirectory, GuideHero, GuideTask } from '../../components/ModuleGuide';
 import SpeechButton from '../../components/SpeechButton';
 import { getPermissionGuideCopy } from './AdultPermissionGuide';
-import { adultTopics, getAdultCopy, practiceOptions } from './adultPaths';
+import { adultTopicNarration, adultTopics, getAdultCopy, practiceOptions } from './adultPaths';
 
 export function AdultDashboard({ language }) {
   const copy = getAdultCopy(language);
@@ -52,6 +52,7 @@ export function AdultTopic({ lesson, language, practice, completed, onComplete, 
       <div className="adult-topic adult-topic-detail">
         <h1 className="adult-title" id="adult-topic-title" tabIndex={-1} data-wsa-heading>{title}</h1>
         <p>{situation}</p>
+        <SpeechButton text={adultTopicNarration(lesson, language, practice)} />
         {practice ? (
           <>
             <h2>{copy.question}</h2>
