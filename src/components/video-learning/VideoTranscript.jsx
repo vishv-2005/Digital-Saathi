@@ -1,10 +1,9 @@
 import React from 'react';
 import { ExternalLink } from 'lucide-react';
-import { VIDEO_LEARNING_SOURCES } from './videoLearningSources';
 
-export default function VideoTranscript({ lesson, lang, copy }) {
+export default function VideoTranscript({ lesson, lang, copy, sources: allSources = [] }) {
   const scenes = lesson.transcripts?.[lang] || lesson.transcripts?.en || [];
-  const sources = VIDEO_LEARNING_SOURCES.filter((s) => lesson.sourceIds?.includes(s.sourceId));
+  const sources = allSources.filter((s) => lesson.sourceIds?.includes(s.sourceId));
 
   return (
     <section className="vl-transcript" aria-labelledby="vl-transcript-heading">

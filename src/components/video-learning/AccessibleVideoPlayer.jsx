@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, BookOpen, LifeBuoy, RotateCcw } from 'lucide-react';
-import { stopSpeaking } from '../../../utils/speech';
+import { stopSpeaking } from '../../utils/speech';
 
 const SPEEDS = [0.75, 1, 1.25];
 

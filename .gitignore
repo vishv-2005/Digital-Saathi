@@ -21,3 +21,10 @@ Thumbs.db
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
+
+# Kids TTS pipeline (local config, generated audio, pilot output)
+src/features/kids/video-learning/scripts/tts_config.local.json
+.kids_video_audio/
+.kids_video_pilot/
+.kids_video_pilot_work/
+.kids_video_work/

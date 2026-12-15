@@ -3,10 +3,10 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, LifeBuoy, PlayCircle } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { getEmergencyHelpCopy } from '../../data/emergencyHelp';
-import AccessibleVideoPlayer from '../elderly/video-learning/AccessibleVideoPlayer';
+import AccessibleVideoPlayer from '../../components/video-learning/AccessibleVideoPlayer';
 import { getCategoryLabel, getVideoCopy, videoCategories } from './lessonVideos';
 import VideoLibraryCard from './VideoLibraryCard';
-import '../elderly/video-learning/videoLearning.css';
+import '../../components/video-learning/videoLearning.css';
 
 function VideoLesson({ getLessons, id, language, copy, libraryTo, readFirst }) {
   const [mediaLanguage, setMediaLanguage] = useState(language);

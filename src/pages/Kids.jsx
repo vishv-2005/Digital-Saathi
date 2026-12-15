@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { Suspense, lazy, useEffect, useRef } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../hooks/useLanguage';
 import { getEmergencyHelpCopy } from '../data/emergencyHelp';
@@ -15,9 +15,9 @@ import KidsAIAssistant from '../features/kids/KidsAIAssistant';
 import KidsGovServices from '../features/kids/KidsGovServices';
 import KidsHelp from '../features/kids/KidsHelp';
 import { GuideBar } from '../components/ModuleGuide';
-import LessonVideoLibrary from '../features/lesson-videos/LessonVideoLibrary';
-import { kidsVideoLessons, kidsVideoTitles } from '../features/lesson-videos/lessonVideos';
 import '../features/kids/activityBook.css';
+
+const KidsVideoLearning = lazy(() => import('../features/kids/video-learning/KidsVideoLearning'));
 
 const sections = ['kids-progress', 'kids-learn', 'kids-videos', 'kids-articles', 'kids-play', 'kids-quiz', 'kids-ai', 'kids-services', 'kids-help'];
 const practiceTabs = ['games', 'smartphone', 'payment', 'scam', 'adventure'];
@@ -28,18 +28,18 @@ export default function Kids() {
   const [params, setParams] = useSearchParams();
   const { hash } = useLocation();
   const requested = params.get('section') || hash.slice(1);
-  const section = sections.includes(requested) ? requested : 'kids-home';
+  const normalizedRequested = requested === 'videos' ? 'kids-videos' : requested;
+  const section = sections.includes(normalizedRequested) ? normalizedRequested : 'kids-home';
   const main = useRef(null);
-  const video = section === 'kids-videos' ? params.get('video') : null;
-  const previousScreen = useRef({ section, video });
+  const previousScreen = useRef(section);
   useEffect(() => {
-    if (section !== previousScreen.current.section || video !== previousScreen.current.video) {
-      const heading = main.current.querySelector('.lesson-video-library h1, #emergency-title');
-      (heading || main.current).focus({ preventScroll: true });
+    if (section !== previousScreen.current) {
+      const heading = main.current?.querySelector('#kv-main-heading, .lesson-video-library h1, #emergency-title');
+      (heading || main.current)?.focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-    previousScreen.current = { section, video };
-  }, [section, video]);
+    previousScreen.current = section;
+  }, [section]);
 
   const go = (sectionId, extra = {}) => setParams({ section: sectionId, ...extra });
   const openLesson = index => go('kids-learn', { lesson: kidsLessons[index]?.id || kidsLessons[0].id });
@@ -59,15 +59,17 @@ export default function Kids() {
         <KidsHomeDashboard onJumpToLesson={openLesson} onOpenArticle={openArticle} onOpenPracticeTab={openPractice} onNavigateSection={go} />
       </>}
       {section === 'kids-learn' && <KidsLessons activeIndex={lessonIndex} onChangeIndex={openLesson} onOpenArticle={openArticle} />}
-      {section === 'kids-videos' && <LessonVideoLibrary
-        getLessons={kidsVideoLessons} selectedVideo={video} heading={kidsVideoTitles[language]}
-        libraryTo="?section=kids-videos" />}
       {section === 'kids-articles' && <KidsArticles selectedArticleId={params.get('article')} onSelectArticleId={openArticle} onNavigateSection={go} />}
       {section === 'kids-play' && <KidsPracticeCentre activeTab={tab} onChangeTab={openPractice} game={game} onChangeGame={id => go('kids-play', { tab: 'games', game: id })} />}
       {section === 'kids-quiz' && <KidsQuiz onJumpToLesson={openLesson} />}
       {section === 'kids-ai' && <KidsAIAssistant onNavigateSection={go} onJumpToLesson={openLesson} onOpenPracticeTab={openPractice} />}
       {section === 'kids-services' && <KidsGovServices />}
       {section === 'kids-help' && <KidsHelp />}
+      {section === 'kids-videos' && (
+        <Suspense fallback={<div className="container" style={{ paddingBlock: 48 }}>Loading...</div>}>
+          <KidsVideoLearning onNavigateSection={go} />
+        </Suspense>
+      )}
     </main>
   );
 }

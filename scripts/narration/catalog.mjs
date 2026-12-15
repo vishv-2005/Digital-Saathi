@@ -7,6 +7,8 @@ import { GUIDE_COPY, guideNarration } from '../../src/features/elderly/guideCopy
 import { translations } from '../../src/data/translations.js';
 import { kidsLessons } from '../../src/data/lessons.js';
 import { kidsQuizzes } from '../../src/data/quizzes.js';
+import { kidsArticles } from '../../src/data/articles.js';
+import { activityBookCopy } from '../../src/features/kids/activityBookCopy.js';
 import { ELDERLY_LESSONS, ELDERLY_QUIZ_QUESTIONS, ELDERLY_EMERGENCY_STEPS,
   UPI_SIMULATOR_SCENARIOS, SCAM_CALL_SMS_SCENARIOS, WHATSAPP_PRACTICE_TASKS } from '../../src/features/elderly/elderlyData.js';
 import { ASSESSMENT_TRANSLATIONS } from '../../src/features/elderly/assessments/assessmentTranslations.js';
@@ -104,6 +106,14 @@ function scriptsFor(language) {
   add(kids.scamSection.title + '. ' + kids.scamSection.subtitle);
   add(kids.helpSection.title + '. ' + kids.helpSection.message + ' ' +
     kids.helpSection.steps.map((s,i) => `${i+1}. ${s}`).join(' '));
+  const book = activityBookCopy[language];
+  add(book.message + ' ' + book.question);
+  add(book.secondMessage + ' ' + book.second);
+  for (const article of kidsArticles) {
+    const c = article[language];
+    add(`${c.title}. ${c.intro}. ${c.explanation}. ${c.safetyInstructions.join('. ')}. ${c.keyTakeaways.join('. ')}`);
+  }
+  if (Array.isArray(kids.dashboard?.dailyTips)) add(...kids.dashboard.dailyTips);
   return Object.fromEntries(lines);
 }
 

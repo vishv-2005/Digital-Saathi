@@ -1,6 +1,6 @@
 import { kidsLessons } from '../../data/lessons';
 import { VIDEO_LESSONS } from '../elderly/video-learning/videoLearningData';
-import { VIDEO_LEARNING_TRANSLATIONS } from '../elderly/video-learning/videoLearningTranslations';
+import { VIDEO_LEARNING_TRANSLATIONS } from '../../components/video-learning/videoLearningCopy';
 import { findWomenLesson } from '../women/learn/womenLearnData';
 import shortLessons from './shortLessons.json' with { type: 'json' };
 import shortDurations from './shortVideoDurations.json';

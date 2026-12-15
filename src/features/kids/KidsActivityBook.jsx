@@ -1,18 +1,58 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Compass, KeyRound, Lightbulb, MessageCircle, PlayCircle, Trophy, Users } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  CirclePlay,
+  ClipboardCheck,
+  Landmark,
+  Lightbulb,
+  MessageCircle,
+  ShieldCheck,
+  Trophy,
+} from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useProgress } from '../../hooks/useProgress';
 import { kidsLessons } from '../../data/lessons';
 import SpeechButton from '../../components/SpeechButton';
-import { GuideDirectory, GuideHero } from '../../components/ModuleGuide';
+import TopicIllustration from '../../components/TopicIllustration';
+import { GuideHero } from '../../components/ModuleGuide';
 import { kidsVideoTitles } from '../lesson-videos/lessonVideos';
 import { activityBookCopy, kidsGuideTitle, kidsIntroNarration } from './activityBookCopy';
 
+const CARD_THEMES = {
+  green: { bg: '#dcfce7', border: '#bbf7d0', accent: '#15803d' },
+  yellow: { bg: '#fef9c3', border: '#fde047', accent: '#ca8a04' },
+  blue: { bg: '#e0f2fe', border: '#bae6fd', accent: '#0284c7' },
+  orange: { bg: '#ffedd5', border: '#fed7aa', accent: '#ea580c' },
+};
+
+function ActivityCard({ to, title, description, icon: Icon, theme }) {
+  const palette = CARD_THEMES[theme] || CARD_THEMES.blue;
+  return (
+    <Link to={to} className="book-nav-card" aria-label={description ? `${title} — ${description}` : title}>
+      <div
+        className="book-nav-card-art"
+        aria-hidden="true"
+        style={{ background: palette.bg, borderColor: palette.border }}
+      >
+        <div className="book-nav-card-frame" style={{ borderColor: palette.border }}>
+          <Icon size={40} strokeWidth={2} color={palette.accent} />
+        </div>
+      </div>
+      <strong className="book-nav-card-title">
+        <span>{title}</span>
+        <ArrowRight size={19} aria-hidden="true" />
+      </strong>
+      {description && <p className="book-nav-card-desc">{description}</p>}
+    </Link>
+  );
+}
+
 const games = [
-  [MessageCircle, '?section=kids-play&tab=games&game=real-fake'],
-  [KeyRound, '?section=kids-play&tab=games&game=password'],
-  [Compass, '?section=kids-play&tab=adventure'],
+  ['communication', '?section=kids-play&tab=games&game=real-fake'],
+  ['safety', '?section=kids-play&tab=games&game=password'],
+  ['gaming', '?section=kids-play&tab=adventure'],
 ];
 
 export default function KidsActivityBook() {
@@ -43,7 +83,7 @@ export default function KidsActivityBook() {
         image="images/kids/prize-story.webp" imageSize={[900, 600]} actionsClass="guide-actions">
         <a href="#kids-safety-story" className="guide-start">{t('kids.subnav.play')} <ArrowRight size={21} aria-hidden="true" /></a>
         <Link to="?section=kids-videos" className="guide-secondary">
-          <PlayCircle size={20} aria-hidden="true" /> {kidsVideoTitles[language]}
+          <CirclePlay size={20} aria-hidden="true" /> {kidsVideoTitles[language]}
         </Link>
         <SpeechButton text={kidsIntroNarration(language, t('kids.heroSubtitle'))} />
       </GuideHero>
@@ -71,23 +111,75 @@ export default function KidsActivityBook() {
           </div>
         </div>
       </section>
-      <GuideDirectory title={copy.games}
-        tasks={games.map(([icon, to], i) => ({ icon, to, label: copy.covers[i] }))}
-        groups={[
-          { title: progress.completedLessons.length ? copy.next : copy.learn, icon: BookOpen, links: [
-            { to: '?section=kids-learn&lesson=' + next.id, label: next[language].title },
-            { to: '?section=kids-videos', label: kidsVideoTitles[language] },
-          ] },
-          { title: copy.checkLearning, icon: Trophy, links: [
-            { to: '?section=kids-quiz', label: t('kids.subnav.quiz') },
-            { to: '?section=kids-progress', label: copy.progress },
-          ] },
-          { title: copy.family, icon: Users, links: [
-            { to: '?section=kids-articles', label: t('kids.subnav.articles') },
-            { to: '?section=kids-services', label: t('kids.subnav.services') },
-            { to: '?section=kids-ai', label: t('kids.subnav.assistant') },
-          ] },
-        ]} />
+      <section className="book-games">
+        <div className="container"><h2>{copy.games}</h2>
+          <div className="book-covers">{games.map(([art, url], i) => (
+            <Link to={url} key={url}><div aria-hidden="true"><TopicIllustration variant={art} compact /></div>
+              <strong>{copy.covers[i]} <ArrowRight size={19} aria-hidden="true" /></strong>
+            </Link>
+          ))}</div>
+        </div>
+      </section>
+      <div className="book-library container">
+        <section className="book-library-section">
+          <h2>{progress.completedLessons.length ? copy.next : copy.learn}</h2>
+          <div className="book-nav-grid">
+            <ActivityCard
+              to={'?section=kids-learn&lesson=' + next.id}
+              title={next[language].title}
+              description={copy.cardDescriptions.learn}
+              icon={ShieldCheck}
+              theme="green"
+            />
+            <ActivityCard
+              to="?section=kids-quiz"
+              title={t('kids.subnav.quiz')}
+              description={copy.cardDescriptions.quiz}
+              icon={ClipboardCheck}
+              theme="yellow"
+            />
+            <ActivityCard
+              to="?section=kids-progress"
+              title={copy.progress}
+              description={copy.cardDescriptions.progress}
+              icon={Trophy}
+              theme="blue"
+            />
+          </div>
+        </section>
+        <section className="book-library-section">
+          <h2>{copy.family}</h2>
+          <div className="book-nav-grid">
+            <ActivityCard
+              to="?section=kids-articles"
+              title={t('kids.subnav.articles')}
+              description={copy.cardDescriptions.articles}
+              icon={BookOpen}
+              theme="yellow"
+            />
+            <ActivityCard
+              to="?section=kids-services"
+              title={t('kids.subnav.services')}
+              description={copy.cardDescriptions.services}
+              icon={Landmark}
+              theme="green"
+            />
+            <ActivityCard
+              to="?section=kids-ai"
+              title={t('kids.subnav.assistant')}
+              icon={MessageCircle}
+              theme="blue"
+            />
+            <ActivityCard
+              to="?section=kids-videos"
+              title={copy.videos}
+              description={copy.cardDescriptions.videos}
+              icon={CirclePlay}
+              theme="orange"
+            />
+          </div>
+        </section>
+      </div>
     </>
   );
 }

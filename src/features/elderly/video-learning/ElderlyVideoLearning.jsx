@@ -2,16 +2,17 @@ import React, { useMemo, useState } from 'react';
 import { BookOpen, CheckCircle2, PlayCircle, RotateCcw, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../../hooks/useLanguage';
 import { VIDEO_LESSONS, VIDEO_TOPICS } from './videoLearningData';
-import { VIDEO_LEARNING_TRANSLATIONS } from './videoLearningTranslations';
+import { VIDEO_LEARNING_TRANSLATIONS } from '../../../components/video-learning/videoLearningCopy';
+import { VIDEO_LEARNING_SOURCES } from './videoLearningSources';
 import {
   getBrowserVideoStorage,
   loadVideoProgress,
   resetVideoProgress,
   saveVideoProgress,
 } from './videoLearningProgress';
-import VideoLessonView from './VideoLessonView';
 import VideoLibraryCard from '../../lesson-videos/VideoLibraryCard';
-import './videoLearning.css';
+import VideoLessonView from '../../../components/video-learning/VideoLessonView';
+import '../../../components/video-learning/videoLearning.css';
 
 const VALID_LESSON_IDS = new Set(VIDEO_LESSONS.map((l) => l.lessonId));
 
@@ -107,6 +108,7 @@ export default function ElderlyVideoLearning({ onNavigateSection }) {
             progress.playbackPositions[`${activeLesson.lessonId}:${language}`]?.positionSeconds || 0
           }
           initialShowTranscript={openWithTranscript}
+          sources={VIDEO_LEARNING_SOURCES}
           onBack={() => setActiveLessonId(null)}
           onMarkReviewed={handleMarkReviewed}
           onMarkTranscriptRead={handleMarkTranscriptRead}
