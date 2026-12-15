@@ -166,7 +166,7 @@ export default function KidsVideoLearning({ onNavigateSection }) {
       ) : (
         <>
           <header className="vl-header">
-            <h2 id="kv-main-heading">{copy.heading}</h2>
+            <h2 id="kv-main-heading" tabIndex={-1}>{copy.heading}</h2>
             <p className="vl-subheading">{copy.subheading}</p>
           </header>
 

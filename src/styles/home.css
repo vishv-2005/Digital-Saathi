@@ -29,6 +29,8 @@
   justify-self: center;
   width: min(100%, 190px);
   height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
   margin-bottom: 8px;
   mask-image: radial-gradient(ellipse at center, black 63%, transparent 74%);
 }
@@ -38,6 +40,45 @@
 .home-guide-link:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 .home-start { display: inline-flex; align-items: center; gap: 14px; min-height: 48px; padding: 10px 18px; border-radius: 8px; background: var(--color-primary); color: white; font-weight: 700; }
 .home-start:hover { background: #173d30; }
+.home-hero-actions { align-items: flex-start; }
+.home-hero-actions .tts-controls { margin: 0; }
+.home-help { max-width: 100%; }
+.home-help-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 4px;
+  color: var(--color-primary);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.home-help-shortcut::-webkit-details-marker { display: none; }
+.home-help-shortcut::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.home-help[open] .home-help-shortcut::after { transform: rotate(225deg); }
+.home-help-shortcut:hover, .home-help-option:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.home-help-options { display: grid; gap: 6px; margin-top: 4px; scroll-margin-top: 5rem; }
+.home-help-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid var(--guide-rule);
+  border-radius: 8px;
+  background: var(--guide-tint);
+  color: var(--guide-accent);
+}
+.home-help svg, .home-help-shortcut svg { flex: none; }
 .home-scene { width: 100%; height: auto; border-radius: 12px; }
 .home-practice { background: #eaf0e8; border-top: 1px solid #ced8ca; }
 .home-practice-inner { display: grid; grid-template-columns: .82fr 1fr; gap: clamp(24px, 6vw, 88px); align-items: center; padding-block: clamp(32px, 5vw, 64px); }
@@ -92,6 +133,27 @@ html:not(:lang(en)) .home-hero-title { line-height: 1.35; letter-spacing: normal
   color: #111827;
   margin: 0 0 16px;
 }
+
+.home-hero .home-hero-title {
+  font-family: Georgia, 'Noto Serif Devanagari', 'Noto Serif Gujarati', serif;
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.home-hero .home-hero-title em {
+  display: block;
+  color: var(--color-primary);
+  font-weight: 400;
+}
+
+html:not(:lang(en)) .home-hero .home-hero-title {
+  line-height: 1.26;
+  letter-spacing: normal;
+}
+
+html:not(:lang(en)) .home-hero .home-hero-title em { font-style: normal; }
 
 .home-hero-subtitle {
   font-size: 1.125rem;

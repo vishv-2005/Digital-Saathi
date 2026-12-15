@@ -1,5 +1,8 @@
 // Render fixed narration once. Interactive exercises assemble their recorded phrases on demand.
 import { narrationKey } from '../../src/utils/narrationKey.js';
+import { homeCopy, homeIntroNarration } from '../../src/data/homeCopy.js';
+import { getAdultCopy } from '../../src/features/adults/adultPaths.js';
+import { kidsIntroNarration } from '../../src/features/kids/activityBookCopy.js';
 import { GUIDE_COPY, guideNarration } from '../../src/features/elderly/guideCopy.js';
 import { translations } from '../../src/data/translations.js';
 import { kidsLessons } from '../../src/data/lessons.js';
@@ -28,7 +31,9 @@ function scriptsFor(language) {
       lines.set(id, text);
     }
   }
-  add(guideNarration(g));
+  add(guideNarration(g), homeIntroNarration(homeCopy[language]), kidsIntroNarration(language, kids.heroSubtitle),
+    getAdultCopy(language).intro);
+  if (process.argv.includes('--intros')) return Object.fromEntries(lines);
   for (const lesson of ELDERLY_LESSONS) {
     const c = lesson[language];
     add([c.readAloud, c.steps.join('. '), c.safetyWarning].join(' '));

@@ -1,5 +1,8 @@
 export const activityBookCopy = {
   en: {
+    storyTitle: 'Try a safety challenge',
+    checkLearning: 'Check your learning',
+    storyIntro: 'Read the message, then choose what you would do. You can ask for a hint.',
     clues: ['school name', 'school badge'],
     home: 'Children’s activity book', help: 'I need help', games: 'Choose a game', family: 'For families and teachers',
     question: 'Would you share your school name?', message: 'You won a prize! Send your school name to collect it.',
@@ -22,6 +25,9 @@ export const activityBookCopy = {
     },
   },
   hi: {
+    storyTitle: 'सुरक्षा चुनौती आज़माएँ',
+    checkLearning: 'अपनी सीख जाँचें',
+    storyIntro: 'संदेश पढ़ें और चुनें कि आप क्या करेंगे। ज़रूरत हो तो संकेत लें।',
     clues: ['स्कूल का नाम', 'स्कूल के बैज'],
     home: 'बच्चों की गतिविधि पुस्तिका', help: 'मुझे मदद चाहिए', games: 'एक खेल चुनें', family: 'परिवार और शिक्षकों के लिए',
     question: 'क्या आप अपने स्कूल का नाम बताएँगे?', message: 'आपने इनाम जीता है! इसे पाने के लिए अपने स्कूल का नाम भेजें।',
@@ -44,6 +50,9 @@ export const activityBookCopy = {
     },
   },
   gu: {
+    storyTitle: 'સુરક્ષાનો પડકાર અજમાવો',
+    checkLearning: 'તમે શું શીખ્યા તે તપાસો',
+    storyIntro: 'મેસેજ વાંચો અને તમે શું કરશો તે પસંદ કરો. જરૂર પડે તો સંકેત લો.',
     clues: ['શાળાનું નામ', 'શાળાનો બેજ'],
     home: 'બાળકોની પ્રવૃત્તિ પોથી', help: 'મને મદદ જોઈએ છે', games: 'એક રમત પસંદ કરો', family: 'પરિવાર અને શિક્ષકો માટે',
     question: 'શું તમે તમારી શાળાનું નામ જણાવશો?', message: 'તમે ઇનામ જીત્યાં છો! ઇનામ મેળવવા તમારી શાળાનું નામ મોકલો.',
@@ -66,3 +75,13 @@ export const activityBookCopy = {
     },
   },
 };
+
+export const kidsGuideTitle = {
+  en: ['Play, learn and', 'stay safe online'],
+  hi: ['खेलें, सीखें और', 'ऑनलाइन सुरक्षित रहें'],
+  gu: ['રમો, શીખો અને', 'ઑનલાઇન સુરક્ષિત રહો'],
+};
+
+export function kidsIntroNarration(language, intro) {
+  return [kidsGuideTitle[language].join(" "), intro].join(". ");
+}

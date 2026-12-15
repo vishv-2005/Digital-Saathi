@@ -1,15 +1,23 @@
 .kids-page.activity-book { background: #faf7ef; color: #203c32; padding-bottom: 3.75rem; }
-.book-bar { background: #edf1e7; border-bottom: 1px solid #ccd4c6; }
-.book-bar .container, .book-bar a, .book-help, .book-next, .book-hint { display: flex; align-items: center; gap: 8px; }
-.book-bar .container, .book-bar a { min-height: 48px; }
-.book-bar a { text-decoration: underline; text-underline-offset: 4px; }
-.book-help { position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; z-index: 40; min-height: 48px; padding: 8px 16px; background: #193e32; color: white; font-weight: 700; border: 2px solid white; border-radius: 28px; }
-.book-story { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(24px,5vw,72px); padding-block: clamp(28px,5vw,64px); }
+.book-next, .book-hint { display: flex; align-items: center; gap: 8px; }
+.book-story { padding-block: clamp(32px,4vw,56px); scroll-margin-top: 5rem; }
+.book-story-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px clamp(24px, 5vw, 64px);
+  padding: clamp(18px, 3vw, 40px);
+  border: 1px solid var(--guide-rule);
+  border-radius: 14px;
+  background: var(--guide-tint);
+}
+.book-story-header { grid-column: 1 / -1; }
+.book-story-header p { margin: 0; }
 .book-picture { overflow: hidden; background: #fff; border: 1px solid #cbbfa5; border-radius: 14px; }
-.book-picture img { width: 100%; height: auto; }
+.book-picture img { width: 112px; height: 112px; margin: 14px auto; display: block; }
 .book-picture blockquote { margin: 0; padding: 16px 22px; color: #273f54; font-weight: 700; font-size: 1.2rem; background: #f2f7fa; border-top: 1px solid #cbdbe2; }
-.book-question h1, .book-games h2, .book-library h2 { font-family: Georgia, 'Noto Sans Devanagari', 'Noto Sans Gujarati', serif; line-height: 1.2; text-wrap: balance; margin: 0 0 18px; }
-.book-question h1 { font-size: clamp(2.15rem,4vw,3.65rem); }
+.module-guide-kids .book-story h2 { margin-bottom: 12px; }
+.book-question h3 { font: 500 clamp(1.35rem, 2.4vw, 1.9rem)/1.2 var(--heading-font); text-wrap: balance; margin: 0 0 12px; }
 .book-answers { display: flex; gap: 12px; flex-wrap: wrap; margin-block: 18px 8px; }
 .book-question button { min-height: 48px; font-size: 1.05rem; }
 .book-answers button, .book-next { border: 2px solid #245641; background: white; color: #173d2f; border-radius: 8px; padding: 8px 16px; font-weight: 700; }
@@ -38,9 +46,8 @@
   .book-nav-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 720px) {
-  .book-story, .book-covers { grid-template-columns: 1fr; }
-  .book-story { gap: 20px; }
-  .book-picture img { max-height: 230px; object-fit: cover; }
+  .book-story-panel { grid-template-columns: minmax(0, 1fr); }
+  .book-covers { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .book-nav-grid { grid-template-columns: 1fr; }

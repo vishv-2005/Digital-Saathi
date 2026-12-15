@@ -115,12 +115,12 @@ export default function AccessibleVideoPlayer({
           <button type="button" className="vl-btn vl-btn-secondary" onClick={onToggleTranscript}>
             <BookOpen size={18} aria-hidden="true" /> {copy.readInstead}
           </button>
-          <button type="button" className="vl-btn vl-btn-secondary" onClick={onOpenPractice}>
+          {onOpenPractice && <button type="button" className="vl-btn vl-btn-secondary" onClick={onOpenPractice}>
             {practiceLabel}
-          </button>
-          <button type="button" className="vl-btn vl-btn-help" onClick={onOpenHelpNow}>
+          </button>}
+          {onOpenHelpNow && <button type="button" className="vl-btn vl-btn-help" onClick={onOpenHelpNow}>
             <LifeBuoy size={18} aria-hidden="true" /> {copy.helpNowLink}
-          </button>
+          </button>}
         </div>
       </div>
     );
@@ -166,7 +166,7 @@ export default function AccessibleVideoPlayer({
       <div className="vl-player-toolbar">
         <div className="vl-speed-group" role="group" aria-label={copy.speedLabel}>
           <span className="vl-toolbar-label">{copy.speedLabel}:</span>
-          {SPEEDS.map((s) => (
+          {SPEEDS.map((s, index) => (
             <button
               key={s}
               type="button"
@@ -174,7 +174,7 @@ export default function AccessibleVideoPlayer({
               aria-pressed={speed === s}
               onClick={() => handleSpeedChange(s)}
             >
-              {s}x
+              {copy.speedOptions?.[index] || `${s}x`}
             </button>
           ))}
         </div>

@@ -51,7 +51,7 @@ export const VIDEO_LEARNING_TRANSLATIONS = {
     storageWarning: 'Browser storage is unavailable right now. You can still watch videos and read transcripts normally.',
     privacyNote: 'Privacy: No camera, microphone, or personal tracking is used.',
     humanReviewNote: 'Technical checks passed; human pronunciation review pending before public exhibition.',
-    helpNowLink: 'Need urgent help? Open Help Now (112 / 1930)',
+    helpNowLink: 'Emergency help',
     noLessonsInTopic: 'No video lessons are in this topic yet.',
   },
   hi: {
@@ -101,7 +101,7 @@ export const VIDEO_LEARNING_TRANSLATIONS = {
     storageWarning: 'ब्राउज़र स्टोरेज अभी उपलब्ध नहीं है। आप फिर भी वीडियो देख और पढ़ सकते हैं।',
     privacyNote: 'गोपनीयता: कोई कैमरा, माइक्रोफ़ोन या व्यक्तिगत ट्रैकिंग नहीं है।',
     humanReviewNote: 'तकनीकी जांच पूरी; प्रदर्शनी से पहले मानवीय उच्चारण समीक्षा बाकी है।',
-    helpNowLink: 'तुरंत मदद चाहिए? अभी मदद (112 / 1930) खोलें',
+    helpNowLink: 'आपातकालीन मदद',
     noLessonsInTopic: 'इस विषय में अभी कोई वीडियो पाठ नहीं है।',
   },
   gu: {
@@ -151,7 +151,7 @@ export const VIDEO_LEARNING_TRANSLATIONS = {
     storageWarning: 'બ્રાઉઝર સ્ટોરેજ અત્યારે ઉપલબ્ધ નથી. તમે હજી પણ વિડિયો જોઈ અને વાંચી શકો છો.',
     privacyNote: 'ગોપનીયતા: કોઈ કેમેરા, માઇક્રોફોન કે વ્યક્તિગત ટ્રેકિંગ નથી.',
     humanReviewNote: 'ટેકનિકલ તપાસ પૂર્ણ; પ્રદર્શન પહેલાં માનવીય ઉચ્ચાર સમીક્ષા બાકી છે.',
-    helpNowLink: 'તાત્કાલિક મદદ જોઈએ છે? અત્યારે મદદ (112 / 1930) ખોલો',
+    helpNowLink: 'તાત્કાલિક મદદ',
     noLessonsInTopic: 'આ વિષયમાં હજી કોઈ વિડિયો પાઠ નથી.',
   },
 };

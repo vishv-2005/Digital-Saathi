@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { BookOpen, CheckCircle2, Clock, Landmark, MessageCircle, PlayCircle, RotateCcw, ShieldCheck, Wallet } from 'lucide-react';
+import { BookOpen, CheckCircle2, PlayCircle, RotateCcw, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../../hooks/useLanguage';
 import { VIDEO_LESSONS, VIDEO_TOPICS } from './videoLearningData';
 import { VIDEO_LEARNING_TRANSLATIONS } from '../../../components/video-learning/videoLearningCopy';
@@ -10,6 +10,7 @@ import {
   resetVideoProgress,
   saveVideoProgress,
 } from './videoLearningProgress';
+import VideoLibraryCard from '../../lesson-videos/VideoLibraryCard';
 import VideoLessonView from '../../../components/video-learning/VideoLessonView';
 import '../../../components/video-learning/videoLearning.css';
 
@@ -19,12 +20,6 @@ function getDuration(lessonId, lang) {
   const found = VIDEO_LESSONS.find((l) => l.lessonId === lessonId);
   return found?.languageVariants?.[lang]?.durationSeconds;
 }
-
-const ICONS = {
-  Wallet,
-  MessageCircle,
-  Landmark,
-};
 
 export default function ElderlyVideoLearning({ onNavigateSection }) {
   const { language } = useLanguage();
@@ -95,8 +90,6 @@ export default function ElderlyVideoLearning({ onNavigateSection }) {
     setActiveLessonId(lessonId);
   };
 
-  const baseUrl = import.meta.env?.BASE_URL || '/';
-
   return (
     <section className="container vl-root" aria-labelledby="vl-main-heading">
       {!storageState.available && (
@@ -156,7 +149,6 @@ export default function ElderlyVideoLearning({ onNavigateSection }) {
           ) : (
             <div className="vl-grid">
               {filteredLessons.map((lesson) => {
-                const Icon = ICONS[lesson.icon] || PlayCircle;
                 const title = lesson.titleByLanguage[language] || lesson.titleByLanguage.en;
                 const desc = lesson.descriptionByLanguage[language] || lesson.descriptionByLanguage.en;
                 const practiceLabel = lesson.practiceLabel[language] || lesson.practiceLabel.en;
@@ -166,61 +158,36 @@ export default function ElderlyVideoLearning({ onNavigateSection }) {
                 const reviewed = progress.reviewedLessonIds.includes(lesson.lessonId);
 
                 return (
-                  <article key={lesson.lessonId} className="vl-card">
-                    <div className="vl-card-poster-wrap">
-                      <img
-                        src={`${baseUrl}${lesson.posterSource}`}
-                        alt=""
-                        className="vl-card-poster"
-                        loading="lazy"
-                        width="640"
-                        height="360"
-                      />
-                      <span className={`vl-card-badge ${isPlayable ? 'is-video' : 'is-text'}`}>
-                        {isPlayable ? copy.availableBadge : copy.transcriptOnlyBadge}
+                  <VideoLibraryCard key={lesson.lessonId} title={title} description={desc} headingLevel="h3"
+                    duration={duration} durationUnit={copy.durationUnit}
+                    mediaLabel={isPlayable ? copy.availableBadge : copy.transcriptOnlyBadge}
+                    status={reviewed && (
+                      <span className="vl-reviewed-tag">
+                        <CheckCircle2 size={16} aria-hidden="true" /> {copy.reviewedStatus}
                       </span>
-                    </div>
-                    <div className="vl-card-body">
-                      <div className="vl-card-meta">
-                        <Icon size={20} aria-hidden="true" />
-                        {duration && (
-                          <span className="vl-duration">
-                            <Clock size={16} aria-hidden="true" /> {Math.round(duration)} {copy.durationUnit}
-                          </span>
-                        )}
-                        {reviewed && (
-                          <span className="vl-reviewed-tag">
-                            <CheckCircle2 size={16} aria-hidden="true" /> {copy.reviewedStatus}
-                          </span>
-                        )}
-                      </div>
-                      <h3>{title}</h3>
-                      <p>{desc}</p>
-                      <div className="vl-card-actions">
-                        <button
-                          type="button"
-                          className="vl-btn vl-btn-primary"
-                          onClick={() => openLesson(lesson.lessonId, false)}
-                        >
-                          <PlayCircle size={18} aria-hidden="true" /> {copy.watchLesson}
-                        </button>
-                        <button
-                          type="button"
-                          className="vl-btn vl-btn-secondary"
-                          onClick={() => openLesson(lesson.lessonId, true)}
-                        >
-                          <BookOpen size={18} aria-hidden="true" /> {copy.readInstead}
-                        </button>
-                        <button
-                          type="button"
-                          className="vl-btn vl-btn-practice"
-                          onClick={() => onNavigateSection?.(`elderly-${lesson.practiceActivityId}`)}
-                        >
-                          {practiceLabel}
-                        </button>
-                      </div>
-                    </div>
-                  </article>
+                    )}>
+                    <button
+                      type="button"
+                      className="vl-btn vl-btn-primary"
+                      onClick={() => openLesson(lesson.lessonId, false)}
+                    >
+                      <PlayCircle size={18} aria-hidden="true" /> {copy.watchLesson}
+                    </button>
+                    <button
+                      type="button"
+                      className="vl-btn vl-btn-secondary"
+                      onClick={() => openLesson(lesson.lessonId, true)}
+                    >
+                      <BookOpen size={18} aria-hidden="true" /> {copy.readInstead}
+                    </button>
+                    <button
+                      type="button"
+                      className="vl-btn vl-btn-practice"
+                      onClick={() => onNavigateSection?.(`elderly-${lesson.practiceActivityId}`)}
+                    >
+                      {practiceLabel}
+                    </button>
+                  </VideoLibraryCard>
                 );
               })}
             </div>

@@ -1,5 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { PlayCircle } from 'lucide-react';
 import SpeechButton from '../../components/SpeechButton';
+import { getVideoCopy, womenVideoIds } from '../lesson-videos/lessonVideos';
 import {
   findWomenLesson,
   findWomenModule,
@@ -27,7 +30,7 @@ function nextLessonTarget(module, lesson, modules) {
   return null;
 }
 
-function ModuleListView({ modules, progress, stats, onNavigate, wt }) {
+function ModuleListView({ modules, progress, stats, onNavigate, wt, language }) {
   return (
     <div className="wsa-view wsa-learn">
       <header className="wsa-page-head">
@@ -55,6 +58,7 @@ function ModuleListView({ modules, progress, stats, onNavigate, wt }) {
         </div>
       </header>
 
+      <Link to="?view=videos" className="module-guide-secondary"><PlayCircle size={20} aria-hidden="true" /> {getVideoCopy(language).heading}</Link>
       <WomenReadAloud text={learnListNarration(wt)} />
 
       <div className="wsa-module-grid">
@@ -237,6 +241,8 @@ function LessonView({
   wt,
 }) {
   const completed = progress.completedLessons.includes(lesson.id);
+  const hasVideo = womenVideoIds.includes(lesson.id);
+  const videoCopy = getVideoCopy(language);
   const nextTarget = nextLessonTarget(module, lesson, modules);
   const nextLesson = nextTarget
     ? findWomenLesson(nextTarget.moduleId, nextTarget.lessonId, language)
@@ -274,10 +280,14 @@ function LessonView({
       <section className="wsa-narration-card" aria-labelledby="wsa-narration-title">
         <div className="wsa-narration-top">
           <div>
-            <p className="wsa-kicker">{wt('learn.narration')}</p>
-            <h2 id="wsa-narration-title">{wt('learn.listenFollow')}</h2>
+            {!hasVideo && <p className="wsa-kicker">{wt('learn.narration')}</p>}
+            <h2 id="wsa-narration-title">{hasVideo ? videoCopy.heading : wt('learn.listenFollow')}</h2>
           </div>
-          <SpeechButton text={lessonNarration(lesson)} />
+          {hasVideo ? (
+            <Link to={`?view=videos&video=${lesson.id}`} className="module-guide-secondary">
+              <PlayCircle size={20} aria-hidden="true" /> {videoCopy.watchLesson}
+            </Link>
+          ) : <SpeechButton text={lessonNarration(lesson)} />}
         </div>
         <div className="wsa-transcript">
           {lesson.transcript.map((paragraph, index) => (
@@ -414,6 +424,7 @@ export default function WomenLearn({
       modules={modules}
       progress={progress}
       stats={stats}
+      language={language}
       onNavigate={onNavigate}
       wt={wt}
     />

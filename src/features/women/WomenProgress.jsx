@@ -4,6 +4,7 @@ import { useWomenUi } from './i18n/useWomenUi';
 import WomenIcon from './WomenIcon';
 import WomenReadAloud from './WomenReadAloud';
 import { progressNarration } from './womenNarration';
+import { adultTopics, ADULT_TOPICS_MODULE, getAdultCopy } from '../adults/adultPaths';
 
 function ProgressRing({ value, label, tone = 'rose', ariaLabel }) {
   return (
@@ -23,7 +24,9 @@ function ProgressRing({ value, label, tone = 'rose', ariaLabel }) {
 
 export default function WomenProgress({ stats, progress, onReset, onNavigate }) {
   const { language, wt } = useWomenUi();
-  const modules = getWomenModules(language);
+  const modules = [...getWomenModules(language), {
+    id: ADULT_TOPICS_MODULE, title: getAdultCopy(language).addedTopics, lessons: adultTopics, icon: 'ShieldCheck', tone: 'rose',
+  }];
   const [confirming, setConfirming] = useState(false);
   const confirmButtonRef = useRef(null);
 

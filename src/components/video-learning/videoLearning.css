@@ -1,10 +1,16 @@
+.learning-guide .vl-root, .lesson-video-library {
+  --video-ink: var(--guide-accent);
+  --video-rule: var(--guide-rule);
+  --video-tint: var(--guide-tint);
+}
+
 .vl-root {
   padding-bottom: 2.5rem;
 }
 
 .vl-header h2 {
   font-size: 1.75rem;
-  color: #0f2a4a;
+  color: var(--video-ink, #0f2a4a);
   margin-bottom: 0.4rem;
 }
 
@@ -29,9 +35,9 @@
   min-height: 48px;
   padding: 0.6rem 1.05rem;
   border-radius: 12px;
-  border: 2px solid #cbd5e1;
+  border: 2px solid var(--video-rule, #cbd5e1);
   background: #ffffff;
-  color: #0f2a4a;
+  color: var(--video-ink, #0f2a4a);
   font-weight: 600;
   font-size: 0.98rem;
   cursor: pointer;
@@ -40,57 +46,39 @@
 .vl-filter-btn.is-active,
 .vl-lang-btn.is-active,
 .vl-speed-btn.is-active {
-  background: #0f2a4a;
-  border-color: #0f2a4a;
+  background: var(--video-ink, #0f2a4a);
+  border-color: var(--video-ink, #0f2a4a);
   color: #ffffff;
 }
 
 .vl-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
   margin-bottom: 2rem;
+}
+@media (max-width: 900px) {
+  .vl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .vl-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 .vl-card {
   background: #ffffff;
-  border: 2px solid #cbd5e1;
-  border-radius: 16px;
+  border: 1px solid var(--video-rule, #cbd5e1);
+  border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
-.vl-card-poster-wrap {
-  position: relative;
-  background: #0f2a4a;
-  aspect-ratio: 16 / 9;
-}
-
-.vl-card-poster {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.vl-card-badge {
-  position: absolute;
-  bottom: 0.6rem;
-  left: 0.6rem;
-  padding: 0.3rem 0.65rem;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  background: #ffffff;
-  color: #0f2a4a;
-  border: 1px solid #cbd5e1;
-}
-
-.vl-card-badge.is-text {
-  background: #fef3c7;
-  color: #78350f;
-  border-color: #b45309;
+.vl-card-media-label {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--video-tint, #e0f2fe);
+  color: var(--video-ink, #0f2a4a);
+  font-size: .82rem;
 }
 
 .vl-card-body {
@@ -105,8 +93,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
-  color: #0d6e6e;
+  color: var(--video-ink, #0d6e6e);
   font-weight: 600;
   font-size: 0.92rem;
 }
@@ -120,11 +109,12 @@
 
 .vl-reviewed-tag {
   color: #15803d;
+  flex-basis: 100%;
 }
 
-.vl-card-body h3 {
-  font-size: 1.22rem;
-  color: #0f2a4a;
+.vl-card-body .vl-card-title {
+  font: 500 1.4rem/1.25 var(--guide-heading, var(--heading-font, Georgia, serif));
+  color: var(--video-ink, #0f2a4a);
   margin: 0;
 }
 
@@ -145,7 +135,7 @@
 .vl-btn {
   min-height: 48px;
   padding: 0.65rem 1.1rem;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 2px solid transparent;
   font-size: 1rem;
   font-weight: 600;
@@ -158,14 +148,14 @@
 }
 
 .vl-btn-primary {
-  background: #0f2a4a;
+  background: var(--video-ink, #0f2a4a);
   color: #ffffff;
 }
 
 .vl-btn-secondary {
   background: #ffffff;
-  color: #0f2a4a;
-  border-color: #0f2a4a;
+  color: var(--video-ink, #0f2a4a);
+  border-color: var(--video-ink, #0f2a4a);
 }
 
 .vl-btn-practice {
@@ -173,6 +163,13 @@
   color: #14532d;
   border-color: #15803d;
 }
+.vl-card-actions .vl-btn-practice {
+  background: var(--video-tint, #e0f2fe);
+  color: var(--video-ink, #0f2a4a);
+  border-color: var(--video-rule, #cbd5e1);
+}
+.vl-card-actions .vl-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.vl-card-actions .vl-btn svg { flex: none; }
 
 .vl-btn-done {
   background: #15803d;
@@ -200,8 +197,8 @@
   gap: 0.35rem;
   padding: 0.45rem 0.85rem;
   border-radius: 999px;
-  background: #e0f2fe;
-  color: #0f2a4a;
+  background: var(--video-tint, #e0f2fe);
+  color: var(--video-ink, #0f2a4a);
   font-weight: 700;
   font-size: 0.92rem;
 }
@@ -213,7 +210,7 @@
 
 .vl-lesson-title {
   font-size: 1.6rem;
-  color: #0f2a4a;
+  color: var(--video-ink, #0f2a4a);
   margin-bottom: 0.35rem;
 }
 
@@ -227,7 +224,7 @@
   background: #000000;
   border-radius: 14px;
   overflow: hidden;
-  border: 2px solid #0f2a4a;
+  border: 2px solid var(--video-ink, #0f2a4a);
 }
 
 .vl-video-el {
@@ -257,7 +254,7 @@
 
 .vl-toolbar-label {
   font-weight: 700;
-  color: #0f2a4a;
+  color: var(--video-ink, #0f2a4a);
 }
 
 .vl-lesson-cta-row {
@@ -308,14 +305,14 @@
 
 .vl-transcript {
   background: #ffffff;
-  border: 2px solid #cbd5e1;
+  border: 2px solid var(--video-rule, #cbd5e1);
   border-radius: 14px;
   padding: 1.25rem;
   margin-top: 1.25rem;
 }
 
 .vl-transcript h3 {
-  color: #0f2a4a;
+  color: var(--video-ink, #0f2a4a);
   margin-top: 0;
 }
 
@@ -332,13 +329,13 @@
 }
 
 .vl-transcript-item h4 {
-  color: #0f2a4a;
+  color: var(--video-ink, #0f2a4a);
   margin: 0 0 0.25rem;
 }
 
 .vl-transcript-visual {
   font-style: italic;
-  color: #0d6e6e;
+  color: var(--video-ink, #0d6e6e);
   margin: 0 0 0.25rem;
 }
 
@@ -351,11 +348,11 @@
 .vl-sources-box {
   margin-top: 1.25rem;
   padding-top: 1rem;
-  border-top: 1px solid #cbd5e1;
+  border-top: 1px solid var(--video-rule, #cbd5e1);
 }
 
 .vl-sources-box a {
-  color: #0f2a4a;
+  color: var(--video-ink, #0f2a4a);
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -364,7 +361,7 @@
 
 .vl-progress-card {
   background: #f8fafc;
-  border: 2px solid #cbd5e1;
+  border: 2px solid var(--video-rule, #cbd5e1);
   border-radius: 14px;
   padding: 1.15rem;
   display: flex;
@@ -377,7 +374,7 @@
 
 .vl-progress-count {
   font-weight: 700;
-  color: #0f2a4a;
+  color: var(--video-ink, #0f2a4a);
 }
 
 .vl-confirm-actions {
@@ -404,6 +401,6 @@
 
 .vl-loading-msg {
   font-weight: 600;
-  color: #0f2a4a;
+  color: var(--video-ink, #0f2a4a);
   margin-top: 0.5rem;
 }
