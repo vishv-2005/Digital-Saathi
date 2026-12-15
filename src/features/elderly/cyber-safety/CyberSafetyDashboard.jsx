@@ -1,4 +1,6 @@
+import { getSmsText } from '../../cyber-safety/sms-checker/data/smsTranslations';
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
   MessageCircle,
@@ -201,6 +203,21 @@ export default function CyberSafetyDashboard({
         <p style={{ margin: 0, color: '#14532d', fontWeight: 600 }}>
           {copy.factCheck.pibNoteBody}
         </p>
+      </div>
+
+      <div className="ds-cs-fact-card" style={{ marginBottom: 16 }}>
+        <h3 style={{ margin: '0 0 6px' }}>
+          {getSmsText(language, 'sms.title')}
+        </h3>
+        <p style={{ margin: '0 0 12px', color: 'var(--ds-text-muted)' }}>
+          {getSmsText(language, 'sms.subtitle')}
+        </p>
+        <Link to="/cyber-safety/message-checker" className="ds-cs-btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
+          <SearchCheck size={18} aria-hidden="true" />
+          <span>
+            {getSmsText(language, 'sms.open')}
+          </span>
+        </Link>
       </div>
 
       <div className="ds-cs-reset-box">

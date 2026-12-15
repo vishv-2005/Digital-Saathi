@@ -3,18 +3,9 @@ import { Type, Contrast, Compass } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { useAccessibility } from '../hooks/useAccessibility';
 
-export default function AccessibilityToolbar() {
+export function ElderlyTextSize() {
   const { t } = useLanguage();
-  const {
-    textSize,
-    cycleTextSize,
-    largeText,
-    highContrast,
-    toggleHighContrast,
-    simplifiedNav,
-    toggleSimplifiedNav,
-  } = useAccessibility();
-
+  const { textSize, cycleTextSize, largeText } = useAccessibility();
   const textSizeLabel =
     textSize === 'normal'
       ? t('nav.largerText')
@@ -23,19 +14,30 @@ export default function AccessibilityToolbar() {
       : t('nav.normalText');
 
   return (
-    <div className="a11y-toolbar" role="group" aria-label={t('nav.accessibilityGroup', 'Accessibility controls')}>
       <button
         type="button"
         className={`a11y-btn ${largeText ? 'active' : ''}`}
         onClick={cycleTextSize}
-        aria-pressed={largeText}
         aria-label={textSizeLabel}
         title={textSizeLabel}
       >
         <Type size={16} aria-hidden="true" />
         <span>{textSizeLabel}</span>
       </button>
+  );
+}
 
+export default function AccessibilityToolbar() {
+  const { t } = useLanguage();
+  const {
+    highContrast,
+    toggleHighContrast,
+    simplifiedNav,
+    toggleSimplifiedNav,
+  } = useAccessibility();
+
+  return (
+    <div className="a11y-toolbar" role="group" aria-label={t('nav.accessibilityGroup', 'Accessibility controls')}>
       <button
         type="button"
         className={`a11y-btn ${highContrast ? 'active' : ''}`}

@@ -1,0 +1,58 @@
+.emergency-help.container {
+  --help-text: #3e4844;
+  display: grid;
+  gap: clamp(18px, 3vw, 28px);
+  padding-block: clamp(24px, 4vw, 44px);
+}
+.emergency-help .emergency-header { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px 20px; }
+.emergency-help .emergency-header h1 {
+  font: 500 clamp(2rem, 5vw, 3.7rem)/1.14 Georgia, 'Noto Sans Devanagari', 'Noto Sans Gujarati', serif;
+  margin: 0 0 8px;
+  color: var(--guide-accent);
+}
+.emergency-help .emergency-header .tts-btn:not(:disabled) {
+  color: var(--guide-accent);
+  background: var(--guide-tint);
+  border-color: var(--guide-accent);
+}
+.emergency-help section h2 {
+  font: 500 clamp(1.3rem, 2.6vw, 1.85rem)/1.25 Georgia, 'Noto Sans Devanagari', 'Noto Sans Gujarati', serif;
+  margin: 0 0 12px;
+}
+.emergency-help p, .emergency-help li { color: var(--help-text); }
+.emergency-help .emergency-header p { max-width: 64ch; margin: 0; }
+.emergency-contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; }
+.emergency-phone {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: clamp(14px, 2.3vw, 20px);
+  color: var(--guide-accent);
+  background: var(--guide-tint);
+  border: 1px solid var(--guide-rule);
+  border-radius: 10px;
+}
+.emergency-phone:hover { border-color: var(--guide-accent); }
+.emergency-phone > span:first-child, .emergency-next h2, .emergency-report { display: flex; align-items: center; gap: 8px; }
+.emergency-phone > span:first-child strong { font-size: 1.55em; line-height: 1.15; }
+.emergency-phone > span:last-child { color: var(--help-text); }
+.emergency-phone:hover > span:first-child strong { text-decoration: underline; }
+.emergency-next {
+  padding: clamp(14px, 2.3vw, 22px);
+  background: white;
+  border: 1px solid var(--guide-rule);
+  border-radius: 12px;
+}
+.emergency-help .emergency-next ol { margin: 0 0 8px; padding-inline-start: 1.5em; list-style: decimal; }
+.emergency-help .emergency-next li + li { margin-top: 6px; }
+.emergency-report { min-height: 44px; width: fit-content; font-weight: 700; color: var(--guide-accent, #24533e); text-decoration: underline; text-underline-offset: 4px; }
+.emergency-next p { margin: 0; }
+.emergency-incidents { display: grid; gap: 8px; }
+.emergency-incidents details, .emergency-advanced { background: #fff; border: 1px solid var(--guide-rule); border-radius: 10px; overflow: hidden; }
+.emergency-help details[open] > summary { background: var(--guide-tint); color: var(--guide-accent); }
+.emergency-help summary { cursor: pointer; min-height: 48px; padding: 12px 16px; font-weight: 700; }
+.emergency-help summary:hover { color: var(--guide-accent, #24533e); text-decoration: underline; }
+.emergency-incidents p { margin: 0; padding: 0 16px 14px; }
+.emergency-advanced > div { padding: 0 10px 12px; }
+.emergency-help :is(a, summary):focus-visible { outline: 3px solid #164fa2; outline-offset: -3px; }
+

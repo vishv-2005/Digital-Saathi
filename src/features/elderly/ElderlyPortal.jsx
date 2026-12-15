@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ChevronRight, LifeBuoy } from 'lucide-react';
+import { ElderlyTextSize } from '../../components/AccessibilityToolbar';
+import EmergencyHelp from '../../components/EmergencyHelp';
+import { getEmergencyHelpCopy } from '../../data/emergencyHelp';
 import './elderly.css';
 import './learningGuide.css';
 import { GUIDE_COPY } from './guideCopy';
@@ -15,7 +18,6 @@ import ElderlyProgress from './ElderlyProgress';
 import ElderlyLessons from './ElderlyLessons';
 import ElderlyPracticeLab from './ElderlyPracticeLab';
 import ElderlyQuiz from './ElderlyQuiz';
-import ElderlyEmergencyHelp from './ElderlyEmergencyHelp';
 import ElderlyAssessmentSection from './assessments/ElderlyAssessmentSection';
 import ElderlyAssessmentReport from './assessments/ElderlyAssessmentReport';
 import ElderlyHelpNow from './assistance/ElderlyHelpNow';
@@ -114,7 +116,7 @@ export default function ElderlyPortal() {
       : `a[href$="?activity=${from}"]`;
     const focusTarget = active === 'overview'
       ? pageRef.current?.querySelector(homeSelector)
-      : pageRef.current?.querySelector('.guide-current');
+      : pageRef.current?.querySelector(active === 'help' || active === 'help-now' ? '#emergency-title' : '.guide-current');
     if (active === 'overview') enteredFromStart.current = false;
     focusTarget?.focus({ preventScroll: true });
     if (active === 'overview' && focusTarget) {
@@ -191,18 +193,21 @@ export default function ElderlyPortal() {
           ) : (
             <Link className="guide-back" to="/elderly"><ArrowLeft size={20} aria-hidden="true" />{copy.back}</Link>
           )}
-          {active !== 'help' && active !== 'help-now' && (
-            <Link className="guide-help" to="?activity=help-now">
-              <LifeBuoy size={20} aria-hidden="true" />{copy['help-now'] || copy.help}
-            </Link>
-          )}
+          <div className="guide-bar-tools">
+            <ElderlyTextSize />
+            {active !== 'help' && active !== 'help-now' && (
+              <Link className="guide-help" to="?activity=help-now">
+                <LifeBuoy size={20} aria-hidden="true" />{getEmergencyHelpCopy(language).title}
+              </Link>
+            )}
+          </div>
         </div>
       </div>
       {active === 'overview' ? (
         <ElderlyHero copy={copy} startLabel={startLabel}
           startLessonId={(nextLesson || ELDERLY_LESSONS[0]).id}
           onStartLesson={() => { enteredFromStart.current = true; }} />
-      ) : (
+      ) : active !== 'help' && active !== 'help-now' && (
         <div className="guide-chapter container elderly-no-print">
           <h1 className="guide-current" tabIndex={-1}>{copy[active]}</h1>
         </div>
@@ -242,9 +247,11 @@ export default function ElderlyPortal() {
         </React.Suspense>
       </Activity>
       <Activity active={active === 'help-now' || active === 'help'}>
-        <AssistanceErrorBoundary language={language}>
-          <ElderlyHelpNow />
-        </AssistanceErrorBoundary>
+        <EmergencyHelp audience="elderly">
+          <AssistanceErrorBoundary language={language}>
+            <ElderlyHelpNow />
+          </AssistanceErrorBoundary>
+        </EmergencyHelp>
       </Activity>
       <Activity active={active === 'government-services'}>
         <React.Suspense fallback={<p className="container" role="status">{copy.loading}</p>}>
@@ -308,7 +315,6 @@ export default function ElderlyPortal() {
           onSaveFeedback={assessment.saveFeedback}
           onStartPost={handleStartPostFromReport} />
       </Activity>
-      <Activity active={active === 'help'}><ElderlyEmergencyHelp /></Activity>
       {active !== 'overview' && (
         <div className="container guide-end elderly-no-print">
           <Link className="guide-back" to="/elderly"><ArrowLeft size={20} aria-hidden="true" />{copy.back}</Link>

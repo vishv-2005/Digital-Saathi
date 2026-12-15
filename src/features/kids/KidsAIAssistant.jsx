@@ -3,7 +3,6 @@ import {
   Bot,
   Send,
   Mic,
-  Volume2,
   BookOpen,
   PlayCircle,
   ShieldAlert,
@@ -11,6 +10,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
+import SpeechButton from '../../components/SpeechButton';
 import { kidsLessons } from '../../data/lessons';
 import { askAiAssistant, getDocumentDetails } from '../../services/api';
 import { getOfflineAiReply } from '../../data/aiKnowledgeBase';
@@ -46,7 +46,6 @@ export default function KidsAIAssistant({ onNavigateSection, onJumpToLesson, onO
   const [listening, setListening] = useState(false);
   const [interimTranscript, setInterimTranscript] = useState('');
   const [recognitionError, setRecognitionError] = useState('');
-  const [speaking, setSpeaking] = useState(false);
   const [backendConnected, setBackendConnected] = useState(false);
   const [errorNotice, setErrorNotice] = useState('');
   const [selectedSource, setSelectedSource] = useState(null);
@@ -303,23 +302,6 @@ export default function KidsAIAssistant({ onNavigateSection, onJumpToLesson, onO
     }
   };
 
-  const handleSpeakMessage = (text) => {
-    if (speaking) {
-      stopSpeaking();
-      setSpeaking(false);
-      return;
-    }
-
-    speakText(text, language, {
-      onStart: () => setSpeaking(true),
-      onEnd: () => setSpeaking(false),
-      onError: (errorMsg) => {
-        setSpeaking(false);
-        console.warn('TTS Error:', errorMsg);
-      },
-    });
-  };
-
   return (
     <section id="kids-ai" className="kids-section">
       <div className="container">
@@ -483,19 +465,7 @@ export default function KidsAIAssistant({ onNavigateSection, onJumpToLesson, onO
 
                     {msg.role === 'assistant' && (
                       <div className="ai-bubble-actions">
-                        <button
-                          type="button"
-                          className="a11y-btn"
-                          style={{ padding: '5px 10px', fontSize: '0.8rem' }}
-                          onClick={() => handleSpeakMessage(msg.text)}
-                        >
-                          <Volume2 size={14} aria-hidden="true" />
-                          <span>
-                            {speaking
-                              ? (language === 'hi' ? 'रोकें' : language === 'gu' ? 'બંધ કરો' : 'Stop')
-                              : t('kids.aiAssistant.listenBtn')}
-                          </span>
-                        </button>
+                        <SpeechButton text={msg.text} />
 
                         {onJumpToLesson && relatedLesson && (
                           <button
