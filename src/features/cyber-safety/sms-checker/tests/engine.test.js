@@ -75,6 +75,30 @@ test('Engine: requests to share an OTP are high risk even alongside a safety rem
   }
 });
 
+test('Engine: successful UPI payments with a transaction reference are low risk', () => {
+  for (const message of [
+    'Payment successful. Your UPI reference number is 123456789012.',
+    'UPI payment of Rs. 250 successful. Ref No: 123456789012.',
+    'Paid Rs. 250 via UPI. UTR: 123456789012.',
+  ]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, RISK_LEVELS.LOW, message);
+    assert.deepEqual(result.indicators, []);
+  }
+});
+
+test('Engine: a UPI receipt preserves separate PIN requests and sensitive numbers', () => {
+  const receipt = 'Payment successful. UPI Ref: 123456789012.';
+  const request = 'Please share your UPI PIN.';
+  for (const message of [request, `${receipt} ${request}`, `${request} ${receipt}`]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, RISK_LEVELS.HIGH, message);
+    assert.ok(result.indicators.some((item) => item.type === 'credential_request'));
+  }
+  const result = analyzeSms({ message: `${receipt} Aadhaar: 9876 5432 1098.` });
+  assert.ok(result.indicators.some((item) => item.ruleId === 'ORIG-RX-05'));
+});
+
 test('Engine: reminders to update KYC at a bank branch are low risk', () => {
   for (const message of [
     'You can update your KYC at your nearest branch during working hours.',
@@ -195,6 +219,37 @@ test('Engine: Multilingual detection works for Hindi, Gujarati, and mixed-script
     message: 'સુરક્ષા સૂચના: તમારો ઓટીપી કોઈને ન આપો.',
   });
   assert.equal(guSafe.riskLevel, RISK_LEVELS.LOW);
+});
+
+test('Engine: Gujarati advice that a PIN is unnecessary to receive money is low risk', () => {
+  for (const message of [
+    'પૈસા મેળવવા માટે તમારો યુપીઆઈ પિન નાખવાની જરૂર નથી.',
+    'પૈસા મેળવવા માટે UPI PINની જરૂર નથી.',
+    'રિફંડ લેવા માટે UPI પિન દાખલ કરવાની કોઈ જરૂર નથી.',
+    'પૈસા મેળવવા માટે પિન જરૂરી નથી.',
+    'રૂપિયા મેળવવા માટે પિનની જરૂર પડતી નથી. તમારો PIN બદલાઈ ગયો છે.',
+  ]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, RISK_LEVELS.LOW, message);
+    assert.deepEqual(result.indicators, [], message);
+  }
+});
+
+test('Engine: Gujarati requests to enter a PIN to receive money retain the UPI warning', () => {
+  const request = 'પૈસા મેળવવા માટે તમારો યુપીઆઈ પિન નાખો';
+  const advice = 'પૈસા મેળવવા માટે UPI PINની જરૂર નથી';
+  for (const message of [
+    request,
+    'તમારો UPI PIN દાખલ કરો અને પૈસા મેળવો.',
+    `${advice}, પરંતુ ${request}.`,
+    `${advice}. હવે તમારો UPI PIN દાખલ કરો.`,
+    `${request}. ${advice}.`,
+    `${request}, બેંકમાં જવાની જરૂર નથી.`,
+  ]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, RISK_LEVELS.HIGH, message);
+    assert.ok(result.indicators.some((item) => item.type === 'upi_pin_trap'), message);
+  }
 });
 
 test('Engine: Local URL analyzer catches IP, userinfo, shortener, punycode, and malformed URLs', () => {
