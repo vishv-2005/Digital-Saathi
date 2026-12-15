@@ -325,3 +325,39 @@ const HELP = {
 export function getEmergencyHelpCopy(language) {
   return HELP[language] || HELP.en;
 }
+
+const adultFirstSteps = {
+  en: [
+    'If you feel unsafe, move somewhere safer or use a trusted device to get help.',
+    'If it is safe, save dates, account links and transaction references. Keep private images private.',
+    'If money was taken, contact your bank through its official number. If you are under 18, tell a trusted adult.',
+  ],
+  hi: [
+    'अगर आप असुरक्षित महसूस करें, तो सुरक्षित जगह जाएँ या भरोसेमंद डिवाइस से मदद लें।',
+    'सुरक्षित हो तो तारीखें, खाते के लिंक और लेनदेन की जानकारी सँभालें। निजी तस्वीरें आगे न भेजें।',
+    'पैसे गए हों तो बैंक के आधिकारिक नंबर पर संपर्क करें। अगर आप 18 साल से कम हैं, तो किसी भरोसेमंद बड़े को बताएँ।',
+  ],
+  gu: [
+    'અસલામતી લાગે તો સલામત જગ્યાએ જાઓ અથવા વિશ્વાસુ ડિવાઇસથી મદદ લો.',
+    'સલામત હોય તો તારીખો, ખાતાની લિંક્સ અને વ્યવહારની વિગતો સાચવો. ખાનગી તસવીરો આગળ ન મોકલો.',
+    'પૈસા ગયા હોય તો બેંકના સત્તાવાર નંબર પર સંપર્ક કરો. તમારી ઉંમર 18 વર્ષથી ઓછી હોય તો વિશ્વાસુ વડીલને જણાવો.',
+  ],
+};
+
+export function emergencyContent(language, audience) {
+  const copy = getEmergencyHelpCopy(language);
+  const [defaultIntro, [defaultSteps, ...incidents]] = copy.modules[audience === 'adults' ? 'women' : audience];
+  const [intro, ...steps] = audience === 'adults'
+    ? adultFirstSteps[language] || adultFirstSteps.en
+    : [defaultIntro, ...defaultSteps];
+  const numbers = [
+    ['112', copy.danger, copy.dangerBody],
+    ['1930', copy.fraud, copy.fraudBody],
+  ];
+  if (['kids', 'adults'].includes(audience)) numbers.push(['1098', copy.kids, copy.kidsBody]);
+  if (['women', 'adults'].includes(audience)) numbers.push(['181', copy.women, copy.womenBody]);
+  const contacts = numbers.map(([number, label, body]) =>
+    `${number.split('').join(' ')}. ${label}. ${body}`);
+  const narration = [copy.title, intro, ...contacts, ...steps].join('. ');
+  return { copy, intro, steps, numbers, incidents, narration };
+}

@@ -1,14 +1,19 @@
 // Render fixed narration once. Interactive exercises assemble their recorded phrases on demand.
+import { pathToFileURL } from 'node:url';
 import { narrationKey } from '../../src/utils/narrationKey.js';
 import { homeCopy, homeIntroNarration } from '../../src/data/homeCopy.js';
-import { getAdultCopy } from '../../src/features/adults/adultPaths.js';
-import { kidsIntroNarration } from '../../src/features/kids/activityBookCopy.js';
+import { CHATBOT_COPY } from '../../src/data/chatbotCopy.js';
+import { offlineReplies } from '../../src/data/aiKnowledgeBase.js';
+import { getWelcomeMessage } from '../../src/features/kids/kidsWelcome.js';
+import { chatNarration } from '../../src/utils/chatNarration.js';
+import { getSafetyWarning, getInjectionRefusal, getAbstainReply } from '../../backend/src/services/assistantReplies.js';
+import { adultTopics, adultTopicNarration, getAdultCopy } from '../../src/features/adults/adultPaths.js';
+import { activityBookCopy, kidsIntroNarration } from '../../src/features/kids/activityBookCopy.js';
 import { GUIDE_COPY, guideNarration } from '../../src/features/elderly/guideCopy.js';
 import { translations } from '../../src/data/translations.js';
 import { kidsLessons } from '../../src/data/lessons.js';
 import { kidsQuizzes } from '../../src/data/quizzes.js';
 import { kidsArticles } from '../../src/data/articles.js';
-import { activityBookCopy } from '../../src/features/kids/activityBookCopy.js';
 import { ELDERLY_LESSONS, ELDERLY_QUIZ_QUESTIONS, ELDERLY_EMERGENCY_STEPS,
   UPI_SIMULATOR_SCENARIOS, SCAM_CALL_SMS_SCENARIOS, WHATSAPP_PRACTICE_TASKS } from '../../src/features/elderly/elderlyData.js';
 import { ASSESSMENT_TRANSLATIONS } from '../../src/features/elderly/assessments/assessmentTranslations.js';
@@ -20,7 +25,18 @@ import { CYBER_SAFETY_SCENARIOS } from '../../src/features/elderly/cyber-safety/
 import { FACT_CHECK_CLAIMS } from '../../src/features/elderly/cyber-safety/factCheckData.js';
 import { getCyberSafetyCopy } from '../../src/features/elderly/cyber-safety/cyberSafetyTranslations.js';
 
-function scriptsFor(language) {
+import { SAFETY_CHECKUP_QUESTIONS, SAFETY_DOMAINS } from '../../src/features/elderly/safety-checkup/safetyCheckupData.js';
+import { GOVERNMENT_SERVICES } from '../../src/features/elderly/assistance/government-services/governmentServicesData.js';
+import { getAssistanceCopy } from '../../src/features/elderly/assistance/assistanceTranslations.js';
+import { SMS_TRANSLATIONS } from '../../src/features/cyber-safety/sms-checker/data/smsTranslations.js';
+import { emergencyContent } from '../../src/data/emergencyHelp.js';
+import { getWomenUiText } from '../../src/features/women/i18n/womenUiText.js';
+import { getWomenModules } from '../../src/features/women/learn/womenLearnData.js';
+import { getWomenScenarios } from '../../src/features/women/practice/womenPracticeData.js';
+import { getWomenGovServices } from '../../src/features/women/services/womenGovServicesData.js';
+import * as adult from '../../src/features/women/womenNarration.js';
+
+export function scriptsFor(language, introsOnly = false) {
   const { kids, elderly } = translations[language];
   const g = GUIDE_COPY[language];
   const lines = new Map();
@@ -33,7 +49,44 @@ function scriptsFor(language) {
   }
   add(guideNarration(g), homeIntroNarration(homeCopy[language]), kidsIntroNarration(language, kids.heroSubtitle),
     getAdultCopy(language).intro);
-  if (process.argv.includes('--intros')) return Object.fromEntries(lines);
+  if (introsOnly) return Object.fromEntries(lines);
+  const chatReplies = [
+    CHATBOT_COPY[language].welcome, getWelcomeMessage(language).text,
+    getSafetyWarning(language), getInjectionRefusal(language), getAbstainReply(language),
+    ...offlineReplies.map(reply => reply[language]),
+  ];
+  add(...chatReplies.map(chatNarration));
+  for (const lesson of adultTopics) {
+    add(adultTopicNarration(lesson, language, false), adultTopicNarration(lesson, language, true));
+  }
+  for (const audience of ['kids', 'adults', 'elderly']) add(emergencyContent(language, audience).narration);
+  // Only the checker's fixed guidance is narrated, never a pasted message.
+  const { risk, riskExplanation, warning, advice } = SMS_TRANSLATIONS[language].sms;
+  for (const group of [risk, riskExplanation, warning, advice]) add(...Object.values(group));
+  const wt = (path, vars) => getWomenUiText(language, path, vars);
+  add(adult.learnListNarration(wt), adult.practiceListNarration(wt),
+    adult.servicesNarration(wt, getWomenGovServices(language)));
+  const modules = getWomenModules(language);
+  for (const module of modules) {
+    for (let done = 0; done <= module.lessons.length; done++) add(adult.moduleNarration(wt, module, done));
+    for (const lesson of module.lessons) add(adult.lessonNarration(lesson));
+  }
+  const scenarios = getWomenScenarios(language);
+  const totalLessons = modules.reduce((count, m) => count + m.lessons.length, adultTopics.length);
+  const totalScenarios = scenarios.length + adultTopics.length;
+  add(...adult.progressNarration(wt, { hasActivity: false }));
+  // Scores are independent phrases, so each total needs only one recording per count.
+  for (let n = 0; n <= Math.max(totalLessons, totalScenarios); n++) {
+    add(...adult.progressNarration(wt, {
+      hasActivity: true, totalLessons, totalScenarios, lessonsDone: Math.min(n, totalLessons),
+      scenariosDone: Math.min(n, totalScenarios), correctScenarios: Math.min(n, totalScenarios),
+    }));
+  }
+  for (const scenario of scenarios) {
+    add(adult.scenarioNarration(wt, { ...scenario, total: scenarios.length }),
+      adult.scenarioFeedbackNarration(wt, scenario, true),
+      adult.scenarioFeedbackNarration(wt, scenario, false));
+  }
   for (const lesson of ELDERLY_LESSONS) {
     const c = lesson[language];
     add([c.readAloud, c.steps.join('. '), c.safetyWarning].join(' '));
@@ -53,6 +106,18 @@ function scriptsFor(language) {
   const help = elderly.helpSection;
   add([help.title, help.subtitle, ...ELDERLY_EMERGENCY_STEPS.map(s =>
     `${s.number}. ${s[language].title}. ${s[language].desc}`), help.helplineNote].join(' '));
+
+  for (const item of SAFETY_CHECKUP_QUESTIONS) {
+    const domain = SAFETY_DOMAINS.find(d => d.id === item.domainId);
+    const tr = item.translations[language];
+    add([domain.titles[language], tr.question, tr.explanation].filter(Boolean).join('. '));
+  }
+  for (const service of GOVERNMENT_SERVICES) {
+    add(service.titles[language] + '. ' + service.question[language]);
+  }
+  const assistance = getAssistanceCopy(language);
+  add([assistance.urgentPhysical, assistance.urgentFraud, assistance.actionPlanTitle].join('. '),
+    ...Object.values(assistance.actions));
 
   const a = ASSESSMENT_TRANSLATIONS[language];
   add([a.intro.heading, a.intro.body, a.intro.notExamNote, a.intro.highlights.join('. '), a.intro.privacyNoticeBody].join(' '));
@@ -117,4 +182,9 @@ function scriptsFor(language) {
   return Object.fromEntries(lines);
 }
 
-console.log(JSON.stringify(Object.fromEntries(['en', 'hi', 'gu'].map(lang => [lang, scriptsFor(lang)]))));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const introsOnly = process.argv.includes('--intros');
+  console.log(JSON.stringify(Object.fromEntries(
+    ['en', 'hi', 'gu'].map(lang => [lang, scriptsFor(lang, introsOnly)])
+  )));
+}

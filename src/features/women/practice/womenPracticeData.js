@@ -3,7 +3,7 @@
  * Practice Mode only. No real links, phone numbers, accounts, or payment handles.
  * Every scenario has exactly four options (A–D) and one correct option id.
  */
-import { WOMEN_PRACTICE_TRANSLATIONS } from './womenPracticeTranslations';
+import { WOMEN_PRACTICE_TRANSLATIONS } from './womenPracticeTranslations.js';
 
 export const WOMEN_SCENARIOS = [
   {

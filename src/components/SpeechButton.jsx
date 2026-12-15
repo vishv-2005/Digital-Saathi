@@ -3,13 +3,14 @@ import { Volume2, Square } from 'lucide-react';
 import { isSpeechSupported, speakText, stopSpeaking } from '../utils/speech';
 import { useLanguage } from '../hooks/useLanguage';
 
-export default function SpeechButton({ text }) {
-  const { language, t } = useLanguage();
+export default function SpeechButton({ text, speechLanguage, speechUrl }) {
+  const { language: uiLanguage, t } = useLanguage();
+  const language = speechLanguage || uiLanguage;
   const [speaking, setSpeaking] = useState(false);
   const [failed, setFailed] = useState(false);
   const owner = useRef(Symbol());
   const script = Array.isArray(text) ? text.filter(Boolean).join('\n') : text;
-  const supported = isSpeechSupported(script, language);
+  const supported = isSpeechSupported(script, language, speechUrl);
 
   useEffect(() => {
     const buttonOwner = owner.current;
@@ -25,6 +26,7 @@ export default function SpeechButton({ text }) {
     setFailed(false);
     setSpeaking(true);
     speakText(script, language, {
+      speechUrl,
       owner: owner.current,
       onEnd: () => setSpeaking(false),
       onError: () => {

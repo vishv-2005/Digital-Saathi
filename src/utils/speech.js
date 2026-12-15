@@ -1,3 +1,4 @@
+import gujaratiTerms from './gujaratiSpeech.json' with { type: 'json' };
 import index from './narrationIndex.json' with { type: 'json' };
 import { narrationKey } from './narrationKey.js';
 
@@ -5,20 +6,34 @@ const locales = { en: 'en-IN', hi: 'hi-IN', gu: 'gu-IN' };
 const recordings = Object.fromEntries(Object.entries(index).map(([lang, keys]) => [lang, new Set(keys)]));
 let activeRead = null;
 
-function recordingUrls(script, lang) {
-  if (typeof window.Audio !== 'function' || !script?.trim() || !recordings[lang]) return null;
-  // Newlines separate complete phrases in a changing practice exercise or progress report.
-  const keys = script.split('\n').map(s => s.trim()).filter(Boolean).map(narrationKey);
-  if (!keys.every(key => recordings[lang].has(key))) return null;
-  return keys.map(key => `${import.meta.env?.BASE_URL ?? '/'}narration/${lang}/${key}.mp3`);
+function narrationParts(script, lang, speechUrl) {
+  const clips = typeof window.Audio === 'function' && recordings[lang];
+  const parts = [];
+  for (const text of script.split('\n').map(line => line.trim()).filter(Boolean)) {
+    const key = narrationKey(text);
+    const url = clips && clips.has(key) ? `${import.meta.env?.BASE_URL ?? '/'}narration/${lang}/${key}.mp3` : null;
+    parts.push({ text, url });
+  }
+  if (speechUrl && clips && parts.length === 1) parts[0].url ??= speechUrl;
+  return parts;
+}
+
+function notifyStart(read) {
+  if (read === activeRead && !read.started) {
+    read.started = true;
+    read.onStart?.();
+  }
 }
 
 function hasSystemSpeech() {
   return Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance);
 }
 
-export function isSpeechSupported(script, lang) {
-  return typeof window !== 'undefined' && Boolean(recordingUrls(script, lang) || hasSystemSpeech());
+export function isSpeechSupported(script, lang, speechUrl) {
+  if (typeof window === 'undefined') return false;
+  if (script === undefined && lang === undefined) return hasSystemSpeech();
+  if (!locales[lang] || !script?.trim()) return false;
+  return hasSystemSpeech() || narrationParts(script, lang, speechUrl).every(part => part.url);
 }
 
 export function stopSpeaking(owner) {
@@ -48,14 +63,34 @@ function bestVoice(voices, lang) {
     .sort((a, b) => score(b) - score(a))[0];
 }
 
-function useSystemVoice(read, text, lang) {
+function speechChunks(text, lang) {
+  if (lang === 'gu') {
+    text = text.replace(/\b(?:Read Aloud|Wi-Fi|[A-Za-z]+)\b/g,
+      word => Object.hasOwn(gujaratiTerms, word) ? gujaratiTerms[word] : word);
+  }
+  const chunks = [];
+  for (const sentence of text.trim().split(/(?<=[.!?।॥])\s+|\n+/u)) {
+    let chunk = '';
+    for (const word of sentence.split(/\s+/u)) {
+      // Bound long paragraphs without cutting through a Gujarati or Hindi word.
+      if (chunk && chunk.length + word.length > 159) {
+        chunks.push(chunk);
+        chunk = '';
+      }
+      chunk = chunk ? chunk + ' ' + word : word;
+    }
+    if (chunk) chunks.push(chunk);
+  }
+  return chunks;
+}
+
+function useSystemVoice(read, text, lang, done) {
   if (!hasSystemSpeech()) {
     finish(read, 'No matching voice');
     return;
   }
   const synth = window.speechSynthesis;
-  // Short sentences also avoid device limits on long utterances.
-  const sentences = text.trim().split(/(?<=[.!?।॥])\s+|\n+/u).filter(Boolean);
+  const sentences = speechChunks(text, lang);
   let current = 0;
   let utterance;
   let timer;
@@ -66,16 +101,20 @@ function useSystemVoice(read, text, lang) {
   function next(voice) {
     if (read !== activeRead) return;
     if (current === sentences.length) {
-      finish(read);
+      read.cancel = null;
+      done();
       return;
     }
     try {
       utterance = new window.SpeechSynthesisUtterance(sentences[current++].trim());
       utterance.lang = voice?.lang || locales[lang];
       if (voice) utterance.voice = voice;
-      utterance.rate = 0.86;
-      utterance.onstart = () => { if (current === 1 && activeRead === read) read.onStart?.(); };
-      utterance.onend = () => next(voice);
+      utterance.rate = lang === 'gu' ? 0.9 : 0.94;
+      utterance.onstart = () => notifyStart(read);
+      utterance.onend = () => {
+        utterance.onstart = utterance.onend = utterance.onerror = null;
+        next(voice);
+      };
       utterance.onerror = () => finish(read, 'Speech playback failed');
       synth.speak(utterance);
     } catch {
@@ -104,44 +143,55 @@ function useSystemVoice(read, text, lang) {
   }
 }
 
-function playRecordings(read, urls, script, lang) {
-  const audio = new window.Audio();
-  audio.defaultPlaybackRate = 0.92;
-  audio.preservesPitch = true;
+function playParts(read, parts, lang) {
+  let audio;
   let current = 0;
-  let failed = false;
-  const detach = () => {
+  // Media events belong to the shared player, play() promises to individual clips.
+  let onMediaFailure;
+  function mediaError() { onMediaFailure?.(); }
+  function detach() {
+    onMediaFailure = null;
     audio.onplaying = audio.onended = audio.onerror = null;
     audio.pause();
     audio.removeAttribute('src');
     audio.load();
-  };
-  read.cancel = detach;
-  function fallback() {
-    if (failed || read !== activeRead) return;
-    failed = true;
-    detach();
-    read.cancel = null;
-    // Continue at the failed phrase when a media file or decoder is unavailable.
-    useSystemVoice(read, script.split('\n').filter(s => s.trim()).slice(current).join(' '), lang);
   }
-  function play() {
+  function next() {
     if (read !== activeRead) return;
-    audio.src = urls[current];
-    audio.playbackRate = audio.defaultPlaybackRate;
-    audio.play()?.catch(fallback);
+    if (current === parts.length) {
+      finish(read);
+      return;
+    }
+    const { text, url } = parts[current++];
+    const position = current;
+    let failed = false;
+    function fallback() {
+      if (read !== activeRead || failed || position !== current) return;
+      failed = true;
+      read.cancel?.();
+      read.cancel = null;
+      useSystemVoice(read, text, lang, next);
+    }
+    if (!url) return fallback();
+    try {
+      // The recordings are already paced during synthesis. Avoid a second time stretch.
+      audio ??= new window.Audio();
+      read.cancel = detach;
+      audio.onplaying = () => notifyStart(read);
+      onMediaFailure = fallback;
+      audio.onerror = mediaError;
+      audio.onended = next;
+      audio.src = url;
+      audio.play()?.catch(fallback);
+    } catch {
+      fallback();
+    }
   }
-  audio.onplaying = () => { if (current === 0 && activeRead === read) read.onStart?.(); };
-  audio.onerror = fallback;
-  audio.onended = () => {
-    if (++current === urls.length) finish(read);
-    else play();
-  };
-  play();
+  next();
 }
 
 export function speakText(script, lang = 'en', callbacks = {}) {
-  if (!locales[lang] || !script?.trim() || !isSpeechSupported(script, lang)) {
+  if (!locales[lang] || !script?.trim() || !isSpeechSupported(script, lang, callbacks.speechUrl)) {
     callbacks.onError?.('Narration unavailable');
     return false;
   }
@@ -149,10 +199,11 @@ export function speakText(script, lang = 'en', callbacks = {}) {
   const read = { ...callbacks, cancel: null };
   activeRead = read;
   try {
-    const urls = recordingUrls(script, lang);
-    if (urls) playRecordings(read, urls, script, lang);
-    else useSystemVoice(read, script, lang);
-    return true;
+    if (typeof document !== 'undefined') {
+      document.querySelectorAll('video.vl-video-el').forEach(video => video.pause());
+    }
+    playParts(read, narrationParts(script, lang, callbacks.speechUrl), lang);
+    return activeRead === read;
   } catch {
     finish(read, 'Speech playback failed');
     return false;

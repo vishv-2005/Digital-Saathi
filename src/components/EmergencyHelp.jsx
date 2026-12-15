@@ -1,27 +1,9 @@
 import React from 'react';
 import { ExternalLink, LifeBuoy, Phone } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
-import { getEmergencyHelpCopy } from '../data/emergencyHelp';
+import { emergencyContent } from '../data/emergencyHelp';
 import SpeechButton from './SpeechButton';
 import '../styles/emergencyHelp.css';
-
-const adultFirstSteps = {
-  en: [
-    'If you feel unsafe, move somewhere safer or use a trusted device to get help.',
-    'If it is safe, save dates, account links and transaction references. Keep private images private.',
-    'If money was taken, contact your bank through its official number. If you are under 18, tell a trusted adult.',
-  ],
-  hi: [
-    'अगर आप असुरक्षित महसूस करें, तो सुरक्षित जगह जाएँ या भरोसेमंद डिवाइस से मदद लें।',
-    'सुरक्षित हो तो तारीखें, खाते के लिंक और लेनदेन की जानकारी सँभालें। निजी तस्वीरें आगे न भेजें।',
-    'पैसे गए हों तो बैंक के आधिकारिक नंबर पर संपर्क करें। अगर आप 18 साल से कम हैं, तो किसी भरोसेमंद बड़े को बताएँ।',
-  ],
-  gu: [
-    'અસલામતી લાગે તો સલામત જગ્યાએ જાઓ અથવા વિશ્વાસુ ડિવાઇસથી મદદ લો.',
-    'સલામત હોય તો તારીખો, ખાતાની લિંક્સ અને વ્યવહારની વિગતો સાચવો. ખાનગી તસવીરો આગળ ન મોકલો.',
-    'પૈસા ગયા હોય તો બેંકના સત્તાવાર નંબર પર સંપર્ક કરો. તમારી ઉંમર 18 વર્ષથી ઓછી હોય તો વિશ્વાસુ વડીલને જણાવો.',
-  ],
-};
 
 function IncidentList({ incidents, selected, heading }) {
   return (
@@ -41,17 +23,7 @@ function IncidentList({ incidents, selected, heading }) {
 
 export default function EmergencyHelp({ audience, selected, children }) {
   const { language } = useLanguage();
-  const copy = getEmergencyHelpCopy(language);
-  const [defaultIntro, [defaultSteps, ...incidents]] = copy.modules[audience === 'adults' ? 'women' : audience];
-  const [intro, ...steps] = audience === 'adults'
-    ? adultFirstSteps[language] || adultFirstSteps.en
-    : [defaultIntro, ...defaultSteps];
-  const numbers = [
-    ['112', copy.danger, copy.dangerBody],
-    ['1930', copy.fraud, copy.fraudBody],
-  ];
-  if (['kids', 'adults'].includes(audience)) numbers.push(['1098', copy.kids, copy.kidsBody]);
-  if (['women', 'adults'].includes(audience)) numbers.push(['181', copy.women, copy.womenBody]);
+  const { copy, intro, steps, numbers, incidents, narration } = emergencyContent(language, audience);
 
   return (
     <section className="container emergency-help" aria-labelledby="emergency-title">
@@ -60,8 +32,7 @@ export default function EmergencyHelp({ audience, selected, children }) {
           <h1 id="emergency-title" tabIndex={-1} data-wsa-heading>{copy.title}</h1>
           <p>{intro}</p>
         </div>
-        <SpeechButton text={[copy.title, intro, ...numbers.map(([number, label, body]) =>
-          `${number.split('').join(' ')}. ${label}. ${body}`), ...steps].join('. ')} />
+        <SpeechButton text={narration} />
       </header>
       <section aria-labelledby="help-calls">
         <h2 id="help-calls">{copy.call}</h2>

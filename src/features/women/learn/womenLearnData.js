@@ -3,7 +3,7 @@
  * Content is intentionally practical, non-judgemental, and usable offline.
  * Every example is fictional. No real account details, OTPs, PINs or links are used.
  */
-import { WOMEN_LEARN_TRANSLATIONS } from './womenLearnTranslations';
+import { WOMEN_LEARN_TRANSLATIONS } from './womenLearnTranslations.js';
 
 export const WOMEN_MODULES = [
   {

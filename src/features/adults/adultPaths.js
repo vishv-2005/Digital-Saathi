@@ -68,3 +68,10 @@ export const practiceOptions = {
     gu: ['સત્તાવાર ખરીદી ઍપમાં રિફંડ તપાસો.', 'રિફંડ મેળવવા ચુકવણી પિન નાખો.'],
   },
 };
+
+export function adultTopicNarration(lesson, language, practice) {
+  const [title, situation, action] = lesson[language];
+  const copy = getAdultCopy(language);
+  const details = practice ? [copy.question, ...practiceOptions[lesson.id][language]] : [action];
+  return [title, situation, ...details].join(' ').trim();
+}
