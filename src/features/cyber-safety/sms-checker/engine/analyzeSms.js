@@ -12,11 +12,11 @@ const RISK_LABEL_KEYS = Object.freeze({
 });
 
 const PAYMENT_REFERENCE =
-  /\b(?:ref(?:erence)?(?:\s*(?:no\.?|number|id))?|utr|rrn|(?:txn|transaction)\s*id)\s*(?:is\s+)?[:#.-]?\s*\d{12}\b/gi;
+  /(?:\b(?:ref(?:erence)?(?:\s*(?:no\.?|number|id))?|utr|rrn|(?:txn|transaction)\s*id)|संदर्भ\s+(?:संख्या|क्रमांक|नंबर)|સંદર્ભ\s+(?:ક્રમાંક|નંબર|સંખ્યા))\s*(?:is\s+)?[:#.-]?\s*\d{12}\b/gi;
 
 function hasOnlyReceiptReferences(text, numberPattern) {
-  if (!/\b(?:upi|payment|paid)\b/i.test(text) ||
-      !/\b(?:success(?:ful(?:ly)?)?|completed|paid|debited|credited|sent|received|transferred)\b/i.test(text)) {
+  if (!/\b(?:upi|payment|paid)\b|यूपीआई|भुगतान|યુપીઆઈ|ચુકવણી|ચૂકવણી/i.test(text) ||
+      !/\b(?:success(?:ful(?:ly)?)?|completed|paid|debited|credited|sent|received|transferred)\b|(?<![\p{L}\p{M}])(?:सफल|સફળ)/iu.test(text)) {
     return false;
   }
   return !numberPattern.test(text.replace(PAYMENT_REFERENCE, ' '));

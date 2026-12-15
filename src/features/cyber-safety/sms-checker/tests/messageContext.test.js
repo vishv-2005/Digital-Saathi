@@ -3,6 +3,54 @@ import assert from 'node:assert/strict';
 import { analyzeSms } from '../engine/index.js';
 import { getSmsText } from '../data/smsTranslations.js';
 
+test('Challan attachment instructions and existing-app receipts across scripts', () => {
+  const pairs = [
+    ['ई-चालान की प्रति के लिए संलग्न ऐप इंस्टाल कीजिए।', 'ई-चालान की रसीद अपने मौजूदा ऐप में देखें।'],
+    ['ઈ-ચલણની નકલ માટે જોડેલી એપ ઇન્સ્ટોલ કરો.', 'ચલણની રસીદ તમારી હાલની ટ્રાફિક એપમાં જુઓ.'],
+    ['Challan check karne ke liye attached APK install kijiye.', 'Challan ki receipt apni existing app mein dekho.'],
+    ['ચલણ માટે attached app install કરો.', 'ચલણની receipt તમારી existing app માં છે.'],
+  ];
+  for (const [request, receipt] of pairs) {
+    assert.equal(analyzeSms({ message: receipt }).riskLevel, 'low', receipt);
+    for (const message of [request, receipt + ' ' + request]) {
+      const result = analyzeSms({ message });
+      assert.equal(result.riskLevel, 'high', message);
+      assert.ok(result.indicators.some(i => i.ruleId === 'EXT-CHALLAN-APP'), message);
+    }
+  }
+  for (const message of [
+    'चालान की रसीद अपने ऐप में देखें। संलग्न ऐप इंस्टॉल न करें।',
+    'ચલણ માટે જોડેલી એપ ઇન્સ્ટોલ ન કરો.',
+    'Challan receipt existing app mein hai. Attached APK install mat karo.',
+  ]) {
+    assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+  }
+});
+
+test('Refund screen-control requests and ordinary support updates across languages', () => {
+  const pairs = [
+    ['For your refund, please allow our agent to control your screen.', 'Your refund ticket is closed. Check the status in your app.'],
+    ['रिफंड पाने के लिए एजेंट को स्क्रीन का कंट्रोल दीजिए।', 'आपके रिफंड की जाँच पूरी हुई। जवाब सहायता अनुभाग में है।'],
+    ['રિફંડ માટે એજન્ટને સ્ક્રીનનો કંટ્રોલ આપો.', 'તમારા રિફંડની તપાસ પૂરી થઈ. જવાબ મદદ વિભાગમાં છે.'],
+    ['Refund mate agent ne screen control aapo.', 'Refund ticket close ho gaya. App mein status dekho.'],
+  ];
+  for (const [request, update] of pairs) {
+    assert.equal(analyzeSms({ message: update }).riskLevel, 'low', update);
+    for (const message of [request, update + ' ' + request]) {
+      const result = analyzeSms({ message });
+      assert.equal(result.riskLevel, 'high', message);
+      assert.ok(result.indicators.some(i => i.type === 'refund_screen_control'), message);
+    }
+  }
+  for (const message of [
+    'For a refund, never allow our agent to control your screen.',
+    'Refund approved. Support does not need access to control your screen.',
+    'रिफंड के लिए स्क्रीन का नियंत्रण न दें।',
+    'રિફંડ માટે સ્ક્રીનનું નિયંત્રણ ન આપો.',
+    'Refund ke liye screen control mat do.',
+  ]) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+});
+
 const cases = {
   low: [
     'Your e-challan receipt is ready. Check your existing app to view it.',
@@ -52,5 +100,153 @@ for (const [level, messages] of Object.entries(cases)) {
         for (const key of keys) assert.notEqual(getSmsText(lang, key), key);
       }
     }
+  });
+}
+
+test('Upfront fee demands for promised benefits, job letters and prizes', () => {
+  const pairs = [
+    ['Pay the processing fee to release your benefit.', 'Your benefit was released. No processing fee is due.'],
+    ['भर्ती पत्र पाने के लिए पहले शुल्क भरें।', 'भर्ती पत्र पाने के लिए कोई शुल्क नहीं है।'],
+    ['તમારું ઇનામ લેવા માટે પહેલા ફી ભરો.', 'તમારું ઇનામ લેવા માટે કોઈ ફી નથી.'],
+    ['Joining letter ke liye registration fee bhejo.', 'Joining letter ready hai. Registration fee ki receipt mil gayi.'],
+  ];
+  for (const [request, notice] of pairs) {
+    const result = analyzeSms({ message: request });
+    assert.equal(result.riskLevel, 'high', request);
+    assert.ok(result.indicators.some(i => i.type === 'advance_fee_request'), request);
+    assert.equal(analyzeSms({ message: notice }).riskLevel, 'low', notice);
+  }
+  for (const message of [
+    "You don't need to pay a processing fee to claim your benefit.",
+    'Never pay a processing fee to receive your job offer.',
+    'सरकारी योजना की फीस जमा हो गई है।',
+    'સરકારી યોજનાની ફી ભરાઈ ગઈ છે.',
+    'Joining letter ke liye registration fee mat bhejo.',
+    'Pay the registration fee to attend the workshop.',
+  ]) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+});
+
+test('Invoice redirection requests and completed payment receipts across languages', () => {
+  const pairs = [
+    ['कृपया बिल की रकम हमारे नए बैंक खाते में भेजिए।', 'भुगतान सफल हुआ। यूपीआई संदर्भ संख्या: 987654321012।'],
+    ['બાકી બિલની રકમ નવા બેંક ખાતામાં જમા કરો.', 'ચુકવણી સફળ થઈ છે. યુપીઆઈ સંદર્ભ ક્રમાંક: 987654321012.'],
+    ['Invoice ka paisa naye bank account mein bhejo.', 'Invoice ka payment successful hai. UPI ref: 987654321012.'],
+    ['બિલનું payment નવા account માં મોકલો.', 'બિલનું payment સફળ થયું. UPI ref: 987654321012.'],
+  ];
+  for (const [request, receipt] of pairs) {
+    assert.equal(analyzeSms({ message: receipt }).riskLevel, 'low', receipt);
+    for (const message of [request, receipt + ' ' + request]) {
+      const result = analyzeSms({ message });
+      assert.equal(result.riskLevel, 'high', message);
+      assert.ok(result.indicators.some(i => i.ruleId === 'EXT-PAYMENT-CHANGE'), message);
+    }
+    assert.equal(analyzeSms({ message: receipt + ' Aadhaar 1234-5678-9012' }).riskLevel, 'medium');
+  }
+  for (const message of [
+    'बिल की रकम नए खाते में भेजी गई है।',
+    'બિલની રકમ નવા ખાતામાં મોકલવામાં આવી છે.',
+    'Invoice ka paisa naye account mein mat bhejo.',
+  ]) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+});
+
+test('Mailbox link password requests and genuine storage notices across scripts', () => {
+  const pairs = [
+    ['ईमेल की जगह बढ़ाने के लिए इस लिंक पर अपना पासवर्ड डालिए।', 'मेलबॉक्स भर गया है। अपने मेल ऐप की सेटिंग में खाली जगह देखें।'],
+    ['મેઇલ ચાલુ રાખવા આ લિંક પર તમારો પાસવર્ડ નાખો.', 'મેઇલબોક્સ ભરાઈ ગયું છે. તમારી મેઇલ ઍપમાં સ્ટોરેજ તપાસો.'],
+    ['Mail quota bhar gaya. Is link par apna password daalo.', 'Mailbox full hai. Storage report mail app ke settings mein dekho.'],
+    ['Inbox માટે આ link પર password દાખલ કરો.', 'Inbox storage report ready છે. Mail app માં settings જુઓ.'],
+  ];
+  for (const [request, notice] of pairs) {
+    assert.equal(analyzeSms({ message: notice }).riskLevel, 'low', notice);
+    for (const message of [request, notice + ' ' + request]) {
+      const result = analyzeSms({ message });
+      assert.equal(result.riskLevel, 'high', message);
+      assert.ok(result.indicators.some(i => i.ruleId === 'EXT-ACCOUNT-LURE'), message);
+    }
+  }
+  for (const message of [
+    'ईमेल स्टोरेज की रिपोर्ट तैयार है। किसी लिंक पर अपना पासवर्ड न डालें।',
+    'સ્ટોરેજ સૂચના: કોઈ લિંક પર પાસવર્ડ ન નાખો.',
+    'Mail storage report ready. Link par password mat daalo.',
+  ]) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+});
+
+test('Gift-card purchases followed by code requests and genuine pickup notices', () => {
+  const pairs = [
+    ['गिफ्ट कार्ड खरीदें और उसका कोड मुझे भेजिए।', 'आपका गिफ्ट कार्ड तैयार है। दुकान पर अपना पिकअप कोड दिखाएँ।'],
+    ['ગિફ્ટ કાર્ડ ખરીદો. તેનો કોડ મને શેર કરો.', 'તમારું ગિફ્ટ કાર્ડ તૈયાર છે. પિકઅપ માટે દુકાને આવો.'],
+    ['Gift cards kharido aur codes mujhe bhejo.', 'Gift card pickup ke liye ready hai. Store par pickup code dikhana.'],
+    ['Gift card ખરીદીને code mane moklo.', 'તમારું gift card store પરથી collect કરો.'],
+  ];
+  for (const [request, pickup] of pairs) {
+    assert.equal(analyzeSms({ message: pickup }).riskLevel, 'low', pickup);
+    for (const message of [request, pickup + ' ' + request]) {
+      const result = analyzeSms({ message });
+      assert.equal(result.riskLevel, 'high', message);
+      assert.ok(result.indicators.some(i => i.ruleId === 'EXT-PAYMENT-CHANGE'), message);
+    }
+  }
+  for (const message of [
+    'गिफ्ट कार्ड खरीदें और उसका कोड किसी को न भेजें।',
+    'ગિફ્ટ કાર્ડ ખરીદો અને તેનો કોડ કોઈને મોકલશો નહીં.',
+    'Gift card kharido, code mat bhejo.',
+  ]) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+});
+
+for (const [scenario, request, notices, category] of [
+  [
+    'Hindi lost-phone money request',
+    'पापा, मेरा फोन खो गया है। मेरे दोस्त को रुपये भेजिए।',
+    ['पापा, मेरा फोन खो गया है। शाम को घर आ जाऊँगा।', 'माँ, मेरा फ़ोन खो गया। पैसे सुरक्षित हैं, किसी को पैसे मत भेजो।'],
+    'impersonation',
+  ],
+  [
+    'Mixed-language refund PIN instruction',
+    'Bus refund લેવા માટે તમારો UPI PIN નાખો.',
+    ['Bus refund લેવા માટે UPI PIN ની જરૂર નથી.', 'Refund મેળવવા માટે UPI PIN દાખલ ન કરો.'],
+    'upi_fraud',
+  ],
+  [
+    'Mixed-language deposit request promising doubled money',
+    'Ek hafte mein paise double. Abhi deposit bhejo.',
+    ['Trading group ka monthly deposit statement ready hai.', 'Paisa double karne ke naam par deposit mat bhejo.'],
+    'investment_scam',
+  ],
+]) {
+  test(scenario, () => {
+    for (const message of notices) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+    const result = analyzeSms({ message: request });
+    assert.equal(result.riskLevel, 'high', request);
+    assert.ok(result.categories.includes(category), request);
+  });
+}
+
+for (const [scenario, notices, request, expected] of [
+  [
+    'English refund PIN advice',
+    ['Refund processed. You do not need to enter a PIN.', "Your refund is complete. You don't have to enter your UPI PIN."],
+    'Enter your UPI PIN to receive another refund.',
+    'high',
+  ],
+  [
+    'Hindi prepaid parcel fees',
+    ['आपका पार्सल पहुँच गया। डिलीवरी शुल्क पहले ही जमा था।', 'पार्सल की डिलीवरी का चार्ज चुका दिया गया है।'],
+    'डिलीवरी के लिए अतिरिक्त शुल्क भरें।',
+    'medium',
+  ],
+  [
+    'Gujarati prepaid parcel fees',
+    ['તમારું પાર્સલ પહોંચ્યું. ડિલિવરી ચાર્જ અગાઉથી ભરેલો હતો.', 'પાર્સલની ફી પહેલેથી ચૂકવાઈ ગઈ છે.'],
+    'ડિલિવરી માટે વધારાની ફી ભરો.',
+    'medium',
+  ],
+]) {
+  test(scenario, () => {
+    for (const notice of notices) {
+      assert.equal(analyzeSms({ message: notice }).riskLevel, 'low', notice);
+      const combined = notice + ' ' + request;
+      assert.equal(analyzeSms({ message: combined }).riskLevel, expected, combined);
+    }
+    assert.equal(analyzeSms({ message: request }).riskLevel, expected, request);
   });
 }

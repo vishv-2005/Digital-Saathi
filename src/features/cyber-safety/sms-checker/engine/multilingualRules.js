@@ -5,7 +5,7 @@
  * All regexes are bounded and free of nested quantifiers to prevent ReDoS.
  */
 
-const REQUEST_VERB = '(?:share|give|tell|disclose|forward|send|provide|enter|reply|scan|click|update|verify|ask|install|download)';
+const REQUEST_VERB = '(?:pay|share|give|tell|disclose|forward|send|provide|enter|reply|scan|click|update|verify|ask|install|download|allow|grant|let)';
 const NEGATED_ACTION = new RegExp(
   `\\b(?:never|do not|don't|dont|must not|should not|will never)\\s+${REQUEST_VERB}\\b(?:\\s+or\\s+${REQUEST_VERB}\\b)*`,
   'gi'
@@ -21,8 +21,10 @@ const GUJARATI_ENTER_PIN = String.raw`(?:પિન|\bpin\b)\s+(?:નાખો|(?
 // Mask only the negated action. A safety disclaimer can accompany a real request.
 function maskAdvice(text) {
   return text
+    .replace(/\b(?:do not|don't|does not|doesn't|never)\s+(?:need|require)\s+(?:access|permission)\b/gi, '.')
     .replace(GUJARATI_PIN_NOT_NEEDED, '.')
     .replace(/\b(?:never|do not|don't|dont) click[^.!\n]{0,28}\bto (?:update|verify)\b/gi, '.')
+    .replace(/\b(?:no need to|(?:do not|don't|dont) (?:have|need) to) (?:pay|enter)\b/gi, '.')
     .replace(NEGATED_ACTION, '.')
     .replace(/(?:न|मत|नहीं)\s*(?:बताएं|बताएँ|भेजें|दें|करें|डालें|साझा करें|शेयर करें)|(?:ન|નહીં)\s*(?:આપો|મોકલો|જણાવો|કરો|શેર કરો)/gu, '.')
     .replace(/\b(?:mat|nahi|na)\s+(?:karo|karna|bhejo|aapo|moklo|batana)\b/gi, '.');
@@ -46,6 +48,33 @@ function isRoutineOutageNotice(text) {
   return describesOutage && !UTILITY_COLLECTION_CUES.some((cue) => cue.test(text));
 }
 
+// Hindi, Gujarati and code-mixed instructions commonly put the attached app before the verb.
+const ATTACHED = '(?:attached|enclosed|संलग्न|अटैच|साथ भेजा(?: गया)?|साथ भेजी(?: गई)?|जोड़ा गया|जोड़ी गई|જોડેલ(?:ી|ા|ું)?|અટેચ|સાથે (?:આવેલી|મોકલેલી|મોકલેલ))';
+const APP_FILE = '(?:(?:android|एंड्रॉयड|એન્ડ્રોઇડ)\\s+)?(?:app(?:lication)?|apk|ऐप|एप|एपीके|એપ્લિકેશન|એપ|ઍપ|એપીકે)';
+const INSTALL_REQUEST = '(?:install|download|इंस्ट[ॉा]ल|डाउनलोड|[ઇઈ]ન્સ્ટ[ોૉ]લ|ડાઉનલોડ)\\s+(?:karo\\b|karen\\b|kijiye\\b|करें|करो|कीजिए|કરો)';
+
+// Match the destination and the instruction together so completed transfers stay clear.
+const NEW_BANK_ACCOUNT = String.raw`(?:नए|नये|बदले हुए|નવા|બદલાયેલા|naye|naya|nava|new)\s+(?:(?:बैंक|બેંક|bank)\s+)?(?:खाते|ખાતા|account|khate|khata)\s*(?:में|માં|mein|me|ma)`;
+const TRANSFER_REQUEST = String.raw`(?:भेजें|भेजिए|भेजो|મોકલો|bhejo\b|moklo\b|(?:जमा|भुगतान|ट्रांसफर|જમા|ચુકવણી|ચૂકવણી|ટ્રાન્સફર|transfer|payment)\s+(?:करें|करो|કરો|karo\b))`;
+const INVOICE_REDIRECTION = new RegExp(
+  NEW_BANK_ACCOUNT + String.raw`\s+(?:(?:रकम|राशि|पैसे|રકમ|પૈસા|paisa|paise|amount)\s+)?` + TRANSFER_REQUEST, 'iu'
+);
+
+const MESSAGE_LINK = String.raw`(?:लिंक|लिङ्क|લિંક|\blink\b)\s*(?:पर|में|खोलकर|पर क्लिक करके|પર|માં|ખોલીને|પર ક્લિક કરીને|par|pe|kholkar)`;
+const YOUR_PASSWORD = String.raw`(?:(?:अपना|आपका|તમારો|તમારો ઈમેલ|apna|tamaro|your)\s+)?(?:पासवर्ड|પાસવર્ડ|password)`;
+const ENTER_PASSWORD = String.raw`(?:डालें|डालिए|डालो|નાખો|daalo|dalo|nakho|(?:दर्ज|दाखिल|દાખલ|એન્ટર|enter)\s+(?:करें|करो|કરો|karo|kijiye))(?![\p{L}\p{M}])`;
+const LINK_PASSWORD_REQUEST = new RegExp([MESSAGE_LINK, YOUR_PASSWORD, ENTER_PASSWORD].join(String.raw`\s+`), 'iu');
+
+const GIFT_CARD = String.raw`(?:गिफ़?्ट\s*कार्ड|ગિફ્ટ\s*કાર્ડ|\bgift[ -]?cards?\b)`;
+const BUY_CARD = String.raw`(?:ख़?रीद(?:कर|ें|ो|िए)|ખરીદ(?:ીને|ી|ો)|kharid(?:o|kar|i|ine)|buy\s+(?:karo|करो|કરો))`;
+const CARD_CODE = String.raw`(?:कोड|કોડ|\bcodes?\b)`;
+const SHARE_CODE = String.raw`(?:भेज(?:ें|ो|िए| दो)|મોકલો|bhejo|moklo|(?:शेयर|શેર|share)\s+(?:करें|करो|કરો|karo))(?![\p{L}\p{M}])`;
+const CODE_RECIPIENT = String.raw`(?:मुझे|हमें|संदेश में|મને|અમને|મેસેજમાં|mujhe|mane|message mein)`;
+const BUY_AND_SHARE_CARD_CODE = new RegExp(
+  String.raw`${GIFT_CARD}\s+${BUY_CARD}(?![\p{L}\p{M}]).{0,60}?${CARD_CODE}\s+(?:${CODE_RECIPIENT}\s+){0,2}${SHARE_CODE}`,
+  'iu'
+);
+
 export const EXTENDED_RULES = Object.freeze([
   {
     id: 'EXT-NEW-NUMBER',
@@ -54,6 +83,7 @@ export const EXTENDED_RULES = Object.freeze([
     severity: 'high',
     messageKey: 'sms.warning.newNumber',
     patterns: [
+      /(?:फ़ोन|फोन|मोबाइल)\s+(?:खो गया|गुम (?:हो गया|गया)|चोरी हो गया).{0,140}(?:पैसे|रुपये|रुपए|रकम)\s+(?:भेज(?:िए|ें|ो| दो| दीजिए)|ट्रांसफर (?:करें|करो))/u,
       /(?:new (?:phone|number|mobile|sim)|changed my number|lost my phone|phone (?:is )?broken|naya number|navo number|नया नंबर|नंबर बदल|ફોન ખોવાઈ|નંબર બદલ|નવો નંબર).{0,160}(?:send money|transfer|lend me|send me (?:money|cash|₹|rs|inr|\d)|pay (?:this|my)|send ₹|paise|paisa|pese|पैसे|रुपये|પૈસા|રૂપિયા)/i,
     ],
   },
@@ -64,6 +94,7 @@ export const EXTENDED_RULES = Object.freeze([
     severity: 'high',
     messageKey: 'sms.warning.accountLure',
     patterns: [
+      LINK_PASSWORD_REQUEST,
       /\b(?:mailbox|password|email account|microsoft 365|account|inbox)\b.{0,65}\b(?:expir\w*|suspend\w*|locked|disabled|quota|full|unusual activity)\b.{0,120}\b(?:sign in|log in|login|verify|click|revalidate|https?|keep current password)\b/i,
       /\b(?:click here|follow (?:this|the) link)\b.{0,45}\b(?:verify|confirm|restore|unlock)\b.{0,25}\b(?:account|password|mailbox|identity)\b/i,
       /(?:ईमेल|खाता|એકાઉન્ટ|ઈમેલ).{0,50}(?:बंद|लॉक|સસ્પેન્ડ|બંધ).{0,70}(?:लिंक|क्लिक|લિંક|ક્લિક)/i,
@@ -76,6 +107,8 @@ export const EXTENDED_RULES = Object.freeze([
     severity: 'high',
     messageKey: 'sms.warning.paymentChange',
     patterns: [
+      INVOICE_REDIRECTION,
+      BUY_AND_SHARE_CARD_CODE,
       /\b(?:invoice|payment|wire|transfer|pay)\b.{0,100}\b(?:new|changed|updated|different)\s+(?:bank |payment )?(?:account|details|instructions)\b/i,
       /\b(?:bank details|bank account)\b.{0,35}\b(?:changed|updated)\b.{0,85}\b(?:pay|wire|transfer|invoice)\b/i,
       /\b(?:buy|purchase|get)\b.{0,28}\bgift cards?\b.{0,80}\b(?:send|share|email|text)\b.{0,35}\b(?:codes?|photos?|pictures?)\b/i,
@@ -127,6 +160,7 @@ export const EXTENDED_RULES = Object.freeze([
       /\b(?:upi\s*collect|collect\s*request|scan\s*qr)\b[^.\n]{0,35}\b(?:receive|get|refund|prize|cashback)\b/i,
       /(?:पैसे|रुपये|रिफंड).{0,30}(?:पाने|लेने).{0,25}(?:पिन|pin|qr)/i,
       new RegExp(String.raw`${GUJARATI_RECEIVE_MONEY}[^.!?;।]{0,25}(?:પિન|\bpin\b|qr)`, 'iu'),
+      new RegExp(String.raw`\brefund\b\s+(?:મેળવવા|લેવા)[^.!?;।]{0,40}${GUJARATI_ENTER_PIN}`, 'iu'),
       // Across a sentence break, require an explicit instruction to enter the PIN.
       new RegExp(String.raw`${GUJARATI_RECEIVE_MONEY}.{0,60}${GUJARATI_ENTER_PIN}`, 'iu'),
       new RegExp(String.raw`${GUJARATI_ENTER_PIN}[^.!?;।]{0,35}${GUJARATI_MONEY}\s+(?:મેળવ|મળ|લેવા)`, 'iu'),
@@ -142,6 +176,18 @@ export const EXTENDED_RULES = Object.freeze([
       /\b(?:won|winner|congratulations|lucky\s*draw|jackpot|lottery|kbc)\b[^.\n]{0,50}\b(?:prize|lakh|crore|reward|cash|gift|claim)\b/i,
       /(?:लॉटरी|इनाम|विजेता|बधाई|लकी\s*ड्रॉ).{0,35}(?:लाख|करोड़|रुपये|जीत|क्लेम|ईनाम)/i,
       /(?:લોટરી|ઇનામ|ઈનામ|વિજેતા|અભિનંદન|લકી\s*ડ્રો).{0,35}(?:લાખ|કરોડ|રૂપિયા|જીત્યા|ક્લેમ)/i,
+    ],
+  },
+  {
+    id: 'EXT-ADVANCE-FEE',
+    category: 'payment_request',
+    type: 'advance_fee_request',
+    severity: 'high',
+    messageKey: 'sms.warning.advanceFee',
+    context: /\b(?:job|offer letter|appointment letter|joining|prize|benefit|sarkari scheme)\b|नौकरी|भर्ती|इनाम|पुरस्कार|सरकारी योजना|નોકરી|ઇનામ|ઈનામ|પુરસ્કાર|સરકારી યોજના/iu,
+    patterns: [
+      /\b(?:pay|send|transfer)\s+(?:(?:a|an|the|your)\s+)?(?:(?:advance|registration|processing|joining)\s+)?fee\s+(?:before\b|to\s+(?:unlock|release|receive|claim|get)\b)/i,
+      /(?:पहले|पाने के लिए|मिलने से पहले|પહેલાં|પહેલા|માટે|\b(?:pehle|pehla|ke liye|mate)\b)\s+(?:(?:रजिस्ट्रेशन|प्रोसेसिंग|નોંધણી|પ્રોસેસિંગ|registration|processing|advance|joining)\s+)?(?:फीस?|शुल्क|ફી|શુલ્ક|fee)\s+(?:भेजें|भेजो|भरें|મોકલો|ભરો|ચૂકવો|bhejo\b|moklo\b|bharo\b)/iu,
     ],
   },
   {
@@ -176,8 +222,9 @@ export const EXTENDED_RULES = Object.freeze([
     type: 'challan_app_install',
     severity: 'high',
     messageKey: 'sms.warning.challanApp',
-    context: /\b(?:(?:e[-\s]?)?challans?|traffic (?:fine|ticket))\b/i,
+    context: /\b(?:(?:e[-\s]?)?challans?|traffic (?:fine|ticket))\b|चालान|ચલણ|ચલાન/i,
     patterns: [
+      new RegExp(ATTACHED + '\\s+' + APP_FILE + '(?:\\s+को|ને)?\\s+' + INSTALL_REQUEST, 'iu'),
       /\b(?:install|download)\s+(?:(?:the|this|our|an?)\s+)?(?:attached|enclosed)\s+(?:android\s+)?(?:app(?:lication)?|apk)\b/i,
       /\binstall\s+(?:(?:the|this|an?)\s+)?(?:android\s+)?(?:app(?:lication)?|apk)\s+(?:attached|from (?:the|this) attachment)\b/i,
     ],
@@ -190,8 +237,10 @@ export const EXTENDED_RULES = Object.freeze([
     messageKey: 'sms.warning.govImpersonation',
     patterns: [
       /\b(?:pm\s*kisan|pmjay|ayushman|income\s*tax\s*refund|tax\s*refund|uidai|epfo)\b[^.\n]{0,45}\b(?:verify|claim|click|update|fee|link)\b/i,
-      /(?:सरकारी\s*योजना|पीएम\s*किसान|टैक्स\s*रिफंड|आयुष्मान).{0,35}(?:लिंक|क्लिक|अपडेट|सत्यापित|फीस)/i,
-      /(?:સરકારી\s*યોજના|પીએમ\s*કિસાન|ટેક્સ\s*રિફંડ|આયુષ્માન).{0,35}(?:લિંક|ક્લિક|અપડેટ|ફી)/i,
+      /(?:सरकारी\s*योजना|पीएम\s*किसान|टैक्स\s*रिफंड|आयुष्मान).{0,35}(?:लिंक|क्लिक|अपडेट|सत्यापित)/i,
+      /(?:સરકારી\s*યોજના|પીએમ\s*કિસાન|ટેક્સ\s*રિફંડ|આયુષ્માન).{0,35}(?:લિંક|ક્લિક|અપડેટ)/i,
+      /(?:सरकारी\s*योजना|पीएम\s*किसान|टैक्स\s*रिफंड|आयुष्मान).{0,35}फीस\s*(?:दें|भेजें|भरें|चुकाएं)/u,
+      /(?:સરકારી\s*યોજના|પીએમ\s*કિસાન|ટેક્સ\s*રિફંડ|આયુષ્માન).{0,35}ફી\s*(?:આપો|મોકલો|ભરો|ચૂકવો)/u,
     ],
   },
   {
@@ -220,6 +269,22 @@ export const EXTENDED_RULES = Object.freeze([
     ],
   },
   {
+    id: 'EXT-REFUND-SCREEN',
+    category: 'shopping_refund',
+    type: 'refund_screen_control',
+    severity: 'high',
+    messageKey: 'sms.warning.refundScreenControl',
+    context: /\brefund(?:s|ed)?\b|र[िी]फ़?ंड|રિફંડ|રીફંડ/i,
+    patterns: [
+      /\b(?:allow|let|enable)\s+(?:us|me|support|(?:our|the) (?:support )?agent)\s+(?:to\s+)?control\s+your\s+screen\b/i,
+      /\b(?:needs?|requires?)\s+(?:access|permission)\s+to\s+control\s+your\s+screen\b/i,
+      /\b(?:give|grant|allow)\s+(?:(?:us|me|support|(?:our|the) agent)\s+)?(?:remote\s+)?(?:control\s+of\s+your\s+screen|screen\s+control)\b/i,
+      /(?:स्क्रीन|स्क्रिन)(?:\s+का)?\s+(?:नियंत्रण|कंट्रोल)\s+(?:दें|दो|दीजिए|दीजिये)/u,
+      /(?:સ્ક્રીન|સ્ક્રિન)(?:નું|નો)?\s+(?:નિયંત્રણ|કંટ્રોલ|કન્ટ્રોલ)\s+(?:આપો|આપશો)/u,
+      /\bscreen\s+(?:(?:ka|no|nu)\s+)?control\s+(?:do\b|dein\b|dijiye\b|aapo\b|apo\b|दें|दो|આપો)/iu,
+    ],
+  },
+  {
     id: 'EXT-SHOP-REFUND',
     category: 'shopping_refund',
     type: 'shopping_refund_scam',
@@ -229,6 +294,18 @@ export const EXTENDED_RULES = Object.freeze([
       /\b(?:refund|cashback|voucher)\b[^.\n]{0,40}\b(?:claim|click|expire|pending|link)\b/i,
       /(?:रिफंड|कैशबैक|वाउचर).{0,30}(?:क्लेम|क्लिक|लिंक)/i,
       /(?:રિફંડ|કેશબેક|વાઉચર).{0,30}(?:ક્લેમ|ક્લિક|લિંક)/i,
+    ],
+  },
+  {
+    id: 'EXT-INVEST-DEPOSIT',
+    category: 'investment_scam',
+    type: 'investment_scam',
+    severity: 'high',
+    messageKey: 'sms.warning.investmentScam',
+    context: /\b(?:paisa|paise|pese)\s+(?:double|dugna|duguna)\b/i,
+    patterns: [
+      /\b(?:deposit|paise|paisa|amount)\s+(?:bhejo|bhejein|moklo|transfer karo)\b/i,
+      /\b(?:send|transfer)\s+(?:(?:a|the|your)\s+)?deposit\b/i,
     ],
   },
   {
@@ -266,6 +343,10 @@ export const EXTENDED_RULES = Object.freeze([
   },
 ]);
 
+// Ignore only the settled fee phrase. A parcel receipt can still demand another payment.
+const HINDI_PAID_FEE = /(?:शुल्क|चार्ज|फीस)(?: का भुगतान)?\s+(?:पहले (?:ही|से)\s+)?(?:जमा (?:था|है|हो गया|हो चुका)|चुका दिया गया|चुकाया गया|कर दिया गया)/gu;
+const GUJARATI_PAID_FEE = /(?:ચાર્જ|ફી)\s+(?:(?:અગાઉથી|પહેલેથી)\s+)?(?:ભરેલ(?:ો|ી|ા|ું) (?:હત[ાીો]|છે)|(?:ચૂકવાઈ|ચુકવાઈ|ભરાઈ) (?:ગઈ|ગયો)|ચૂકવી દીધી)/gu;
+
 export function evaluateExtendedRules(normalizedText) {
   const requestText = maskAdvice(normalizedText.replace(/\s+/g, ' '));
   const indicators = [];
@@ -276,7 +357,10 @@ export function evaluateExtendedRules(normalizedText) {
     if (rule.type === 'electricity_bill_threat' && isRoutineOutageNotice(requestText)) {
       continue;
     }
-    if (rule.patterns.some((re) => re.test(requestText))) {
+    const text = rule.type === 'delivery_fee_scam'
+      ? requestText.replace(HINDI_PAID_FEE, '.').replace(GUJARATI_PAID_FEE, '.')
+      : requestText;
+    if (rule.patterns.some((re) => re.test(text))) {
       indicators.push({
         ruleId: rule.id,
         source: 'extended',
