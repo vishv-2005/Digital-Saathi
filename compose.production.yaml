@@ -1,0 +1,69 @@
+name: digital-saathi
+services:
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      target: web
+    restart: unless-stopped
+    environment:
+      SITE_HOST: ${SITE_HOST:?Set the public domain}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - certificates:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      target: api
+    restart: unless-stopped
+    init: true
+    environment:
+      NODE_ENV: production
+      BEHIND_CADDY: "true"
+      CORS_ORIGIN: https://${SITE_HOST}
+      DATABASE_URL: postgresql://saathi:${DB_PASSWORD:?Set a random hex password}@db:5432/saathi?sslmode=disable
+      ADMIN_API_KEY: ${ADMIN_API_KEY:?Set a unique admin key}
+      REVIEWER_API_KEY: ${REVIEWER_API_KEY:?Set a unique reviewer key}
+      EMBEDDING_PROVIDER: local
+      EMBEDDING_MODEL: local-multilingual-hash-v1
+      LLM_PROVIDER: demo
+      TTS_MODELS: /models
+      TTS_PYTHON: /opt/voice/bin/python
+    volumes:
+      - type: bind
+        source: ./speech.local/models
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: saathi
+      POSTGRES_DB: saathi
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set a random hex password}
+    volumes:
+      - database:/var/lib/postgresql/data
+      - ./backend/src/db/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U saathi -d saathi"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  certificates:
+  caddy_config:
+  database:

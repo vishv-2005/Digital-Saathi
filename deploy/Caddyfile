@@ -1,0 +1,12 @@
+{$SITE_HOST} {
+    encode zstd gzip
+    handle /api/* {
+        reverse_proxy api:5000
+    }
+    handle {
+        root * /srv
+        @routes not path /assets/* /images/* /videos/* /narration/*
+        try_files @routes {path} /index.html
+        file_server
+    }
+}
