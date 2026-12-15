@@ -5,15 +5,23 @@
  * All regexes are bounded and free of nested quantifiers to prevent ReDoS.
  */
 
-const REQUEST_VERB = '(?:share|give|tell|disclose|forward|send|provide|enter|reply|scan|click|update|verify|ask)';
+const REQUEST_VERB = '(?:share|give|tell|disclose|forward|send|provide|enter|reply|scan|click|update|verify|ask|install|download)';
 const NEGATED_ACTION = new RegExp(
   `\\b(?:never|do not|don't|dont|must not|should not|will never)\\s+${REQUEST_VERB}\\b(?:\\s+or\\s+${REQUEST_VERB}\\b)*`,
   'gi'
 );
 
+// Gujarati puts “is not needed” after the PIN or PIN-entry phrase.
+const GUJARATI_PIN_NOT_NEEDED =
+  /(?:પિન|\bpin\b)(?:\s*ની|\s+(?:નાખવ|આપવ|(?:દાખલ|એન્ટર)\s+કરવ)(?:ાની|ો|ું))?\s+(?:કોઈ\s+)?(?:જરૂર|જરૂરી|જરૂરિયાત)\s+(?:(?:પડતી|હોતી)\s+)?નથી/giu;
+const GUJARATI_MONEY = '(?:પૈસા|રૂપિયા|રિફંડ)';
+const GUJARATI_RECEIVE_MONEY = String.raw`${GUJARATI_MONEY}[^.!?;।]{0,30}(?:મેળવવા|લેવા)`;
+const GUJARATI_ENTER_PIN = String.raw`(?:પિન|\bpin\b)\s+(?:નાખો|(?:દાખલ|એન્ટર)\s+કરો)`;
+
 // Mask only the negated action. A safety disclaimer can accompany a real request.
 function maskAdvice(text) {
   return text
+    .replace(GUJARATI_PIN_NOT_NEEDED, '.')
     .replace(/\b(?:never|do not|don't|dont) click[^.!\n]{0,28}\bto (?:update|verify)\b/gi, '.')
     .replace(NEGATED_ACTION, '.')
     .replace(/(?:न|मत|नहीं)\s*(?:बताएं|बताएँ|भेजें|दें|करें|डालें|साझा करें|शेयर करें)|(?:ન|નહીં)\s*(?:આપો|મોકલો|જણાવો|કરો|શેર કરો)/gu, '.')
@@ -118,7 +126,10 @@ export const EXTENDED_RULES = Object.freeze([
       /\b(?:enter|type|confirm)\b[^.\n]{0,35}\bupi\s*pin\b[^.\n]{0,35}\b(?:receive|get|claim|accept)\b/i,
       /\b(?:upi\s*collect|collect\s*request|scan\s*qr)\b[^.\n]{0,35}\b(?:receive|get|refund|prize|cashback)\b/i,
       /(?:पैसे|रुपये|रिफंड).{0,30}(?:पाने|लेने).{0,25}(?:पिन|pin|qr)/i,
-      /(?:પૈસા|રિફંડ).{0,30}(?:મેળવવા|લેવા).{0,25}(?:પિન|pin|qr)/i,
+      new RegExp(String.raw`${GUJARATI_RECEIVE_MONEY}[^.!?;।]{0,25}(?:પિન|\bpin\b|qr)`, 'iu'),
+      // Across a sentence break, require an explicit instruction to enter the PIN.
+      new RegExp(String.raw`${GUJARATI_RECEIVE_MONEY}.{0,60}${GUJARATI_ENTER_PIN}`, 'iu'),
+      new RegExp(String.raw`${GUJARATI_ENTER_PIN}[^.!?;।]{0,35}${GUJARATI_MONEY}\s+(?:મેળવ|મળ|લેવા)`, 'iu'),
     ],
   },
   {
@@ -157,6 +168,18 @@ export const EXTENDED_RULES = Object.freeze([
       /\b(?:disconnect(?:ed|ion)?|cut(?:\s*off)?|shut off)\b[^.\n]{0,45}\b(?:electricity|power|bijli)\b/i,
       /(?:बिजली|लाइट).{0,35}(?:कट|काट|बंद|कनेक्शन)/i,
       /(?:વીજળી|લાઈટ).{0,35}(?:કપાઈ|કાપી|બંધ|કનેક્શન)/i,
+    ],
+  },
+  {
+    id: 'EXT-CHALLAN-APP',
+    category: 'government_impersonation',
+    type: 'challan_app_install',
+    severity: 'high',
+    messageKey: 'sms.warning.challanApp',
+    context: /\b(?:(?:e[-\s]?)?challans?|traffic (?:fine|ticket))\b/i,
+    patterns: [
+      /\b(?:install|download)\s+(?:(?:the|this|our|an?)\s+)?(?:attached|enclosed)\s+(?:android\s+)?(?:app(?:lication)?|apk)\b/i,
+      /\binstall\s+(?:(?:the|this|an?)\s+)?(?:android\s+)?(?:app(?:lication)?|apk)\s+(?:attached|from (?:the|this) attachment)\b/i,
     ],
   },
   {
@@ -249,6 +272,7 @@ export function evaluateExtendedRules(normalizedText) {
   const categories = new Set();
 
   for (const rule of EXTENDED_RULES) {
+    if (rule.context && !rule.context.test(requestText)) continue;
     if (rule.type === 'electricity_bill_threat' && isRoutineOutageNotice(requestText)) {
       continue;
     }

@@ -5,6 +5,9 @@ import { getSmsText } from '../data/smsTranslations.js';
 
 const cases = {
   low: [
+    'Your e-challan receipt is ready. Check your existing app to view it.',
+    'To view your challan, open your existing app. Never install the attached APK.',
+    'Download the attached challan receipt from your existing app.',
     'Please update your KYC at your nearest bank branch.',
     'Never click a link to update your KYC.',
     'Your OTP is 123456. Do not share it with anyone.',
@@ -22,6 +25,9 @@ const cases = {
     'Track at parcel-check.xyz/pay',
   ],
   high: [
+    'Install the attached Android app to view your traffic challan.',
+    'E-challan issued. Please install the attached APK to view the receipt.',
+    'Check your existing app for the challan receipt. Alternatively, install the attached application.',
     'મમ્મી, મારો નંબર બદલાયો છે. તરત પૈસા મોકલો.',
     'Mummy naya number hai, paise bhejo',
     '[10:20] Mum, lost my phone. Can you transfer money?',
