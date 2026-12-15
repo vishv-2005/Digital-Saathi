@@ -67,8 +67,8 @@ export default function KidsHero({ activeTab, onNavigateSection }) {
 
           <aside className="kids-mascot-card" aria-label={t('kids.mascotName')}>
             <img
-              src="/images/kids/cyber-buddy.svg"
-              alt="Cyber Buddy, the friendly Digital Saathi robot mascot"
+              src="/images/logo/digital-saathi-logo.svg"
+              alt=""
               className="kids-mascot-img"
             />
             <span className="kids-mascot-badge">{t('kids.mascotName')}</span>

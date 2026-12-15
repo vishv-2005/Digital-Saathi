@@ -90,7 +90,8 @@ def make_slide(title, body, lang, artwork, accent):
     draw.multiline_text((50, bottom + 30), body_lines, font=readable, fill="#233238", spacing=12)
     if draw.multiline_textbbox((50, bottom + 30), body_lines, font=readable, spacing=12)[3] > 490:
         raise ValueError(f"Slide copy is too tall: {lang}/{title}")
-    image.paste(artwork, (644, 46))
+    portrait = ImageOps.contain(artwork, (300, 390), Image.Resampling.LANCZOS)
+    image.paste(portrait, (762 - portrait.width // 2, 270 - portrait.height // 2))
     buffer = io.BytesIO()
     image.save(buffer, format="PNG")
     return buffer.getvalue(), image
@@ -127,6 +128,13 @@ def encode(ffmpeg, stem, slides, cues, sample_rate, language_tag):
     stem.with_suffix(".pcm").unlink()
 
 
+# Some general lessons still have the legacy "women" topic in the catalogue.
+def slide_audience(lesson):
+    if lesson["id"] in {"harassment", "deepfakes", "digital-surveillance", "sextortion", "shopping-refunds"}:
+        return "women"
+    return "adults" if lesson["topic"] in {"adult", "women"} else "kids"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("espeak", type=Path)
@@ -135,14 +143,10 @@ def main():
     args = parser.parse_args()
     narrator = Narrator(args.espeak.resolve())
     artwork = {
-        module: ImageOps.fit(Image.open(ROOT / f"public/images/home/guide-{module}.webp").convert("RGB"), (270, 448))
-        for module in ("women", "kids")
+        module: Image.open(ROOT / f"public/images/home/guide-{module}.webp").convert("RGB")
+        for module in ("women", "kids", "adults")
     }
-    accents = {"women": "#713853", "kids": "#184c62"}
-    artwork["adult"] = ImageOps.fit(
-        Image.open(ROOT / "public/images/home/community-learning.webp").convert("RGB"), (270, 448)
-    )
-    accents["adult"] = "#713853"
+    accents = {"women": "#713853", "kids": "#24533e", "adults": "#17544b"}
     OUT.mkdir(parents=True, exist_ok=True)
     durations = json.loads(MANIFEST.read_text(encoding="utf-8")) if args.topic and MANIFEST.exists() else {}
     lessons = json.loads(SCRIPT.read_text(encoding="utf-8"))
@@ -152,7 +156,7 @@ def main():
         jobs = []
         for lesson in lessons:
             lesson_id = lesson["id"]
-            module = lesson["topic"] if lesson["topic"] in ("women", "adult") else "kids"
+            module = slide_audience(lesson)
             durations[lesson_id] = {}
             for lang in VOICES:
                 title, *scenes = lesson[lang]

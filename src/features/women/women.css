@@ -98,7 +98,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #a0617f;
+  color: var(--wsa-rose);
   margin-bottom: 6px;
 }
 
@@ -181,7 +181,7 @@
 .wsa-bar {
   width: 100%;
   height: 7px;
-  background: #ede4e5;
+  background: var(--wsa-line-soft);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -189,7 +189,7 @@
   display: block;
   height: 100%;
   min-width: 0;
-  background: linear-gradient(90deg, #c9897e 0%, #8f3d63 100%);
+  background: var(--wsa-rose);
   border-radius: 999px;
   transition: width 0.3s ease;
 }
@@ -228,12 +228,12 @@
   background: var(--wsa-rose-deep);
 }
 .women-shell .wsa-btn-quiet {
-  background: #f8f3f2;
+  background: var(--wsa-cream);
   color: var(--wsa-plum);
   border-color: #b58b9e;
 }
 .women-shell .wsa-btn-quiet:hover {
-  background: #f3eaeb;
+  background: var(--wsa-rose-soft);
   border-color: #dccacc;
 }
 .women-shell .wsa-btn-done {
@@ -322,9 +322,9 @@
   border: 1px solid #ebe1e2;
 }
 .wsa-chip-category {
-  background: #f7f1f3;
-  color: #7e5a6d;
-  border: 1px solid #eadde2;
+  background: var(--wsa-rose-soft);
+  color: var(--wsa-rose-deep);
+  border: 1px solid var(--wsa-line);
 }
 
 /* Tone helpers */
@@ -335,7 +335,7 @@
 .wsa-tone-teal .wsa-icon-box,
 .wsa-tone-teal .wsa-progress-module-icon { background: var(--wsa-teal-soft); color: var(--wsa-teal); }
 .wsa-tone-plum .wsa-icon-box,
-.wsa-tone-plum .wsa-progress-module-icon { background: var(--wsa-plum-soft); color: #6a3f63; }
+.wsa-tone-plum .wsa-progress-module-icon { background: var(--wsa-plum-soft); color: var(--wsa-plum); }
 
 /* Read aloud (shared by every view) */
 .wsa-readaloud {
@@ -459,7 +459,7 @@
 .wsa-tone-teal .wsa-service-icon,
 .wsa-tone-teal .wsa-service-call-icon { background: var(--wsa-teal-soft); color: var(--wsa-teal); }
 .wsa-tone-plum .wsa-service-icon,
-.wsa-tone-plum .wsa-service-call-icon { background: var(--wsa-plum-soft); color: #6a3f63; }
+.wsa-tone-plum .wsa-service-call-icon { background: var(--wsa-plum-soft); color: var(--wsa-plum); }
 .wsa-tone-gold .wsa-service-icon,
 .wsa-tone-gold .wsa-service-call-icon { background: var(--wsa-gold-soft); color: var(--wsa-gold); }
 .wsa-service-name {
@@ -484,13 +484,13 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 800;
-  color: #7a5a68;
+  color: var(--wsa-ink-soft);
 }
 .wsa-service-meta dd {
   margin: 0;
   font-size: 0.86rem;
   line-height: 1.65;
-  color: #6b5d6a;
+  color: var(--wsa-ink-soft);
 }
 .wsa-service-safe {
   display: flex;
@@ -518,7 +518,7 @@
   min-height: 44px;
   padding: 10px 16px;
   border-radius: 12px;
-  background: #f8f3f2;
+  background: var(--wsa-cream);
   border: 1px solid #eadfe1;
   color: var(--wsa-plum);
   font-weight: 700;
@@ -526,7 +526,7 @@
   transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 .wsa-service-link:hover {
-  background: #f3eaeb;
+  background: var(--wsa-rose-soft);
   border-color: #dccacc;
 }
 .wsa-service-helpline {
@@ -1625,14 +1625,14 @@
   height: 138px;
   min-width: 138px;
   border-radius: 50%;
-  background: conic-gradient(var(--wsa-ring, #8f3d63) var(--wsa-progress, 0deg), #efe6e7 0);
+  background: conic-gradient(var(--wsa-ring, var(--wsa-rose)) var(--wsa-progress, 0deg), #efe6e7 0);
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
 }
 .wsa-progress-ring.wsa-tone-teal { --wsa-ring: #2c7b72; }
-.wsa-progress-ring.wsa-tone-rose { --wsa-ring: #8f3d63; }
+.wsa-progress-ring.wsa-tone-rose { --wsa-ring: var(--wsa-rose); }
 .wsa-progress-ring-inner {
   width: 106px;
   height: 106px;

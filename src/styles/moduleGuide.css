@@ -5,15 +5,59 @@
 }
 
 .module-guide-kids, .emergency-audience-kids {
-  --guide-accent: #184c62;
-  --guide-tint: #eaf2f5;
-  --guide-rule: #c6d6dc;
+  --guide-accent: #24533e;
+  --guide-tint: #edf2e7;
+  --guide-rule: #c5d3bf;
 }
 
-.module-guide-women, .emergency-audience-women, .emergency-audience-adults {
+.module-guide-women, .emergency-audience-adults {
+  --guide-accent: #17544b;
+  --guide-tint: #e7f0e9;
+  --guide-rule: #bdcfc5;
+}
+
+.women-shell.module-guide-women {
+  --wsa-ink: #203c32;
+  --wsa-ink-soft: #41564e;
+  --wsa-ink-muted: #53655e;
+  --wsa-cream: var(--guide-paper);
+  --wsa-rose: var(--guide-accent);
+  --wsa-rose-deep: #153e36;
+  --wsa-rose-soft: var(--guide-tint);
+  --wsa-rose-mid: var(--guide-rule);
+  --wsa-plum: #203c32;
+  --wsa-plum-soft: #e9efeb;
+  --wsa-line: var(--guide-rule);
+  --wsa-line-soft: #dae3dc;
+  background: var(--guide-paper);
+}
+
+.women-shell.module-guide-women .module-guide-intro .home-hero-title {
+  font-family: var(--guide-heading);
+  font-size: clamp(2.35rem, 4.6vw, 4rem);
+}
+.module-guide-women .module-guide-intro .home-hero-title em {
+  font-size: .95em;
+}
+
+.emergency-audience-women,
+.module-guide-women [data-audience="women"],
+.module-guide-women[data-audience="women"] .lesson-video-library,
+.module-guide-women :is([data-service="ncw"], [href="tel:181"]) {
   --guide-accent: #713853;
   --guide-tint: #f5e9ed;
   --guide-rule: #d9c8ce;
+}
+
+.module-guide-women :is([data-service="ncw"], [href="tel:181"]) {
+  --wsa-rose: var(--guide-accent);
+  --wsa-rose-soft: #fff;
+  border-color: var(--guide-rule);
+  background: var(--guide-tint);
+  color: var(--guide-accent);
+}
+.module-guide-women .adult-video-filters [data-audience="women"]:not(.is-active) {
+  background: var(--guide-tint);
 }
 
 .learning-guide, .emergency-audience-elderly {
@@ -256,4 +300,15 @@ html:not(:lang(en)) .module-guide-intro .home-hero-title em { font-style: normal
 @media (max-width: 720px) {
   .module-guide-intro .home-hero-grid, .module-guide-grid { grid-template-columns: minmax(0, 1fr); }
   .module-guide-intro .home-scene { max-height: 310px; object-fit: cover; }
+}
+
+@media (max-width: 480px) {
+  :is(.module-guide-kids, .module-guide-women) .guide-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :is(.module-guide-kids, .module-guide-women) .guide-actions :is(a, button, .tts-controls) {
+    width: 100%;
+    justify-content: center;
+  }
 }
