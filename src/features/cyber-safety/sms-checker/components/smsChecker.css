@@ -19,20 +19,6 @@
   margin-bottom: 1.25rem;
 }
 
-.sms-suraksha-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  align-self: flex-start;
-  padding: 0.3rem 0.8rem;
-  border-radius: var(--radius-pill);
-  background: var(--ds-teal-soft);
-  color: var(--ds-teal);
-  border: 1px solid #bbf7d0;
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
 .sms-suraksha-title {
   margin: 0;
   font-family: var(--font-display);
@@ -78,6 +64,7 @@
 }
 
 .sms-suraksha-textarea {
+  scroll-margin-top: 11rem;
   width: 100%;
   min-height: 8.5rem;
   padding: 0.9rem 1rem;
@@ -184,6 +171,9 @@
 }
 
 .sms-samples-title {
+  cursor: pointer;
+  min-height: 48px;
+  padding-block: 10px;
   margin: 0 0 0.65rem;
   font-size: 0.95rem;
   font-weight: 700;
@@ -197,6 +187,7 @@
 }
 
 .sms-sample-chip {
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;

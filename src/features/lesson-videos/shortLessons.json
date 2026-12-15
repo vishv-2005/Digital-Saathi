@@ -1,0 +1,518 @@
+[
+  {
+    "id": "phone-lock",
+    "topic": "phone",
+    "en": [
+      "Lock your phone",
+      "A screen lock keeps your chats and photos private if your phone is lost.",
+      "Use a PIN that people cannot guess. Ask a trusted adult to help you set it up."
+    ],
+    "hi": [
+      "फ़ोन पर ताला लगाएँ",
+      "स्क्रीन लॉक से फ़ोन खो जाने पर भी आपकी चैट और तस्वीरें सुरक्षित रहती हैं।",
+      "ऐसा पिन चुनें जिसका अंदाज़ा लगाना मुश्किल हो। इसे लगाने में किसी भरोसेमंद बड़े की मदद लें।"
+    ],
+    "gu": [
+      "ફોનને લોક કરો",
+      "ફોન ખોવાય ત્યારે સ્ક્રીન લોક તમારી ચેટ અને તસવીરો ખાનગી રાખે છે.",
+      "એવો પિન રાખો જેનો અંદાજ લગાવવો મુશ્કેલ હોય. તે સેટ કરવા વિશ્વાસુ વડીલની મદદ લો."
+    ]
+  },
+  {
+    "id": "app-permissions",
+    "topic": "phone",
+    "en": [
+      "Check app permissions",
+      "A drawing app asks for your location. Think about whether it needs that information.",
+      "Ask a trusted adult to check camera, microphone and location access with you."
+    ],
+    "hi": [
+      "ऐप की अनुमतियाँ जाँचें",
+      "चित्र बनाने वाला ऐप आपकी जगह जानना चाहता है। सोचें, क्या उसे इसकी ज़रूरत है?",
+      "किसी भरोसेमंद बड़े के साथ कैमरा, माइक्रोफ़ोन और लोकेशन की अनुमतियाँ जाँचें।"
+    ],
+    "gu": [
+      "ઍપની પરવાનગીઓ તપાસો",
+      "ચિત્ર બનાવવાની ઍપ તમારું સ્થાન માંગે છે. વિચારો કે તેને ખરેખર તેની જરૂર છે કે નહીં.",
+      "વિશ્વાસુ વડીલ સાથે કૅમેરા, માઇક્રોફોન અને સ્થાનની પરવાનગીઓ તપાસો."
+    ]
+  },
+  {
+    "id": "web-basics",
+    "topic": "internet",
+    "en": [
+      "Websites and browsers",
+      "A browser opens websites. Type the address your school gave you or use a bookmark.",
+      "If a page asks you to install something to keep reading, stop and check with an adult."
+    ],
+    "hi": [
+      "वेबसाइट और ब्राउज़र",
+      "ब्राउज़र से वेबसाइटें खुलती हैं। स्कूल का दिया पता लिखें या अपना बुकमार्क खोलें।",
+      "अगर कोई पेज आगे पढ़ने के लिए कुछ इंस्टॉल करने को कहे, रुकें और किसी बड़े से पूछें।"
+    ],
+    "gu": [
+      "વેબસાઇટ અને બ્રાઉઝર",
+      "બ્રાઉઝરમાં વેબસાઇટ ખોલી શકાય છે. શાળાએ આપેલું સરનામું લખો અથવા બુકમાર્ક ખોલો.",
+      "આગળ વાંચવા માટે કશું ઇન્સ્ટોલ કરવાનું કહે તો અટકો અને વડીલને પૂછો."
+    ]
+  },
+  {
+    "id": "game-friends",
+    "topic": "gaming",
+    "en": [
+      "Play safely with friends",
+      "An unknown player asks you to move from the game into a private chat. You can leave the chat.",
+      "Keep your school and address private. Tell a trusted adult if the player keeps asking."
+    ],
+    "hi": [
+      "दोस्तों के साथ सुरक्षित खेलें",
+      "अनजान खिलाड़ी निजी चैट में बुलाए तो आप चैट छोड़ सकते हैं।",
+      "स्कूल और घर का पता निजी रखें। खिलाड़ी बार बार पूछे तो किसी भरोसेमंद बड़े को बताएँ।"
+    ],
+    "gu": [
+      "મિત્રો સાથે સુરક્ષિત રીતે રમો",
+      "અજાણ્યો ખેલાડી ખાનગી ચેટમાં બોલાવે તો તમે ચેટ છોડી શકો છો.",
+      "તમારી શાળા અને ઘરનું સરનામું ખાનગી રાખો. તે વારંવાર પૂછે તો વિશ્વાસુ વડીલને કહો."
+    ]
+  },
+  {
+    "id": "passwords",
+    "topic": "cyber",
+    "en": [
+      "Build a strong password",
+      "A long password made from several unrelated words is harder to guess.",
+      "Use different passwords for important accounts. Share them only with a trusted adult who helps manage your accounts."
+    ],
+    "hi": [
+      "मज़बूत पासवर्ड बनाएँ",
+      "अलग अलग शब्दों से बना लंबा पासवर्ड आसानी से पता नहीं चलता।",
+      "ज़रूरी खातों के लिए अलग पासवर्ड रखें। केवल उस भरोसेमंद बड़े से साझा करें जो आपका खाता सँभालता है।"
+    ],
+    "gu": [
+      "મજબૂત પાસવર્ડ બનાવો",
+      "અલગ અલગ શબ્દોથી બનેલા લાંબા પાસવર્ડનો અંદાજ લગાવવો અઘરો છે.",
+      "જરૂરી ખાતાં માટે અલગ પાસવર્ડ રાખો. તમારું ખાતું સંભાળતા વિશ્વાસુ વડીલ સિવાય કોઈને જણાવશો નહીં."
+    ]
+  },
+  {
+    "id": "fake-links",
+    "topic": "cyber",
+    "en": [
+      "Spot a fake link",
+      "A free prize message tells you to open a link now. Pause and look at who sent it.",
+      "Open the real app or website yourself. Show the message to a trusted adult if you are unsure."
+    ],
+    "hi": [
+      "नकली लिंक पहचानें",
+      "इनाम का संदेश कहता है कि लिंक अभी खोलो। रुकें और देखें कि संदेश किसने भेजा।",
+      "असली ऐप या वेबसाइट खुद खोलें। शक हो तो संदेश किसी भरोसेमंद बड़े को दिखाएँ।"
+    ],
+    "gu": [
+      "ખોટી લિંક ઓળખો",
+      "ઇનામનો મેસેજ કહે કે હમણાં જ લિંક ખોલો, તો અટકો અને જુઓ કે તે કોણે મોકલ્યો છે.",
+      "અસલી ઍપ કે વેબસાઇટ જાતે ખોલો. શંકા હોય તો મેસેજ વિશ્વાસુ વડીલને બતાવો."
+    ]
+  },
+  {
+    "id": "ai-check",
+    "topic": "ai",
+    "en": [
+      "Check what AI tells you",
+      "An AI tool can help explain an idea. It can also give a confident answer that is wrong.",
+      "Check important facts with a teacher or a trusted source. Keep names, addresses and private photos out of prompts."
+    ],
+    "hi": [
+      "ए आई की बात जाँचें",
+      "ए आई किसी बात को समझा सकता है। वह पूरे भरोसे के साथ गलत जवाब भी दे सकता है।",
+      "ज़रूरी बात शिक्षक या भरोसेमंद स्रोत से जाँचें। अपना नाम, पता और निजी तस्वीरें ए आई से साझा न करें।"
+    ],
+    "gu": [
+      "એ આઈનો જવાબ તપાસો",
+      "એ આઈ કોઈ વાત સમજાવી શકે છે. તે આત્મવિશ્વાસથી ખોટો જવાબ પણ આપી શકે છે.",
+      "મહત્ત્વની માહિતી શિક્ષક કે વિશ્વસનીય સ્ત્રોત પાસે તપાસો. નામ, સરનામું કે ખાનગી તસવીરો એ આઈને આપશો નહીં."
+    ]
+  },
+  {
+    "id": "upi-qr",
+    "topic": "payments",
+    "en": [
+      "Understand UPI and QR codes",
+      "A QR code can open a payment screen. Check the name and amount with a trusted adult before anyone pays.",
+      "A person sending you money does not need you to scan their code or enter a payment PIN."
+    ],
+    "hi": [
+      "यू पी आई और क्यू आर कोड",
+      "क्यू आर कोड से भुगतान की स्क्रीन खुल सकती है। भुगतान से पहले किसी बड़े के साथ नाम और रकम जाँचें।",
+      "पैसे भेजने वाले को आपसे उसका कोड स्कैन करवाने या भुगतान पिन डलवाने की ज़रूरत नहीं होती।"
+    ],
+    "gu": [
+      "યુ પી આઈ અને ક્યૂ આર કોડ",
+      "ક્યૂ આર કોડથી ચુકવણીની સ્ક્રીન ખૂલી શકે છે. ચૂકવતા પહેલા વડીલ સાથે નામ અને રકમ તપાસો.",
+      "તમને પૈસા મોકલનારને તેનો કોડ સ્કૅન કરાવવાની કે ચુકવણીનો પિન દાખલ કરાવવાની જરૂર નથી."
+    ]
+  },
+  {
+    "id": "payment-codes",
+    "topic": "payments",
+    "en": [
+      "Keep payment codes private",
+      "A caller says they need the code from your text message to send a refund. Stop and tell an adult.",
+      "Keep payment PINs and one-time codes private. Check payments in the real app with your family."
+    ],
+    "hi": [
+      "भुगतान कोड निजी रखें",
+      "कॉलर कहता है कि पैसे लौटाने के लिए आपके संदेश का कोड चाहिए। रुकें और किसी बड़े को बताएँ।",
+      "भुगतान पिन और एक बार इस्तेमाल होने वाला कोड निजी रखें। परिवार के साथ असली ऐप में भुगतान जाँचें।"
+    ],
+    "gu": [
+      "ચુકવણીના કોડ ખાનગી રાખો",
+      "ફોન કરનાર કહે કે પૈસા પાછા આપવા માટે મેસેજનો કોડ જોઈએ છે. અટકો અને વડીલને કહો.",
+      "ચુકવણીનો પિન અને એક વખત વપરાતો કોડ ખાનગી રાખો. પરિવાર સાથે અસલી ઍપમાં ચુકવણી તપાસો."
+    ]
+  },
+  {
+    "id": "digilocker",
+    "topic": "services",
+    "en": [
+      "Find DigiLocker with family",
+      "DigiLocker lets people access issued digital documents. Ask a trusted adult to open the official service.",
+      "Keep school records and identity documents private. Check with your family before sharing a copy."
+    ],
+    "hi": [
+      "परिवार के साथ डिजिलॉकर देखें",
+      "डिजिलॉकर में जारी किए गए डिजिटल दस्तावेज़ मिलते हैं। किसी भरोसेमंद बड़े से आधिकारिक सेवा खुलवाएँ।",
+      "स्कूल के रिकॉर्ड और पहचान पत्र निजी रखें। उनकी कॉपी साझा करने से पहले परिवार से पूछें।"
+    ],
+    "gu": [
+      "પરિવાર સાથે ડિજિલોકર જુઓ",
+      "ડિજિલોકરમાં જારી થયેલા ડિજિટલ દસ્તાવેજો મળે છે. વિશ્વાસુ વડીલને સત્તાવાર સેવા ખોલવા કહો.",
+      "શાળાના રેકોર્ડ અને ઓળખપત્ર ખાનગી રાખો. નકલ મોકલતા પહેલાં પરિવારને પૂછો."
+    ]
+  },
+  {
+    "id": "umang",
+    "topic": "services",
+    "en": [
+      "Explore UMANG with family",
+      "UMANG brings together public services. With an adult, check which department offers the service you need.",
+      "Start from the official service. Ignore messages that ask for secret codes or unexpected fees."
+    ],
+    "hi": [
+      "परिवार के साथ उमंग देखें",
+      "उमंग अलग अलग सरकारी सेवाएँ एक जगह लाता है। किसी बड़े के साथ देखें कि आपकी सेवा किस विभाग की है।",
+      "आधिकारिक सेवा से शुरू करें। गुप्त कोड या अचानक शुल्क माँगने वाले संदेशों को न मानें।"
+    ],
+    "gu": [
+      "પરિવાર સાથે ઉમંગ જુઓ",
+      "ઉમંગ સરકારી સેવાઓ એક જગ્યાએ આપે છે. વડીલ સાથે તપાસો કે કયો વિભાગ તમારી સેવા આપે છે.",
+      "સત્તાવાર સેવાથી શરૂઆત કરો. ગુપ્ત કોડ કે અણધારી ફી માંગતા મેસેજ પર વિશ્વાસ ન કરો."
+    ]
+  },
+  {
+    "id": "myscheme",
+    "topic": "services",
+    "en": [
+      "Find schemes with myScheme",
+      "With your family, use myScheme to explore public schemes and read who can apply.",
+      "Follow the official application link. Ask an adult before entering document numbers."
+    ],
+    "hi": [
+      "मायस्कीम पर योजनाएँ खोजें",
+      "परिवार के साथ मायस्कीम में योजनाएँ खोजें और पढ़ें कि कौन आवेदन कर सकता है।",
+      "आधिकारिक आवेदन लिंक ही खोलें। दस्तावेज़ नंबर भरने से पहले किसी बड़े से पूछें।"
+    ],
+    "gu": [
+      "માયસ્કીમ પર યોજનાઓ શોધો",
+      "પરિવાર સાથે માયસ્કીમમાં યોજનાઓ શોધો અને કોણ અરજી કરી શકે તે વાંચો.",
+      "સત્તાવાર અરજીની લિંક ખોલો. દસ્તાવેજનો નંબર દાખલ કરતાં પહેલાં વડીલને પૂછો."
+    ]
+  },
+  {
+    "id": "school-portal",
+    "topic": "services",
+    "en": [
+      "Use your school’s official links",
+      "Your school may share results or forms on an official website. Use a link the school gave you.",
+      "When a forwarded message asks for a password or a payment, confirm with your teacher first."
+    ],
+    "hi": [
+      "स्कूल के आधिकारिक लिंक खोलें",
+      "स्कूल के परिणाम और फॉर्म उसकी आधिकारिक वेबसाइट पर हो सकते हैं। स्कूल का दिया लिंक इस्तेमाल करें।",
+      "अगर भेजा गया संदेश पासवर्ड या पैसे माँगे, पहले शिक्षक से पूछें।"
+    ],
+    "gu": [
+      "શાળાની સત્તાવાર લિંક ખોલો",
+      "પરિણામો કે ફોર્મ શાળાની સત્તાવાર વેબસાઇટ પર હોઈ શકે છે. શાળાએ આપેલી લિંક વાપરો.",
+      "ફોરવર્ડ થયેલો મેસેજ પાસવર્ડ કે પૈસા માંગે તો પહેલાં શિક્ષક પાસે ખાતરી કરો."
+    ]
+  },
+  {
+    "id": "official-portals",
+    "topic": "services",
+    "en": [
+      "Check a government website",
+      "A logo alone cannot tell you who runs a page. Open a service through a government website you already trust.",
+      "Check the website address with a trusted adult before uploading documents or paying a fee."
+    ],
+    "hi": [
+      "सरकारी वेबसाइट की पहचान करें",
+      "सिर्फ लोगो देखकर भरोसा न करें। ऐसी सरकारी वेबसाइट से सेवा खोलें जिसे आप जानते हैं।",
+      "दस्तावेज़ अपलोड या शुल्क भरने से पहले किसी भरोसेमंद बड़े के साथ वेबसाइट का पता जाँचें।"
+    ],
+    "gu": [
+      "સરકારી વેબસાઇટ ઓળખો",
+      "માત્ર લોગો પરથી વિશ્વાસ ન કરો. તમે ઓળખતા હો એવી સરકારી વેબસાઇટથી સેવા ખોલો.",
+      "દસ્તાવેજ અપલોડ કરતાં કે ફી ભરતાં પહેલાં વિશ્વાસુ વડીલ સાથે વેબસાઇટનું સરનામું તપાસો."
+    ]
+  },
+  {
+    "id": "harassment",
+    "topic": "women",
+    "en": [
+      "Online harassment and cyberstalking",
+      "Repeated unwanted messages, threats or attempts to track your location can be harassment. If there is immediate danger, call one one two.",
+      "Use a device you trust to seek help. If safe, save the messages and account details, then report the account."
+    ],
+    "hi": [
+      "ऑनलाइन उत्पीड़न और पीछा करना",
+      "बार बार अनचाहे संदेश, धमकी या लोकेशन जानने की कोशिश उत्पीड़न हो सकती है। तत्काल खतरे में एक एक दो पर कॉल करें।",
+      "भरोसेमंद डिवाइस से मदद लें। सुरक्षित हो तो संदेश और खाते की जानकारी सँभालें और रिपोर्ट करें।"
+    ],
+    "gu": [
+      "ઑનલાઇન સતામણી અને પીછો",
+      "વારંવાર અનિચ્છિત મેસેજ, ધમકીઓ કે તમારું સ્થાન જાણવાના પ્રયાસો સતામણી હોઈ શકે છે. તાત્કાલિક જોખમમાં એક એક બે પર ફોન કરો.",
+      "વિશ્વાસુ ડિવાઇસમાંથી મદદ લો. સલામત હોય તો મેસેજ અને ખાતાની વિગતો સાચવો, પછી રિપોર્ટ કરો."
+    ]
+  },
+  {
+    "id": "deepfakes",
+    "topic": "women",
+    "en": [
+      "Deepfakes and image-based abuse",
+      "Edited photographs and AI-generated videos can be used to harm you. Sharing a private image without consent is abuse.",
+      "If safe, record the link, account and date. Avoid forwarding the image. Report the post and seek support."
+    ],
+    "hi": [
+      "डीपफेक और तस्वीरों का दुरुपयोग",
+      "बदली हुई तस्वीरें और ए आई से बने वीडियो नुकसान पहुँचा सकते हैं। सहमति के बिना निजी तस्वीर फैलाना दुरुपयोग है।",
+      "सुरक्षित हो तो लिंक, खाता और तारीख नोट करें। तस्वीर आगे न भेजें। पोस्ट रिपोर्ट करें और मदद लें।"
+    ],
+    "gu": [
+      "ડીપફેક અને તસવીરોનો દુરુપયોગ",
+      "બદલેલી તસવીરો અને એ આઈથી બનાવેલા વિડિયો નુકસાન પહોંચાડી શકે છે. સંમતિ વિના ખાનગી તસવીર ફેલાવવી એ દુરુપયોગ છે.",
+      "સલામત હોય તો લિંક, ખાતું અને તારીખ નોંધો. તસવીર આગળ મોકલશો નહીં. પોસ્ટ રિપોર્ટ કરો અને મદદ લો."
+    ]
+  },
+  {
+    "id": "impersonation",
+    "topic": "women",
+    "en": [
+      "Fake profiles and impersonation",
+      "Someone may copy your name and photo on a social network and message your contacts as if they were you.",
+      "Save the profile link if safe. Warn contacts through a channel they already know and report the account for impersonation."
+    ],
+    "hi": [
+      "नकली प्रोफ़ाइल और पहचान की नकल",
+      "कोई आपका नाम और फोटो कॉपी करके सोशल मीडिया पर आपके जानने वालों को संदेश भेज सकता है।",
+      "सुरक्षित हो तो प्रोफ़ाइल का लिंक रखें। परिचित माध्यम से लोगों को बताएँ और नकली खाते की रिपोर्ट करें।"
+    ],
+    "gu": [
+      "નકલી પ્રોફાઇલ અને ઓળખની નકલ",
+      "કોઈ તમારું નામ અને ફોટો નકલ કરીને સોશિયલ મીડિયા પર તમારા ઓળખીતાઓને તમારા નામે મેસેજ મોકલી શકે છે.",
+      "સલામત હોય તો પ્રોફાઇલની લિંક રાખો. પરિચિત માધ્યમથી ઓળખીતાને જાણ કરો અને નકલી ખાતું રિપોર્ટ કરો."
+    ]
+  },
+  {
+    "id": "job-scams",
+    "topic": "women",
+    "en": [
+      "Fake jobs and work-from-home scams",
+      "A recruiter asks for a registration fee before a remote job interview. Check the opening on the employer’s own website.",
+      "Confirm the recruiter through the employer’s published contact details. Keep your money and identity documents private until verified."
+    ],
+    "hi": [
+      "नकली नौकरियाँ और घर से काम के घोटाले",
+      "भर्ती करने वाला इंटरव्यू से पहले पंजीकरण शुल्क माँगता है। नौकरी कंपनी की अपनी वेबसाइट पर जाँचें।",
+      "कंपनी के प्रकाशित नंबर या ईमेल से पुष्टि करें। जाँच होने तक पैसे और पहचान पत्र साझा न करें।"
+    ],
+    "gu": [
+      "નકલી નોકરી અને ઘરેથી કામની છેતરપિંડી",
+      "ભરતી કરનાર ઇન્ટરવ્યૂ પહેલાં નોંધણી ફી માંગે છે. કંપનીની પોતાની વેબસાઇટ પર નોકરી તપાસો.",
+      "કંપનીએ આપેલા સંપર્ક નંબર અથવા ઇમેઇલથી ખાતરી કરો. ચકાસણી થાય ત્યાં સુધી પૈસા કે ઓળખપત્ર ન મોકલો."
+    ]
+  },
+  {
+    "id": "dating-grooming",
+    "topic": "women",
+    "en": [
+      "Dating scams and online grooming",
+      "A new match pushes for secrecy or asks for money and private photos. Slow down and speak to someone you trust.",
+      "Keep your address, identity documents and location private. If pressured, stop contact when safe and report the account."
+    ],
+    "hi": [
+      "डेटिंग घोटाले और ऑनलाइन फुसलाना",
+      "नया परिचित बात गुप्त रखने, पैसे या निजी फोटो भेजने पर ज़ोर देता है। रुकें और किसी भरोसेमंद व्यक्ति से बात करें।",
+      "पता, पहचान पत्र और लोकेशन निजी रखें। दबाव हो तो सुरक्षित तरीके से संपर्क रोकें और खाते की रिपोर्ट करें।"
+    ],
+    "gu": [
+      "ડેટિંગ છેતરપિંડી અને ઑનલાઇન ફસાવવું",
+      "નવી ઓળખાણ વાત ગુપ્ત રાખવા, પૈસા કે ખાનગી તસવીરો મોકલવા દબાણ કરે તો અટકો અને વિશ્વાસુ વ્યક્તિ સાથે વાત કરો.",
+      "સરનામું, ઓળખપત્ર અને સ્થાન ખાનગી રાખો. દબાણ હોય તો સલામત રીતે સંપર્ક બંધ કરો અને ખાતું રિપોર્ટ કરો."
+    ]
+  },
+  {
+    "id": "digital-surveillance",
+    "topic": "women",
+    "en": [
+      "Digital surveillance and privacy abuse",
+      "Unexpected account sessions or location sharing can matter. If you suspect monitoring by someone close to you, seek help using a trusted device.",
+      "When it is safe, review signed-in devices and account recovery details. Get support before making changes that could alert the person."
+    ],
+    "hi": [
+      "डिजिटल निगरानी और निजता का दुरुपयोग",
+      "अनजान लॉगिन या लोकेशन शेयरिंग पर ध्यान दें। किसी करीबी से निगरानी का शक हो तो भरोसेमंद डिवाइस से मदद लें।",
+      "सुरक्षित होने पर जुड़े डिवाइस और खाता वापस पाने की जानकारी जाँचें। बदलाव से उस व्यक्ति को पता चल सकता है, इसलिए पहले मदद लें।"
+    ],
+    "gu": [
+      "ડિજિટલ દેખરેખ અને ગોપનીયતાનો ભંગ",
+      "અજાણ્યા લૉગિન કે સ્થાન શેરિંગ પર ધ્યાન આપો. નજીકની કોઈ વ્યક્તિ દેખરેખ રાખે તેવી શંકા હોય તો વિશ્વાસુ ડિવાઇસથી મદદ લો.",
+      "સલામત હોય ત્યારે જોડાયેલા ડિવાઇસ અને ખાતું પાછું મેળવવાની વિગતો તપાસો. બદલાવથી સામેની વ્યક્તિને જાણ થઈ શકે છે, એટલે પહેલાં મદદ લો."
+    ]
+  },
+  {
+    "id": "sextortion",
+    "topic": "women",
+    "en": [
+      "Sextortion and online blackmail",
+      "A fake account threatens to post a private or edited photo unless you pay or send more images. Stop responding when safe. Avoid paying or sending more.",
+      "If safe, save the threat, username, link and payment demand. Keep private images from spreading. Report the account and ask someone you trust for support."
+    ],
+    "hi": [
+      "सेक्सटॉर्शन और ऑनलाइन ब्लैकमेल",
+      "नकली खाते से धमकी मिले कि पैसे या और तस्वीरें भेजो, नहीं तो निजी या बदली हुई तस्वीर डाल देंगे। सुरक्षित हो तो जवाब रोकें। पैसे या और तस्वीरें न भेजें।",
+      "सुरक्षित हो तो धमकी, यूज़रनेम, लिंक और पैसे की माँग सँभालें। निजी तस्वीर आगे न भेजें। खाता रिपोर्ट करें और किसी भरोसेमंद व्यक्ति से मदद लें।"
+    ],
+    "gu": [
+      "સેક્સટોર્શન અને ઑનલાઇન બ્લેકમેલ",
+      "નકલી ખાતું ધમકી આપે કે પૈસા કે વધુ તસવીરો મોકલો, નહીં તો ખાનગી કે બદલેલી તસવીર જાહેર કરશે. સલામત હોય ત્યારે જવાબ બંધ કરો. પૈસા કે વધુ તસવીરો ન મોકલો.",
+      "સલામત હોય તો ધમકી, યુઝરનેમ, લિંક અને પૈસાની માંગ સાચવો. ખાનગી તસવીરો આગળ ન મોકલો. ખાતું રિપોર્ટ કરો અને વિશ્વાસુ વ્યક્તિની મદદ લો."
+    ]
+  },
+  {
+    "id": "cybercrime-reporting",
+    "topic": "women",
+    "en": [
+      "Reporting cybercrime and legal support",
+      "If safe, save message dates, usernames, profile links and transaction references. Avoid forwarding private images.",
+      "Report at the National Cyber Crime Reporting Portal or ask local police for help. Call one nine three zero quickly for financial fraud.",
+      "The Women Helpline at one eight one can connect you to a One Stop Centre for support, including access to legal assistance."
+    ],
+    "hi": [
+      "साइबर अपराध की रिपोर्ट और कानूनी सहायता",
+      "सुरक्षित हो तो संदेशों की तारीख, यूज़रनेम, प्रोफ़ाइल लिंक और लेनदेन नंबर सँभालें। निजी तस्वीरें आगे न भेजें।",
+      "राष्ट्रीय साइबर अपराध पोर्टल या स्थानीय पुलिस से रिपोर्ट करें। पैसों की ठगी में तुरंत एक नौ तीन शून्य पर कॉल करें।",
+      "महिला हेल्पलाइन एक आठ एक आपको वन स्टॉप सेंटर से जोड़ सकती है, जहाँ कानूनी सहायता पाने में मदद मिलती है।"
+    ],
+    "gu": [
+      "સાયબર ગુનાની ફરિયાદ અને કાનૂની સહાય",
+      "સલામત હોય તો મેસેજની તારીખ, યુઝરનેમ, પ્રોફાઇલ લિંક અને વ્યવહાર નંબર સાચવો. ખાનગી તસવીરો આગળ ન મોકલો.",
+      "રાષ્ટ્રીય સાયબર ગુના પોર્ટલ પર અથવા સ્થાનિક પોલીસ પાસે ફરિયાદ કરો. નાણાંની છેતરપિંડીમાં તરત એક નવ ત્રણ શૂન્ય પર ફોન કરો.",
+      "મહિલા હેલ્પલાઇન એક આઠ એક તમને વન સ્ટોપ સેન્ટર સાથે જોડી શકે છે, જ્યાં કાનૂની સહાય મેળવવામાં મદદ મળે છે."
+    ]
+  },
+  {
+    "id": "lottery-fee",
+    "topic": "adult",
+    "en": [
+      "Lottery and prize-fee scams",
+      "A message says you won a prize in a draw you never entered. The sender asks for a processing fee before releasing it.",
+      "A prize claim is no reason to transfer money or share a bank code. Check with the organiser using contact details you find independently."
+    ],
+    "hi": [
+      "लॉटरी और इनाम की ठगी",
+      "संदेश कहता है कि आपने उस प्रतियोगिता में इनाम जीता जिसमें भाग ही नहीं लिया। भेजने वाला पहले शुल्क माँगता है।",
+      "इनाम के लिए पैसे या बैंक कोड न दें। आयोजक का संपर्क खुद खोजकर जाँचें।"
+    ],
+    "gu": [
+      "લોટરી અને ઇનામની છેતરપિંડી",
+      "સંદેશ કહે છે કે તમે જે સ્પર્ધામાં ભાગ લીધો નહોતો તેમાં ઇનામ જીત્યા છો. મોકલનાર પહેલાં ફી માંગે છે.",
+      "ઇનામ માટે પૈસા કે બેંક કોડ આપશો નહીં. આયોજકનો સંપર્ક જાતે શોધીને ખાતરી કરો."
+    ]
+  },
+  {
+    "id": "car-accessories",
+    "topic": "adult",
+    "en": [
+      "Car accessory marketplace scams",
+      "A seller offers a discounted dash camera but asks you to leave the marketplace and pay a deposit directly to reserve it.",
+      "Stay in the marketplace chat and check seller history, product fit and return terms. Use the platform checkout where buyer protection applies."
+    ],
+    "hi": [
+      "कार एक्सेसरी की ऑनलाइन ठगी",
+      "विक्रेता सस्ता डैश कैमरा देता है लेकिन मार्केटप्लेस छोड़कर सीधे अग्रिम भुगतान माँगता है।",
+      "प्लेटफ़ॉर्म की चैट में रहें। विक्रेता का इतिहास, सामान की अनुकूलता और वापसी की शर्तें जाँचें। खरीदार सुरक्षा वाला भुगतान इस्तेमाल करें।"
+    ],
+    "gu": [
+      "કાર ઍક્સેસરીની ઑનલાઇન છેતરપિંડી",
+      "વેચનાર સસ્તો ડૅશ કૅમેરો આપે છે પણ માર્કેટપ્લેસની બહાર સીધી આગોતરી રકમ માંગે છે.",
+      "પ્લેટફોર્મની ચેટમાં રહો. વેચનારનો ઇતિહાસ, વસ્તુનું ફિટિંગ અને પરત કરવાની શરતો તપાસો. ખરીદદાર સુરક્ષા મળે ત્યાં પ્લેટફોર્મથી ચૂકવો."
+    ]
+  },
+  {
+    "id": "lic-impersonation",
+    "topic": "adult",
+    "en": [
+      "Fake LIC and insurance calls",
+      "A caller says an insurance bonus will expire unless you surrender your policy or pay a release fee right now.",
+      "End the call. Check your policy on the insurer’s official website or at a branch. Keep passwords, bank codes and documents away from unverified callers."
+    ],
+    "hi": [
+      "नकली एल आई सी और बीमा कॉल",
+      "कॉलर कहता है कि अभी पॉलिसी बंद करने या शुल्क चुकाने पर ही बीमा बोनस मिलेगा।",
+      "कॉल बंद करें। बीमा कंपनी की आधिकारिक वेबसाइट या शाखा में पॉलिसी जाँचें। अनजान कॉलर से पासवर्ड, बैंक कोड और दस्तावेज़ साझा न करें।"
+    ],
+    "gu": [
+      "ખોટા એલ આઈ સી અને વીમા કૉલ",
+      "કૉલ કરનાર કહે છે કે હમણાં પૉલિસી બંધ કરો કે ફી ભરો તો જ વીમાનું બોનસ મળશે.",
+      "કૉલ બંધ કરો. વીમા કંપનીની સત્તાવાર વેબસાઇટ કે શાખામાં પૉલિસી તપાસો. અજાણ્યા કૉલરને પાસવર્ડ, બેંક કોડ કે દસ્તાવેજો ન આપો."
+    ]
+  },
+  {
+    "id": "shopping-refunds",
+    "topic": "adult",
+    "en": [
+      "Online shopping and fake refunds",
+      "A shop sends a code to scan for a refund. Your payment app opens a screen that asks for a payment PIN.",
+      "Stop and check your order in the official app. A genuine refund does not require you to enter a UPI payment PIN to receive money."
+    ],
+    "hi": [
+      "ऑनलाइन खरीदारी और नकली रिफंड",
+      "दुकान रिफंड के लिए एक कोड भेजती है। उसे स्कैन करने पर भुगतान ऐप पिन माँगता है।",
+      "रुकें और आधिकारिक ऐप में अपना ऑर्डर जाँचें। रिफंड पाने के लिए यू पी आई भुगतान पिन डालने की ज़रूरत नहीं होती।"
+    ],
+    "gu": [
+      "ઑનલાઇન ખરીદી અને ખોટા રિફંડ",
+      "દુકાન રિફંડ માટે કોડ મોકલે છે. સ્કૅન કરતાં ચુકવણી ઍપ પિન માંગે છે.",
+      "અટકો અને સત્તાવાર ઍપમાં તમારો ઑર્ડર તપાસો. રિફંડ મેળવવા માટે યુ પી આઈ ચુકવણી પિન દાખલ કરવાની જરૂર નથી."
+    ]
+  },
+  {
+    "id": "teen-private-chats",
+    "topic": "adult",
+    "en": [
+      "Private chats, pressure and fake giveaways",
+      "Someone in a group offers a game reward and asks you to move to a private chat, keep it secret or send a photo.",
+      "Leave the chat if safe. Tell a trusted adult and show them the account or message. Keep private images private and ask for help reporting the account."
+    ],
+    "hi": [
+      "निजी चैट, दबाव और नकली इनाम",
+      "ग्रुप में कोई गेम का इनाम देने के बहाने निजी चैट में बुलाता है, बात छिपाने या फोटो भेजने को कहता है।",
+      "सुरक्षित हो तो चैट छोड़ें। किसी भरोसेमंद बड़े को संदेश दिखाएँ। निजी तस्वीरें आगे न भेजें और रिपोर्ट करने में मदद लें।"
+    ],
+    "gu": [
+      "ખાનગી ચેટ, દબાણ અને ખોટા ઇનામ",
+      "ગ્રુપમાં કોઈ રમતનું ઇનામ આપવાનું કહી ખાનગી ચેટમાં બોલાવે છે, વાત છુપાવવાનું કે ફોટો મોકલવાનું કહે છે.",
+      "સલામત હોય તો ચેટ છોડો. વિશ્વાસુ વડીલને મેસેજ બતાવો. ખાનગી તસવીરો આગળ ન મોકલો અને રિપોર્ટ કરવામાં મદદ લો."
+    ]
+  }
+]

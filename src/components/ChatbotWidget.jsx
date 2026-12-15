@@ -265,7 +265,7 @@ export default function ChatbotWidget() {
         >
           <header className="saathi-chatbot-header">
             <div className="saathi-chatbot-brand">
-              <img src="/images/logo/saathi-chatbot-logo.svg" alt="" aria-hidden="true" />
+              <img src="/images/logo/saathi-book.png" alt="" aria-hidden="true" />
               <div>
                 <h2 className="saathi-chatbot-title">{copy.title}</h2>
                 <span className="saathi-chatbot-status">
@@ -315,7 +315,7 @@ export default function ChatbotWidget() {
               <div key={msg.id} className={`saathi-chatbot-msg ${msg.role}`}>
                 {msg.role === 'assistant' && (
                   <img
-                    src="/images/logo/saathi-chatbot-logo.svg"
+                    src="/images/logo/saathi-book.png"
                     alt=""
                     aria-hidden="true"
                     className="saathi-chatbot-msg-avatar"
@@ -371,7 +371,7 @@ export default function ChatbotWidget() {
             {loading && (
               <div className="saathi-chatbot-msg assistant">
                 <img
-                  src="/images/logo/saathi-chatbot-logo.svg"
+                  src="/images/logo/saathi-book.png"
                   alt=""
                   aria-hidden="true"
                   className="saathi-chatbot-msg-avatar"
@@ -448,7 +448,7 @@ export default function ChatbotWidget() {
         ) : (
           <>
             <img
-              src="/images/logo/saathi-chatbot-logo.svg"
+              src="/images/logo/saathi-book.png"
               alt=""
               aria-hidden="true"
               className="saathi-chatbot-launcher-logo"

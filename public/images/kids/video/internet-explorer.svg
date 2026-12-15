@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="A child exploring the internet on a laptop, with a phone and tablet connected">
+  <rect width="640" height="360" fill="#fbf7ec"/>
+  <circle cx="556" cy="70" r="88" fill="#fdecc8"/>
+  <circle cx="74" cy="306" r="58" fill="#e7f0e6"/>
+  <rect x="56" y="296" width="528" height="14" rx="7" fill="#e6dcc4"/>
+
+  <!-- child -->
+  <circle cx="168" cy="150" r="34" fill="#f2c29b"/>
+  <path d="M134 146 q34 -50 68 0 q-6 -36 -34 -36 q-28 0 -34 36" fill="#5b3a29"/>
+  <circle cx="158" cy="152" r="3" fill="#3f2a1d"/>
+  <circle cx="180" cy="152" r="3" fill="#3f2a1d"/>
+  <path d="M160 164 q8 7 16 0" stroke="#3f2a1d" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect x="136" y="184" width="64" height="112" rx="30" fill="#2a9d8f"/>
+  <path d="M142 226 q-26 22 14 44" stroke="#f2c29b" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <path d="M194 226 q26 22 -14 44" stroke="#f2c29b" stroke-width="14" fill="none" stroke-linecap="round"/>
+
+  <!-- laptop -->
+  <rect x="286" y="206" width="190" height="82" rx="10" fill="#1f3d32"/>
+  <rect x="296" y="216" width="170" height="62" rx="6" fill="#ffffff"/>
+  <circle cx="381" cy="247" r="24" fill="#d9f0e2" stroke="#1f6b4f" stroke-width="3"/>
+  <ellipse cx="381" cy="247" rx="11" ry="24" fill="none" stroke="#1f6b4f" stroke-width="2"/>
+  <line x1="357" y1="247" x2="405" y2="247" stroke="#1f6b4f" stroke-width="2"/>
+  <rect x="262" y="288" width="238" height="12" rx="6" fill="#2f5546"/>
+
+  <!-- phone -->
+  <rect x="84" y="132" width="54" height="100" rx="12" fill="#ffffff" stroke="#cbbfa5" stroke-width="3"/>
+  <rect x="92" y="144" width="38" height="72" rx="5" fill="#f0fdf4"/>
+  <rect x="100" y="156" width="22" height="10" rx="5" fill="#2a9d8f"/>
+  <rect x="100" y="172" width="16" height="8" rx="4" fill="#cbbfa5"/>
+
+  <!-- tablet -->
+  <rect x="506" y="112" width="88" height="124" rx="14" fill="#ffffff" stroke="#cbbfa5" stroke-width="3"/>
+  <rect x="516" y="126" width="68" height="96" rx="6" fill="#fff7e2"/>
+  <path d="M550 142 l7 14 15 2 -11 11 3 15 -14 -7 -14 7 3 -15 -11 -11 15 -2 z" fill="#f2b53a"/>
+
+  <!-- connections -->
+  <path d="M140 180 q70 10 140 30" stroke="#b9a98a" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+  <path d="M504 176 q-70 18 -140 34" stroke="#b9a98a" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+  <path d="M352 196 q8 -22 28 -30 M372 196 q8 -22 28 -30" stroke="#2a9d8f" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

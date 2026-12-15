@@ -1,11 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight, BookOpen, ClipboardCheck, Wallet, MessageCircle, Users,
+  ArrowRight, BookOpen, ClipboardCheck, Wallet, MessageCircle, PlayCircle, Users,
 } from 'lucide-react';
 import { guideNarration } from './guideCopy';
 import PhoneReadingPractice from './PhoneReadingPractice';
 import SpeechButton from '../../components/SpeechButton';
+import { GuideDirectory } from '../../components/ModuleGuide';
 
 export default function ElderlyHero({ copy, startLabel, startLessonId, onStartLesson }) {
   const activities = [
@@ -41,6 +42,9 @@ export default function ElderlyHero({ copy, startLabel, startLessonId, onStartLe
               <Link to={`?activity=lessons&lesson=${startLessonId}`} className="guide-start" onClick={onStartLesson}>
                 {startLabel} <ArrowRight size={21} aria-hidden="true" />
               </Link>
+              <Link to="?activity=video-lessons" className="guide-secondary">
+                <PlayCircle size={20} aria-hidden="true" /> {copy['video-lessons']}
+              </Link>
               <SpeechButton text={guideNarration(copy)} />
             </div>
           </div>
@@ -48,31 +52,17 @@ export default function ElderlyHero({ copy, startLabel, startLessonId, onStartLe
             width="900" height="600" alt="" fetchPriority="high" />
         </div>
       </section>
-      <div className="container guide-directory">
+      <GuideDirectory title={copy.explore}
+        tasks={activities.map(({ id, icon, query = '' }) => ({
+          to: '?activity=' + id + query, icon, label: copy[id + 'Action'], description: copy[id + 'Detail'],
+        }))}
+        groups={[
+          [copy.more, lessons, BookOpen], [copy.record, checks, ClipboardCheck], [copy.community, community, Users],
+        ].map(([title, ids, icon]) => ({
+          title, icon, links: ids.map(id => ({ to: '?activity=' + id, label: copy[id] })),
+        }))}>
         <PhoneReadingPractice />
-        <section className="guide-other-practice" aria-labelledby="guide-activities-title">
-          <h2 id="guide-activities-title">{copy.explore}</h2>
-          <div className="guide-practice-pair">
-            {activities.map(({ id, icon: Icon, query = '' }) => (
-              <Link key={id} className={'guide-task guide-' + id} to={'?activity=' + id + query}>
-                <Icon size={30} aria-hidden="true" />
-                <span><strong>{copy[id + 'Action']}</strong><span>{copy[id + 'Detail']}</span></span>
-                <ArrowRight size={22} aria-hidden="true" />
-              </Link>
-            ))}
-          </div>
-        </section>
-        <div className="guide-shelves">
-          {[[copy.more, lessons, BookOpen], [copy.record, checks, ClipboardCheck], [copy.community, community, Users]].map(([heading, links, GroupIcon]) => (
-            <details key={links[0]}>
-              <summary><GroupIcon size={22} aria-hidden="true" /><span>{heading}</span></summary>
-              <ul>{links.map((id) => (
-                <li key={id}><Link to={'?activity=' + id}>{copy[id]}</Link></li>
-              ))}</ul>
-            </details>
-          ))}
-        </div>
-      </div>
+      </GuideDirectory>
     </div>
   );
 }

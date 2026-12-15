@@ -1,0 +1,84 @@
+/**
+ * Kids-only theme layer for the shared Video Learning GUI.
+ * Scoped under .kv-video-root so the Elderly video section keeps its own look.
+ */
+
+.kv-video-root .vl-filter-btn {
+  border-color: #e5ddc8;
+  color: #1f3d32;
+}
+
+.kv-video-root .vl-filter-btn:hover {
+  border-color: #86c9a4;
+}
+
+.kv-video-root .vl-filter-btn.is-active {
+  background: #1f6b4f;
+  border-color: #1f6b4f;
+  color: #ffffff;
+}
+
+.kv-video-root .vl-card {
+  border: 1.5px solid #e5ddc8;
+  box-shadow: 0 8px 22px rgba(47, 85, 70, 0.07);
+}
+
+.kv-video-root .vl-card-poster-wrap {
+  background: #f3efe2;
+}
+
+.kv-video-root .vl-card-body h3 {
+  color: #1f3d32;
+}
+
+.kv-video-root .vl-card-badge {
+  background: #fffdf5;
+  color: #1f3d32;
+  border-color: #e5ddc8;
+}
+
+.kv-video-root .vl-card-badge.is-text {
+  background: #fef9c3;
+  color: #713f12;
+  border-color: #eab308;
+}
+
+.kv-video-root .vl-btn-primary {
+  background: #1f6b4f;
+  border-color: #1f6b4f;
+}
+
+.kv-video-root .vl-btn-primary:hover {
+  background: #18553e;
+}
+
+.kv-video-root .vl-btn-practice {
+  background: #fef9c3;
+  color: #713f12;
+  border: 1.5px solid #eab308;
+}
+
+.kv-video-root .vl-speed-btn.is-active,
+.kv-video-root .vl-lang-btn.is-active {
+  background: #1f6b4f;
+  border-color: #1f6b4f;
+  color: #ffffff;
+}
+
+.kv-video-root .vl-progress-card {
+  background: #fffdf5;
+  border-color: #e5ddc8;
+}
+
+.kv-video-root .vl-lesson-title {
+  color: #1f3d32;
+}
+
+.kv-video-root .vl-confirm-box {
+  background: #fff6e0;
+  border-color: #e8d9a8;
+}
+
+.kv-video-root .vl-reviewed-tag {
+  color: #15803d;
+}

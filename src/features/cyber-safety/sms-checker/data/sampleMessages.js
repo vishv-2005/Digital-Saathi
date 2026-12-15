@@ -1,5 +1,5 @@
 /**
- * Safe, synthetic, educational SMS examples for practicing fraud recognition.
+ * Safe, synthetic, educational message examples for practicing fraud recognition.
  * All phone numbers, URLs, and names are fictional/reserved.
  */
 
@@ -9,8 +9,22 @@ export const SAMPLE_SMS_EXAMPLES = {
       id: 'en-scam-kyc',
       audience: 'elderly',
       kind: 'scam',
-      label: 'KYC Block + OTP Trap',
+      label: 'SMS · KYC Block + OTP Trap',
       text: 'URGENT: Your bank KYC has expired and your account will be blocked today. Share OTP 4821 at https://bit.ly/example-kyc-update immediately.',
+    },
+    {
+      id: 'en-chat',
+      audience: 'general',
+      kind: 'scam',
+      label: 'WhatsApp · New number',
+      text: 'Mum, this is my new number. Can you transfer money for me?',
+    },
+    {
+      id: 'en-mail',
+      audience: 'general',
+      kind: 'scam',
+      label: 'Email · Mailbox warning',
+      text: 'Subject: Mailbox full\nSign in to keep receiving emails.',
     },
     {
       id: 'en-scam-job',
@@ -39,8 +53,22 @@ export const SAMPLE_SMS_EXAMPLES = {
       id: 'hi-scam-kyc',
       audience: 'elderly',
       kind: 'scam',
-      label: 'KYC बंद + OTP जाल',
+      label: 'SMS · KYC बंद + OTP जाल',
       text: 'चेतावनी: आपका बैंक केवाईसी समाप्त हो गया है और खाता बंद हो जाएगा। कृपया अपना ओटीपी 4821 तुरंत भेजें: https://bit.ly/example-kyc',
+    },
+    {
+      id: 'hi-chat',
+      audience: 'general',
+      kind: 'scam',
+      label: 'WhatsApp · नया नंबर',
+      text: 'माँ, यह मेरा नया नंबर है। मुझे पैसे भेजो।',
+    },
+    {
+      id: 'hi-mail',
+      audience: 'general',
+      kind: 'scam',
+      label: 'ईमेल की चेतावनी',
+      text: 'विषय: ईमेल खाता बंद होने वाला है।\nजारी रखने के लिए लिंक पर क्लिक करें।',
     },
     {
       id: 'hi-scam-job',
@@ -69,8 +97,22 @@ export const SAMPLE_SMS_EXAMPLES = {
       id: 'gu-scam-kyc',
       audience: 'elderly',
       kind: 'scam',
-      label: 'KYC બંધ + OTP જાળ',
+      label: 'SMS · KYC બંધ + OTP જાળ',
       text: 'તાત્કાલિક: તમારું બેંક ખાતું અને કેવાયસી બંધ થઈ જશે. ચાલુ રાખવા તમારો ઓટીપી 4821 તરત જ મોકલો: https://bit.ly/example-kyc',
+    },
+    {
+      id: 'gu-chat',
+      audience: 'general',
+      kind: 'scam',
+      label: 'WhatsApp · નવો નંબર',
+      text: 'મમ્મી, મારો નંબર બદલાયો છે. મને પૈસા મોકલો.',
+    },
+    {
+      id: 'gu-mail',
+      audience: 'general',
+      kind: 'scam',
+      label: 'ઈમેલની ચેતવણી',
+      text: 'વિષય: ઈમેલ એકાઉન્ટ બંધ થશે.\nચાલુ રાખવા લિંક પર ક્લિક કરો.',
     },
     {
       id: 'gu-scam-job',
@@ -99,7 +141,7 @@ export const SAMPLE_SMS_EXAMPLES = {
 export function getSampleMessages(language = 'en', audience = 'general') {
   const list = SAMPLE_SMS_EXAMPLES[language] || SAMPLE_SMS_EXAMPLES.en;
   if (!audience || audience === 'general') return list;
-  // Put audience-relevant examples first while keeping all 4 accessible
+  // Put audience-relevant examples first while keeping all examples accessible
   return [...list].sort((a, b) => {
     const aMatch = a.audience === audience ? 0 : 1;
     const bMatch = b.audience === audience ? 0 : 1;

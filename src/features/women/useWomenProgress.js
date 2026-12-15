@@ -2,13 +2,13 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { getStoredItem, setStoredItem, removeStoredItem } from '../../utils/storage';
 import { WOMEN_MODULES } from './learn/womenLearnData';
 import { WOMEN_SCENARIO_IDS } from './practice/womenPracticeData';
+import { adultTopics, ADULT_TOPICS_MODULE } from '../adults/adultPaths';
 
 const STORAGE_KEY = 'women_progress';
 
-const VALID_LESSON_IDS = new Set(
-  WOMEN_MODULES.flatMap((module) => module.lessons.map((lesson) => lesson.id))
-);
-const VALID_SCENARIO_IDS = new Set(WOMEN_SCENARIO_IDS);
+const curriculum = [...WOMEN_MODULES, { id: ADULT_TOPICS_MODULE, lessons: adultTopics }];
+const VALID_LESSON_IDS = new Set(curriculum.flatMap(module => module.lessons.map(lesson => lesson.id)));
+const VALID_SCENARIO_IDS = new Set([...WOMEN_SCENARIO_IDS, ...adultTopics.map(lesson => lesson.id)]);
 
 export const DEFAULT_WOMEN_PROGRESS = {
   completedLessons: [],
@@ -63,7 +63,7 @@ export function getWomenStats(progress) {
     VALID_SCENARIO_IDS.has(id)
   );
 
-  const modules = WOMEN_MODULES.map((module) => {
+  const modules = curriculum.map((module) => {
     const done = module.lessons.filter((lesson) => completedLessons.has(lesson.id)).length;
     return {
       id: module.id,
@@ -95,9 +95,9 @@ export function getWomenStats(progress) {
     lessonPct: totalLessons ? Math.round((lessonsDone / totalLessons) * 100) : 0,
     modules,
     modulesDone,
-    totalModules: WOMEN_MODULES.length,
-    modulePct: WOMEN_MODULES.length
-      ? Math.round((modulesDone / WOMEN_MODULES.length) * 100)
+    totalModules: curriculum.length,
+    modulePct: curriculum.length
+      ? Math.round((modulesDone / curriculum.length) * 100)
       : 0,
     scenariosDone,
     totalScenarios,

@@ -1,3 +1,4 @@
+import { getSmsText } from '../../cyber-safety/sms-checker/data/smsTranslations';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -206,27 +207,15 @@ export default function CyberSafetyDashboard({
 
       <div className="ds-cs-fact-card" style={{ marginBottom: 16 }}>
         <h3 style={{ margin: '0 0 6px' }}>
-          {language === 'hi'
-            ? 'SMS सुरक्षा जाँच (SMS Suraksha)'
-            : language === 'gu'
-              ? 'SMS સુરક્ષા તપાસ (SMS Suraksha)'
-              : 'SMS Safety Checker (SMS Suraksha)'}
+          {getSmsText(language, 'sms.title')}
         </h3>
         <p style={{ margin: '0 0 12px', color: 'var(--ds-text-muted)' }}>
-          {language === 'hi'
-            ? 'कोई संदिग्ध बैंक, KYC या OTP संदेश मिला है? अपने डिवाइस पर सुरक्षित रूप से जाँचें।'
-            : language === 'gu'
-              ? 'કોઈ શંકાસ્પદ બેંક, KYC કે OTP સંદેશ મળ્યો છે? તમારા ઉપકરણ પર સુરક્ષિત રીતે તપાસો.'
-              : 'Received a suspicious bank, KYC, or OTP SMS? Check it privately on your device.'}
+          {getSmsText(language, 'sms.subtitle')}
         </p>
-        <Link to="/cyber-safety/sms-checker" className="ds-cs-btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
+        <Link to="/cyber-safety/message-checker" className="ds-cs-btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
           <SearchCheck size={18} aria-hidden="true" />
           <span>
-            {language === 'hi'
-              ? 'SMS सुरक्षा जाँच खोलें'
-              : language === 'gu'
-                ? 'SMS સુરક્ષા તપાસ ખોલો'
-                : 'Open SMS Safety Checker'}
+            {getSmsText(language, 'sms.open')}
           </span>
         </Link>
       </div>
