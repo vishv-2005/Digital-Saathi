@@ -409,8 +409,8 @@ export default function KidsAIAssistant({ onNavigateSection, onJumpToLesson, onO
                 <div key={msg.id} className={`ai-msg-row ${msg.role}`}>
                   {msg.role === 'assistant' && (
                     <img
-                      src="/images/kids/cyber-buddy.svg"
-                      alt="Cyber Buddy"
+                      src="/images/logo/digital-saathi-logo.svg"
+                      alt=""
                       className="ai-avatar-img"
                     />
                   )}
@@ -506,8 +506,8 @@ export default function KidsAIAssistant({ onNavigateSection, onJumpToLesson, onO
             {loading && (
               <div className="ai-msg-row assistant">
                 <img
-                  src="/images/kids/cyber-buddy.svg"
-                  alt="Cyber Buddy"
+                  src="/images/logo/digital-saathi-logo.svg"
+                  alt=""
                   className="ai-avatar-img"
                 />
                 <div className="ai-bubble assistant" role="status">

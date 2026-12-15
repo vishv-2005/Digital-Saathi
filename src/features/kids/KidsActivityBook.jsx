@@ -7,6 +7,10 @@ import {
   ClipboardCheck,
   Landmark,
   Lightbulb,
+  Gamepad2,
+  MailOpen,
+  KeyRound,
+  MessageCircleMore,
   ShieldCheck,
   Trophy,
 } from 'lucide-react';
@@ -14,16 +18,14 @@ import { useLanguage } from '../../hooks/useLanguage';
 import { useProgress } from '../../hooks/useProgress';
 import { kidsLessons } from '../../data/lessons';
 import SpeechButton from '../../components/SpeechButton';
-import TopicIllustration from '../../components/TopicIllustration';
 import { GuideHero } from '../../components/ModuleGuide';
-import { kidsVideoTitles } from '../lesson-videos/lessonVideos';
 import { activityBookCopy, kidsGuideTitle, kidsIntroNarration } from './activityBookCopy';
 
 const CARD_THEMES = {
-  green: { bg: '#dcfce7', border: '#bbf7d0', accent: '#15803d' },
-  yellow: { bg: '#fef9c3', border: '#fde047', accent: '#ca8a04' },
-  blue: { bg: '#e0f2fe', border: '#bae6fd', accent: '#0284c7' },
-  orange: { bg: '#ffedd5', border: '#fed7aa', accent: '#ea580c' },
+  green: { bg: '#e4efdf', border: '#c0d7ba', accent: '#275a41' },
+  yellow: { bg: '#fff0c8', border: '#efd699', accent: '#845608' },
+  blue: { bg: '#e5f0f3', border: '#bdd7de', accent: '#20546a' },
+  orange: { bg: '#fae5d6', border: '#eac4af', accent: '#974624' },
 };
 
 function ActivityCard({ to, title, description, icon: Icon, theme }) {
@@ -49,9 +51,9 @@ function ActivityCard({ to, title, description, icon: Icon, theme }) {
 }
 
 const games = [
-  ['communication', '?section=kids-play&tab=games&game=real-fake'],
-  ['safety', '?section=kids-play&tab=games&game=password'],
-  ['gaming', '?section=kids-play&tab=adventure'],
+  [MailOpen, '?section=kids-play&tab=games&game=real-fake'],
+  [KeyRound, '?section=kids-play&tab=games&game=password'],
+  [Gamepad2, '?section=kids-play&tab=adventure'],
 ];
 
 export default function KidsActivityBook() {
@@ -84,42 +86,44 @@ export default function KidsActivityBook() {
             image="images/kids/prize-story.webp" imageSize={[900, 600]} actionsClass="guide-actions">
             <a href="#kids-safety-story" className="guide-start">{t('kids.subnav.play')} <ArrowRight size={21} aria-hidden="true" /></a>
             <Link to="?section=kids-videos" className="guide-secondary">
-              <CirclePlay size={20} aria-hidden="true" /> {kidsVideoTitles[language]}
+              <CirclePlay size={20} aria-hidden="true" /> {copy.watchStories}
             </Link>
             <SpeechButton text={kidsIntroNarration(language, t('kids.heroSubtitle'))} />
           </GuideHero>
         </div>
         <aside className="kids-challenge-col">
           <section className="book-story" id="kids-safety-story" aria-labelledby="kids-safety-heading" tabIndex={-1}>
-        <div className="book-story-panel">
-          <header className="book-story-header">
-            <h2 id="kids-safety-heading">{copy.storyTitle}</h2>
-            <p>{copy.storyIntro}</p>
-          </header>
-          <div className="book-picture">
-            <img src="/images/kids/cyber-buddy.svg" width="112" height="112" alt="" />
-            <blockquote>{hint || answer ? <>{before}<mark>{markedWords}</mark>{after}</> : message}</blockquote>
-          </div>
-          <div className="book-question">
-            <h3>{question}</h3>
-            <SpeechButton text={message + ' ' + question} />
-            <div className="book-answers">
-              <button aria-pressed={answer === 'share'} onClick={() => setAnswer('share')}>{harder ? copy.send : copy.share}</button>
-              <button aria-pressed={answer === 'safe'} onClick={() => setAnswer('safe')}>{harder ? copy.wait : copy.keep}</button>
+            <div className="book-story-panel">
+              <header className="book-story-header">
+                <h2 id="kids-safety-heading">{copy.storyTitle}</h2>
+                <p>{copy.storyIntro}</p>
+              </header>
+              <div className="book-picture">
+                <MessageCircleMore size={30} aria-hidden="true" />
+                <blockquote>{hint || answer ? <>{before}<mark>{markedWords}</mark>{after}</> : message}</blockquote>
+              </div>
+              <div className="book-question">
+                <h3>{question}</h3>
+                <div className="book-answers">
+                  <button aria-pressed={answer === 'share'} onClick={() => setAnswer('share')}>{harder ? copy.send : copy.share}</button>
+                  <button aria-pressed={answer === 'safe'} onClick={() => setAnswer('safe')}>{harder ? copy.wait : copy.keep}</button>
+                </div>
+                <div className="book-tools">
+                  <SpeechButton text={message + ' ' + question} />
+                  <button className="book-hint" aria-expanded={hint} onClick={() => setHint(!hint)}><Lightbulb size={19} aria-hidden="true" />{copy.hint}</button>
+                </div>
+                {hint && <p className="book-clue">{clue}</p>}
+                <div role="status">{answer && <p className="book-feedback">{response}</p>}</div>
+                {answer === 'safe' && <button className="book-next" onClick={changeStory}>{harder ? copy.again : copy.harder} <ArrowRight size={18} aria-hidden="true" /></button>}
+              </div>
             </div>
-            <button className="book-hint" aria-expanded={hint} onClick={() => setHint(!hint)}><Lightbulb size={19} aria-hidden="true" />{copy.hint}</button>
-            {hint && <div className="book-buddy"><img src="/images/kids/cyber-buddy.svg" width="52" height="52" alt="" /><p>{clue}</p></div>}
-            <div role="status">{answer && <p className="book-feedback">{response}</p>}</div>
-            {answer === 'safe' && <button className="book-next" onClick={changeStory}>{harder ? copy.again : copy.harder} <ArrowRight size={18} aria-hidden="true" /></button>}
-          </div>
-        </div>
           </section>
         </aside>
       </div>
       <section className="book-games">
         <div className="container"><h2>{copy.games}</h2>
-          <div className="book-covers">{games.map(([art, url], i) => (
-            <Link to={url} key={url}><div aria-hidden="true"><TopicIllustration variant={art} compact /></div>
+          <div className="book-covers">{games.map(([Icon, url], i) => (
+            <Link to={url} key={url}><div aria-hidden="true"><Icon size={46} strokeWidth={1.7} /></div>
               <strong>{copy.covers[i]} <ArrowRight size={19} aria-hidden="true" /></strong>
             </Link>
           ))}</div>

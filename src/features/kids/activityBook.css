@@ -14,19 +14,30 @@
 }
 .book-story-header { grid-column: 1 / -1; }
 .book-story-header p { margin: 0; }
-.book-picture { overflow: hidden; background: #fffdf5; border: 1px solid #e5ddc8; border-radius: 14px; }
-.book-picture img { width: 112px; height: 112px; margin: 14px auto; display: block; }
-.book-picture blockquote { margin: 0; padding: 16px 22px; color: #3f3a2c; font-weight: 700; font-size: 1.2rem; background: #fdf8ec; border-top: 1px solid #e5ddc8; }
-.module-guide-kids .book-story h2 { margin-bottom: 12px; }
+.book-picture {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  color: #503811;
+  background: #fff1c9;
+  border: 1px solid #efd391;
+  border-radius: 18px 18px 18px 3px;
+}
+.book-picture svg { flex: none; color: #865511; }
+.book-picture blockquote { margin: 0; font-weight: 700; font-size: 1.2rem; line-height: 1.55; }
+.book-picture mark { background: #ffda67; color: inherit; text-decoration: underline; }
+.module-guide-kids .book-story h2 { margin: 0 0 8px; font-size: clamp(1.65rem, 3vw, 2.15rem); }
+.book-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
+.book-tools .tts-controls { margin: 0; }
+.book-answers button { flex: 1 1 135px; }
 .book-question h3 { font: 500 clamp(1.35rem, 2.4vw, 1.9rem)/1.2 var(--heading-font); text-wrap: balance; margin: 0 0 12px; }
 .book-answers { display: flex; gap: 12px; flex-wrap: wrap; margin-block: 18px 8px; }
 .book-question button { min-height: 48px; font-size: 1.05rem; }
 .book-answers button, .book-next { border: 2px solid #245641; background: white; color: #173d2f; border-radius: 8px; padding: 8px 16px; font-weight: 700; }
 .book-answers button[aria-pressed=true], .book-next { background: #245641; color: white; }
 .book-hint { border: 0; background: transparent; color: #614109; font-weight: 700; text-decoration: underline; }
-.book-buddy { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; background: #fff1bf; }
-.book-buddy p { margin: 0; }
-.book-buddy img { flex: none; }
+.book-clue { padding: 12px; border-radius: 10px; background: #fff1bf; margin-block: 12px; }
 .book-feedback { padding: 12px 16px; border-inline-start: 4px solid #38604b; background: #e5efdF; }
 .book-games { background: transparent; border-block: 1px solid #e5ddc8; padding-block: clamp(26px,4vw,48px); }
 .book-covers { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
@@ -38,12 +49,30 @@
 .book-nav-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
 
 /* Kids home: hero and safety challenge in one split intro */
-.kids-hero-split {
+.module-guide .kids-hero-split {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(24px, 4vw, 56px);
-  align-items: start;
-  padding-block: clamp(24px, 3.5vw, 48px) 0;
+  align-items: center;
+  padding-block: clamp(24px, 3.5vw, 48px);
+}
+.kids-hero-split .guide-actions :is(.guide-start, .guide-secondary, .tts-btn) { padding-inline: 14px; }
+.kids-hero-split .module-guide-intro .home-hero-title {
+  margin-top: 0;
+  font-size: clamp(2.2rem, 4.4vw, 3.75rem);
+}
+.kids-hero-split .module-guide-intro .home-hero-title em { font-size: .9em; }
+.book-covers a > div {
+  display: grid;
+  place-items: center;
+  min-height: 104px;
+  border-radius: 8px;
+  color: #80540e;
+  background: #fff0c8;
+}
+.book-covers a:nth-child(2) > div { color: #275a41; background: #e4efdf; }
+.book-covers a:nth-child(3) > div { color: #974624; background: #fae5d6; }
+.book-games h2 { margin: 0 0 20px;
 }
 .kids-hero-col,
 .kids-challenge-col { min-width: 0; }
@@ -62,12 +91,13 @@
 .kids-challenge-col .book-story { padding: 0; }
 .kids-challenge-col .book-story-panel {
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 22px;
+  border-top: 5px solid #d59836;
   padding: clamp(18px, 2.4vw, 30px);
 }
 .kids-challenge-col .book-question h3 { color: #1f3d32; }
 @media (max-width: 960px) {
-  .kids-hero-split { grid-template-columns: minmax(0, 1fr); }
+  .module-guide .kids-hero-split { grid-template-columns: minmax(0, 1fr); }
   .kids-hero-split .module-guide-intro .home-scene { max-height: 310px; }
 }
 .book-nav-card { display: flex; flex-direction: column; background: white; padding: 10px; border-radius: 12px; border: 1px solid #e5ddc8; color: inherit; text-decoration: none; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }

@@ -64,7 +64,8 @@ export default function AdultsPortal() {
   }
 
   return (
-    <div className="women-shell module-guide module-guide-women">
+    <div className="women-shell module-guide module-guide-women"
+      data-audience={view === 'videos' ? params.get('audience') : null}>
       <GuideBar home={t('nav.home')} name={copy.name} backTo={view === 'home' ? undefined : '/adults'}
         helpTo={view === 'help' ? undefined : '?view=help'} help={getEmergencyHelpCopy(language).title} />
       <div ref={content} id="adults-main" className="module-guide-content" tabIndex={-1}>

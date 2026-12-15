@@ -1,3 +1,4 @@
+import { adultTopics } from '../adults/adultPaths';
 import { kidsLessons } from '../../data/lessons';
 import { VIDEO_LESSONS } from '../elderly/video-learning/videoLearningData';
 import { VIDEO_LEARNING_TRANSLATIONS } from '../../components/video-learning/videoLearningCopy';
@@ -174,8 +175,8 @@ export function adultVideoLessons(lang) {
     const video = shortVideo(lesson, lang, topic, scenario ? `?view=practice&scenario=${scenario}` : undefined);
     return lesson.id === 'cybercrime-reporting' ? { ...video, helpTo: '?view=help' } : video;
   });
-  const newTopics = shortLessons.filter(lesson => lesson.topic === 'adult').map(lesson => ({
-    ...shortVideo(lesson, lang, lesson.id === 'teen-private-chats' ? 'privacy' : 'scams',
+  const newTopics = adultTopics.map(lesson => ({
+    ...shortVideo(lesson, lang, 'scams',
       `?view=practice&lesson=${lesson.id}`),
     theoryTo: `?view=learn&lesson=${lesson.id}`,
   }));

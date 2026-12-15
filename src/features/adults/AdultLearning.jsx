@@ -12,7 +12,7 @@ export function AdultDashboard({ language }) {
   return (
     <>
       <GuideHero title={<>{copy.title} <em>{copy.emphasis}</em></>} intro={copy.intro}
-        image="images/home/community-learning.webp" imageSize={[1000, 667]} actionsClass="guide-actions">
+        image="images/adults/shop.webp" imageSize={[1080, 720]} actionsClass="guide-actions">
         <Link className="guide-start" to="?view=learn">{copy.lessons}<ArrowRight size={20} aria-hidden="true" /></Link>
         <Link className="guide-secondary" to="?view=videos"><PlayCircle size={20} aria-hidden="true" />{copy.watchAndLearn}</Link>
         <SpeechButton text={copy.intro} />
@@ -39,7 +39,7 @@ export function AdultDashboard({ language }) {
   );
 }
 
-const correctOption = { 'lottery-fee': 1, 'car-accessories': 1, 'lic-impersonation': 0, 'shopping-refunds': 0, 'teen-private-chats': 1 };
+const correctOption = { 'lottery-fee': 1, 'car-accessories': 1, 'lic-impersonation': 0, 'shopping-refunds': 0 };
 
 export function AdultTopic({ lesson, language, practice, completed, onComplete, onAnswer }) {
   const [choice, setChoice] = useState(null);

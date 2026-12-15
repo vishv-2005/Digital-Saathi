@@ -98,7 +98,7 @@ export default function LessonVideoLibrary({ getLessons, selectedVideo, libraryT
               {[{ id: null, label: audienceFilters.allLabel }, ...filters].map(filter => {
                 const selected = (active?.id ?? null) === filter.id;
                 return (
-                  <Link key={filter.id ?? 'all'} className={`vl-filter-btn${selected ? ' is-active' : ''}`}
+                  <Link key={filter.id ?? 'all'} data-audience={filter.id} className={`vl-filter-btn${selected ? ' is-active' : ''}`}
                     to={filter.id ? `${libraryTo}&audience=${filter.id}` : libraryTo}
                     aria-current={selected ? 'page' : undefined}>{filter.label}</Link>
                 );
