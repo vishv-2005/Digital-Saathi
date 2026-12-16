@@ -24,3 +24,10 @@ trap '"${stack[@]}" down --volumes' EXIT
 deploy/health-check.sh http://127.0.0.1:18080
 "${stack[@]}" exec -T api /opt/voice/bin/python -c 'import numpy, onnxruntime'
 "${stack[@]}" exec -T api ffmpeg -version >/dev/null
+
+# Restore the disposable database into a second, empty database in the CI project.
+archive=$(bash deploy/backup-db.sh "$("${stack[@]}" ps -q db)" "$tmp")
+"${stack[@]}" exec -T db createdb -U saathi restore_check
+"${stack[@]}" exec -T db pg_restore --exit-on-error -U saathi -d restore_check < "$archive"
+"${stack[@]}" exec -T db psql -X -v ON_ERROR_STOP=1 -U saathi -d restore_check \
+  -c 'SELECT count(*) FROM knowledge_sources;' -c 'SELECT count(*) FROM conversations;'

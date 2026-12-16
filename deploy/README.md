@@ -1,4 +1,4 @@
-# Digital Saathi on one server
+# Digital Shaathi on one server
 
 Use one Linux VM with Docker Engine and the Compose plugin. The production stack is separate from the development database in docker-compose.yml. Caddy serves the built site, saved audio and videos and forwards /api to Express. PostgreSQL with pgvector, knowledge retrieval and Python speech generation run on the same VM. Only the web server publishes ports.
 
@@ -32,3 +32,24 @@ Allow startup time for the database, knowledge seed and HTTPS certificate. Check
 ## Limits
 
 The chatbot retrieves sources and assembles answers with the project's built-in templates (demo mode). No external LLM or embedding API is configured. The backend can still fetch public reference feeds. Chat messages can be stored in PostgreSQL. Review retention and access before public use. Live speech runs on CPU with two concurrent renders at most. Load-test before a large rollout.
+
+## Database backups
+
+Run the following from the production project directory on the Docker host with permission to use Docker. Verify the database container belongs to Digital Shaathi first.
+
+```sh
+docker compose -p digital-saathi --env-file .env.production.local -f compose.production.yaml ps db
+bash deploy/backup-db.sh digital-saathi-db-1 "$HOME/private-backups/digital-shaathi"
+```
+
+The script creates a PostgreSQL custom archive with owner-only permissions and checks its table of contents before publishing the file. It prints the archive path. It runs once and leaves existing archives intact. Scheduling, retention and off-host storage require separate setup. Treat archives as sensitive because they can contain conversations. Keep an encrypted copy outside the VM and test recovery periodically.
+
+CI uses the same helper to back up a disposable database, restore into a second database and query the restored tables. For a real recovery rehearsal, use a separate PostgreSQL 16 instance with pgvector and a fresh database. Set `PGHOST`, `PGPORT` and `PGUSER` to that isolated instance first. Confirm the destination before running these commands.
+
+```sh
+createdb shaathi_restore_check
+pg_restore --exit-on-error --no-owner --no-privileges -d shaathi_restore_check "$ARCHIVE"
+psql -X -v ON_ERROR_STOP=1 -d shaathi_restore_check -c 'SELECT count(*) FROM knowledge_sources;'
+```
+
+Set `ARCHIVE` to the absolute dump path. Compare restored records with the source and test application reads in isolation before considering a production recovery.

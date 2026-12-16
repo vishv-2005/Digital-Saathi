@@ -1,6 +1,6 @@
-# Digital Saathi releases on OCI
+# Digital Shaathi releases on OCI
 
-**Activation is opt-in.** Opening this PR runs validation only. Merging to main enables image publishing. Deployment also requires a protected environment, a restricted key, installed scripts and the repository variable `OCI_CD_ENABLED=true`. Leave it unset until the checklist below is complete.
+The production repository has automatic releases enabled. Pull requests run validation and a disposable container test. A push or merge to `main` publishes the tested images and triggers the protected SSH release when `OCI_CD_ENABLED=true`. New installations need the environment, key and server scripts below before enabling releases.
 
 ## Architecture and audit
 

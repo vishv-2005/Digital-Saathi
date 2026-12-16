@@ -1,4 +1,6 @@
-# Digital Saathi — Complete Project Architecture & Technology Stack
+# Historical prototype architecture
+
+This document records an earlier design. See the [current README](README.md) for the active routes, technology, setup and release process.
 
 ## Project Overview
 
