@@ -17,6 +17,6 @@ export const KIDS_VIDEO_SOURCES = [
     sourceTitle: 'Cyber Swachhta Kendra',
     officialUrl: 'https://www.cyberswachhtakendra.gov.in/',
     supportedScriptSections: ['explain'],
-    limitations: 'General awareness material; Digital Saathi is independent.',
+    limitations: 'General awareness material; Digital Shaathi is independent.',
   },
 ];

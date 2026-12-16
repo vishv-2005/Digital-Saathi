@@ -1,15 +1,15 @@
 export const CHATBOT_COPY = {
   en: {
-    launcherTitle: 'Saathi Help',
+    launcherTitle: 'Shaathi Help',
     launcherSub: 'Ask cyber safety',
-    openAria: 'Open Digital Saathi safety chatbot',
-    closeAria: 'Close Digital Saathi safety chatbot',
-    title: 'Digital Saathi Assistant',
+    openAria: 'Open Digital Shaathi safety chatbot',
+    closeAria: 'Close Digital Shaathi safety chatbot',
+    title: 'Digital Shaathi Assistant',
     liveStatus: 'Connected to RAG AI',
     localStatus: 'Verified Local Guide',
     safetyNotice: 'Educational guide only — never share real OTPs, UPI PINs, or passwords.',
     welcome:
-      'Hello! I am **Digital Saathi**. Ask me anything about cyber safety — for example, **steps to report a scam**, UPI safety, or spotting fake links.',
+      'Hello! I am **Digital Shaathi**. Ask me anything about cyber safety — for example, **steps to report a scam**, UPI safety, or spotting fake links.',
     placeholder: 'Ask a question (e.g., steps to report a scam)...',
     send: 'Send',
     thinking: 'Checking verified cyber safety guidance...',

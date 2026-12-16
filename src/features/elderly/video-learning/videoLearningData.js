@@ -103,8 +103,8 @@ export const VIDEO_LESSONS = [
         {
           sceneId: 's1-intro',
           heading: '1. Introduction (Practice Mode — No Real Money)',
-          visual: 'Screen shows the Digital Saathi banner: Pay Safely Using UPI — Practice Mode, No Real Money.',
-          text: 'Welcome to Digital Saathi. In this short lesson, you will learn how to make a safe UPI payment, check every detail, and avoid fake refund scams.',
+          visual: 'Screen shows the Digital Shaathi banner: Pay Safely Using UPI — Practice Mode, No Real Money.',
+          text: 'Welcome to Digital Shaathi. In this short lesson, you will learn how to make a safe UPI payment, check every detail, and avoid fake refund scams.',
         },
         {
           sceneId: 's2-situation',
@@ -133,8 +133,8 @@ export const VIDEO_LESSONS = [
         {
           sceneId: 's6-practice',
           heading: '6. Practice Next',
-          visual: 'Prompt pointing to Practise Safe UPI Payments in Digital Saathi.',
-          text: 'Now you are ready to practise. Open Practise Safe UPI Payments in Digital Saathi to try fictional examples safely at your own pace.',
+          visual: 'Prompt pointing to Practise Safe UPI Payments in Digital Shaathi.',
+          text: 'Now you are ready to practise. Open Practise Safe UPI Payments in Digital Shaathi to try fictional examples safely at your own pace.',
         },
       ],
       hi: [
@@ -297,8 +297,8 @@ export const VIDEO_LESSONS = [
         {
           sceneId: 's1-intro',
           heading: '1. Introduction (Fictional Example)',
-          visual: 'Digital Saathi banner: WhatsApp and Video Calls — Fictional Example, No Real Contacts.',
-          text: 'Welcome to Digital Saathi. In this lesson, you will learn how to start a video call with family and how to stay safe from suspicious messages on WhatsApp.',
+          visual: 'Digital Shaathi banner: WhatsApp and Video Calls — Fictional Example, No Real Contacts.',
+          text: 'Welcome to Digital Shaathi. In this lesson, you will learn how to start a video call with family and how to stay safe from suspicious messages on WhatsApp.',
         },
         {
           sceneId: 's2-situation',
@@ -327,8 +327,8 @@ export const VIDEO_LESSONS = [
         {
           sceneId: 's6-practice',
           heading: '6. Practice Next',
-          visual: 'Prompt pointing to Scam calls & Fake or Real? in Digital Saathi.',
-          text: 'Try the WhatsApp and Cyber Safety practice activities in Digital Saathi to test what you learned using safe fictional examples.',
+          visual: 'Prompt pointing to Scam calls & Fake or Real? in Digital Shaathi.',
+          text: 'Try the WhatsApp and Cyber Safety practice activities in Digital Shaathi to test what you learned using safe fictional examples.',
         },
       ],
       hi: [
@@ -491,8 +491,8 @@ export const VIDEO_LESSONS = [
         {
           sceneId: 's1-intro',
           heading: '1. Introduction (Educational Guide — Fictional Examples Only)',
-          visual: 'Digital Saathi banner: Official Government Services — Fictional Examples Only.',
-          text: 'Welcome to Digital Saathi. In this lesson, you will learn about three official Indian government platforms: DigiLocker, UMANG, and myScheme, and how to avoid fake websites.',
+          visual: 'Digital Shaathi banner: Official Government Services — Fictional Examples Only.',
+          text: 'Welcome to Digital Shaathi. In this lesson, you will learn about three official Indian government platforms: DigiLocker, UMANG, and myScheme, and how to avoid fake websites.',
         },
         {
           sceneId: 's2-situation',
@@ -509,8 +509,8 @@ export const VIDEO_LESSONS = [
         {
           sceneId: 's4-mistake',
           heading: '4. Avoid Fake KYC and Document Requests',
-          visual: 'Red warning: Digital Saathi never collects Aadhaar, PAN, or logins.',
-          text: 'Never share photos of your Aadhaar or PAN card, or your OTP, with unknown callers or chat messages claiming your pension will stop. Digital Saathi is a learning guide and never collects identity numbers or passwords.',
+          visual: 'Red warning: Digital Shaathi never collects Aadhaar, PAN, or logins.',
+          text: 'Never share photos of your Aadhaar or PAN card, or your OTP, with unknown callers or chat messages claiming your pension will stop. Digital Shaathi is a learning guide and never collects identity numbers or passwords.',
         },
         {
           sceneId: 's5-takeaway',
@@ -521,8 +521,8 @@ export const VIDEO_LESSONS = [
         {
           sceneId: 's6-practice',
           heading: '6. Explore Next',
-          visual: 'Prompt pointing to Learn government services in Digital Saathi.',
-          text: 'Open Learn Government Services in Digital Saathi to review fictional document examples and access verified official links safely.',
+          visual: 'Prompt pointing to Learn government services in Digital Shaathi.',
+          text: 'Open Learn Government Services in Digital Shaathi to review fictional document examples and access verified official links safely.',
         },
       ],
       hi: [

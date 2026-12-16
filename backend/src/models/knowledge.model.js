@@ -6,7 +6,7 @@ const memoryStore = {
   sources: [
     {
       id: 'src-digital-saathi-articles',
-      name: 'Digital Saathi Educational Articles',
+      name: 'Digital Shaathi Educational Articles',
       source_type: 'educational_article',
       adapter_type: 'internal_articles',
       base_url: 'https://digitalsaathi.local/articles',

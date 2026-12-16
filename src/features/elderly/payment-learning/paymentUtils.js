@@ -1,5 +1,5 @@
 /**
- * Utility functions for Digital Saathi Phase 5 Payment Learning.
+ * Utility functions for Digital Shaathi Phase 5 Payment Learning.
  * All monetary calculations use integer paise to avoid floating-point drift.
  */
 

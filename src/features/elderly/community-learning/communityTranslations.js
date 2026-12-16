@@ -22,9 +22,9 @@ export const COMMUNITY_TRANSLATIONS = {
     statusExpired: 'Expired',
     feeUnknown: 'Fee: Unknown (confirm with organizer)',
     accessUnknown: 'Accessibility: Unknown (confirm with organizer)',
-    externalRegNote: 'Registration occurs outside Digital Saathi on the organizer’s official HTTPS page. No personal data is collected here.',
+    externalRegNote: 'Registration occurs outside Digital Shaathi on the organizer’s official HTTPS page. No personal data is collected here.',
     openOfficialSite: 'Visit official organizer site',
-    privacyNotice: 'Privacy: Digital Saathi does not request your location or collect registration details.',
+    privacyNotice: 'Privacy: Digital Shaathi does not request your location or collect registration details.',
 
     toolkitHeading: 'Volunteer & Family Learning Toolkit',
     toolkitSubheading: 'Practical guides for student volunteers, faculty, and family members helping seniors learn safely.',
@@ -34,7 +34,7 @@ export const COMMUNITY_TRANSLATIONS = {
     openLinkedActivity: 'Open linked practice activity',
     principlesTitle: 'Volunteer Teaching Principles',
     observationTitle: 'Optional Informal Observation Categories (No Data Saved)',
-    observationNote: 'For informal helper guidance only. Digital Saathi does not save or infer learner ratings.',
+    observationNote: 'For informal helper guidance only. Digital Shaathi does not save or infer learner ratings.',
     observationItems: [
       'Not attempted',
       'Completed with guidance',

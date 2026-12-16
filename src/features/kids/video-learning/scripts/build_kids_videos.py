@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Digital Saathi - Kids Video Lesson builder.
+Digital Shaathi - Kids Video Lesson builder.
 
 Renders each authored scene to a 1280x720 slide (Pillow), encodes a silent
 H.264/AAC segment with ffmpeg, concatenates the scenes into one MP4 per lesson
@@ -84,7 +84,7 @@ def render_slide(lesson, lang, scene, index, total, out_png):
 
     # Header bar
     draw.rectangle([0, 0, W, 88], fill=NAVY)
-    draw.text((48, 27), "Digital Saathi  •  Kids Video Lesson", font=font(28), fill=WHITE)
+    draw.text((48, 27), "Digital Shaathi  •  Kids Video Lesson", font=font(28), fill=WHITE)
     right = f"Lesson {lesson['lessonNumber']}  •  Scene {index}/{total}  •  {LANG_LABEL[lang]}"
     rb = draw.textbbox((0, 0), right, font=font(22))
     draw.text((W - 48 - (rb[2] - rb[0]), 32), right, font=font(22), fill=(186, 230, 253))

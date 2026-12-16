@@ -1,5 +1,5 @@
 /**
- * Phase 3 Academic Assessment Dataset for the Digital Saathi Elderly Portal (KHJ227).
+ * Phase 3 Academic Assessment Dataset for the Digital Shaathi Elderly Portal (KHJ227).
  *
  * - 5 equal skill domains (2 questions per domain in Pre, 2 in Post = 10 Pre + 10 Post).
  * - 10 learning objectives (A1..E2) mapped directly to existing lesson IDs in ../elderlyData.js.
@@ -106,7 +106,7 @@ export const PRE_ASSESSMENT_QUESTIONS = [
     lessonId: 'elderly-smartphone-01',
     difficulty: 'beginner',
     correctChoiceId: 'turn-off-notifications-settings',
-    sources: [{ title: 'Digital Saathi Smartphone Basics Guide', url: 'https://www.w3.org/TR/WCAG22/' }],
+    sources: [{ title: 'Digital Shaathi Smartphone Basics Guide', url: 'https://www.w3.org/TR/WCAG22/' }],
     reviewDate: '2026-12-10',
     humanReviewRequired: true,
     translations: {
@@ -549,7 +549,7 @@ export const POST_ASSESSMENT_QUESTIONS = [
     lessonId: 'elderly-smartphone-01',
     difficulty: 'beginner',
     correctChoiceId: 'builtin-display-only',
-    sources: [{ title: 'Digital Saathi Smartphone Basics Guide', url: 'https://www.w3.org/TR/WCAG22/' }],
+    sources: [{ title: 'Digital Shaathi Smartphone Basics Guide', url: 'https://www.w3.org/TR/WCAG22/' }],
     reviewDate: '2026-12-10',
     humanReviewRequired: true,
     translations: {

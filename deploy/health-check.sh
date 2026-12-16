@@ -13,7 +13,7 @@ def get(path, mime):
 
 html = get('/', 'text/html')
 match = re.search(rb'src="(/assets/[a-zA-Z0-9_.-]+\.js)"', html)
-if b'Digital Saathi' not in html or not match or not get(match[1].decode(), 'javascript'):
+if not re.search(rb"Digital Sh?aathi", html) or not match or not get(match[1].decode(), 'javascript'):
     raise SystemExit('Missing frontend or JavaScript')
 api = json.loads(get('/api/health', 'application/json'))
 if not (api.get('ok') is True and api.get('service') == 'digital-saathi-backend'

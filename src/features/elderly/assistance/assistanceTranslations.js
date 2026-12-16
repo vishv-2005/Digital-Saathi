@@ -11,7 +11,7 @@ export const ASSISTANCE_TRANSLATIONS = {
     urgentPhysical: 'Physical danger or threat right now: Call 112',
     urgentFraud: 'Lost money in cyber fraud: Contact your bank promptly and call 1930',
     urgentNoSubmitNote:
-      'Digital Saathi is an educational guide — it cannot file complaints, block phones, or contact authorities for you.',
+      'Digital Shaathi is an educational guide — it cannot file complaints, block phones, or contact authorities for you.',
     helpNowTitle: 'Help Now — What Has Happened?',
     helpNowSubtitle:
       'Select your situation below for clear next steps. Your choices here stay private in memory and are never saved.',
@@ -25,7 +25,7 @@ export const ASSISTANCE_TRANSLATIONS = {
     actionPlanTitle: 'Recommended Immediate Steps',
     followUpTitle: 'Follow-up & Official Portals',
     officialLinksTitle: 'Verified Official Websites (Opens External Site)',
-    externalNotice: 'Leaves Digital Saathi',
+    externalNotice: 'Leaves Digital Shaathi',
     printCardBtn: 'Print Emergency Reference Card',
     clearSessionBtn: 'Clear Current Selection',
     lostPhoneTitle: 'Lost or Stolen Phone Recovery Guide',
@@ -74,7 +74,7 @@ export const ASSISTANCE_TRANSLATIONS = {
     urgentPhysical: 'अभी शारीरिक खतरा या धमकी हो तो: 112 पर कॉल करें',
     urgentFraud: 'साइबर ठगी में पैसे गए हों तो: तुरंत अपने बैंक से संपर्क करें और 1930 पर कॉल करें',
     urgentNoSubmitNote:
-      'Digital Saathi केवल शैक्षिक मार्गदर्शिका है — यह आपकी ओर से शिकायत दर्ज या फ़ोन ब्लॉक नहीं कर सकता।',
+      'Digital Shaathi केवल शैक्षिक मार्गदर्शिका है — यह आपकी ओर से शिकायत दर्ज या फ़ोन ब्लॉक नहीं कर सकता।',
     helpNowTitle: 'अभी मदद — क्या हुआ है?',
     helpNowSubtitle:
       'सही कदम जानने के लिए अपनी स्थिति चुनें। यहाँ आपके विकल्प निजी रहते हैं और सहेजे नहीं जाते।',
@@ -88,7 +88,7 @@ export const ASSISTANCE_TRANSLATIONS = {
     actionPlanTitle: 'तुरंत उठाने योग्य कदम',
     followUpTitle: 'आगे के कदम और आधिकारिक पोर्टल',
     officialLinksTitle: 'सत्यापित आधिकारिक वेबसाइटें (बाहरी साइट खुलती है)',
-    externalNotice: 'Digital Saathi से बाहर जाता है',
+    externalNotice: 'Digital Shaathi से बाहर जाता है',
     printCardBtn: 'आपातकालीन संदर्भ कार्ड प्रिंट करें',
     clearSessionBtn: 'चयन साफ़ करें',
     lostPhoneTitle: 'खोए या चोरी हुए फ़ोन की सहायता',
@@ -137,7 +137,7 @@ export const ASSISTANCE_TRANSLATIONS = {
     urgentPhysical: 'હાલ શારીરિક જોખમ કે ધમકી હોય તો: 112 પર કૉલ કરો',
     urgentFraud: 'સાયબર છેતરપિંડીમાં પૈસા ગયા હોય તો: તરત બેંકનો સંપર્ક કરો અને 1930 પર કૉલ કરો',
     urgentNoSubmitNote:
-      'Digital Saathi ફક્ત શૈક્ષણિક માર્ગદર્શિકા છે — તે તમારી વતી ફરિયાદ નોંધી કે ફોન બ્લોક કરી શકતું નથી.',
+      'Digital Shaathi ફક્ત શૈક્ષણિક માર્ગદર્શિકા છે — તે તમારી વતી ફરિયાદ નોંધી કે ફોન બ્લોક કરી શકતું નથી.',
     helpNowTitle: 'અત્યારે મદદ — શું થયું છે?',
     helpNowSubtitle:
       'યોગ્ય પગલાં જોવા નીચે તમારી પરિસ્થિતિ પસંદ કરો. અહીંની પસંદગી ખાનગી રહે છે અને સેવ થતી નથી.',
@@ -151,7 +151,7 @@ export const ASSISTANCE_TRANSLATIONS = {
     actionPlanTitle: 'તાત્કાલિક લેવા જેવા પગલાં',
     followUpTitle: 'આગળના પગલાં અને સત્તાવાર પોર્ટલ',
     officialLinksTitle: 'ચકાસાયેલ સત્તાવાર વેબસાઇટ્સ (બહારની સાઇટ ખૂલે છે)',
-    externalNotice: 'Digital Saathi થી બહાર જાય છે',
+    externalNotice: 'Digital Shaathi થી બહાર જાય છે',
     printCardBtn: 'કટોકટી સંદર્ભ કાર્ડ પ્રિન્ટ કરો',
     clearSessionBtn: 'પસંદગી સાફ કરો',
     lostPhoneTitle: 'ખોવાયેલા કે ચોરાયેલા ફોનની મદદ',

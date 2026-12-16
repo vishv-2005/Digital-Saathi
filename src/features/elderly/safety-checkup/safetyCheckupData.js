@@ -194,7 +194,7 @@ export const SAFETY_RECOMMENDATIONS = [
         steps: ['Use a separate password for banking, email, and social accounts.', 'Combine 3–4 unrelated memorable words into a long passphrase.', 'Store them safely in a trusted password manager or locked personal notebook at home (never share).'],
         androidSteps: 'Optional: Settings → Passwords & accounts (or Google Password Manager).',
         iphoneSteps: 'Optional: Settings → Passwords (or Apple Passwords app).',
-        notSureSteps: 'Start by practising password concepts in the Digital Saathi simulator.',
+        notSureSteps: 'Start by practising password concepts in the Digital Shaathi simulator.',
       },
       hi: {
         title: 'हर महत्वपूर्ण खाते के लिए अलग और लंबा पासवर्ड रखें',

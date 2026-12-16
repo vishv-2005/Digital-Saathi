@@ -5,7 +5,7 @@ import re
 dist = Path("dist")
 html = (dist / "index.html").read_text()
 assets = re.findall(r'(?:src|href)="(/[^"]+)"', html)
-if "Digital Saathi" not in html or not any(a.endswith(".js") for a in assets):
+if "Digital Shaathi" not in html or not any(a.endswith(".js") for a in assets):
     raise SystemExit("Missing application entry")
 for asset in assets:
     if not (dist / asset[1:]).stat().st_size:

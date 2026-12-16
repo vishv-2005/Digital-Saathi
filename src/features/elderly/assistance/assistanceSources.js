@@ -19,7 +19,7 @@ export const ASSISTANCE_SOURCES = [
     supportedRequirementIds: ['HN-F02', 'HN-F06', 'R-01'],
     actualReviewDate: '2026-12-11',
     verificationStatus: 'verified',
-    relevantLimitations: 'Digital Saathi cannot submit complaints on the user’s behalf; calling 1930 does not guarantee fund recovery.',
+    relevantLimitations: 'Digital Shaathi cannot submit complaints on the user’s behalf; calling 1930 does not guarantee fund recovery.',
   },
   {
     sourceId: 'mha-erss-112',
@@ -103,7 +103,7 @@ export const ASSISTANCE_SOURCES = [
     supportedRequirementIds: ['GS-F01', 'GS-F04'],
     actualReviewDate: '2026-12-11',
     verificationStatus: 'verified',
-    relevantLimitations: 'Digital Saathi is independent and does not connect to DigiLocker.',
+    relevantLimitations: 'Digital Shaathi is independent and does not connect to DigiLocker.',
   },
   {
     sourceId: 'umang-official',
