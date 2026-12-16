@@ -40,7 +40,7 @@ Follow a guide below for implementation details and verification steps. The publ
 | Branch | What it covers |
 | --- | --- |
 | [main](https://github.com/vishv-2005/Digital-Saathi/tree/main#readme) | Integrated platform, local setup, data handling and production operations. |
-| [kids](https://github.com/vishv-2005/Digital-Saathi/tree/kids#readme) | Children’s activity book, safety games, lessons and videos. |
+| [kids](docs/branches/kids.md) | Children’s activity book, safety games, lessons and videos. |
 | [women](docs/branches/women.md) | Adults learning paths, permission guidance and practice scenarios. |
 | [Elderly](docs/branches/Elderly.md) | Older-adult simulations, assistance tools and assessment reports. |
 | [SMS-Suraksha](https://github.com/vishv-2005/Digital-Saathi/tree/SMS-Suraksha#readme) | Local message analysis, multilingual rules and evaluation. |
