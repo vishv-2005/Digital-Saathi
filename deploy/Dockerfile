@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS frontend
+FROM node:26-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f AS frontend
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -13,7 +13,7 @@ COPY deploy/Caddyfile /etc/caddy/Caddyfile
 COPY --from=frontend /app/dist /srv
 HEALTHCHECK --interval=10s --timeout=4s --start-period=20s --retries=3 CMD test -s /srv/index.html && wget -qO /dev/null http://127.0.0.1:2019/config/
 
-FROM node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS api
+FROM node:26-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f AS api
 RUN apt-get update && apt-get install -y --no-install-recommends python3-venv ffmpeg libgomp1 ca-certificates \
     && python3 -m venv /opt/voice \
     && /opt/voice/bin/pip install --no-cache-dir --only-binary=:all: numpy==2.2.6 onnxruntime==1.22.1 \
