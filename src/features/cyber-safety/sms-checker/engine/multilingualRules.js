@@ -107,6 +107,8 @@ const SENSITIVE_DETAIL_REQUESTS = [
 ];
 
 const MONEY_AMOUNT = String.raw`(?:(?:₹|rs\.?|inr)\s*)?\d[\d,]{0,12}(?:\s+(?:rupaye|rupees))?`;
+const LOAN_FEE = String.raw`(?:processing fees?|gst (?:fees?|charges?))\b(?:\s+of\s+${MONEY_AMOUNT})?`;
+const PAY_LOAN_FEE = String.raw`\bpay\s+(?:(?:a|the|your)\s+)?${LOAN_FEE}`;
 const FEE_NAME = String.raw`\b(?:(?:processing|withdrawal|registration|delivery)\s+)?(?:fees?|charges?|penalty)\b`;
 const FEE_WITH_AMOUNT = String.raw`${FEE_NAME}(?:\s+${MONEY_AMOUNT})?`;
 const PAYMENT_DESTINATION = String.raw`(?:\bis\s+(?:number|upi)(?:\s+id)?\b|\b\d{10}\b)`;
@@ -151,6 +153,16 @@ export const EXTENDED_RULES = Object.freeze([
     ],
   },
   {
+    id: 'EXT-LOST-WALLET',
+    category: 'impersonation',
+    type: 'money_request',
+    severity: 'high',
+    messageKey: 'sms.warning.lostWallet',
+    patterns: [
+      new RegExp(String.raw`\b(?:lost my wallet|my wallet (?:was stolen|is missing))\b.{0,110}?\b(?:send|transfer|wire)\s+(?:me\s+)?(?:money|cash|${MONEY_AMOUNT})\s+(?:urgently\s+)?(?:to|via)\s+(?:(?:this|my|the)\s+)?(?:upi(?:\s+id)?|bank account)\b`, 'i'),
+    ],
+  },
+  {
     id: 'EXT-NEW-NUMBER',
     category: 'impersonation',
     type: 'money_request',
@@ -158,7 +170,7 @@ export const EXTENDED_RULES = Object.freeze([
     messageKey: 'sms.warning.newNumber',
     patterns: [
       /(?:फ़ोन|फोन|मोबाइल)\s+(?:खो गया|गुम (?:हो गया|गया)|चोरी हो गया).{0,140}(?:पैसे|रुपये|रुपए|रकम)\s+(?:भेज(?:िए|ें|ो| दो| दीजिए)|ट्रांसफर (?:करें|करो))/u,
-      /(?:new (?:phone|number|mobile|sim)|changed my number|lost my (?:phone|wallet|purse)|wallet (?:is )?(?:lost|stolen|missing)|dropped my wallet|phone (?:is )?broken|naya number|navo number|नया नंबर|नंबर बदल|ફોન ખોવાઈ|નંબર બદલ|નવો નંબર).{0,160}(?:send money|transfer|lend me|send me (?:money|cash|₹|rs|inr|\d)|pay (?:this|my|the)|send ₹|need (?:cash|money)|upi\s*id|paise|paisa|pese|पैसे|रुपये|પૈસા|રૂપિયા)/i,
+      /(?:new (?:phone|number|mobile|sim)|changed my number|lost my (?:phone|wallet|purse)|wallet (?:is )?(?:lost|stolen|missing)|dropped my wallet|phone (?:is )?broken|naya number|navo number|नया नंबर|नंबर बदल|ફોન ખોવાઈ|નંબર બદલ|નવો નંબર).{0,160}(?:send money|transfer|lend me|send me (?:money|cash|₹|rs|inr|\d)|pay (?:this|my|the)|send ₹|need (?:cash|money)|paise|paisa|pese|पैसे|रुपये|પૈસા|રૂપિયા)/i,
       /(?:send money|transfer|lend me|send me (?:money|cash|₹|rs|inr|\d)|need (?:cash|money)|send ₹).{0,120}\b(?:lost my (?:phone|wallet|purse)|wallet (?:is )?(?:lost|stolen|missing)|dropped my wallet)\b/i,
     ],
   },
@@ -269,6 +281,7 @@ export const EXTENDED_RULES = Object.freeze([
     severity: 'high',
     messageKey: 'sms.warning.lotteryPrize',
     patterns: [
+      /\b(?:mobile|phone) number (?:has won|was selected|has been selected)\b.{0,100}?\b(?:lottery|lucky draw)\b.{0,80}?\b(?:contact|email|call)\s+(?:(?:our|the|your)\s+)?agent\b.{0,85}?\bto claim\b/i,
       /\b(?:lottery|lucky draw)\b.{0,50}\b(?:winner list|winner|jeet(?:a|e))\b.{0,85}\bclaim(?:\s+karne ke liye)?\s*:?\s*(?:\+91[ -]?)?\d{10}\b/i,
       /\b(?:lottery|lucky\s*draw|jackpot|sweepstakes)\b.{0,110}\b(?:claim\s+(?:your|the|this)\s+(?:prize|winnings|reward|cash|amount)|to\s+claim|call\s+to\s+claim|click\s+to\s+claim)\b/i,
       /\bclaim\s+(?:your|the|this)\b[^.\n]{0,40}\b(?:lottery|lucky\s*draw|jackpot|prize|winnings)\b/i,
@@ -305,6 +318,19 @@ export const EXTENDED_RULES = Object.freeze([
     patterns: [
       new RegExp(String.raw`(?:नौकरी|भर्ती|नियुक्ति).{0,160}?(?:सीट|जगह|पद)\s+पक्क[ाी]\s+करने\s+${HINDI_FEE_DEMAND}`, 'u'),
       new RegExp(String.raw`(?:पॉलिसी|बीमा|बोनस).{0,160}?(?:राशि|बोनस)\s+(?:जारी करने|पाने|प्राप्त करने)\s+${HINDI_FEE_DEMAND}`, 'u'),
+    ],
+  },
+  {
+    id: 'EXT-LOAN-ADVANCE-FEE',
+    category: 'payment_request',
+    type: 'advance_fee_request',
+    severity: 'high',
+    messageKey: 'sms.warning.loanFee',
+    context: /\bloan\b/i,
+    patterns: [
+      new RegExp(String.raw`\bto (?:disburse|release)\b.{0,60}?${PAY_LOAN_FEE}\s+(?:in advance|up[ -]?front)\b`, 'i'),
+      new RegExp(String.raw`${PAY_LOAN_FEE}\s+(?:before (?:we can |we )?(?:release|disburse)|to (?:release|disburse))\b`, 'i'),
+      new RegExp(String.raw`\bpre[ -]?approved\b.{0,65}?[.;:]\s*(?:a\s+)?${LOAN_FEE}\s+(?:is\s+)?required[.,;!\s]{1,8}reply\s+yes\s+to\s+(?:proceed|continue)\b`, 'i'),
     ],
   },
   {
@@ -417,6 +443,7 @@ export const EXTENDED_RULES = Object.freeze([
     patterns: [
       /\b(?:install|download|open|use)\b[^.\n]{0,45}\b(?:anydesk|teamviewer|quicksupport|rustdesk|ultraviewer|ammyy|remote[\s-]access(?:\s+app)?)\b.{0,90}\b(?:share|send|give|tell|provide|read)\b[^.\n]{0,35}\b(?:code|id|pin|number|digits?)\b/i,
       /\b(?:anydesk|teamviewer|quicksupport|rustdesk|ultraviewer|remote[\s-]access(?:\s+app)?)\b[^.\n]{0,35}\b(?:install|download|open)\b.{0,90}\b(?:share|send|give|tell|provide|read)\b[^.\n]{0,35}\b(?:code|id|pin|number|digits?)\b/i,
+      /\binstall\s+(?:(?:the|our)\s+)?(?:anydesk|teamviewer|remote desktop)(?:\s+app)?[\s,.;]+(?:and\s+|then\s+)?(?:share|send|tell us)\s+(?:(?:the|your)\s+)?(?:(?:\d{1,2}[- ]digit|access|session|connection)\s+)?code\b/i,
       new RegExp(String.raw`(?:anydesk|teamviewer|રિમોટ એક્સેસ)\s+(?:એપ|ઍપ|એપ્લિકેશન|app)\s+${INSTALL_REQUEST}(?:\s+અને|[.,।])\s+(?:(?:અમારા\s+)?(?:પ્રતિનિધિને|એજન્ટને|સહાયકને)\s+)?${GUJARATI_CODE_REQUEST}`, 'iu'),
     ],
   },
