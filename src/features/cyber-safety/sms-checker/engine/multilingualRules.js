@@ -27,8 +27,11 @@ function maskAdvice(text) {
     .replace(/\b(?:do not|don't|does not|doesn't|never)\s+(?:need|require)\s+(?:access|permission)\b/gi, '.')
     .replace(GUJARATI_PIN_NOT_NEEDED, '.')
     .replace(GUJARATI_PIN_DO_NOT_SHARE, '.')
-    .replace(/\b(?:never|do not|don't|dont) click[^.!\n]{0,28}\bto (?:update|verify)\b/gi, '.')
-    .replace(/\b(?:no need to|(?:do not|don't|dont) (?:have|need) to) (?:pay|enter)\b/gi, '.')
+    .replace(/\b(?:never|do not|don't|dont)\s+(?:click|tap|call|reply)[^.!?\n]{0,30}\bto\s+claim\s+(?:a\s+)?(?:fake\s+)?(?:lottery|prize|reward|winnings)\b/gi, '.')
+    .replace(/\b(?:never|do not|don't|dont) click[^.!\n]{0,28}\bto (?:update|verify|claim)\b/gi, '.')
+    .replace(/\b(?:no need to|(?:do not|don't|dont) (?:have|need) to) (?:pay|enter|claim)\b/gi, '.')
+    .replace(/\b(?:never|do not|don't|dont|must not|should not)\s+(?:install|download)[^.!?\n]{0,45}\bor\s+(?:share|send|give|tell|provide)\b/gi, '.')
+    .replace(/\b(?:will never|never)\s+(?:ask|tell)\s+(?:you\s+)?to\s+(?:install|download|share|send|pay)\b/gi, '.')
     .replace(NEGATED_ACTION, '.')
     .replace(/(?<![\p{L}\p{M}])(?:न|मत|नहीं)\s*(?:बताएं|बताएँ|बताइए|भेजें|दें|करें|डालें|साझा करें|शेयर करें)|(?<![\p{L}\p{M}])(?:ન|નહીં)\s*(?:આપો|મોકલો|જણાવો|કરો|શેર કરો)/gu, '.')
     .replace(/\b(?:mat|nahi|na)\s+(?:karo|karna|bhejo|aapo|moklo|batana)\b/gi, '.');
@@ -155,7 +158,8 @@ export const EXTENDED_RULES = Object.freeze([
     messageKey: 'sms.warning.newNumber',
     patterns: [
       /(?:फ़ोन|फोन|मोबाइल)\s+(?:खो गया|गुम (?:हो गया|गया)|चोरी हो गया).{0,140}(?:पैसे|रुपये|रुपए|रकम)\s+(?:भेज(?:िए|ें|ो| दो| दीजिए)|ट्रांसफर (?:करें|करो))/u,
-      /(?:new (?:phone|number|mobile|sim)|changed my number|lost my phone|phone (?:is )?broken|naya number|navo number|नया नंबर|नंबर बदल|ફોન ખોવાઈ|નંબર બદલ|નવો નંબર).{0,160}(?:send money|transfer|lend me|send me (?:money|cash|₹|rs|inr|\d)|pay (?:this|my)|send ₹|paise|paisa|pese|पैसे|रुपये|પૈસા|રૂપિયા)/i,
+      /(?:new (?:phone|number|mobile|sim)|changed my number|lost my (?:phone|wallet|purse)|wallet (?:is )?(?:lost|stolen|missing)|dropped my wallet|phone (?:is )?broken|naya number|navo number|नया नंबर|नंबर बदल|ફોન ખોવાઈ|નંબર બદલ|નવો નંબર).{0,160}(?:send money|transfer|lend me|send me (?:money|cash|₹|rs|inr|\d)|pay (?:this|my|the)|send ₹|need (?:cash|money)|upi\s*id|paise|paisa|pese|पैसे|रुपये|પૈસા|રૂપિયા)/i,
+      /(?:send money|transfer|lend me|send me (?:money|cash|₹|rs|inr|\d)|need (?:cash|money)|send ₹).{0,120}\b(?:lost my (?:phone|wallet|purse)|wallet (?:is )?(?:lost|stolen|missing)|dropped my wallet)\b/i,
     ],
   },
   {
@@ -266,6 +270,8 @@ export const EXTENDED_RULES = Object.freeze([
     messageKey: 'sms.warning.lotteryPrize',
     patterns: [
       /\b(?:lottery|lucky draw)\b.{0,50}\b(?:winner list|winner|jeet(?:a|e))\b.{0,85}\bclaim(?:\s+karne ke liye)?\s*:?\s*(?:\+91[ -]?)?\d{10}\b/i,
+      /\b(?:lottery|lucky\s*draw|jackpot|sweepstakes)\b.{0,110}\b(?:claim\s+(?:your|the|this)\s+(?:prize|winnings|reward|cash|amount)|to\s+claim|call\s+to\s+claim|click\s+to\s+claim)\b/i,
+      /\bclaim\s+(?:your|the|this)\b[^.\n]{0,40}\b(?:lottery|lucky\s*draw|jackpot|prize|winnings)\b/i,
       /\b(?:won|winner|congratulations|lucky\s*draw|jackpot|lottery|kbc)\b[^.\n]{0,50}\b(?:prize|lakh|crore|reward|cash|gift|claim)\b/i,
       /(?:लॉटरी|इनाम|विजेता|बधाई|लकी\s*ड्रॉ).{0,35}(?:लाख|करोड़|रुपये|जीत|क्लेम|ईनाम)/i,
       /(?:લોટરી|ઇનામ|ઈનામ|વિજેતા|અભિનંદન|લકી\s*ડ્રો).{0,35}(?:લાખ|કરોડ|રૂપિયા|જીત્યા|ક્લેમ)/i,
@@ -409,6 +415,8 @@ export const EXTENDED_RULES = Object.freeze([
     severity: 'high',
     messageKey: 'sms.warning.remoteAccessCode',
     patterns: [
+      /\b(?:install|download|open|use)\b[^.\n]{0,45}\b(?:anydesk|teamviewer|quicksupport|rustdesk|ultraviewer|ammyy|remote[\s-]access(?:\s+app)?)\b.{0,90}\b(?:share|send|give|tell|provide|read)\b[^.\n]{0,35}\b(?:code|id|pin|number|digits?)\b/i,
+      /\b(?:anydesk|teamviewer|quicksupport|rustdesk|ultraviewer|remote[\s-]access(?:\s+app)?)\b[^.\n]{0,35}\b(?:install|download|open)\b.{0,90}\b(?:share|send|give|tell|provide|read)\b[^.\n]{0,35}\b(?:code|id|pin|number|digits?)\b/i,
       new RegExp(String.raw`(?:anydesk|teamviewer|રિમોટ એક્સેસ)\s+(?:એપ|ઍપ|એપ્લિકેશન|app)\s+${INSTALL_REQUEST}(?:\s+અને|[.,।])\s+(?:(?:અમારા\s+)?(?:પ્રતિનિધિને|એજન્ટને|સહાયકને)\s+)?${GUJARATI_CODE_REQUEST}`, 'iu'),
     ],
   },

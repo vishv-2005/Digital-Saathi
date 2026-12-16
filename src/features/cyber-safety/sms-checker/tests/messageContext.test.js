@@ -486,3 +486,45 @@ for (const [scenario, request, genuine] of [
     }
   });
 }
+
+for (const [scenario, requests, genuine] of [
+  ['lost-wallet impersonation',
+    [
+      'Hi, I lost my wallet at the station. Can you transfer ₹2000 to my friend’s UPI ID for now?',
+      'Please send money right away — I lost my wallet and need cash to get home.',
+    ],
+    [
+      'I lost my wallet at the market yesterday and found it at the reception desk.',
+      'Lost my wallet, so I blocked my bank cards at the branch.',
+      'Lost my wallet! Do not send money to anyone using my name.',
+    ]],
+  ['lottery claim',
+    [
+      'You have been selected in the annual Mega Lottery. Call +91 98000 00000 to claim your winnings.',
+      'Claim your lottery prize within 24 hours by replying to this message.',
+    ],
+    [
+      'Lottery ticket sales close at 6 PM. Official results are published on the state portal.',
+      'Do not click any link to claim a fake lottery prize.',
+    ]],
+  ['remote-access app and code request',
+    [
+      'Install the AnyDesk app and share the 9-digit code with our support agent.',
+      'Download TeamViewer and tell me the access code shown on your screen.',
+    ],
+    [
+      'Never install AnyDesk or share your access code with anyone.',
+      'Support will never ask you to install TeamViewer and send a code.',
+      'TeamViewer is used by our office IT team for scheduled laptop maintenance.',
+    ]],
+]) {
+  test('English ' + scenario, () => {
+    for (const message of genuine) {
+      assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+    }
+    for (const request of requests) {
+      assert.equal(analyzeSms({ message: request }).riskLevel, 'high', request);
+      assert.equal(analyzeSms({ message: genuine[0] + ' ' + request }).riskLevel, 'high', request);
+    }
+  });
+}
