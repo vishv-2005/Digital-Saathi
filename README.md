@@ -45,7 +45,7 @@ Follow a guide below for implementation details and verification steps. The publ
 | [Elderly](docs/branches/Elderly.md) | Older-adult simulations, assistance tools and assessment reports. |
 | [SMS-Suraksha](https://github.com/vishv-2005/Digital-Saathi/tree/SMS-Suraksha#readme) | Local message analysis, multilingual rules and evaluation. |
 | [chat-bot](docs/branches/chat-bot.md) | Knowledge ingestion, hybrid retrieval, citations and abstention. |
-| [UIUX](https://github.com/vishv-2005/Digital-Saathi/tree/UIUX#readme) | Homepage, guide navigation, language selection and Read Aloud. |
+| [UIUX](docs/branches/UIUX.md) | Homepage, guide navigation, language selection and Read Aloud. |
 | [feature/ci-cd](docs/branches/ci-cd.md) | Validation, image builds, registry publishing and gated deployment. |
 | [feature/release-hardening](docs/branches/release-hardening.md) | Image identity checks, rollback state and dependency maintenance. |
 | [maintenance/production-readiness](https://github.com/vishv-2005/Digital-Saathi/tree/maintenance/production-readiness#readme) | On-demand routes, localised retry states and portable QA. |
