@@ -28,3 +28,10 @@ src/features/kids/video-learning/scripts/tts_config.local.json
 .kids_video_pilot/
 .kids_video_pilot_work/
 .kids_video_work/
+
+# Local deployment state and credentials
+.env*
+!.env.example
+.releases/
+*.pem
+*.key

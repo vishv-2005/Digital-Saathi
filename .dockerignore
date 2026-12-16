@@ -21,3 +21,6 @@
 **/*.local*
 **/node_modules
 **/__pycache__
+**/*.pem
+**/*.key
+**/.releases
