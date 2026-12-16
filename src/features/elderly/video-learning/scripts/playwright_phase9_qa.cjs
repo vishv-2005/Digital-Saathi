@@ -3,9 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const BASE_URL = process.env.TARGET_URL || 'http://localhost:4173';
-const CHROMIUM_PATH =
-  process.env.CHROMIUM_PATH ||
-  '/Users/hemgabhawala/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const CHROMIUM_PATH = process.env.CHROMIUM_PATH || undefined;
 const EVIDENCE_DIR = process.env.EVIDENCE_DIR || '/tmp/p9_preview_evidence';
 
 fs.mkdirSync(EVIDENCE_DIR, { recursive: true });

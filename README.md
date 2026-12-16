@@ -64,7 +64,7 @@ npm run build
 python3 deploy/check-assets.py
 ```
 
-The checker evaluation uses regression examples. Report results on those examples separately from real-world accuracy. Use `npm run preview` to inspect the built frontend. For a production-style API, serve `/api` through a reverse proxy or set the development API URL before building.
+The optional parity test skips unless `SMS_REFERENCE_SCRIPT` points to a trusted copy of the original Python detector (`final_script.py`). The checker evaluation uses regression examples. Report results on those examples separately from real-world accuracy. Use `npm run preview` to inspect the built frontend. For a production-style API, serve `/api` through a reverse proxy or set the development API URL before building.
 
 Before release, test each guide on a phone, change language, use keyboard navigation and Read Aloud, play a captioned video and reload a deep link. Check the chatbot separately from the message checker.
 
