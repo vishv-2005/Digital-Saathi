@@ -18,7 +18,9 @@ echo "$*" >>calls
 case " $* " in
   *" login "*) cat >/dev/null ;;
   *" pull ghcr"*) [[ ! -e fail-pull ]] ;;
-  *" ps -q "*) echo "${!#}" ;;
+  *" ps -q "*|*" ps -aq "*) echo "${!#}" ;;
+  *" image inspect "*)
+    if [[ -e updated && -e mismatch ]]; then printf 'sha256:%064d\n' 2; else printf 'sha256:%064d\n' 1; fi ;;
   *" inspect "*".Image"*) printf 'sha256:%064d\n' 1 ;;
   *" inspect "*".State.Status"*) echo running ;;
   *" inspect "*".Config.Labels"*) echo "$SHA" ;;
@@ -43,11 +45,13 @@ chmod +x docker sleep deploy/*.sh
 release() {
   printf 'dummy\n%s\n' "$1" | deploy/deploy.sh deploy "$SHA" "$digest" "$digest" tester
 }
+deploy/deploy.sh check
+[[ ! -e .releases/backups ]]
 release VERIFIED
 test -s .releases/previous
 deploy/rollback.sh
 [[ $(tail -1 events) == restore ]]
-for flag in fail-start unhealthy external; do
+for flag in fail-start unhealthy mismatch external; do
   touch "$flag"
   if release FAILED; then exit 1; fi
   [[ $(tail -2 events) == $'target\nrestore' && ! -e .releases/pending ]]
