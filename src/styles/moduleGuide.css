@@ -150,6 +150,111 @@ html:not(:lang(en)) .module-guide-intro .home-hero-title em { font-style: normal
   gap: 16px;
 }
 .guide-directory-cards .module-guide-task strong { font-size: 1.3rem; }
+
+/* Directory shelves (Adults portal) */
+.module-guide-women .guide-shelves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+.module-guide-women .guide-shelves details {
+  min-width: 0;
+  border: 1px solid var(--guide-rule);
+  border-radius: 12px;
+  background: #fffdf8;
+  overflow: clip;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.module-guide-women .guide-shelves details[open] {
+  background: #fff;
+  border-color: var(--guide-accent);
+}
+.module-guide-women .guide-shelves summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 14px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--guide-accent);
+}
+.module-guide-women .guide-shelves summary::-webkit-details-marker { display: none; }
+.module-guide-women .guide-shelves summary::marker { content: ''; }
+.module-guide-women .guide-shelves summary::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.18s ease;
+}
+.module-guide-women .guide-shelves details[open] summary::after { transform: rotate(-135deg); }
+.module-guide-women .guide-shelves summary:hover { background: var(--guide-tint); }
+.module-guide-women .guide-shelves summary svg {
+  flex: none;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border-radius: 10px;
+  background: var(--guide-tint);
+  color: var(--guide-accent);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.module-guide-women .guide-shelves details[open] summary svg {
+  background: var(--guide-accent);
+  color: #fff;
+}
+.module-guide-women .guide-shelves summary span { min-width: 0; overflow-wrap: anywhere; }
+.module-guide-women .guide-shelves ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0 8px 10px;
+  list-style: none;
+}
+.module-guide-women .guide-shelves li { min-width: 0; }
+.module-guide-women .guide-shelves li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--guide-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.module-guide-women .guide-shelves li a::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--guide-rule);
+  transition: background-color 0.18s ease;
+}
+.module-guide-women .guide-shelves li a:hover,
+.module-guide-women .guide-shelves li a:focus-visible {
+  background: var(--guide-tint);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.module-guide-women .guide-shelves li a:hover::before { background: var(--guide-accent); }
+.module-guide-women .guide-shelves summary:focus-visible,
+.module-guide-women .guide-shelves li a:focus-visible {
+  outline: 2px solid var(--guide-accent);
+  outline-offset: -3px;
+}
+@media (max-width: 600px) {
+  .module-guide-women .guide-shelves { gap: 10px; }
+  .module-guide-women .guide-shelves summary { min-height: 52px; padding: 8px 12px; }
+}
 .module-guide-band { padding-block: clamp(24px, 4vw, 44px); border-block: 1px solid var(--guide-rule); background: #f2eee5; }
 .module-guide-directory h2, .module-guide-band h2 {
   font: 500 clamp(1.65rem, 3vw, 2.55rem)/1.2 var(--guide-heading);

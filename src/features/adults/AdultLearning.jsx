@@ -17,7 +17,7 @@ export function AdultDashboard({ language }) {
         <Link className="guide-secondary" to="?view=videos"><PlayCircle size={20} aria-hidden="true" />{copy.watchAndLearn}</Link>
         <SpeechButton text={copy.intro} />
       </GuideHero>
-      <GuideDirectory id="adult-paths" title={copy.all}
+      <GuideDirectory id="adult-paths" title={copy.all} shelvesOpen
         tasks={[
           { to: '?view=practice', icon: Shield, label: copy.exercises },
           {
