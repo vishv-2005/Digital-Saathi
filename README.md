@@ -41,7 +41,7 @@ Follow a guide below for implementation details and verification steps. The publ
 | --- | --- |
 | [main](https://github.com/vishv-2005/Digital-Saathi/tree/main#readme) | Integrated platform, local setup, data handling and production operations. |
 | [kids](https://github.com/vishv-2005/Digital-Saathi/tree/kids#readme) | Children’s activity book, safety games, lessons and videos. |
-| [women](https://github.com/vishv-2005/Digital-Saathi/tree/women#readme) | Adults learning paths, permission guidance and practice scenarios. |
+| [women](docs/branches/women.md) | Adults learning paths, permission guidance and practice scenarios. |
 | [Elderly](https://github.com/vishv-2005/Digital-Saathi/tree/Elderly#readme) | Older-adult simulations, assistance tools and assessment reports. |
 | [SMS-Suraksha](https://github.com/vishv-2005/Digital-Saathi/tree/SMS-Suraksha#readme) | Local message analysis, multilingual rules and evaluation. |
 | [chat-bot](https://github.com/vishv-2005/Digital-Saathi/tree/chat-bot#readme) | Knowledge ingestion, hybrid retrieval, citations and abstention. |
