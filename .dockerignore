@@ -1,6 +1,9 @@
 **
 !package*.json
 !vite.config.js
+!design-system/
+!design-system/digital-saathi/
+!design-system/digital-saathi/tokens.css
 !index.html
 !src/
 !src/**
