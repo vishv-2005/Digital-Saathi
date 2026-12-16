@@ -69,7 +69,7 @@ export default function AdultsPortal() {
       <GuideBar home={t('nav.home')} name={copy.name} backTo={view === 'home' ? undefined : '/adults'}
         helpTo={view === 'help' ? undefined : '?view=help'} help={getEmergencyHelpCopy(language).title} />
       <div ref={content} id="adults-main" className="module-guide-content" tabIndex={-1}>
-        {view === 'home' && <AdultDashboard language={language} />}
+        {view === 'home' && <AdultDashboard language={language} stats={stats} />}
         {view === 'permissions' && <AdultPermissionGuide language={language} />}
         {newTopic && <AdultTopic key={`${view}-${newTopic.id}`} lesson={newTopic} language={language} practice={view === 'practice'}
           completed={progress.completedLessons.includes(newTopic.id)} onComplete={completeLesson} onAnswer={recordScenarioAnswer} />}

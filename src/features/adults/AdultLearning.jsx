@@ -1,41 +1,133 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BarChart3, BookOpen, Landmark, PlayCircle, Shield, Smartphone } from 'lucide-react';
-import { GuideDirectory, GuideHero, GuideTask } from '../../components/ModuleGuide';
+import { ArrowRight, BarChart3, BookOpen, Landmark, LifeBuoy, PlayCircle, Shield, ShieldCheck, Smartphone } from 'lucide-react';
+import { GuideTask } from '../../components/ModuleGuide';
 import SpeechButton from '../../components/SpeechButton';
+import { getEmergencyHelpCopy } from '../../data/emergencyHelp';
 import { getPermissionGuideCopy } from './AdultPermissionGuide';
 import { adultTopicNarration, adultTopics, getAdultCopy, practiceOptions } from './adultPaths';
 
-export function AdultDashboard({ language }) {
+function formatProgressMeta(template, stats) {
+  return template
+    .replace('{lessons}', stats.lessonsDone)
+    .replace('{totalLessons}', stats.totalLessons)
+    .replace('{scenarios}', stats.scenariosDone)
+    .replace('{totalScenarios}', stats.totalScenarios);
+}
+
+export function AdultDashboard({ language, stats }) {
   const copy = getAdultCopy(language);
   const permissionGuide = getPermissionGuideCopy(language);
+  const help = getEmergencyHelpCopy(language);
+  const safeStats = stats || {
+    lessonsDone: 0, totalLessons: 24, scenariosDone: 0, totalScenarios: 19,
+    hasActivity: false, nextLesson: null,
+  };
+  const next = safeStats.nextLesson;
+  const startTo = next ? `?view=learn&module=${next.module.id}&lesson=${next.lesson.id}` : '?view=learn';
+  const cards = [
+    { to: '?view=learn', icon: BookOpen, title: copy.lessons, desc: copy.homeLessonsDesc, meta: copy.homeLessonsMeta },
+    { to: '?view=practice', icon: Shield, title: copy.exercises, desc: copy.homePracticeDesc, meta: copy.homePracticeMeta },
+    { to: '?view=videos', icon: PlayCircle, title: copy.watchAndLearn, desc: copy.homeVideosDesc, meta: copy.homeVideosMeta },
+    { to: '?view=permissions', icon: Smartphone, title: permissionGuide.title, desc: permissionGuide.summary, meta: copy.homePermissionsMeta },
+    { to: '?view=services', icon: Landmark, title: copy.services, desc: copy.homeServicesDesc, meta: copy.homeServicesMeta },
+    {
+      to: '?view=progress', icon: BarChart3, title: copy.progress, desc: copy.homeProgressDesc,
+      meta: formatProgressMeta(copy.homeProgressMeta, safeStats),
+    },
+  ];
   return (
-    <>
-      <GuideHero title={<>{copy.title} <em>{copy.emphasis}</em></>} intro={copy.intro}
-        image="images/adults/shop.webp" imageSize={[1080, 720]} actionsClass="guide-actions">
-        <Link className="guide-start" to="?view=learn">{copy.lessons}<ArrowRight size={20} aria-hidden="true" /></Link>
-        <Link className="guide-secondary" to="?view=videos"><PlayCircle size={20} aria-hidden="true" />{copy.watchAndLearn}</Link>
-        <SpeechButton text={copy.intro} />
-      </GuideHero>
-      <GuideDirectory id="adult-paths" title={copy.all} shelvesOpen
-        tasks={[
-          { to: '?view=practice', icon: Shield, label: copy.exercises },
-          {
-            to: '?view=permissions',
-            icon: Smartphone,
-            label: permissionGuide.title,
-            description: permissionGuide.summary,
-          },
-        ]}
-        groups={[
-          { title: copy.moreLearning, icon: BookOpen, links: [
-            { to: '?view=learn', label: copy.lessons },
-            { to: '?view=videos', label: copy.watchAndLearn },
-          ] },
-          { title: copy.checkLearning, icon: BarChart3, links: [{ to: '?view=progress', label: copy.progress }] },
-          { title: copy.servicesAndSupport, icon: Landmark, links: [{ to: '?view=services', label: copy.services }] },
-        ]} />
-    </>
+    <div className="adult-home">
+      <section className="adult-hero" aria-labelledby="adult-home-title">
+        <div className="container adult-hero-grid">
+          <div className="adult-hero-copy">
+            <p className="adult-hero-badge">
+              <ShieldCheck size={16} aria-hidden="true" />
+              <span>{copy.homeBadge}</span>
+            </p>
+            <h1 id="adult-home-title" className="adult-hero-title" data-wsa-heading tabIndex={-1}>
+              {copy.title} <em>{copy.emphasis}</em>
+            </h1>
+            <p className="adult-hero-lead">{copy.intro}</p>
+            <div className="adult-hero-actions">
+              <Link className="adult-cta" to={startTo}>
+                {safeStats.hasActivity ? copy.homeContinue : copy.homeStart}
+                <ArrowRight size={20} aria-hidden="true" />
+              </Link>
+              <Link className="adult-cta-ghost" to="?view=practice">
+                <Shield size={20} aria-hidden="true" />
+                {copy.exercises}
+              </Link>
+              <SpeechButton text={copy.intro} />
+            </div>
+          </div>
+          <div className="adult-hero-art">
+            <img src={import.meta.env.BASE_URL + 'images/adults/shop.webp'} width="1080" height="720" alt="" fetchpriority="high" />
+          </div>
+        </div>
+      </section>
+
+      <section className="container adult-home-section" aria-labelledby="adult-resources-title">
+        <header className="adult-home-head">
+          <p className="adult-home-kicker">{copy.homeResourcesKicker}</p>
+          <h2 id="adult-resources-title">{copy.homeResourcesTitle}</h2>
+        </header>
+        <div className="adult-card-grid">
+          {cards.map(({ to, icon: Icon, title, desc, meta }) => (
+            <Link key={to} className="adult-card" to={to}>
+              <span className="adult-card-icon"><Icon size={24} aria-hidden="true" /></span>
+              <h3>{title}</h3>
+              <p>{desc}</p>
+              <span className="adult-card-foot">
+                <span>{meta}</span>
+                <ArrowRight size={18} aria-hidden="true" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="container adult-home-section" aria-labelledby="adult-topics-title">
+        <header className="adult-home-head">
+          <p className="adult-home-kicker">{copy.homeTopicsKicker}</p>
+          <h2 id="adult-topics-title">{copy.addedTopics}</h2>
+        </header>
+        <ul className="adult-topic-links">
+          {adultTopics.map(lesson => (
+            <li key={lesson.id}>
+              <Link to={`?view=learn&lesson=${lesson.id}`}>
+                <span>{(lesson[language] || lesson.en)[0]}</span>
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="container adult-home-section adult-home-help" aria-labelledby="adult-help-title">
+        <div className="adult-help-banner">
+          <div className="adult-help-copy">
+            <span className="adult-help-icon"><LifeBuoy size={26} aria-hidden="true" /></span>
+            <div>
+              <p className="adult-home-kicker">{copy.homeHelpKicker}</p>
+              <h2 id="adult-help-title">{copy.homeHelpTitle}</h2>
+              <p className="adult-help-body">{copy.homeHelpBody}</p>
+            </div>
+          </div>
+          <div className="adult-help-side">
+            <Link className="adult-cta adult-cta-light" to="?view=help">
+              {copy.homeHelpCta}
+              <ArrowRight size={20} aria-hidden="true" />
+            </Link>
+            <ul className="adult-help-numbers">
+              <li><a href="tel:112"><strong>112</strong><span>{help.danger}</span></a></li>
+              <li><a href="tel:1930"><strong>1930</strong><span>{help.fraud}</span></a></li>
+              <li><a href="tel:181"><strong>181</strong><span>{help.women}</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
 

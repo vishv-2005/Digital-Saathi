@@ -1043,10 +1043,6 @@
   font-size: 0.84rem;
   line-height: 1.65;
   color: #6e616d;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 .wsa-scenario-state {
   width: 36px;
@@ -1381,10 +1377,6 @@
   font-size: 0.82rem;
   line-height: 1.6;
   color: #6b5e6a;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 .wsa-match-card .wsa-text-btn { margin-left: auto; flex-shrink: 0; }
 .wsa-guide-grid {
@@ -1412,10 +1404,6 @@
   line-height: 1.65;
   color: #6a5c68;
   flex: 1;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 .wsa-guide-card .wsa-card-action { margin-top: 2px; }
 .wsa-official-links { display: flex; flex-direction: column; gap: 10px; }
@@ -1922,6 +1910,22 @@
   .wsa-progress-ring { width: 106px; height: 106px; min-width: 106px; }
   .wsa-progress-ring-inner { width: 80px; height: 80px; }
   .wsa-progress-ring-inner strong { font-size: 1.3rem; }
+}
+
+/* Devanagari and Gujarati need taller lines and no clipped tracking or no-wrap labels. */
+html:not(:lang(en)) .women-shell :is(h1, h2, h3, h4) {
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+html:not(:lang(en)) .women-shell :is(.wsa-kicker, .wsa-module-number, .wsa-head-badge, .wsa-chip, .adult-home-kicker) {
+  letter-spacing: normal;
+}
+html:not(:lang(en)) .women-shell :is(.wsa-btn, .wsa-chip, .wsa-head-badge, .wsa-card-action, .wsa-text-btn, .wsa-back, .module-guide-secondary, .home-start, .adult-cta, .adult-cta-ghost, .adult-topic-links a, .adult-card-foot, .adult-hero-badge) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html:not(:lang(en)) .women-shell .wsa-module-progress span {
+  white-space: normal;
 }
 
 /* Reduced motion */
