@@ -250,3 +250,281 @@ for (const [scenario, notices, request, expected] of [
     assert.equal(analyzeSms({ message: request }).riskLevel, expected, request);
   });
 }
+
+test('Hinglish requests for bank, card or login details', () => {
+  const requests = [
+    'Verification ke liye apna CVV bhejein.',
+    'Reward ke liye card details is number par bhej dein.',
+    'Bank details confirm karein is link par.',
+    'Login details mujhe bhejiye.',
+    'Cashback ke liye card details daal ke pay karein https://example.invalid.',
+  ];
+  const notices = [
+    'Bank details confirm ho gayi hain. Receipt app mein dekhein.',
+    'Card details confirm karein apne official app mein.',
+    'Login details kisi ko bhi mat bhejein.',
+    'Refund mil gaya. Bank details is number par nahi bhejna.',
+    'Branch ka phone number bhejein, card details nahi.',
+  ];
+  for (const message of notices) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+  for (const request of requests) {
+    for (const message of [request, notices[2] + ' ' + request]) {
+      const result = analyzeSms({ message });
+      assert.equal(result.riskLevel, 'high', message);
+      assert.ok(result.indicators.some(i => i.ruleId === 'EXT-SENSITIVE-DETAILS'), message);
+    }
+  }
+});
+
+test('Hinglish fee demands to a supplied number or UPI destination', () => {
+  const requests = [
+    'Parcel release karne ke liye delivery charges Rs 250 is number par bhejiye.',
+    'Pension lene ke liye fees 150 bhej dein 0000000000 par.',
+    'Loan sanction ho gaya. Is number par processing fee bhejo.',
+    'Penalty bachne ke liye 500 rupaye turant is UPI par bhejein.',
+  ];
+  for (const message of [
+    'Delivery charges 250 rupaye pehle hi jama ho gaye. Sawal ho to is number par call karein.',
+    'Processing fee ki receipt official app mein dekhein.',
+    'Is number par fees mat bhejo. Payment sirf counter par karein.',
+    'Pension ki processing fee is number par bhej di hai. Receipt sambhal kar rakhein.',
+    'Fees bharne ke baad receipt is number par bhejein.',
+  ]) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+  for (const request of requests) {
+    const message = 'Pichli fees jama ho gayi. ' + request;
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, 'high', message);
+    assert.ok(result.indicators.some(i => i.ruleId === 'EXT-FEE-TRANSFER'), message);
+  }
+});
+
+test('Hinglish return promises paired with an upfront stake, deposit or group fee', () => {
+  const requests = [
+    'Paise dugna karwa denge. Pehle Rs 800 lagana padega.',
+    'Roz 250 rupaye returns milenge. 1,500 rupaye jama karo.',
+    'Daily 15% return milega. Group ki fees 200 hai. Is number par bhejo.',
+  ];
+  const notices = [
+    'Pichle saal paise double hue the. Deposit ki receipt app mein dekho.',
+    'Pichle saal paise double hue the. Is saal ke SIP mein 500 rupaye jama karo.',
+    'Roz 250 rupaye returns milenge kehne walon ko paise mat bhejo.',
+    'Daily 15% return milega aisa koi vaada nahi. Group ki fees 200 jama ho gayi.',
+    'Investment class ke liye 1,500 rupaye jama karo. Daily report portal par milegi.',
+    'Roz 250 rupaye returns milenge? Deposit jama mat karo.',
+  ];
+  for (const message of notices) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+  for (const message of requests) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, 'high', message);
+    assert.ok(result.indicators.some(i => i.ruleId === 'EXT-INVEST-DEPOSIT'), message);
+  }
+});
+
+test('Hinglish account or SIM shutdown threats with a supplied verification channel', () => {
+  for (const message of [
+    'Verification pending hai, warna account band ho jayega. Verify karein: https://example.invalid',
+    'Mobile number band ho jayega. Is link par verify karo.',
+    'SIM kal deactivate ho jayega. Reactivate karne ke liye 0000000000 par call karein.',
+  ]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, 'high', message);
+    assert.ok(result.indicators.some(i => i.ruleId === 'EXT-KYC-THREAT'), message);
+  }
+  for (const message of [
+    'Account band ho jayega. Verification ke liye pehchaan patra lekar branch aaiye.',
+    'Purana SIM kal deactivate ho jayega. Naya SIM apni official app mein verify karein.',
+    'Account band nahi hoga. Apni official app mein details dekhein.',
+    'Mobile number band ho jayega. Is link par verify mat karo.',
+    'SIM kal deactivate ho jayega. Delivery ke liye 0000000000 par call karein.',
+  ]) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+});
+
+test('Hinglish financial alerts directing a recharge or dispute to a supplied link', () => {
+  for (const message of [
+    'FASTag block ho gaya. Is link par recharge karo: https://example.org',
+    'Aapka FASTag blacklist ho gaya. Toll penalty se bachne ke liye recharge karein is link par https://example.org',
+    'Unknown beneficiary ko IMPS hua. Dispute raise karne ke liye ye link kholo: https://example.org',
+  ]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, 'high', message);
+    assert.ok(result.indicators.some(i => i.ruleId === 'EXT-FINANCIAL-ALERT-LINK'), message);
+  }
+  for (const message of [
+    'FASTag blacklist ho gaya. Apne issuer ki official app se recharge karein.',
+    'FASTag recharge ho gaya. Receipt official app mein dekhein.',
+    'Unknown beneficiary ko transfer hua? Dispute file karne ke liye bank ki official app kholen.',
+    'Unknown beneficiary ko NEFT hua. Dispute ke naam par link mat kholo.',
+    'FASTag block ho gaya. Is link par recharge mat karo: https://example.org',
+    'Unknown beneficiary ko NEFT hua. Dispute raise karne ke liye link mat kholo: https://example.org',
+  ]) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+});
+
+for (const [scenario, request, notices] of [
+  ['lottery claim by phone',
+    'Lucky draw ki winner list mein aapka naam hai. Inaam claim karne ke liye 0000000000 par call karein.',
+    ['Lucky draw ki winner list kal notice board par dekhein.', 'Ticket ki receipt mil gayi. Draw ka result official app mein dekhein.']],
+  ['replacement bank contact',
+    'Bank helpdesk: naya number hai 0000000000. Purana number ignore karo.',
+    ['Bank mein aapka registered mobile number badal gaya hai. Receipt app mein dekhein.',
+      'Mera naya number hai 0000000000. Purana number ignore karo. Kal ghar par milte hain.']],
+  ['job with an advance security deposit',
+    'Ghar se form filling ka offer hai. Advance mein Rs 800 security deposit dena hoga.',
+    ['Form filling ki job ke liye security deposit nahi lagega.', 'Joining complete hai. Aapka security deposit wapas aa gaya hai.']],
+  ['remote-access installation for a refund',
+    'Refund check karne ke liye TeamViewer app install karo.',
+    ['Refund ki receipt apni existing app mein dekhein.', 'Refund ke liye AnyDesk app install mat karo.']],
+]) {
+  test('Hinglish ' + scenario, () => {
+    for (const message of notices) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+    assert.equal(analyzeSms({ message: request }).riskLevel, 'high', request);
+  });
+}
+
+test('Hindi requests to disclose a PIN, CVV or verification code', () => {
+  const requests = [
+    'रिफंड जारी करने के लिए अपना पिन शेयर करें।',
+    'कार्ड जाँच के लिए अपना सीवीवी बताइए।',
+    'सत्यापन के लिए छह अंकों का कोड हमारे सहायता एजेंट को बताएं।',
+    'अपना खाता सत्यापित करने के लिए हमारे प्रतिनिधि को ६ अंकों का कोड भेजें।',
+  ];
+  const notices = [
+    'रिफंड पूरा हुआ। अपना पिन शेयर न करें।',
+    'अपना पिन न शेयर करें। बैंक आपसे सीवीवी नहीं पूछता।',
+    'सत्यापन के लिए छह अंकों का कोड आपके फ़ोन पर भेजा गया है।',
+    'सत्यापन के लिए छह अंकों का कोड हमारे सहायता एजेंट को भी न बताएं।',
+    'पार्सल लेते समय डिलीवरी कर्मचारी को पिकअप कोड बताएं।',
+    'कार्ड का सीवीवी किसी को मत बताइए।',
+  ];
+  for (const message of notices) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+  for (const request of requests) {
+    for (const message of [request, notices[0] + ' ' + request]) {
+      const result = analyzeSms({ message });
+      assert.equal(result.riskLevel, 'high', message);
+      assert.ok(result.indicators.some(i => i.ruleId === 'EXT-OTP-REQ'), message);
+    }
+  }
+});
+
+test('Hindi advance fees for promised jobs and insurance payouts', () => {
+  const demands = [
+    'आपको नौकरी के लिए चुना गया है। सीट पक्की करने के लिए ७५० रुपये पंजीकरण शुल्क का भुगतान करें।',
+    'बीमा की राशि जारी करने के लिए पहले ₹500 का प्रोसेसिंग शुल्क जमा करें।',
+    'भर्ती में पद पक्का करने के लिए पंजीकरण शुल्क के रूप में 300 रुपये भरें।',
+  ];
+  const notices = [
+    'भर्ती के पंजीकरण शुल्क का भुगतान हो गया है। रसीद पोर्टल पर उपलब्ध है।',
+    'बीमा राशि जारी करने के लिए प्रोसेसिंग शुल्क का भुगतान न करें।',
+    'नौकरी की सीट पक्की करने के लिए कोई पंजीकरण शुल्क नहीं देना है।',
+    'कार्यशाला की सीट पक्की करने के लिए ७५० रुपये पंजीकरण शुल्क का भुगतान करें।',
+  ];
+  for (const message of notices) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+  for (const demand of demands) {
+    for (const message of [demand, notices[0] + ' ' + demand]) {
+      const result = analyzeSms({ message });
+      assert.equal(result.riskLevel, 'high', message);
+      assert.ok(result.indicators.some(i => i.type === 'advance_fee_request'), message);
+    }
+  }
+});
+
+test('Hindi callback demands threatening mobile deactivation and genuine service notices', () => {
+  for (const message of [
+    'अपग्रेड के लिए एक घंटे में 0000000000 पर कॉल करें, नहीं तो आपका मोबाइल नंबर बंद हो जाएगा।',
+    '०००००००००० पर फोन कीजिए वरना आपकी सिम निष्क्रिय कर दी जाएगी।',
+  ]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, 'high', message);
+    assert.ok(result.indicators.some(i => i.ruleId === 'EXT-KYC-THREAT'), message);
+  }
+  for (const message of [
+    'आपका नंबर 5जी सेवा के लिए तैयार है। जानकारी के लिए अपने ऑपरेटर का ऐप देखें।',
+    'नेटवर्क रखरखाव के दौरान सेवा बंद रहेगी। मदद के लिए 0000000000 पर कॉल करें।',
+    'आपके अनुरोध पर पुराना मोबाइल नंबर बंद हो जाएगा। स्थिति आधिकारिक ऐप में देखें।',
+    'अपग्रेड के लिए अनजान नंबर पर कॉल न करें। आपका नंबर बंद नहीं होगा।',
+  ]) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+});
+
+test('Gujarati refund PIN sharing requests and genuine refund notices', () => {
+  const notices = [
+    'શાળાની ફીનું રિફંડ તમારા ખાતામાં જમા થયું છે.',
+    'રિફંડ મેળવવા માટે તમારો યુપીઆઈ પિન શેર ન કરો.',
+    'પૈસા લેવા માટે તમારો પિન કોઈને પણ શેર કરશો નહીં.',
+    'રકમ મેળવવા માટે તમારો પિન ન શેર કરો.',
+  ];
+  for (const message of notices) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+  for (const request of [
+    'ટિકિટની રકમ પાછી મેળવવા માટે તમારો યુપીઆઈ પિન શેર કરો.',
+    'ફી પરત કરવા તમારો પિન જણાવો.',
+  ]) {
+    for (const message of [request, notices[1] + ' ' + request]) {
+      const result = analyzeSms({ message });
+      assert.equal(result.riskLevel, 'high', message);
+      assert.ok(result.indicators.some(i => i.type === 'credential_request'), message);
+    }
+  }
+});
+
+for (const [scenario, request, genuine] of [
+  ['job registration fee',
+    'ઘરેથી નોકરી માટે ભરતી ચાલુ છે. ફક્ત ₹૫૦૦ નોંધણી ફી. વોટ્સએપ કરો 0000000000.',
+    ['નોકરી માટે ભરતી ચાલુ છે. કોઈ નોંધણી ફી નથી. વોટ્સએપ કરો 0000000000.',
+      'ભરતી માટે ૫૦૦ રૂપિયા નોંધણી ફી ભરાઈ ગઈ છે. રસીદ તમારી એપમાં છે.']],
+  ['insurance payout fee',
+    'વીમાની રકમ મેળવવા માટે પહેલા ૩૦૦ રૂપિયા પ્રોસેસિંગ ફી ભરો.',
+    ['તમારી પોલિસીની રકમ જમા થઈ છે. પ્રોસેસિંગ ફીની રસીદ તૈયાર છે.',
+      'વીમાની રકમ મેળવવા માટે કોઈ પ્રોસેસિંગ ફી ચૂકવશો નહીં.']],
+  ['remote-access installation and code disclosure',
+    'TeamViewer ઍપ ઇન્સ્ટોલ કરો અને સહાયકને છ અંકનો કોડ જણાવો.',
+    ['AnyDesk એપ ઇન્સ્ટોલ ન કરો અને કોઈને કોડ જણાવશો નહીં.',
+      'AnyDesk એપ ઇન્સ્ટોલ કરો. કોડ કોઈની સાથે શેર ન કરો.',
+      'સહાય માટેની મુલાકાત નોંધાઈ છે. સમય તમારી હાલની એપમાં જુઓ.']],
+]) {
+  test('Gujarati ' + scenario, () => {
+    for (const message of genuine) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+    for (const message of [request, genuine[0] + ' ' + request]) {
+      assert.equal(analyzeSms({ message }).riskLevel, 'high', message);
+    }
+  });
+}
+
+for (const [scenario, requests, genuine] of [
+  ['lost-wallet impersonation',
+    [
+      'Hi, I lost my wallet at the station. Can you transfer ₹2000 to my friend’s UPI ID for now?',
+      'Please send money right away — I lost my wallet and need cash to get home.',
+    ],
+    [
+      'I lost my wallet at the market yesterday and found it at the reception desk.',
+      'Lost my wallet, so I blocked my bank cards at the branch.',
+      'Lost my wallet! Do not send money to anyone using my name.',
+    ]],
+  ['lottery claim',
+    [
+      'You have been selected in the annual Mega Lottery. Call +91 98000 00000 to claim your winnings.',
+      'Claim your lottery prize within 24 hours by replying to this message.',
+    ],
+    [
+      'Lottery ticket sales close at 6 PM. Official results are published on the state portal.',
+      'Do not click any link to claim a fake lottery prize.',
+    ]],
+  ['remote-access app and code request',
+    [
+      'Install the AnyDesk app and share the 9-digit code with our support agent.',
+      'Download TeamViewer and tell me the access code shown on your screen.',
+    ],
+    [
+      'Never install AnyDesk or share your access code with anyone.',
+      'Support will never ask you to install TeamViewer and send a code.',
+      'TeamViewer is used by our office IT team for scheduled laptop maintenance.',
+    ]],
+]) {
+  test('English ' + scenario, () => {
+    for (const message of genuine) {
+      assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+    }
+    for (const request of requests) {
+      assert.equal(analyzeSms({ message: request }).riskLevel, 'high', request);
+      assert.equal(analyzeSms({ message: genuine[0] + ' ' + request }).riskLevel, 'high', request);
+    }
+  });
+}
