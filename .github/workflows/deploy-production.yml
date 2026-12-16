@@ -1,6 +1,10 @@
 name: Production
 on:
   workflow_call:
+    secrets:
+      OCI_HOST: {required: true}
+      OCI_SSH_PRIVATE_KEY: {required: true}
+      OCI_SSH_KNOWN_HOSTS: {required: true}
     inputs:
       web: {required: true, type: string}
       api: {required: true, type: string}
@@ -36,7 +40,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          [[ $HOST =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ && -n $HOST_KEYS && -n $KEY ]]
+          if [[ ! $HOST =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ || -z $HOST_KEYS || -z $KEY ]]; then
+            echo "::error::Check the production environment and the three required OCI secrets."
+            exit 1
+          fi
           umask 077
           dir=$(mktemp -d)
           trap 'rm -f "$dir/key" "$dir/hosts"' EXIT

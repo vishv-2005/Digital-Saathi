@@ -97,6 +97,10 @@ jobs:
       contents: read
       packages: read
     uses: ./.github/workflows/deploy-production.yml
+    secrets:
+      OCI_HOST: ${{ secrets.OCI_HOST }}
+      OCI_SSH_PRIVATE_KEY: ${{ secrets.OCI_SSH_PRIVATE_KEY }}
+      OCI_SSH_KNOWN_HOSTS: ${{ secrets.OCI_SSH_KNOWN_HOSTS }}
     with:
       web: ${{ needs.publish.outputs.web }}
       api: ${{ needs.publish.outputs.api }}
