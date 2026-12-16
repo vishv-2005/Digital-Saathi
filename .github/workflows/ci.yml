@@ -1,0 +1,102 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.24.0'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+      - name: Check locked dependencies and audit
+        run: |
+          for dir in . backend; do
+            (cd "$dir" && npm ci --no-audit && npm audit --audit-level=high)
+          done
+      - name: Install ffprobe for video validation
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Test frontend, API and deployment
+        run: |
+          node --test 'src/**/*.test.js'
+          npm --prefix backend test
+          python3 -m unittest discover -s src/features/kids/video-learning/scripts/tests
+          for script in deploy/*.sh; do bash -n "$script"; done
+          deploy/test-release.sh
+      - name: Build and verify assets
+        run: |
+          VITE_API_BASE_URL=/api npm run build
+          python3 deploy/check-assets.py
+      - name: Validate production and development Compose
+        run: |
+          export SITE_HOST=localhost DB_PASSWORD=validation ADMIN_API_KEY=validation REVIEWER_API_KEY=validation
+          docker compose -f docker-compose.yml config -q
+          docker compose -f compose.production.yaml config -q
+  images:
+    needs: validate
+    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/images
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      web: ${{ steps.push.outputs.web }}
+      api: ${{ steps.push.outputs.api }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/images
+      - name: Publish tested images and record immutable digests
+        id: push
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          trap 'docker logout ghcr.io' EXIT
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for service in web api; do
+            repo="ghcr.io/vishv-2005/digital-saathi-$service"
+            ref="$repo:$GITHUB_SHA"
+            docker tag "ci-$service" "$ref"
+            docker push "$ref"
+            digest=$(docker inspect -f '{{range .RepoDigests}}{{println .}}{{end}}' "$ref" | grep "^$repo@sha256:" | cut -d@ -f2)
+            [[ $digest =~ ^sha256:[a-f0-9]{64}$ ]]
+            echo "$service=$digest" >> "$GITHUB_OUTPUT"
+            echo "$repo@$digest" >> "$GITHUB_STEP_SUMMARY"
+          done
+  production:
+    needs: publish
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.OCI_CD_ENABLED == 'true'
+    permissions:
+      contents: read
+      packages: read
+    uses: ./.github/workflows/deploy-production.yml
+    with:
+      web: ${{ needs.publish.outputs.web }}
+      api: ${{ needs.publish.outputs.api }}

@@ -904,3 +904,7 @@ Digital Saathi integrates a privacy-preserving SMS fraud detection feature that 
 - **Production build:** `npm run build`
 
 See `docs/phase-10-sms-suraksha/` for full architecture decisions, source attribution, verification logs, and completion report.
+
+## CI/CD and deployment
+
+Pull requests to main run application and container checks. Main publishes tested web and API images to GHCR. OCI deployment is opt-in and uses immutable digests with rollback. See the [release and recovery guide](docs/CI-CD-DEPLOYMENT.md) before enabling production.
