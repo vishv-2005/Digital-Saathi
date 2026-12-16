@@ -528,3 +528,43 @@ for (const [scenario, requests, genuine] of [
     }
   });
 }
+
+test('English loan offers conditional on an upfront fee', () => {
+  for (const request of [
+    'Your loan has been preapproved. A processing fee of INR 900 is required. Reply YES to continue.',
+    'Regarding your loan application: to release the funds, pay the processing fee in advance.',
+    'To disburse your loan, please pay GST charges of Rs.750 upfront.',
+    'Please pay the processing fee before we can release your loan.',
+  ]) assert.equal(analyzeSms({ message: request }).riskLevel, 'high', request);
+  for (const notice of [
+    'Your loan was disbursed today. The processing fee was deducted from the proceeds.',
+    'Your loan is pre-approved. No processing fee is required. Reply YES to proceed.',
+    'Your loan has been pre-approved. A processing fee of INR 900 is listed in your agreement.',
+    'To disburse your loan, you do not need to pay GST charges in advance.',
+  ]) assert.equal(analyzeSms({ message: notice }).riskLevel, 'low', notice);
+});
+
+for (const [scenario, ruleId, request, notices] of [
+  ['lost-wallet transfer', 'EXT-LOST-WALLET',
+    'I lost my wallet on the train. Please transfer INR 2500 to this UPI ID. I can repay you tonight.',
+    ['I lost my wallet on the train. Can you send me the station number?',
+      'I lost my wallet. Do not send money to this UPI ID.']],
+  ['lottery contact', 'EXT-LOTTERY',
+    'Your phone number was selected in our lottery draw. Email our agent to claim your winnings.',
+    ['The lottery draw results are available. Check your ticket in the official app.',
+      'Your mobile number was updated. Your lottery tickets are available in your account.']],
+  ['remote-access code', 'EXT-REMOTE-APP-CODE',
+    'Install TeamViewer and send the access code to our technician.',
+    ['Your support appointment is confirmed. You can check its status in the app.',
+      'Install AnyDesk only for an approved support session. Never share the access code.',
+      'Install TeamViewer and enter the code on your own device.']],
+]) {
+  test('English ' + scenario, () => {
+    for (const message of notices) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+    for (const message of [request, notices[0] + ' ' + request]) {
+      const result = analyzeSms({ message });
+      assert.equal(result.riskLevel, 'high', message);
+      assert.ok(result.indicators.some(i => i.ruleId === ruleId), message);
+    }
+  });
+}
