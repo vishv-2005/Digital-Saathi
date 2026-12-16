@@ -26,7 +26,7 @@ function maskAdvice(text) {
     .replace(/\b(?:never|do not|don't|dont) click[^.!\n]{0,28}\bto (?:update|verify)\b/gi, '.')
     .replace(/\b(?:no need to|(?:do not|don't|dont) (?:have|need) to) (?:pay|enter)\b/gi, '.')
     .replace(NEGATED_ACTION, '.')
-    .replace(/(?:न|मत|नहीं)\s*(?:बताएं|बताएँ|भेजें|दें|करें|डालें|साझा करें|शेयर करें)|(?:ન|નહીં)\s*(?:આપો|મોકલો|જણાવો|કરો|શેર કરો)/gu, '.')
+    .replace(/(?<![\p{L}\p{M}])(?:न|मत|नहीं)\s*(?:बताएं|बताएँ|बताइए|भेजें|दें|करें|डालें|साझा करें|शेयर करें)|(?:ન|નહીં)\s*(?:આપો|મોકલો|જણાવો|કરો|શેર કરો)/gu, '.')
     .replace(/\b(?:mat|nahi|na)\s+(?:karo|karna|bhejo|aapo|moklo|batana)\b/gi, '.');
 }
 
@@ -114,6 +114,18 @@ const FEE_TRANSFER_REQUESTS = [
 const DAILY_RETURN_PROMISE = String.raw`\b(?:daily|roz|har din)\s+\d{1,7}(?:\s*[-–]\s*\d{1,7})?\s*(?:%|percent|rupaye|rupees)?\s+returns?\s+(?:company\s+)?(?:milta hai|milenge|milega|degi|denge)\b`;
 const RETURN_PROMISE = new RegExp(String.raw`\b(?:paisa|paise|pese)\s+(?:double|dugna|duguna)\b(?!\s+(?:hue|hua|huye|nahi|nahin)\b)|${DAILY_RETURN_PROMISE}`, 'i');
 
+const HINDI_RUPEE_AMOUNT = String.raw`(?:₹\s*)?\p{Nd}[\p{Nd},]{0,12}(?:\s*(?:रुपये|रुपए|रुपया))?`;
+const HINDI_UPFRONT_FEE = String.raw`(?:(?:एकमुश्त|पंजीकरण|रजिस्ट्रेशन|प्रोसेसिंग|प्रसंस्करण)\s+){0,2}(?:शुल्क|फीस)`;
+const HINDI_FEE_DEMAND = String.raw`के\s+लिए\s+(?:पहले\s+)?(?:${HINDI_RUPEE_AMOUNT}\s+(?:का\s+)?)?${HINDI_UPFRONT_FEE}\s+(?:(?:के रूप में\s+)?${HINDI_RUPEE_AMOUNT}\s+)?(?:का\s+)?(?:भुगतान करें|जमा करें|चुकाएं|चुकाएँ|भरें)`;
+
+const HINDI_CALLBACK = String.raw`(?<!\p{Nd})(?:\+91[ -]?)?\p{Nd}{5}[ -]?\p{Nd}{5}\s+पर\s+(?:कॉल|फोन|फ़ोन)\s+(?:करें|करो|कीजिए)`;
+const HINDI_MOBILE_SHUTDOWN = String.raw`(?:(?:आपका|आपकी)\s+)?(?:मोबाइल\s+(?:नंबर|नम्बर)|नंबर|नम्बर|सिम(?:\s+कार्ड)?)\s+(?:स्थायी रूप से\s+)?(?:बंद|निष्क्रिय|ब्लॉक)\s+(?:हो|कर\s+(?:दिया|दी))\s+जा(?:ए|ये)(?:गा|गी)`;
+const HINDI_CALLBACK_OR_SHUTDOWN = new RegExp(String.raw`${HINDI_CALLBACK}[\s,।.!]+(?:अन्यथा|वरना|वर्ना|नहीं\s+तो)\s+${HINDI_MOBILE_SHUTDOWN}`, 'u');
+
+const HINDI_DISCLOSE = String.raw`(?:बताएं|बताएँ|बताइए|बताइये|बताओ|भेजें|भेजिए|शेयर करें|साझा करें)`;
+const HINDI_CODE = String.raw`(?:(?:\p{Nd}{1,2}|चार|छह|छ:|छः|आठ)\s+अंकों\s+का\s+कोड|सत्यापन\s+कोड)`;
+const HINDI_SUPPORT_RECIPIENT = String.raw`(?:(?:हमारे|अपने)\s+)?(?:सहायता\s+)?(?:एजेंट|प्रतिनिधि)(?:\s+\p{Nd}{10})?\s+को`;
+
 export const EXTENDED_RULES = Object.freeze([
   {
     id: 'EXT-BANK-CONTACT-CHANGE',
@@ -187,6 +199,9 @@ export const EXTENDED_RULES = Object.freeze([
     severity: 'high',
     messageKey: 'sms.warning.otpRequest',
     patterns: [
+      new RegExp(String.raw`सीवीवी\s+${HINDI_DISCLOSE}`, 'u'),
+      new RegExp(String.raw`${HINDI_CODE}\s+${HINDI_SUPPORT_RECIPIENT}\s+${HINDI_DISCLOSE}`, 'u'),
+      new RegExp(String.raw`${HINDI_SUPPORT_RECIPIENT}\s+${HINDI_CODE}\s+${HINDI_DISCLOSE}`, 'u'),
       /\b(?:send|share|forward|tell|provide|reply with)\b[^.!?]{0,36}\b(?:verification|login|security|one[- ]time|whatsapp)\s+(?:code|password)\b/i,
       /\b(?:otp|pin|password|cvv)\b[^.!?]{0,24}\b(?:bhejo|batao|aapo|moklo|batavo|share karo)\b/i,
       /(?:ओटीपी|पासवर्ड|પિન|ઓટીપી|otp).{0,24}(?:भेजो|बताओ|बताएँ|મોકલી આપો)/i,
@@ -206,6 +221,7 @@ export const EXTENDED_RULES = Object.freeze([
     messageKey: 'sms.warning.kycThreat',
     patterns: [
       SHUTDOWN_VERIFY_REQUEST,
+      HINDI_CALLBACK_OR_SHUTDOWN,
       /\b(?:verify|update)\s+(?:(?:your|my|the)\s+)?(?:aadhaar|pan|kyc)\s+online\b/i,
       /\b(?:verify|update|reactivate|complete)\b[^.!?]{0,30}\b(?:aadhaar|pan|kyc)\b[^!?]{0,65}\b(?:https?|click|link|online now|immediately|avoid|urgent)\b/i,
       /\b(?:kyc|aadhaar|pan)\b.{0,50}\b(?:click|tap|https?|bit\.ly)\b/i,
@@ -253,6 +269,17 @@ export const EXTENDED_RULES = Object.freeze([
     severity: 'high',
     messageKey: 'sms.warning.feeTransfer',
     patterns: FEE_TRANSFER_REQUESTS,
+  },
+  {
+    id: 'EXT-HINDI-JOB-PAYOUT-FEE',
+    category: 'payment_request',
+    type: 'advance_fee_request',
+    severity: 'high',
+    messageKey: 'sms.warning.advanceFee',
+    patterns: [
+      new RegExp(String.raw`(?:नौकरी|भर्ती|नियुक्ति).{0,160}?(?:सीट|जगह|पद)\s+पक्क[ाी]\s+करने\s+${HINDI_FEE_DEMAND}`, 'u'),
+      new RegExp(String.raw`(?:पॉलिसी|बीमा|बोनस).{0,160}?(?:राशि|बोनस)\s+(?:जारी करने|पाने|प्राप्त करने)\s+${HINDI_FEE_DEMAND}`, 'u'),
+    ],
   },
   {
     id: 'EXT-ADVANCE-FEE',

@@ -273,3 +273,25 @@ test('Engine: Performance on max-length 5000-char input completes within 50ms', 
   assert.equal(res.analysisStatus, 'completed');
   assert.ok(elapsedMs < 50, `Expected <50ms, took ${elapsedMs.toFixed(2)}ms`);
 });
+
+test('Hindi payment receipts distinguish transaction IDs from sensitive numbers and PIN requests', () => {
+  for (const receipt of [
+    'भीम यूपीआई से आपका भुगतान सफल रहा। लेनदेन आईडी 123456789012।',
+    'आपका भुगतान सफल रहा। लेन-देन आईडी: 987654321012।',
+  ]) {
+    const result = analyzeSms({ message: receipt });
+    assert.equal(result.riskLevel, RISK_LEVELS.LOW);
+    assert.deepEqual(result.indicators, []);
+
+    const withPinRequest = analyzeSms({ message: receipt + ' अपना पिन शेयर करें।' });
+    assert.equal(withPinRequest.riskLevel, RISK_LEVELS.HIGH);
+    assert.ok(withPinRequest.indicators.some(i => i.type === 'credential_request'));
+
+    const withIdentityNumber = analyzeSms({ message: receipt + ' आधार संख्या 1234-5678-9012।' });
+    assert.ok(withIdentityNumber.indicators.some(i => i.ruleId === 'ORIG-RX-05'));
+  }
+  for (const message of [
+    'भुगतान सफल रहा। संख्या 123456789012।',
+    'भुगतान असफल रहा। लेनदेन आईडी 123456789012।',
+  ]) assert.ok(analyzeSms({ message }).indicators.some(i => i.ruleId === 'ORIG-RX-05'));
+});

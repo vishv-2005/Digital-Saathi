@@ -379,3 +379,67 @@ for (const [scenario, request, notices] of [
     assert.equal(analyzeSms({ message: request }).riskLevel, 'high', request);
   });
 }
+
+test('Hindi requests to disclose a PIN, CVV or verification code', () => {
+  const requests = [
+    'रिफंड जारी करने के लिए अपना पिन शेयर करें।',
+    'कार्ड जाँच के लिए अपना सीवीवी बताइए।',
+    'सत्यापन के लिए छह अंकों का कोड हमारे सहायता एजेंट को बताएं।',
+    'अपना खाता सत्यापित करने के लिए हमारे प्रतिनिधि को ६ अंकों का कोड भेजें।',
+  ];
+  const notices = [
+    'रिफंड पूरा हुआ। अपना पिन शेयर न करें।',
+    'अपना पिन न शेयर करें। बैंक आपसे सीवीवी नहीं पूछता।',
+    'सत्यापन के लिए छह अंकों का कोड आपके फ़ोन पर भेजा गया है।',
+    'सत्यापन के लिए छह अंकों का कोड हमारे सहायता एजेंट को भी न बताएं।',
+    'पार्सल लेते समय डिलीवरी कर्मचारी को पिकअप कोड बताएं।',
+    'कार्ड का सीवीवी किसी को मत बताइए।',
+  ];
+  for (const message of notices) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+  for (const request of requests) {
+    for (const message of [request, notices[0] + ' ' + request]) {
+      const result = analyzeSms({ message });
+      assert.equal(result.riskLevel, 'high', message);
+      assert.ok(result.indicators.some(i => i.ruleId === 'EXT-OTP-REQ'), message);
+    }
+  }
+});
+
+test('Hindi advance fees for promised jobs and insurance payouts', () => {
+  const demands = [
+    'आपको नौकरी के लिए चुना गया है। सीट पक्की करने के लिए ७५० रुपये पंजीकरण शुल्क का भुगतान करें।',
+    'बीमा की राशि जारी करने के लिए पहले ₹500 का प्रोसेसिंग शुल्क जमा करें।',
+    'भर्ती में पद पक्का करने के लिए पंजीकरण शुल्क के रूप में 300 रुपये भरें।',
+  ];
+  const notices = [
+    'भर्ती के पंजीकरण शुल्क का भुगतान हो गया है। रसीद पोर्टल पर उपलब्ध है।',
+    'बीमा राशि जारी करने के लिए प्रोसेसिंग शुल्क का भुगतान न करें।',
+    'नौकरी की सीट पक्की करने के लिए कोई पंजीकरण शुल्क नहीं देना है।',
+    'कार्यशाला की सीट पक्की करने के लिए ७५० रुपये पंजीकरण शुल्क का भुगतान करें।',
+  ];
+  for (const message of notices) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+  for (const demand of demands) {
+    for (const message of [demand, notices[0] + ' ' + demand]) {
+      const result = analyzeSms({ message });
+      assert.equal(result.riskLevel, 'high', message);
+      assert.ok(result.indicators.some(i => i.type === 'advance_fee_request'), message);
+    }
+  }
+});
+
+test('Hindi callback demands threatening mobile deactivation and genuine service notices', () => {
+  for (const message of [
+    'अपग्रेड के लिए एक घंटे में 0000000000 पर कॉल करें, नहीं तो आपका मोबाइल नंबर बंद हो जाएगा।',
+    '०००००००००० पर फोन कीजिए वरना आपकी सिम निष्क्रिय कर दी जाएगी।',
+  ]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, 'high', message);
+    assert.ok(result.indicators.some(i => i.ruleId === 'EXT-KYC-THREAT'), message);
+  }
+  for (const message of [
+    'आपका नंबर 5जी सेवा के लिए तैयार है। जानकारी के लिए अपने ऑपरेटर का ऐप देखें।',
+    'नेटवर्क रखरखाव के दौरान सेवा बंद रहेगी। मदद के लिए 0000000000 पर कॉल करें।',
+    'आपके अनुरोध पर पुराना मोबाइल नंबर बंद हो जाएगा। स्थिति आधिकारिक ऐप में देखें।',
+    'अपग्रेड के लिए अनजान नंबर पर कॉल न करें। आपका नंबर बंद नहीं होगा।',
+  ]) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+});
