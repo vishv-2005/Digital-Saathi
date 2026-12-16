@@ -14,7 +14,7 @@ export default function Footer() {
           <div>
             <div className="footer-brand">
               <img
-                src="/images/logo/saathi-book.png"
+                src={`${import.meta.env.BASE_URL}images/logo/saathi-book.png`}
                 alt=""
                 width="40"
                 height="40"

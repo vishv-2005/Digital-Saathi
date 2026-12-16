@@ -23,21 +23,8 @@ import {
 import MarkdownMessage from '../../components/MarkdownMessage';
 import SourceDetailModal from '../../components/SourceDetailModal';
 
-function getWelcomeMessage(language) {
-  return {
-    id: 'welcome',
-    role: 'assistant',
-    text:
-      language === 'hi'
-        ? 'नमस्ते! मैं डिजिटल साथी हूँ। मुझसे UPI सुरक्षा, पासवर्ड, संदिग्ध संदेश या सरकारी डिजिटल सेवाओं के बारे में कोई भी प्रश्न पूछें!'
-        : language === 'gu'
-        ? 'નમસ્તે! હું ડિજિટલ સાથી છું. મને UPI સુરક્ષા, પાસવર્ડ, શંકાસ્પદ સંદેશા કે સરકારી ડિજિટલ સેવાઓ વિશે કોઈપણ પ્રશ્ન પૂછો!'
-        : 'Hello! I am Digital Saathi. Ask me any question about UPI awareness, strong passwords, suspicious messages, or online safety!',
-    relatedLessonIndex: 0,
-    relatedSection: 'kids-learn',
-    citations: [],
-  };
-}
+import { getWelcomeMessage } from './kidsWelcome';
+import { chatNarration, replyLanguage } from '../../utils/chatNarration';
 
 export default function KidsAIAssistant({ onNavigateSection, onJumpToLesson, onOpenPracticeTab }) {
   const { language, t } = useLanguage();
@@ -137,6 +124,8 @@ export default function KidsAIAssistant({ onNavigateSection, onJumpToLesson, onO
     const aiMessage = {
       id: `a-${Date.now()}`,
       role: 'assistant',
+      speechUrl: replyObj.speechUrl,
+      language: replyLanguage(replyObj.reply, language),
       text: replyObj.reply,
       citations: Array.isArray(replyObj.citations) ? replyObj.citations : [],
       abstained: Boolean(replyObj.abstained),
@@ -151,7 +140,8 @@ export default function KidsAIAssistant({ onNavigateSection, onJumpToLesson, onO
     // Automatically speak the response if it was submitted via voice
     if (isFromVoice && replyObj.reply) {
       setTimeout(() => {
-        speakText(replyObj.reply, language, {
+        speakText(chatNarration(replyObj.reply), aiMessage.language, {
+          speechUrl: aiMessage.speechUrl,
           onStart: () => setSpeaking(true),
           onEnd: () => setSpeaking(false),
           onError: (errorMsg) => {
@@ -409,8 +399,8 @@ export default function KidsAIAssistant({ onNavigateSection, onJumpToLesson, onO
                 <div key={msg.id} className={`ai-msg-row ${msg.role}`}>
                   {msg.role === 'assistant' && (
                     <img
-                      src="/images/kids/cyber-buddy.svg"
-                      alt="Cyber Buddy"
+                      src={`${import.meta.env.BASE_URL}images/logo/digital-saathi-logo.svg`}
+                      alt=""
                       className="ai-avatar-img"
                     />
                   )}
@@ -465,7 +455,7 @@ export default function KidsAIAssistant({ onNavigateSection, onJumpToLesson, onO
 
                     {msg.role === 'assistant' && (
                       <div className="ai-bubble-actions">
-                        <SpeechButton text={msg.text} />
+                        <SpeechButton text={chatNarration(msg.text)} speechLanguage={msg.language} speechUrl={msg.speechUrl} />
 
                         {onJumpToLesson && relatedLesson && (
                           <button
@@ -506,8 +496,8 @@ export default function KidsAIAssistant({ onNavigateSection, onJumpToLesson, onO
             {loading && (
               <div className="ai-msg-row assistant">
                 <img
-                  src="/images/kids/cyber-buddy.svg"
-                  alt="Cyber Buddy"
+                  src={`${import.meta.env.BASE_URL}images/logo/digital-saathi-logo.svg`}
+                  alt=""
                   className="ai-avatar-img"
                 />
                 <div className="ai-bubble assistant" role="status">

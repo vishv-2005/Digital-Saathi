@@ -14,17 +14,17 @@
 | Project duration | 7–17 December 2026 |
 | Public exhibition | Second week of January 2027 |
 | Repository | [vishv-2005/Digital-Saathi](https://github.com/vishv-2005/Digital-Saathi) |
-| Team size | 23 students: 8 Elderly, 8 Kids, 7 Women (proposed allocation) |
+| Team size | 23 students: 8 Elderly, 8 Kids, 7 Adults (proposed allocation; the former Women team now owns the Adults portal) |
 | Languages | English (`en`), Hindi (`hi`, हिन्दी), Gujarati (`gu`, ગુજરાતી) |
 
-> **Status and authority.** This README records the repository as inspected on 9 December 2026 and sets proposed collaboration rules for the project. The existing app and package files are the source of truth for current behavior and dependencies. Text marked **Proposed** is a target or process recommendation, not a claim that it is already implemented or configured. Confirm member names, GitHub handles, assignments, and exhibition details with the team and faculty before treating placeholders as final.
+> **Status and authority.** This README records the repository as inspected on 16 December 2026 and sets proposed collaboration rules for the project. The existing app and package files are the source of truth for current behavior and dependencies. Text marked **Proposed** is a target or process recommendation, not a claim that it is already implemented or configured. Confirm member names, GitHub handles, assignments, and exhibition details with the team and faculty before treating placeholders as final.
 
 ## Contents
 
 - [Project purpose and academic alignment](#project-purpose-and-academic-alignment)
 - [Current implementation](#current-implementation-verified)
 - [Getting started](#getting-started)
-- [Product scope and priorities](#product-scope-and-priorities-proposed)
+- [Product scope and priorities](#product-scope-and-priorities)
 - [Architecture and ownership](#architecture-and-ownership)
 - [Team roster and responsibilities](#team-roster-and-responsibilities-proposed)
 - [GitHub collaboration workflow](#github-collaboration-workflow-proposed)
@@ -37,6 +37,7 @@
 - [Quality assurance and release readiness](#quality-assurance-and-release-readiness)
 - [Exhibition preparation](#exhibition-preparation-proposed)
 - [Decision log and project contacts](#decision-log-and-project-contacts)
+- [Phase 10 - SMS Suraksha](#phase-10--sms-suraksha-sms-safety-checker)
 
 ## Project purpose and academic alignment
 
@@ -56,101 +57,74 @@ Until then, treat the platform objectives above as the project brief, and treat 
 
 ## Current implementation (verified)
 
-Repository inventory at the time of inspection:
+Repository inventory at the time of inspection (abbreviated to the main paths):
 
 ```text
 Digital-Saathi/
+├── backend/                      Express API + PostgreSQL/pgvector
+│   ├── src/{config,controllers,db,middleware,models,routes,services}
+│   ├── tests/
+│   ├── server.js
+│   └── .env.example
+├── deploy/                       Production Dockerfile, Caddyfile, deployment notes
+├── docs/phase-10-sms-suraksha/    SMS Suraksha architecture, decisions, reports
 ├── public/
-│   ├── favicon.svg
-│   └── images/
-│       ├── elderly/elderly-emblem.svg
-│       ├── kids/cyber-buddy.svg
-│       ├── logo/digital-saathi-logo.svg
-│       └── women/women-emblem.svg
+│   ├── images/{adults,elderly,home,kids,logo,women}/
+│   ├── narration/
+│   └── videos/
+├── scripts/narration/            Speech and short-video rendering helpers
 ├── src/
-│   ├── components/
-│   │   ├── AccessibilityToolbar.jsx
-│   │   ├── BackToTop.jsx
-│   │   ├── Footer.jsx
-│   │   ├── GameFeedback.jsx
-│   │   ├── HomeHeroIllustration.jsx
-│   │   ├── LanguageSelector.jsx
-│   │   ├── LessonCard.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── ProgressBar.jsx
-│   │   ├── QuizCard.jsx
-│   │   ├── SpeechButton.jsx
-│   │   └── SectionCard.jsx
-│   ├── data/
-│   │   ├── games.js
-│   │   ├── lessons.js
-│   │   ├── quizzes.js
-│   │   └── translations.js
+│   ├── components/               Shared UI (Navbar, Footer, SpeechButton, ModuleGuide, ...)
+│   ├── data/                     Kids lessons/quizzes, translations, articles, home and chatbot copy
 │   ├── features/
-│   │   ├── elderly/ElderlyPlaceholder.jsx
-│   │   ├── kids/
-│   │   │   ├── CyberChallengeGame.jsx
-│   │   │   ├── KidsGames.jsx
-│   │   │   ├── KidsHelp.jsx
-│   │   │   ├── KidsHero.jsx
-│   │   │   ├── KidsLessons.jsx
-│   │   │   ├── KidsProgress.jsx
-│   │   │   ├── KidsQuiz.jsx
-│   │   │   ├── PasswordBuilder.jsx
-│   │   │   ├── RealOrFakeGame.jsx
-│   │   │   ├── SafeUnsafeGame.jsx
-│   │   │   └── ScamSimulator.jsx
-│   │   └── women/WomenPlaceholder.jsx
-│   ├── hooks/
-│   │   ├── useLanguage.js
-│   │   └── useProgress.js
-│   ├── pages/
-│   │   ├── Elderly.jsx
-│   │   ├── Home.jsx
-│   │   ├── Kids.jsx
-│   │   └── Women.jsx
-│   ├── styles/
-│   │   ├── accessibility.css
-│   │   ├── global.css
-│   │   ├── home.css
-│   │   ├── kids.css
-│   │   ├── navbar.css
-│   │   └── sections.css
-│   ├── utils/
-│   │   ├── speech.js
-│   │   └── storage.js
+│   │   ├── adults/               Adults topics and app-permission guide
+│   │   ├── cyber-safety/         SMS Suraksha checker
+│   │   ├── elderly/              Elderly portal and learning modules
+│   │   ├── kids/                 Kids portal, games, videos and activity book
+│   │   ├── lesson-videos/        Short video library
+│   │   └── women/                Adults portal composition + shared Women/Adults screens
+│   ├── hooks/                    Language, accessibility, progress, voice conversation
+│   ├── pages/                    Admin, Adults, Elderly, Home, Kids, SmsSuraksha
+│   ├── services/                 API client
+│   ├── styles/                   Shared CSS
+│   ├── utils/                    Storage, speech, narration, video progress
 │   ├── App.jsx
 │   └── main.jsx
+├── compose.production.yaml       Production web + API + database stack
+├── docker-compose.yml            Local PostgreSQL + pgvector
 ├── index.html
-├── .gitignore
-├── package-lock.json
-├── package.json
+├── package.json / package-lock.json
 ├── README.md
 └── vite.config.js
 ```
 
 ### What exists and what remains proposed
 
-| Area | Verified current state |
+| Area | Verified current state (16 December 2026) |
 |---|---|
-| App and routes | React app using `BrowserRouter`; routes `/`, `/kids`, `/women`, `/elderly`; unknown routes redirect home. |
-| Kids | Implemented portal composed of lessons, games, scam simulator, quizzes, progress, and help sections. The existing README reports 8 lessons, 4 interactive games, a scam simulator, and 40 quiz questions; preserve these while validating content changes. |
-| Women and Elderly | Each route currently renders a single placeholder component in its own `src/features/<audience>/` directory. These are not completed portals. |
-| Localization | `src/hooks/useLanguage.js` provides a global React context, stores the selected code, updates `document.documentElement.lang`, and looks up strings in `src/data/translations.js` with English fallback. |
-| Text to speech | `src/utils/speech.js` plays locally hosted Indian English, Hindi, and Gujarati recordings. New or unavailable recordings can use a matching browser voice. |
-| Accessibility preference | `src/App.jsx` stores the larger-text preference and toggles the `large-text` document class. `AccessibilityToolbar` and `accessibility.css` provide the related UI/style. |
-| Progress | `src/hooks/useProgress.js` currently stores Kids-only progress: completed lessons/games/challenge levels, best scam score, quiz scores, stars, and derived badges. Its reset removes only the Kids progress key. |
-| Persistence | `src/utils/storage.js` prefixes keys with `digital_saathi_khj227_`, JSON encodes values, and catches storage errors. Current logical keys include `language`, `large_text`, and `kids_progress`. |
-| Styling | Existing CSS files are imported from `src/main.jsx`; CSS variables and audience-specific styles already exist. Preserve the established design and coordinate global changes. |
-| Tooling | `package.json` defines `dev`, `build`, and `preview`; no test, lint, or format scripts are defined. Do not tell contributors to run scripts that do not exist. |
-| Backend/accounts | No backend, authentication, or user account flow appears in the inspected app. |
-| Repository support files | `.gitignore` exists and excludes dependency/build output, common editor/OS files, and package-manager logs. No `.github/`, `docs/`, or `tests/` path appeared in the repository inventory. Those additions are proposed and require a reviewed task. |
+| App and routes | React 18 + React Router 7 using `BrowserRouter`. Routes: `/`, `/kids`, `/adults`, `/elderly`, `/cyber-safety/message-checker`, and `/admin/knowledge`. `/women` redirects to `/adults`; `/cyber-safety/sms-checker` redirects to `/cyber-safety/message-checker`; unknown routes redirect home. |
+| Kids | Implemented portal: lessons, games, scam simulator, quizzes, progress, help, AI assistant, activity book, video learning, government services, practice centre, and knowledge admin. |
+| Adults | Implemented portal at `/adults` (formerly `/women`): home dashboard, written topics and practice scenarios, short video library with Women/Men audience filters, app-permission guide, government services, emergency help, progress, and read-aloud in English, Hindi, and Gujarati. `/women` redirects here for old links. |
+| Women | No standalone Women portal remains. The `/women` route redirects to `/adults`; the Adults portal composition and several reusable screens still live under `src/features/women/` (`AdultsPortal.jsx`, `WomenLearn.jsx`, `WomenPractice.jsx`, `WomenProgress.jsx`, and the services view). `WomenDashboard.jsx` and `WomenPlaceholder.jsx` are no longer imported. |
+| Elderly | Implemented portal: guided lessons, practice lab, smartphone learning, payment learning, cyber-safety dashboard, safety checkup, government services, family safety, video lessons, community workshops/volunteer toolkit, assessments/quiz/report, and help-now. |
+| SMS Suraksha | Client-side SMS scam checker at `/cyber-safety/message-checker` (`src/features/cyber-safety/sms-checker/`), linked from Home, the Elderly cyber-safety dashboard, and the Kids practice centre. Messages are analysed in the browser and never stored or sent to the backend. |
+| Admin | `/admin/knowledge` requires an admin API key and manages AI knowledge content through the backend. |
+| Localization | Shared UI uses `LanguageProvider`/`useLanguage()` with `src/data/translations.js` plus `homeCopy`, `chatbotCopy`, and `emergencyHelp`. Feature-local catalogs include `kidsTranslations.js`, `women/i18n/`, Elderly translation packs, SMS translations, and `adultPaths.js`. English fallback is defensive only. |
+| Text to speech | `src/utils/speech.js` plays recordings indexed in `narrationIndex.json` and falls back to browser voices. The backend can also render spoken chatbot replies when local TTS models are configured. |
+| Accessibility preference | `useAccessibility` stores text size, high contrast, and simplified navigation, applies the document classes, and `AccessibilityToolbar` provides the UI. |
+| Progress | `useProgress` stores Kids progress; `useWomenProgress` stores Adults progress (`women_progress`); `useElderlyProgress` and Elderly sub-features store their own keys; `videoProgressStore` tracks video positions. |
+| Persistence | `src/utils/storage.js` prefixes keys with `digital_saathi_khj227_`, JSON encodes values, and catches storage errors. Keys include `language`, `text_size`, `large_text`, `high_contrast`, `simplified_nav`, `kids_progress`, `women_progress`, `elderly_progress`, and Elderly feature keys. |
+| Styling | Shared CSS lives in `src/styles/`; feature styles are scoped in each feature (for example `features/women/women.css`, `features/elderly/elderly.css`, `features/kids/activityBook.css`, and the SMS checker CSS). |
+| Tooling | The frontend `package.json` defines `dev`, `build`, and `preview`; no test, lint, or format script is defined, though `node --test` suites exist across features. `backend/package.json` defines `start`, `dev`, `test`, and `migrate`. |
+| Backend | `backend/` is an Express API with PostgreSQL/pgvector (`backend/src/db`), plus content, AI/RAG, progress, achievements, and admin routes. It runs in in-memory mode when `DATABASE_URL` is unset. There are no end-user accounts; admin/reviewer access uses API keys. |
+| Deployment assets | `deploy/` contains a production Dockerfile and Caddyfile; `compose.production.yaml` and `docker-compose.yml` describe the production stack and the local Postgres. No public deployment URL is documented in the repository. |
+| Repository support files | `docs/` (SMS Suraksha records), `deploy/`, `backend/`, `scripts/`, `.dockerignore`, and the Compose files exist. `.github/` is still absent. |
 
 This inventory is a snapshot, not an assertion that every listed behavior has been independently tested. Update this section in the same pull request whenever architecture or implementation materially changes.
 
 ### Current package baseline
 
-`package.json` and the lockfile currently specify React / React DOM `^18.3.1`, Vite `^5.4.11`, `@vitejs/plugin-react` `^4.3.4`, React Router DOM `^6.28.0`, and Lucide React `^0.468.0`. JavaScript and JSX are used. The package scripts are:
+`package.json` and the lockfile currently specify React / React DOM `^18.3.1`, Vite `^7.3.8`, `@vitejs/plugin-react` `^4.3.4`, React Router DOM `^7.18.7`, Lucide React `^0.468.0`, React Markdown `^10.1.0`, and Remark GFM `^4.0.1`. JavaScript and JSX are used. The frontend package scripts are:
 
 | Command | Current purpose |
 |---|---|
@@ -160,15 +134,16 @@ This inventory is a snapshot, not an assertion that every listed behavior has be
 
 The lockfile is authoritative for resolved package versions. Keep `package.json` and `package-lock.json` in sync for approved dependency changes.
 
-**Node version proposal:** standardize on Node.js 22 LTS and npm 10 for this project. [Vite 5's documented runtime floor is Node.js 18+](https://v5.vite.dev/guide/), so Node 22 is within the existing Vite major's supported range; the [Node.js release schedule](https://github.com/nodejs/release) lists the 22.x line as LTS. Record the chosen version in one shared repository version file or `engines` field only after maintainers approve the enforcement change. The repository currently has no `engines` field or Node version file, so the recommendation is not yet enforced. Do not silently add a runtime constraint as part of a feature PR.
+**Node version:** Vite 7 requires Node.js 20.19+ or 22.12+ ([Vite guide](https://vite.dev/guide/)). The production Dockerfile uses `node:24-bookworm-slim`; for local development use Node.js 22 LTS or newer with npm 10+. `package.json` currently has no `engines` field or Node version file, so this is a recommendation, not an enforced constraint. Do not silently add a runtime constraint as part of a feature PR.
 
 ## Getting started
 
 ### Prerequisites
 
 - Git.
-- Node.js and npm. Proposed team baseline: Node.js 22 LTS with npm 10; see the compatibility note above.
+- Node.js and npm. Recommended: Node.js 22 LTS or newer with npm 10; Vite 7 requires Node.js 20.19+ or 22.12+. See the compatibility note above.
 - A current browser with JavaScript enabled. Speech voices vary by browser, operating system, and installed language packs.
+- Optional: Docker Desktop (or another Compose provider) and PostgreSQL with pgvector to run the backend with a database.
 
 ### Clone and run
 
@@ -190,9 +165,23 @@ npm run build
 npm run preview
 ```
 
-There is no documented deployment URL or configured deployment workflow in the inspected repository. Do not publish a guessed URL.
+### Run the backend (optional)
 
-## Product scope and priorities (proposed)
+The API is only needed for AI/knowledge, admin content, and server-side progress features. The frontend works without it.
+
+```sh
+docker compose up -d            # PostgreSQL + pgvector on port 5433
+cd backend
+npm ci
+cp .env.example .env           # Windows PowerShell: Copy-Item .env.example .env
+npm run dev                    # or: npm start
+```
+
+Set `DATABASE_URL` in `backend/.env` (the example shows the local Compose URL) and generate `ADMIN_API_KEY`/`REVIEWER_API_KEY`. The server verifies pgvector and runs the SQL migrations on startup; `npm run migrate` runs them manually. Leave `TTS_MODELS`/`TTS_PYTHON` unset unless local speech models are installed. `src/services/api.js` reads `VITE_API_BASE_URL` and defaults to `http://localhost:5000/api` in development.
+
+No public deployment URL is documented in the repository. Production assets for a single-server Docker/Caddy deployment, including PostgreSQL with pgvector, are described in `deploy/README.md` and `compose.production.yaml`. Do not publish a guessed URL.
+
+## Product scope and priorities
 
 The project has one application with three audience portals. A portal is a learning pathway, not an eligibility gate: people may use any portal regardless of age or gender. Content must be respectful, practical, and appropriate to its audience.
 
@@ -203,32 +192,32 @@ The project has one application with three audience portals. A portal is a learn
 | MVP (existing work to preserve, then refine) | Optional additions after MVP review |
 |---|---|
 | Computer/smartphone and internet basics; safe searching; passwords; personal information/privacy; cyberbullying and stranger safety; misinformation; responsible use; trusted-adult help. | Additional age-appropriate scenarios, captions/transcripts, more practice scenarios, optional non-competitive badges. |
-| Existing lessons, Real or Fake, Password Builder, Safe or Unsafe, Cyber Safety Challenge, Spot the Scam, quizzes, progress, and help flow. | Additional game modes only when they teach a clear objective and can be maintained in all three languages. |
+| Existing lessons, Real or Fake, Password Builder, Safe or Unsafe, Cyber Safety Challenge, Spot the Scam, quizzes, progress, help flow, AI learning assistant, activity book, short video lessons, and government services. | Additional game modes only when they teach a clear objective and can be maintained in all three languages. |
 
 Do not add public leaderboards, addictive reward loops, real chat, or collection of identifying information about children. Stars and badges must remain low-pressure learning feedback.
 
 ### Elderly portal — `/elderly`
 
-**Objective:** help senior citizens use essential digital services independently and safely. The current page is a placeholder.
+**Objective:** help senior citizens use essential digital services independently and safely. The portal is implemented.
 
-| MVP proposal | Optional enhancements |
+| Current (verified) | Optional enhancements |
 |---|---|
-| Smartphone/touchscreen basics; calls and video calls; WhatsApp messages/voice notes; safe internet search; UPI and QR safety; banking, OTP/KYC, fake-call and remote-access scam awareness; essential digital services; what to do after suspected cyber fraud. | Guided service walkthroughs, practice call/message scenarios, simulator variations, printable large-type takeaways. |
+| Guided lessons; practice lab; smartphone learning; UPI/payment learning; cyber-safety dashboard; safety checkup; government services; family safety; video lessons; community workshops and volunteer toolkit; assessments, quiz and report; emergency help now. | More service walkthroughs, extra simulator variations, printable large-type takeaways. |
 | Large, readable text; simple step-by-step language; clear navigation; read-aloud where available; no mandatory time limits. | User-selectable pace and additional device illustrations. |
 
-### Women portal — `/women`
+### Adults portal — `/adults`
 
-**Objective:** support digital confidence, financial independence, online safety, and access to opportunities. The current page is a placeholder.
+**Objective:** support digital confidence and everyday online safety for adults, with topic suggestions for Women and Men audiences. The portal is implemented, and `/women` redirects to `/adults`.
 
-| MVP proposal | Optional enhancements |
+| Current (verified) | Optional enhancements |
 |---|---|
-| Smartphone/internet and communication basics; UPI/digital banking safety; safe shopping; job search and fake job offers; social privacy; harassment response/reporting; verified government services; entrepreneurship and safe online selling. | Business presence planning, more service walkthroughs, additional privacy scenarios. |
+| Dashboard; written lessons and practice scenarios (scams, harassment, deepfakes, shopping refunds, surveillance, privacy, lottery, insurance impersonation, payment fraud, job scams); short video library with Women/Men filters; app-permission guide; government services; emergency help; local progress; read-aloud in English, Hindi, and Gujarati. | More service walkthroughs, additional privacy scenarios, and business-safety planning. |
 
-Do not use stereotypes or imply a user's interests from their gender. Any user may access any portal.
+Do not use stereotypes or infer a user's interests from their gender. The Women/Men filters only suggest topics; any learner may open any lesson.
 
 ### Shared Digital Practice Lab (proposed)
 
-Build reusable practice engines for UPI/payment safety, QR awareness, OTP fraud, WhatsApp communication, password habits, online shopping, fake jobs, suspicious messages, government-service navigation, smartphone settings, and phishing awareness. Portals may provide audience-appropriate framing, but should reuse approved common simulator logic instead of creating incompatible copies.
+Practice engines already exist in several portals (SMS Suraksha, the Kids games and scam simulator, the Adults scenarios and permission guide, and the Elderly UPI/WhatsApp/scam simulators and smartphone practice). Build and reuse common practice engines for UPI/payment safety, QR awareness, OTP fraud, WhatsApp communication, password habits, online shopping, fake jobs, suspicious messages, government-service navigation, smartphone settings, and phishing awareness. Portals may provide audience-appropriate framing, but should reuse approved common simulator logic instead of creating incompatible copies.
 
 Every simulator must:
 
@@ -242,7 +231,7 @@ Every simulator must:
 
 ### Existing architecture
 
-`src/App.jsx` owns the router and app-wide providers. `src/pages/` contains route-level composition. `src/features/kids/` contains Kids-specific sections and activities. `src/features/women/` and `src/features/elderly/` currently contain placeholders. `src/components/`, `src/hooks/`, `src/data/`, `src/utils/`, and `src/styles/` are shared today. `public/images/` contains static SVG artwork grouped by audience and logo.
+`src/App.jsx` owns the router and app-wide providers. `src/pages/` contains route-level composition for Home, Kids, Adults, Elderly, SMS Suraksha, and Admin. `src/features/` contains audience and domain features: `kids/`, `adults/` (topics and permission guide), `women/` (the Adults portal shell plus shared Adults/Women screens), `elderly/`, `cyber-safety/sms-checker/`, and `lesson-videos/`. Shared code lives in `src/components/`, `src/hooks/`, `src/data/`, `src/services/`, `src/utils/`, and `src/styles/`. `public/` holds images, narration, and videos. `backend/` is the Express + PostgreSQL API, and `deploy/` holds the production Docker/Caddy assets.
 
 ### Proposed architecture direction
 
@@ -252,26 +241,32 @@ Proposed target shape, showing the existing paths to extend and explicitly label
 
 ```text
 Digital-Saathi/
-├── public/images/                     # existing static images, grouped by audience
+├── public/                            # images, narration and videos
+├── backend/                           # Express API, PostgreSQL/pgvector schema and services
+├── deploy/                            # production Dockerfile, Caddyfile and deployment notes
+├── docs/                              # SMS Suraksha records; a decision log is still proposed
 ├── src/
-│   ├── components/                    # existing shared UI
+│   ├── components/                    # shared UI
 │   ├── features/
-│   │   ├── kids/                      # existing implemented portal
-│   │   ├── elderly/                   # existing placeholder; expand in place
-│   │   ├── women/                     # existing placeholder; expand in place
+│   │   ├── kids/                      # Kids portal
+│   │   ├── adults/                    # Adults topics and permission guide
+│   │   ├── women/                     # Adults portal shell + shared Adults/Women screens
+│   │   ├── elderly/                   # Elderly portal
+│   │   ├── cyber-safety/              # SMS Suraksha
+│   │   ├── lesson-videos/             # Short video library
 │   │   └── practice-lab/              # proposed reusable simulator logic, if approved
-│   ├── pages/                         # existing route compositions
-│   ├── data/                          # existing lessons, quizzes, games, translations
-│   ├── hooks/                         # existing language and progress state
-│   ├── utils/                         # existing storage and speech helpers
-│   └── styles/                        # existing global and feature CSS
-├── docs/                              # proposed decision log and team records
+│   ├── pages/                         # route compositions
+│   ├── data/                          # Kids lessons, quizzes, games, translations
+│   ├── hooks/                         # language, accessibility, progress, voice
+│   ├── services/                      # API client
+│   ├── utils/                         # storage, speech and narration helpers
+│   └── styles/                        # shared CSS
 ├── tests/                             # proposed, only after test tooling/ownership is agreed
 ├── .github/                           # proposed templates, CODEOWNERS, workflow rules
-├── .gitignore                         # existing
-├── package.json / package-lock.json   # existing
-├── vite.config.js                     # existing
-└── README.md                          # this document
+├── package.json / package-lock.json
+├── compose.production.yaml / docker-compose.yml
+├── vite.config.js
+└── README.md
 ```
 
 Do not create `src/assets/` merely to match a template: static images are already organized under `public/images/`. The proposed practice-lab folder would hold shared simulation behavior, not a new route or a fourth audience portal; each audience feature may consume the reusable behavior through an agreed interface.
@@ -281,39 +276,52 @@ flowchart TD
   User[Visitor] --> Router[src/App.jsx · React Router]
   Router --> Home[src/pages/Home.jsx]
   Router --> KidsPage[src/pages/Kids.jsx]
-  Router --> WomenPage[src/pages/Women.jsx]
+  Router --> AdultsPage["src/pages/Adults.jsx<br/>/women redirects here"]
   Router --> ElderlyPage[src/pages/Elderly.jsx]
+  Router --> SmsPage["src/pages/SmsSuraksha.jsx<br/>/cyber-safety/message-checker"]
+  Router --> AdminPage["src/pages/Admin.jsx<br/>/admin/knowledge"]
   KidsPage --> KidsFeatures[src/features/kids/ · implemented]
-  WomenPage --> WomenFeatures[src/features/women/ · placeholder today]
-  ElderlyPage --> ElderlyFeatures[src/features/elderly/ · placeholder today]
-  Home --> Shared[src/components/ · shared UI]
-  KidsFeatures --> Shared
-  WomenFeatures -. proposed reuse .-> Shared
-  ElderlyFeatures -. proposed reuse .-> Shared
+  AdultsPage --> AdultsPortal[src/features/women/AdultsPortal.jsx]
+  AdultsPortal --> AdultFeatures[src/features/adults/ · topics and permission guide]
+  AdultsPortal --> WomenScreens[src/features/women/ · shared Adults/Women screens]
+  ElderlyPage --> ElderlyFeatures[src/features/elderly/ · implemented]
+  SmsPage --> SmsEngine[src/features/cyber-safety/sms-checker/ · client-side]
+  AdminPage --> Api[backend/ · Express API]
+  KidsFeatures --> Shared[src/components/ · shared UI]
+  AdultFeatures --> Shared
+  WomenScreens --> Shared
+  ElderlyFeatures --> Shared
   Shared --> Language[src/hooks/useLanguage.js + src/data/translations.js]
-  Shared --> Progress[src/hooks/useProgress.js · Kids progress today]
+  Shared --> Progress[src/hooks/useProgress.js · Kids]
   Shared --> Storage[src/utils/storage.js · localStorage]
   Shared --> Speech[src/utils/speech.js · recorded narration and browser fallback]
   Content[src/data/ · lessons, quizzes, games] --> KidsFeatures
+  Api --> Db[(PostgreSQL + pgvector)]
 ```
 
 | Existing path | Purpose and current owner | Change rule |
 |---|---|---|
 | `src/features/kids/` | Kids portal UI and activities; Kids Team. | Kids Team may own scoped work here; preserve current functionality and coordinate shared API needs. |
-| `src/features/elderly/` | Elderly placeholder; Elderly Team. | Team-owned feature scope after issue assignment. |
-| `src/features/women/` | Women placeholder; Women Team. | Team-owned feature scope after issue assignment. |
+| `src/features/elderly/` | Elderly portal; Elderly Team. | Team-owned feature scope after issue assignment. |
+| `src/features/adults/` | Adults topics and app-permission guide; Adults Team. | Team-owned feature scope after issue assignment. |
+| `src/features/women/` | Adults portal composition and shared Adults/Women screens (legacy folder name); Adults Team. | Protected while `/women` redirects to `/adults`; coordinate with the Adults lead. |
+| `src/features/cyber-safety/` | SMS Suraksha checker engine and UI. | Keep analysis client-side; never transmit or store real SMS content. |
 | `src/features/practice-lab/` | **Proposed** reusable simulator engines shared by portals. | Integration coordinator owns the interface; affected portal leads review behavior and content requirements. Create only after a shared issue approves its scope. |
 | `src/pages/` | Route-level page composition; shared integration. | Protected: changes require issue and integration review. Keep audience UI inside that audience's feature directory where practical. |
 | `src/components/` | Shared reusable presentation components. | Protected: component API changes require issue, affected team-lead review, migration notes, and isolated PR. |
-| `src/hooks/` | Shared language and progress state. | Protected; coordinate all consumers before changing behavior or stored data. |
-| `src/data/translations.js` | Current centralized UI string catalog. | Shared and release-critical; all three languages must stay structurally equivalent. |
-| `src/data/lessons.js`, `quizzes.js`, `games.js` | Current learning data. | Shared today; new audience data should be clearly segmented and approved. A future feature-local data file may be proposed if it avoids disrupting existing imports. |
-| `src/utils/` | Shared storage and speech helpers. | Protected; preserve storage keys and graceful failure behavior. |
-| `src/styles/` | Global and feature stylesheets. | Global sheets are protected. Feature styling must be scoped and must not override unrelated screens. |
-| `public/images/` | Static image assets; organize within audience folders. | Keep filenames descriptive, optimize assets, provide appropriate alt text in UI. |
+| `src/hooks/` | Shared language, accessibility, progress and voice state. | Protected; coordinate all consumers before changing behavior or stored data. |
+| `src/services/` | API client and shared request helpers. | Protected; coordinate with the backend maintainer before changing contracts. |
+| `src/data/translations.js` (and other shared catalogs) | Shared UI string catalogs. | Release-critical; every language must stay structurally equivalent. |
+| `src/data/lessons.js`, `quizzes.js`, `games.js` | Kids learning data. | Shared today; new audience data should be clearly segmented and approved. A future feature-local data file may be proposed if it avoids disrupting existing imports. |
+| `src/utils/` | Shared storage, speech and narration helpers. | Protected; preserve storage keys and graceful failure behavior. |
+| `src/styles/` | Global stylesheets. | Global sheets are protected. Feature styling must be scoped and must not override unrelated screens. |
+| `public/images/`, `public/narration/`, `public/videos/` | Static media assets; organize within audience folders. | Keep filenames descriptive, optimize assets, provide appropriate alt text in UI. |
+| `backend/` | Express API, PostgreSQL schema and AI/knowledge services; backend maintainer. | Protected: schema or API changes need an issue, migration notes and review. |
+| `deploy/`, `compose.production.yaml`, `docker-compose.yml` | Deployment and container configuration; designated maintainer. | Maintainer-only; require written rationale and a compatibility note. |
 | `src/App.jsx`, `src/main.jsx`, `index.html` | App bootstrap, providers, routing, document shell. | Protected; integration lead/maintainer approval required. |
 | `package.json`, `package-lock.json`, `vite.config.js` | Dependencies and build configuration. | Maintainer-only changes by reviewed, isolated PR with rationale. |
-| `docs/`, `tests/`, `.github/` | **Proposed** locations for decision records, test assets, and GitHub templates/rules. | Create only through an approved issue; these directories do not currently exist. |
+| `docs/` | Existing SMS Suraksha records; a decision log is still proposed. | Add records through reviewed PRs; do not rewrite history. |
+| `tests/`, `.github/` | **Proposed** locations for shared test assets and GitHub templates/rules. | Create only through an approved issue; these directories do not currently exist. |
 
 **Feature registration:** the current route table is in `src/App.jsx`, and the current audience page components are in `src/pages/`. New portal sections should be composed by that portal's page, using the existing route. Add or change top-level routes only through a shared integration issue. Shared functionality belongs in an approved shared component or utility; never import another team's private feature component directly.
 
@@ -333,7 +341,10 @@ flowchart TD
 |---|---|---|
 | `src/features/kids/**` | Kids Team | Kids lead; shared reviewer if a shared API is affected |
 | `src/features/elderly/**` | Elderly Team | Elderly lead; shared reviewer if a shared API is affected |
-| `src/features/women/**` | Women Team | Women lead; shared reviewer if a shared API is affected |
+| `src/features/adults/**` | Adults Team | Adults lead; shared reviewer if a shared API is affected |
+| `src/features/women/**` | Adults Team (shared screens) | Adults lead; shared reviewer if a shared API is affected |
+| `src/features/cyber-safety/**` | SMS Suraksha owner | SMS Suraksha lead; privacy reviewer |
+| `backend/**`, `deploy/**`, Compose files | Backend/deployment maintainer | All team leads; written rationale and compatibility note |
 | `src/data/**` | Relevant content owner + integration coordinator | Affected portal lead; localization reviewer for translated data |
 | `src/components/**`, `src/hooks/**`, `src/utils/**` | Platform integration coordinator / designated maintainer | All affected team leads |
 | `src/pages/**`, `src/App.jsx`, `src/main.jsx`, `index.html` | Platform integration coordinator | Affected team leads |
@@ -350,7 +361,11 @@ No `.github/CODEOWNERS` file is present in the inspected repository. Once real G
 # Proposed template: replace placeholders with actual GitHub usernames.
 /src/features/kids/                 @<kids-lead>
 /src/features/elderly/              @<elderly-lead>
-/src/features/women/                 @<women-lead>
+/src/features/adults/               @<adults-lead>
+/src/features/women/                @<adults-lead>
+/src/features/cyber-safety/         @<sms-suraksha-lead>
+/backend/                           @<backend-maintainer>
+/deploy/                            @<backend-maintainer>
 /src/components/                     @<integration-lead>
 /src/hooks/                           @<integration-lead>
 /src/utils/                           @<integration-lead>
@@ -369,7 +384,7 @@ CODEOWNERS identifies requested reviewers and can participate in GitHub review r
 
 ## Team roster and responsibilities (proposed)
 
-All names and usernames are intentionally blank. One existing team leader (E01, K01, or W01) should be selected as integration coordinator; do not create a separate member. Each member should have one primary issue at a time unless the team lead records otherwise.
+All names and usernames are intentionally blank. One existing team leader (E01, K01, or A01) should be selected as integration coordinator; do not create a separate member. Each member should have one primary issue at a time unless the team lead records otherwise.
 
 | ID | Team | Student name | GitHub username | Proposed responsibility | Assigned feature | Issue | Status | Reviewer |
 |---|---|---|---|---|---|---|---|---|
@@ -389,26 +404,26 @@ All names and usernames are intentionally blank. One existing team leader (E01, 
 | K06 | Kids | `[confirm]` | `[@username]` | Research and content | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
 | K07 | Kids | `[confirm]` | `[@username]` | Translation and accessibility | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
 | K08 | Kids | `[confirm]` | `[@username]` | QA and documentation | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
-| W01 | Women | `[confirm]` | `[@username]` | Team lead; coordination; integration coordinator if selected | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
-| W02 | Women | `[confirm]` | `[@username]` | Frontend developer | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
-| W03 | Women | `[confirm]` | `[@username]` | Frontend developer | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
-| W04 | Women | `[confirm]` | `[@username]` | Simulator developer | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
-| W05 | Women | `[confirm]` | `[@username]` | Research and content | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
-| W06 | Women | `[confirm]` | `[@username]` | Translation and accessibility | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
-| W07 | Women | `[confirm]` | `[@username]` | QA and documentation | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
+| A01 | Adults | `[confirm]` | `[@username]` | Team lead; coordination; integration coordinator if selected | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
+| A02 | Adults | `[confirm]` | `[@username]` | Frontend developer | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
+| A03 | Adults | `[confirm]` | `[@username]` | Frontend developer | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
+| A04 | Adults | `[confirm]` | `[@username]` | Simulator developer | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
+| A05 | Adults | `[confirm]` | `[@username]` | Research and content | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
+| A06 | Adults | `[confirm]` | `[@username]` | Translation and accessibility | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
+| A07 | Adults | `[confirm]` | `[@username]` | QA and documentation | `[feature]` | `[#]` | `[status]` | `[reviewer]` |
 
 **How technical and non-technical members work together:** research/content owners prepare plain-language lesson drafts, scenarios, sources, and answer rationales in the agreed data format. Translation/accessibility owners review language equivalence, terminology, readability, and interaction needs. Developers implement the approved content and controls. QA/documentation owners verify acceptance criteria, record issues and evidence, and update relevant docs. Pair on unfamiliar code; the issue owner remains accountable for coordinating the whole change.
 
 ## GitHub collaboration workflow (proposed)
 
-The following is a recommended workflow, **not a statement about configured branches or protections**. At inspection, the checked-out local branch was `Elderly`; the only listed remote branch was `origin/main`; no `develop` branch was listed. The working tree had no reported changes. Maintainers must create `develop` and protections before asking students to use the branch commands below.
+The following is a recommended workflow, **not a statement about configured branches or protections**. At inspection on 16 December 2026, the checked-out branch was `main`; remote branches included `main`, `women`, `kids`, `Elderly`, `UIUX`, and `chat-bot`; no `develop` branch was listed. Maintainers must create `develop` and protections before asking students to use the branch commands below.
 
 ```text
 main
 └── develop
     ├── feature/kids/issue-12-password-game
     ├── feature/elderly/issue-13-upi-simulator
-    ├── feature/women/issue-14-shopping-safety
+    ├── feature/adults/issue-14-shopping-safety
     ├── feature/shared/issue-15-language-switcher
     ├── fix/elderly/issue-16-navigation
     └── docs/issue-17-readme
@@ -498,11 +513,11 @@ Use Conventional Commit style: `<type>(<scope>): <short action>`. Examples:
 ```text
 feat(kids): add password challenge
 feat(elderly): add smartphone simulator
-feat(women): add shopping safety lesson
+feat(adults): add shopping safety lesson
 fix(shared): resolve language switching error
 style(elderly): improve button spacing
 docs: update contribution guidelines
-test(women): add quiz validation tests
+test(adults): add quiz validation tests
 refactor(shared): simplify quiz component
 ```
 
@@ -514,7 +529,7 @@ Use GitHub Issues and a GitHub Project as the project task record. Create a Kanb
 
 **Backlog → Ready → In Progress → In Review → Testing → Done**
 
-Suggested labels: `team:kids`, `team:elderly`, `team:women`, `area:shared`, `type:feature`, `type:bug`, `type:content`, `type:translation`, `type:accessibility`, `type:documentation`, `priority:P0`, `priority:P1`, `priority:P2`, `blocked`.
+Suggested labels: `team:kids`, `team:elderly`, `team:adults`, `area:shared`, `type:feature`, `type:bug`, `type:content`, `type:translation`, `type:accessibility`, `type:documentation`, `priority:P0`, `priority:P1`, `priority:P2`, `blocked`.
 
 Every issue should include a clear title and description, assigned person and team, expected result, likely files, dependencies, acceptance criteria, deadline, and reviewer. Before starting, search Issues and Projects and ask whether another person has started the same work. Shared work must have an integration issue and named affected reviewers.
 
@@ -539,16 +554,16 @@ Preserve the existing visual identity where practical. These tokens are already 
 
 | Token group | Existing baseline / proposed use |
 |---|---|
-| Brand | Navy `#0f172a`, mid navy `#1e293b`, teal `#0f766e`, bright teal `#14b8a6`. |
-| Surfaces/text | Background `#f8fafc`, surface `#ffffff`, text `#0f172a`, muted text `#475569`, border `#e2e8f0`. |
+| Brand | Navy `#111827`, mid navy `#1f2937`, teal `#0f4c3a`, bright teal `#0a3629`; forest `#193e32` and marigold `#d97706` are also defined. |
+| Surfaces/text | Background `#faf9f6` (paper `#faf7ef`), surface `#ffffff`, text `#111827`, muted text `#4b5563`, border `#e5e7eb`. |
 | Kids accent | Sky `#0284c7` with sky-light `#e0f2fe`; yellow/orange can mark friendly highlights. |
-| Women accent | Purple `#7e22ce` and pink `#db2777` with corresponding soft tints. |
+| Adults accent | Rose `#8f3d63`, plum `#4a2742`, teal `#1f6a63`, and gold `#9a6518` (defined in `src/features/women/women.css`, which styles the Adults portal; legacy `--women-purple`/`--women-pink` tokens remain in `global.css`). |
 | Elderly accent | Teal `#0f766e`, green `#15803d`, soft green `#dcfce7`, cream `#fefce8`. |
-| Typography | Existing `--font-sans`: Plus Jakarta Sans with system fallback; `--font-display`: Fredoka with sans fallback. Confirm Gujarati and Devanagari glyph coverage; retain system fallback and do not rely on a network font being available. |
+| Typography | Existing `--font-sans`: Atkinson Hyperlegible with Noto Sans Devanagari, Noto Sans Gujarati and system fallback; `--font-display`: Plus Jakarta Sans with the same script fallbacks. Confirm Gujarati and Devanagari glyph coverage; retain fallbacks and do not rely on a network font being available. |
 | Radius/shadow | Existing radii: 10, 16, 24 px, and pill; existing small/medium/large shadows are in `global.css`. |
 | Buttons/touch | Proposed minimum height 44 px and comfortable horizontal padding; preferred interactive target at least 44 × 44 CSS px. Keep visible labels and focus styles. |
 | Spacing/icons | Proposed 4 px spacing base with 8/12/16/24/32 px steps; keep common icon sizing consistent and pair unfamiliar icons with text. |
-| Responsive behavior | Current styles include breakpoints at 1024, 980, 900, and 600 px. Prefer these until a coordinated responsive review establishes a smaller shared set; test narrow phones, tablets, and desktop. |
+| Responsive behavior | Breakpoints vary by feature: shared styles use 1024, 980, 900, and 600 px, while the Adults portal uses 1180, 1024, 900, 620, and 380 px. Reuse the breakpoints of the feature you are editing; test narrow phones, tablets, and desktop. |
 | States | Existing success, danger, and warning color tokens are defined in `global.css`. Always pair color with text/icon/semantics. |
 
 Use CSS variables and shared styles rather than audience-local copies of brand tokens. Preserve one logo, navbar, footer, language selector, accessibility controls, home/back patterns, lesson cards, quiz patterns, and feedback language. Use recognizable icons with visible text labels. Keep animation purposeful and honor reduced-motion preferences.
@@ -570,7 +585,7 @@ Design and evaluate against **WCAG 2.2 AA** as a target. This is not a claim of 
 
 ## Localization and speech
 
-English, Hindi, and Gujarati are required throughout the product. Current UI localization uses one `LanguageProvider` exposed by `useLanguage()` and one translation object in `src/data/translations.js`. Preserve that implementation unless an approved issue plans a migration. Lesson/quiz data currently stores localized content in per-language fields (for example `en`, `hi`, `gu`); do not impose a new schema without adapting existing consumers.
+English, Hindi, and Gujarati are required throughout the product. Current UI localization uses one `LanguageProvider` exposed by `useLanguage()`; strings come from `src/data/translations.js` and from feature-local catalogs (for example `homeCopy`, `chatbotCopy`, `emergencyHelp`, `kidsTranslations.js`, `women/i18n/`, Elderly translation packs, SMS translations, and `adultPaths.js`). Preserve each catalog's structure unless an approved issue plans a migration. Lesson/quiz data currently stores localized content in per-language fields (for example `en`, `hi`, `gu`); do not impose a new schema without adapting existing consumers.
 
 Rules for new work:
 
@@ -582,9 +597,9 @@ Rules for new work:
 6. Have a fluent human review AI-generated translations. Do not mark incomplete text as ready.
 7. English fallback is a defensive runtime behavior in the current `t()` helper; it does not make a missing Hindi/Gujarati translation acceptable for release.
 
-Conceptual key examples: `common.next`, `common.back`, `common.tryAgain`, `kids.password.title`, `elderly.upi.title`, `women.shopping.title`, `safety.neverShareOtp`. New files or scripts for catalog validation are **proposed**; none currently appears in `package.json`. Until automated validation is approved, reviewers should compare the nested keys in all three catalog objects and keep a translation checklist on each content/UI issue. Missing required translations block release.
+Conceptual key examples: `common.next`, `common.back`, `common.tryAgain`, `kids.password.title`, `elderly.upi.title`, `adults.shopping.title`, `safety.neverShareOtp`. New files or scripts for catalog validation are **proposed**; none currently appears in `package.json`. Until automated validation is approved, reviewers should compare the nested keys in all three catalog objects and keep a translation checklist on each content/UI issue. Missing required translations block release.
 
-Read Aloud loads an MP3 on demand from `public/narration/`. Interactive exercises play a sequence of recorded phrases. A changed script or unavailable recording falls back to browser speech, with preference for the selected Indian locale and natural or enhanced voices. The credits file lists the voice models and source datasets. Fluent-speaker listening checks on the exhibition devices are still useful for accents and technical words.
+Read Aloud loads an MP3 on demand from `public/narration/`. Interactive exercises play a sequence of recorded phrases. A changed script or unavailable recording falls back to browser speech, with preference for the selected Indian locale and natural or enhanced voices. The backend can also render spoken chatbot replies when the local TTS models are configured. The credits file lists the voice models and source datasets. Fluent-speaker listening checks on the exhibition devices are still useful for accents and technical words.
 
 To update recordings, download the three pinned Indic Tiny TTS models listed in [the credits](public/narration/CREDITS.txt) into `english/`, `hindi/`, and `gujarati/` under a local models directory. Include each model’s `config.json` and `onnx/` directory and the Gujarati release’s shared `indic_tiny_tts/` Python package. Install NumPy, ONNX Runtime and ffmpeg on the generation machine, then run `python scripts/narration/render.py /path/to/models`. The script reads the curriculum from the repository and updates the recordings and playback index.
 
@@ -596,7 +611,7 @@ Current Kids lesson records in `src/data/lessons.js` use numeric `id` and `numbe
 
 ### Proposed common lesson contract
 
-For new or migrated lessons, add an agreed stable string ID (for example `kids-password-01`, `elderly-upi-01`, `women-shopping-01`) independent of language. A full proposed record should include audience, category, localized title and summary, learning objective, difficulty, estimated duration, ordered steps, visual example/alt text, real-world relevance, do/don't guidance, safety warning where applicable, practice activity, quiz reference, previous/next IDs, read-aloud text, completion identifier, content sources, and review date.
+For new or migrated lessons, add an agreed stable string ID (for example `kids-password-01`, `elderly-upi-01`, `adults-shopping-01`) independent of language. A full proposed record should include audience, category, localized title and summary, learning objective, difficulty, estimated duration, ordered steps, visual example/alt text, real-world relevance, do/don't guidance, safety warning where applicable, practice activity, quiz reference, previous/next IDs, read-aloud text, completion identifier, content sources, and review date.
 
 Complete illustrative multilingual lesson record (proposed schema; do not paste into production until an adapter and schema owner are approved):
 
@@ -706,7 +721,7 @@ Illustrative calculation only: **learning improvement = post-training percentage
 
 ## Privacy and data handling
 
-The current app has no account system or backend in the inspected source. It stores selected language, larger-text preference, and Kids progress in browser localStorage using prefix `digital_saathi_khj227_` plus logical keys `language`, `large_text`, and `kids_progress`. This is the actual current convention; do not silently replace it with the proposed versioned naming scheme below. Existing progress must be considered during any migration.
+The app has no end-user account system, but it now includes an Express backend with PostgreSQL/pgvector for AI knowledge, content, achievements, and progress APIs. The frontend stores language, accessibility preferences, and Kids/Adults/Elderly progress in browser localStorage using the prefix `digital_saathi_khj227_` plus logical keys such as `language`, `text_size`, `high_contrast`, `kids_progress`, `women_progress`, and `elderly_progress`. Admin and reviewer access to the backend uses API keys, not user accounts. The SMS Suraksha checker never stores or transmits message text. This is the actual current convention; do not silently replace it with the proposed versioned naming scheme below. Existing progress must be considered during any migration.
 
 Proposed future namespaced examples (not currently implemented):
 
@@ -714,7 +729,7 @@ Proposed future namespaced examples (not currently implemented):
 digital-saathi:v1:settings
 digital-saathi:v1:kids:progress
 digital-saathi:v1:elderly:progress
-digital-saathi:v1:women:progress
+digital-saathi:v1:adults:progress
 ```
 
 If keys or schema change, document and implement a migration that preserves existing non-sensitive progress. A reset must ask for confirmation and remove only Digital Saathi data. The existing Kids reset follows a confirmation path in the UI and removes its one progress key; do not clear unrelated localStorage entries.
@@ -735,24 +750,26 @@ The components listed below are verified by path and component declaration. The 
 
 | Component and path | Current signature | Purpose / contract notes |
 |---|---|---|
-| `Navbar` — `src/components/Navbar.jsx` | `{ largeText, onToggleLargeText }` | Shared top navigation; receives current larger-text state and callback. |
-| `Footer` — `src/components/Footer.jsx` | no declared props | Shared footer; reads shared app context as needed. |
-| `LanguageSelector` — `src/components/LanguageSelector.jsx` | `{ id = 'lang-select' }` | Language selection control; optional DOM ID. |
-| `AccessibilityToolbar` — `src/components/AccessibilityToolbar.jsx` | `{ largeText, onToggleLargeText }` | Larger-text control; shared state passed by caller. |
-| `SpeechButton` — `src/components/SpeechButton.jsx` | `{ text }` | Plays recorded text or phrase sequences, with a browser speech fallback. |
+| `Navbar` - `src/components/Navbar.jsx` | no declared props | Shared top navigation; reads language and accessibility context and links to Home, Kids, Adults, and Elderly. |
+| `Footer` - `src/components/Footer.jsx` | no declared props | Shared footer; reads shared app context as needed. |
+| `LanguageSelector` - `src/components/LanguageSelector.jsx` | `{ id = 'lang-select' }` | Language selection control; optional DOM ID. |
+| `AccessibilityToolbar` - `src/components/AccessibilityToolbar.jsx` | no declared props | Text-size, high-contrast, and simplified-navigation controls; reads and writes the accessibility context. |
+| `SpeechButton` - `src/components/SpeechButton.jsx` | `{ text, speechLanguage, speechUrl }` | Plays recorded text or phrase sequences, with a browser speech fallback; optional language and audio URL overrides. |
 | `LessonCard` — `src/components/LessonCard.jsx` | Required: `lesson` (object), `isCompleted` (boolean), `onMarkComplete` (function). Optional: `onPrev`, `onNext` (functions), `hasPrev`, `hasNext` (booleans). | Reads current language with English fallback; current lesson data needs `id`, `number`, `icon`, and language content including `knowledgeCheck`. Callback details are determined by use in the file. |
 | `QuizCard` — `src/components/QuizCard.jsx` | Required: `questionObj` (question object), `questionNumber`/`totalQuestions` (numbers), `selectedOption` (number or `null`), `onSelectOption` (function), `questionLabel`, `correctText`, `wrongText` (strings). | Current question object needs `q`, `options`, `correctIndex`, `explanation`. Displays answer feedback and read-aloud. |
 | `ProgressBar` — `src/components/ProgressBar.jsx` | Optional: `value` (number, default `0`), `max` (number, default `100`), `label` (string, default empty). | Progress display. Keep label meaningful and preserve accessible value reporting from current implementation. |
 | `GameFeedback` — `src/components/GameFeedback.jsx` | Optional: `type` (string; default `info`, current variants include `success` and `danger`), `title`, `explanation`, `tip` (strings). | Feedback display with `role="status"` and polite live announcement. Preserve readable text; color is not the only signal. |
-| `SectionCard` — `src/components/SectionCard.jsx` | Required: `variant`, `tag`, `title`, `description`, `buttonText`, `to` (strings), `icon` (Lucide-compatible component). | Homepage portal card. Verify route and accessible link text when reusing. |
+| `SectionCard` - `src/components/SectionCard.jsx` | Required: `title`, `description`, `tag`, `buttonText`, `to` (strings), `icon` (Lucide-compatible component). Optional: `variant` (default `'kids'`), `activePortal` (default `true`). | Homepage portal card. Verify route and accessible link text when reusing. |
+
+Additional shared components include `EmergencyHelp({ audience, selected, children })`, `MarkdownMessage({ content })`, `SourceDetailModal({ source, onClose })`, `TopicIllustration({ variant, caption, compact })`, `ChatbotWidget()`, `QuickSafetyCheck()`, `HomeHeroIllustration()`, `BackToTop()`, and the `ModuleGuide` helpers (`GuideBar`, `GuideHero`, `GuideTask`, `GuideDirectory`). Inspect each file before relying on runtime behavior.
 
 The shared-component maintainer is the platform integration coordinator/designated maintainer; audience teams own content and styles inside their assigned feature folders. This usage sketch follows the current component signatures and current call sites. `currentLesson`, `question`, callback functions, and translated labels are supplied by the calling feature, as in the existing Kids implementation:
 
 ```jsx
-<Navbar largeText={largeText} onToggleLargeText={toggleLargeText} />
+<Navbar />
 <Footer />
 <LanguageSelector id="portal-language" />
-<AccessibilityToolbar largeText={largeText} onToggleLargeText={toggleLargeText} />
+<AccessibilityToolbar />
 <SpeechButton text={readableText} />
 <LessonCard
   lesson={currentLesson}
@@ -814,7 +831,7 @@ Reusable prompt for members:
 
 ## Quality assurance and release readiness
 
-No test, lint, or formatting command is currently defined in `package.json`, and this documentation change does not claim any tests were run. For every feature issue, write acceptance criteria before coding and a verification checklist appropriate to the change. At minimum, reviewers should check:
+The frontend `package.json` defines no test, lint, or formatting script, although `node --test` suites exist across features (for example `src/features/cyber-safety/sms-checker/tests/` and the Elderly feature tests), and the backend has its own package scripts. This documentation change does not claim any tests were run. For every feature issue, write acceptance criteria before coding and a verification checklist appropriate to the change. At minimum, reviewers should check:
 
 - The relevant route and adjacent routes still render and navigation works.
 - English, Hindi, and Gujarati strings are present, readable, and do not clip on mobile.
@@ -828,7 +845,7 @@ The maintainer should establish a minimal shared verification command set (inclu
 
 ## Exhibition preparation (proposed)
 
-Prepare an offline-capable local demo plan even though the application currently depends on local browser assets and no deployment configuration is documented. Before the second week of January 2027:
+Prepare an offline-capable local demo plan. Deployment assets now exist (`deploy/`, `compose.production.yaml`), but no public deployment URL is documented. Before the second week of January 2027:
 
 1. Agree the exhibition build and freeze dates with faculty; identify the maintainer and approved release commit.
 2. Rehearse the exact demo flow on the exhibition laptop, projector, touch device, and available network conditions.
@@ -841,15 +858,15 @@ Prepare an offline-capable local demo plan even though the application currently
 
 ## Decision log and project contacts
 
-Maintain important architectural decisions in a proposed common decision log (for example `docs/decisions/README.md`; `docs/` does not currently exist). Each entry should record date, decision, context, alternatives considered, affected paths/teams, approver(s), and migration/reversal notes. Record approval in the linked GitHub issue or PR. Messaging is for discussion; the issue/PR/doc is the durable decision.
+Maintain important architectural decisions in a common decision log (for example `docs/decisions/README.md`; `docs/` currently holds the SMS Suraksha records but no decision log). Each entry should record date, decision, context, alternatives considered, affected paths/teams, approver(s), and migration/reversal notes. Record approval in the linked GitHub issue or PR. Messaging is for discussion; the issue/PR/doc is the durable decision.
 
 | Contact / responsibility | Name | GitHub username / contact |
 |---|---|---|
 | Faculty mentor | Ms. Shraddha Doshi | `[confirm channel]` |
 | Co-faculty mentor | Ms. Dhruvisha Panchal | `[confirm channel]` |
-| Platform integration coordinator (one of E01/K01/W01) | `[confirm]` | `[@username]` |
+| Platform integration coordinator (one of E01/K01/A01) | `[confirm]` | `[@username]` |
 | Repository maintainer | `[confirm]` | `[@username]` |
-| Kids / Elderly / Women leads | `[confirm]` | `[@username]` |
+| Kids / Elderly / Adults leads | `[confirm]` | `[@username]` |
 
 **Constitution maintenance:** the team leads and repository maintainer should review this document when architecture, ownership, safety, or release policy changes. Keep the implementation inventory factual and date each material update. A policy change requires an issue, review from affected teams, and a README update in the same approved change.
 
@@ -859,7 +876,7 @@ Maintain important architectural decisions in a proposed common decision log (fo
 ## Phase 10 — SMS Suraksha (SMS Safety Checker)
 
 ### Overview
-**SMS Suraksha** is a native, client-side, privacy-preserving SMS fraud detection and cyber safety intelligence feature integrated into Digital Saathi at `/cyber-safety/sms-checker`. It helps Elderly, Kids, Women, and general learners check suspicious SMS messages in **English**, **Hindi (हिंदी)**, and **Gujarati (ગુજરાતી)** without sending any message content to external servers or AI providers.
+**SMS Suraksha** is a native, client-side, privacy-preserving SMS fraud detection and cyber safety intelligence feature integrated into Digital Saathi at `/cyber-safety/message-checker` (the old `/cyber-safety/sms-checker` path redirects). It helps Elderly, Kids, Adults, and general learners check suspicious SMS messages in **English**, **Hindi (हिंदी)**, and **Gujarati (ગુજરાતી)** without sending any message content to external servers or AI providers.
 
 ### KHOJ Exhibition Summary
 Digital Saathi integrates a privacy-preserving SMS fraud detection feature that analyzes suspicious messages directly on the user's device. It identifies common fraud indicators and explains possible risks in English, Hindi and Gujarati without transmitting private messages to external servers.
@@ -870,7 +887,7 @@ Digital Saathi integrates a privacy-preserving SMS fraud detection feature that 
 - **Enhanced Multilingual & Context-Aware Rules:** Supports English, Hindi, Gujarati, and common transliterated scam phrases across OTP theft, KYC threats, UPI PIN traps, fake lotteries, job scams, electricity disconnection threats, government impersonation, delivery scams, gaming rewards, shopping refunds, and investment scams, with defensive-advice suppression to reduce false positives.
 - **Local URL Structural Inspection:** Inspects URLs locally for IP hosts, embedded `@` userinfo, URL shorteners, Punycode/mixed-script domains, dangerous schemes (`javascript:`, `data:`), and risky TLDs without ever fetching, resolving, or rendering extracted URLs as clickable links.
 - **Privacy Guarantee:** Real SMS text is never sent to Gemini, backend APIs, PostgreSQL, `localStorage`, `sessionStorage`, URL query parameters, or speech synthesis.
-- **Shared Portal Integration:** Accessible from `/cyber-safety/sms-checker`, Home (`src/pages/Home.jsx`), Elderly Cyber Safety (`src/features/elderly/cyber-safety/CyberSafetyDashboard.jsx`), Kids Practice Centre (`src/features/kids/KidsPracticeCentre.jsx`), and Women Portal (`src/features/women/WomenDashboard.jsx`).
+- **Shared Portal Integration:** Accessible from `/cyber-safety/message-checker`, Home (`src/pages/Home.jsx`), the Elderly Cyber Safety dashboard (`src/features/elderly/cyber-safety/CyberSafetyDashboard.jsx`), and the Kids Practice Centre (`src/features/kids/KidsPracticeCentre.jsx`).
 
 ### Limitations
 - Rule-based detection can produce false positives and false negatives.
@@ -879,11 +896,15 @@ Digital Saathi integrates a privacy-preserving SMS fraud detection feature that 
 - Results provide educational guidance and do not guarantee a message is genuine or safe.
 
 ### Developer Commands
-- **Install dependencies:** `npm install`
+- **Install dependencies:** `npm ci`
 - **Start dev server:** `npm run dev`
-- **Open feature:** Navigate to `/cyber-safety/sms-checker`
+- **Open feature:** Navigate to `/cyber-safety/message-checker`
 - **Run SMS Suraksha tests:** `node --test src/features/cyber-safety/sms-checker/tests/*.test.js`
-- **Run all unit tests:** `node --test $(find src -name "*.test.js" | sort)`
+- **Run all frontend unit tests:** `node --test` (Node 22 discovers `*.test.js` recursively; works on Windows, macOS, and Linux)
 - **Production build:** `npm run build`
 
 See `docs/phase-10-sms-suraksha/` for full architecture decisions, source attribution, verification logs, and completion report.
+
+## CI/CD and deployment
+
+Pull requests to main run application and container checks. Main publishes tested web and API images to GHCR. OCI deployment is opt-in and uses immutable digests with rollback. See the [release and recovery guide](docs/CI-CD-DEPLOYMENT.md) before enabling production.

@@ -37,7 +37,7 @@ export default function Navbar() {
         <div className="container navbar-inner">
           <Link to="/" id="site-brand" className="navbar-brand" onClick={closeMenu}>
             <img
-              src="/images/logo/saathi-book.png"
+              src={`${import.meta.env.BASE_URL}images/logo/saathi-book.png`}
               alt=""
               width="40"
               height="40"

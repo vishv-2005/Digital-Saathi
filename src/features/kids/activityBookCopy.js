@@ -1,5 +1,6 @@
 export const activityBookCopy = {
   en: {
+    watchStories: 'Watch stories',
     storyTitle: 'Try a safety challenge',
     checkLearning: 'Check your learning',
     storyIntro: 'Read the message, then choose what you would do. You can ask for a hint.',
@@ -25,6 +26,7 @@ export const activityBookCopy = {
     },
   },
   hi: {
+    watchStories: 'कहानियाँ देखें',
     storyTitle: 'सुरक्षा चुनौती आज़माएँ',
     checkLearning: 'अपनी सीख जाँचें',
     storyIntro: 'संदेश पढ़ें और चुनें कि आप क्या करेंगे। ज़रूरत हो तो संकेत लें।',
@@ -50,6 +52,7 @@ export const activityBookCopy = {
     },
   },
   gu: {
+    watchStories: 'વાર્તાઓ જુઓ',
     storyTitle: 'સુરક્ષાનો પડકાર અજમાવો',
     checkLearning: 'તમે શું શીખ્યા તે તપાસો',
     storyIntro: 'મેસેજ વાંચો અને તમે શું કરશો તે પસંદ કરો. જરૂર પડે તો સંકેત લો.',

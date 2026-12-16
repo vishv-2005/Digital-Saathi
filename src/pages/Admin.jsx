@@ -1,3 +1,4 @@
+import { API_BASE } from '../services/api';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Shield, LogOut } from 'lucide-react';
@@ -41,7 +42,7 @@ export default function Admin() {
 
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api'}/admin/ingestion/status`,
+        `${API_BASE}/admin/ingestion/status`,
         {
           headers: {
             'Content-Type': 'application/json',
@@ -189,7 +190,7 @@ export default function Admin() {
               </p>
               <p style={{ margin: '8px 0 0' }}>
                 <a
-                  href="/"
+                  href={import.meta.env.BASE_URL}
                   style={{ color: 'var(--ds-primary)', textDecoration: 'underline' }}
                 >
                   Return to Digital Saathi
