@@ -35,7 +35,7 @@ For a chat question, Express validates the request and the retrieval service ran
 
 ## Branch guide
 
-Use the README on each branch for its implementation and verification steps. The public site runs the integrated project from `main`; older branches describe their own snapshots.
+Follow a guide below for implementation details and verification steps. The public site runs the integrated project from `main`; older branches describe their own snapshots.
 
 | Branch | What it covers |
 | --- | --- |
@@ -47,7 +47,7 @@ Use the README on each branch for its implementation and verification steps. The
 | [chat-bot](https://github.com/vishv-2005/Digital-Saathi/tree/chat-bot#readme) | Knowledge ingestion, hybrid retrieval, citations and abstention. |
 | [UIUX](https://github.com/vishv-2005/Digital-Saathi/tree/UIUX#readme) | Homepage, guide navigation, language selection and Read Aloud. |
 | [feature/ci-cd](https://github.com/vishv-2005/Digital-Saathi/tree/feature/ci-cd#readme) | Validation, image builds, registry publishing and gated deployment. |
-| [feature/release-hardening](https://github.com/vishv-2005/Digital-Saathi/tree/feature/release-hardening#readme) | Image identity checks, rollback state and dependency maintenance. |
+| [feature/release-hardening](docs/branches/release-hardening.md) | Image identity checks, rollback state and dependency maintenance. |
 | [maintenance/production-readiness](https://github.com/vishv-2005/Digital-Saathi/tree/maintenance/production-readiness#readme) | On-demand routes, localised retry states and portable QA. |
 
 Branches under `dependabot/` are automated dependency-update proposals covering npm packages, Docker base images or grouped maintenance. Their diffs and linked pull requests identify the exact version changes.
