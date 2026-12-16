@@ -1,17 +1,19 @@
-# Digital Shaathi
+# Digital Shaathi · Production readiness
 
-[Open digitalshaathi.com](https://digitalshaathi.com/) · [CI runs](https://github.com/vishv-2005/Digital-Saathi/actions/workflows/ci.yml) · [Release guide](docs/CI-CD-DEPLOYMENT.md)
+The `maintenance/production-readiness` branch improves initial page loading, recovery from failed guide downloads, and the portability of browser and detector checks.
 
-Digital Shaathi teaches everyday digital skills and cyber safety in **English, Hindi and Gujarati**. Learners can practise phone tasks, watch captioned lessons, listen to instructions and check a suspicious message.
+## Runtime changes
 
-| Public page | What to try |
-| --- | --- |
-| [Children](https://digitalshaathi.com/kids) | Answer a safety challenge, play a game or watch a story. |
-| [Adults](https://digitalshaathi.com/adults) | Practise spotting scams in payments, shopping and conversations. |
-| [Elderly People](https://digitalshaathi.com/elderly) | Try phone settings and payments in a simulation, with larger text and spoken guidance. |
-| [Message Safety Checker](https://digitalshaathi.com/cyber-safety/message-checker) | Paste text from an SMS, WhatsApp, email or another messaging service. Review the warning signs and risk level. |
+- [App.jsx](src/App.jsx) keeps the homepage available at startup and loads audience guides on demand. While a route bundle downloads, the learner sees a loading state. A failed import offers a localised reload action.
+- Page metadata follows navigation and the active language. When reviewing a new route, check its title and description after a direct visit and after a language switch.
+- The SMS parity check accepts a trusted reference script through `SMS_REFERENCE_SCRIPT`. Without the optional reference implementation, that comparison skips. The other detector tests exercise the checked-in engine.
+- The [video browser check](src/features/elderly/video-learning/scripts/playwright_phase9_qa.cjs) can target a local preview through `TARGET_URL`. `CHROMIUM_PATH` selects a browser executable and `EVIDENCE_DIR` selects where the report and captures are written.
 
-The project is part of **KHOJ Winter School 2026–27**, KHJ227, School of Engineering and Technology, Navrachana University, Vadodara. Faculty mentors are Ms. Shraddha Doshi and Ms. Dhruvisha Panchal. The public brand uses **Shaathi**. The repository, Docker names and browser storage keys retain the original spelling for compatibility.
+## Verify a change
+
+Run `npm ci`, `npm run build` and `npm run preview`. In browser developer tools, open the homepage, navigate to an audience guide and inspect the new script request. Block that guide chunk on a fresh visit to check the retry screen, then unblock it and reload. Verify a direct guide URL and change language to check the metadata.
+
+Run `node --test 'src/**/*.test.js'` with the media prerequisites described below. For the browser check, provide Playwright and Chromium, start the preview, then run `node src/features/elderly/video-learning/scripts/playwright_phase9_qa.cjs`. The script checks responsive layouts, keyboard navigation, reload behaviour and video requests.
 
 ## Run locally
 
