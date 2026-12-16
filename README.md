@@ -13,6 +13,45 @@ Digital Shaathi teaches everyday digital skills and cyber safety in **English, H
 
 The project is part of **KHOJ Winter School 2026–27**, KHJ227, School of Engineering and Technology, Navrachana University, Vadodara. Faculty mentors are Ms. Shraddha Doshi and Ms. Dhruvisha Panchal. The public brand uses **Shaathi**. The repository, Docker names and browser storage keys retain the original spelling for compatibility.
 
+## System architecture
+
+```mermaid
+flowchart LR
+  Browser[Browser] --> Web[Caddy]
+  Web -->|Vite assets and media| UI[React application]
+  UI --> Guides[Audience guides and simulations]
+  UI --> Checker[Local message analysis]
+  Guides --> Storage[Browser progress and preferences]
+  UI -->|Chat and content requests via /api| Web
+  Web -->|Proxy /api| API[Express]
+  API --> Retrieve[Knowledge retrieval]
+  Retrieve --> DB[(PostgreSQL with pgvector)]
+  Retrieve --> Answer[Configured answer provider]
+```
+
+A learner can take a lesson, practise a payment, or check a suspicious message directly in the browser. The router selects the guide, the language provider selects the copy, and progress hooks record completed activities. Changing the language also changes the narration selected for supported material.
+
+For a chat question, Express validates the request and the retrieval service ranks relevant knowledge passages. The answer service uses that evidence to produce a response with source references or abstains if the evidence is insufficient. The knowledge administration interface supports managing the material available for retrieval. See the [API routes](backend/src/routes) and [service implementations](backend/src/services).
+
+## Branch guide
+
+Use the README on each branch for its implementation and verification steps. The public site runs the integrated project from `main`; older branches describe their own snapshots.
+
+| Branch | What it covers |
+| --- | --- |
+| [main](https://github.com/vishv-2005/Digital-Saathi/tree/main#readme) | Integrated platform, local setup, data handling and production operations. |
+| [kids](https://github.com/vishv-2005/Digital-Saathi/tree/kids#readme) | Children’s activity book, safety games, lessons and videos. |
+| [women](https://github.com/vishv-2005/Digital-Saathi/tree/women#readme) | Adults learning paths, permission guidance and practice scenarios. |
+| [Elderly](https://github.com/vishv-2005/Digital-Saathi/tree/Elderly#readme) | Older-adult simulations, assistance tools and assessment reports. |
+| [SMS-Suraksha](https://github.com/vishv-2005/Digital-Saathi/tree/SMS-Suraksha#readme) | Local message analysis, multilingual rules and evaluation. |
+| [chat-bot](https://github.com/vishv-2005/Digital-Saathi/tree/chat-bot#readme) | Knowledge ingestion, hybrid retrieval, citations and abstention. |
+| [UIUX](https://github.com/vishv-2005/Digital-Saathi/tree/UIUX#readme) | Homepage, guide navigation, language selection and Read Aloud. |
+| [feature/ci-cd](https://github.com/vishv-2005/Digital-Saathi/tree/feature/ci-cd#readme) | Validation, image builds, registry publishing and gated deployment. |
+| [feature/release-hardening](https://github.com/vishv-2005/Digital-Saathi/tree/feature/release-hardening#readme) | Image identity checks, rollback state and dependency maintenance. |
+| [maintenance/production-readiness](https://github.com/vishv-2005/Digital-Saathi/tree/maintenance/production-readiness#readme) | On-demand routes, localised retry states and portable QA. |
+
+Branches under `dependabot/` are automated dependency-update proposals covering npm packages, Docker base images or grouped maintenance. Their diffs and linked pull requests identify the exact version changes.
+
 ## Run locally
 
 Use Node.js 22.24.0 and npm to match CI. Run commands from the repository root. Docker is optional for local development.
