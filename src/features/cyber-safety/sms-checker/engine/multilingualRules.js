@@ -51,7 +51,7 @@ function isRoutineOutageNotice(text) {
 // Hindi, Gujarati and code-mixed instructions commonly put the attached app before the verb.
 const ATTACHED = '(?:attached|enclosed|संलग्न|अटैच|साथ भेजा(?: गया)?|साथ भेजी(?: गई)?|जोड़ा गया|जोड़ी गई|જોડેલ(?:ી|ા|ું)?|અટેચ|સાથે (?:આવેલી|મોકલેલી|મોકલેલ))';
 const APP_FILE = '(?:(?:android|एंड्रॉयड|એન્ડ્રોઇડ)\\s+)?(?:app(?:lication)?|apk|ऐप|एप|एपीके|એપ્લિકેશન|એપ|ઍપ|એપીકે)';
-const INSTALL_REQUEST = '(?:install|download|इंस्ट[ॉा]ल|डाउनलोड|[ઇઈ]ન્સ્ટ[ોૉ]લ|ડાઉનલોડ)\\s+(?:karo\\b|karen\\b|kijiye\\b|करें|करो|कीजिए|કરો)';
+const INSTALL_REQUEST = '(?:install|download|इंस्ट[ॉा]ल|डाउनलोड|[ઇઈ]ન્સ્ટ[ોૉ]લ|ડાઉનલોડ)\\s+(?:karo\\b|karein\\b|karen\\b|kijiye\\b|करें|करो|कीजिए|કરો)';
 
 // Match the destination and the instruction together so completed transfers stay clear.
 const NEW_BANK_ACCOUNT = String.raw`(?:नए|नये|बदले हुए|નવા|બદલાયેલા|naye|naya|nava|new)\s+(?:(?:बैंक|બેંક|bank)\s+)?(?:खाते|ખાતા|account|khate|khata)\s*(?:में|માં|mein|me|ma)`;
@@ -75,7 +75,57 @@ const BUY_AND_SHARE_CARD_CODE = new RegExp(
   'iu'
 );
 
+const SENSITIVE_DETAILS = String.raw`\b(?:(?:bank|card|login)\s+details|cvv|password|card number)\b`;
+const HINGLISH_SEND = String.raw`(?:bhej(?:o|ein|en|iye)|bhej\s+(?:do|dein|dijiye))\b`;
+const LINK_TARGET = String.raw`(?:https?:\/\/|(?:[a-z0-9-]{1,63}\.){1,4}[a-z]{2,24}\b)`;
+const MESSAGE_DESTINATION = String.raw`(?:is (?:number|link)|(?:\+91[ -]?)?\d{10}\b|${LINK_TARGET})`;
+// A shutdown notice alone can be genuine. Tie the threat to a nearby verification instruction.
+const SHUTDOWN_THREAT = String.raw`\b(?:account|khata|sim|number)\b(?:\s+(?:aaj|kal|se|raat|subah|baje|\d{1,2}(?::\d{2})?)){0,5}\s+(?:band|block|deactivate)\s+ho\s+(?:jayega|jaayega|jayegi)\b`;
+const VERIFY_VERB = String.raw`verify\s+(?:karein|karen|karo)\b`;
+const VERIFY_AT_LINK = String.raw`(?:${VERIFY_VERB}\s*:?\s*${MESSAGE_DESTINATION}|(?:is|iss)\s+link\s+(?:par|pe)\s+${VERIFY_VERB})`;
+const CALL_TO_REACTIVATE = String.raw`(?:active|reactivate|verify)\s+karne\s+ke\s+liye\s+${MESSAGE_DESTINATION}\s+(?:par|pe)\s+call\s+(?:karein|karen|karo)\b`;
+const SHUTDOWN_VERIFY_REQUEST = new RegExp(String.raw`${SHUTDOWN_THREAT}.{0,120}?\b(?:${VERIFY_AT_LINK}|${CALL_TO_REACTIVATE})`, 'i');
+
+const RECHARGE_ACTION = String.raw`recharge\s+(?:karein|karen|karo)\b`;
+const AT_THIS_LINK = String.raw`(?:is|iss)\s+link\s+(?:par|pe)\b`;
+const LINKED_RECHARGE = String.raw`(?:${RECHARGE_ACTION}\s+${AT_THIS_LINK}|${AT_THIS_LINK}\s+${RECHARGE_ACTION})`;
+const LINKED_DISPUTE = String.raw`dispute\s+(?:(?:file|raise)\s+)?karne\s+ke\s+liye\s+(?:(?:ye|yeh|is)\s+)?link\s+(?:kholo|kholen|open karo)\b`;
+const FINANCIAL_ALERT_LINKS = [
+  new RegExp(String.raw`\bfastag\s+(?:blacklist(?:ed)?|block(?:ed)?)\b.{0,100}?\b${LINKED_RECHARGE}[\s:]{1,8}${LINK_TARGET}`, 'i'),
+  new RegExp(String.raw`\b(?:unknown|unrecognized|anjaan)\s+beneficiary\b.{0,100}?\b${LINKED_DISPUTE}[\s:]{1,8}${LINK_TARGET}`, 'i'),
+];
+const SENSITIVE_DETAIL_REQUESTS = [
+  new RegExp(String.raw`${SENSITIVE_DETAILS}\s+(?:(?:mujhe|humein|hamein)\s+|${MESSAGE_DESTINATION}\s+par\s+)?${HINGLISH_SEND}`, 'iu'),
+  new RegExp(String.raw`${SENSITIVE_DETAILS}\s+(?:confirm\s+(?:karein|karen|karo)|(?:daal|dal)\s+ke\s+(?:(?:instantly|abhi|turant)\s+)?pay\s+(?:karein|karo))\s+${MESSAGE_DESTINATION}`, 'iu'),
+];
+
+const MONEY_AMOUNT = String.raw`(?:(?:₹|rs\.?|inr)\s*)?\d[\d,]{0,12}(?:\s+(?:rupaye|rupees))?`;
+const FEE_NAME = String.raw`\b(?:(?:processing|withdrawal|registration|delivery)\s+)?(?:fees?|charges?|penalty)\b`;
+const FEE_WITH_AMOUNT = String.raw`${FEE_NAME}(?:\s+${MONEY_AMOUNT})?`;
+const PAYMENT_DESTINATION = String.raw`(?:\bis\s+(?:number|upi)(?:\s+id)?\b|\b\d{10}\b)`;
+const FEE_TRANSFER_REQUESTS = [
+  // The recipient can appear before or after the send instruction in Hinglish.
+  new RegExp(String.raw`${FEE_WITH_AMOUNT}\s+${HINGLISH_SEND}\s+${PAYMENT_DESTINATION}`, 'i'),
+  new RegExp(String.raw`${FEE_WITH_AMOUNT}\s+${PAYMENT_DESTINATION}\s+par\s+${HINGLISH_SEND}`, 'i'),
+  new RegExp(String.raw`${PAYMENT_DESTINATION}\s+par\s+${FEE_WITH_AMOUNT}\s+${HINGLISH_SEND}`, 'i'),
+  new RegExp(String.raw`\bpenalty\s+bachne\s+ke\s+liye\s+${MONEY_AMOUNT}\s+(?:turant\s+)?${PAYMENT_DESTINATION}\s+par\s+${HINGLISH_SEND}`, 'i'),
+];
+
+const DAILY_RETURN_PROMISE = String.raw`\b(?:daily|roz|har din)\s+\d{1,7}(?:\s*[-–]\s*\d{1,7})?\s*(?:%|percent|rupaye|rupees)?\s+returns?\s+(?:company\s+)?(?:milta hai|milenge|milega|degi|denge)\b`;
+const RETURN_PROMISE = new RegExp(String.raw`\b(?:paisa|paise|pese)\s+(?:double|dugna|duguna)\b(?!\s+(?:hue|hua|huye|nahi|nahin)\b)|${DAILY_RETURN_PROMISE}`, 'i');
+
 export const EXTENDED_RULES = Object.freeze([
+  {
+    id: 'EXT-BANK-CONTACT-CHANGE',
+    category: 'impersonation',
+    type: 'bank_contact_change',
+    severity: 'high',
+    messageKey: 'sms.warning.bankContactChange',
+    context: /\b(?:bank|sbi|pnb|hdfc|icici|axis|kotak)\s+(?:(?:update|customer)\s+)?(?:department|helpdesk|support|care|manager|team)\b/i,
+    patterns: [
+      /\b(?:(?:naya|new) number|number (?:change|badal) ho gaya[, ]+(?:ye|yeh) naya)\s+(?:hai\s+)?(?:\+91[ -]?)?\d{10}\b.{0,64}\b(?:purana|purane|old)\s+number\s+(?:ko\s+)?ignore\s+(?:karo|karein|karen)\b/i,
+    ],
+  },
   {
     id: 'EXT-NEW-NUMBER',
     category: 'impersonation',
@@ -86,6 +136,14 @@ export const EXTENDED_RULES = Object.freeze([
       /(?:फ़ोन|फोन|मोबाइल)\s+(?:खो गया|गुम (?:हो गया|गया)|चोरी हो गया).{0,140}(?:पैसे|रुपये|रुपए|रकम)\s+(?:भेज(?:िए|ें|ो| दो| दीजिए)|ट्रांसफर (?:करें|करो))/u,
       /(?:new (?:phone|number|mobile|sim)|changed my number|lost my phone|phone (?:is )?broken|naya number|navo number|नया नंबर|नंबर बदल|ફોન ખોવાઈ|નંબર બદલ|નવો નંબર).{0,160}(?:send money|transfer|lend me|send me (?:money|cash|₹|rs|inr|\d)|pay (?:this|my)|send ₹|paise|paisa|pese|पैसे|रुपये|પૈસા|રૂપિયા)/i,
     ],
+  },
+  {
+    id: 'EXT-FINANCIAL-ALERT-LINK',
+    category: 'account_phishing',
+    type: 'financial_alert_link',
+    severity: 'high',
+    messageKey: 'sms.warning.financialAlertLink',
+    patterns: FINANCIAL_ALERT_LINKS,
   },
   {
     id: 'EXT-ACCOUNT-LURE',
@@ -115,6 +173,14 @@ export const EXTENDED_RULES = Object.freeze([
     ],
   },
   {
+    id: 'EXT-SENSITIVE-DETAILS',
+    category: 'account_phishing',
+    type: 'credential_request',
+    severity: 'high',
+    messageKey: 'sms.warning.sensitiveDetails',
+    patterns: SENSITIVE_DETAIL_REQUESTS,
+  },
+  {
     id: 'EXT-OTP-REQ',
     category: 'otp_theft',
     type: 'credential_request',
@@ -139,6 +205,7 @@ export const EXTENDED_RULES = Object.freeze([
     severity: 'high',
     messageKey: 'sms.warning.kycThreat',
     patterns: [
+      SHUTDOWN_VERIFY_REQUEST,
       /\b(?:verify|update)\s+(?:(?:your|my|the)\s+)?(?:aadhaar|pan|kyc)\s+online\b/i,
       /\b(?:verify|update|reactivate|complete)\b[^.!?]{0,30}\b(?:aadhaar|pan|kyc)\b[^!?]{0,65}\b(?:https?|click|link|online now|immediately|avoid|urgent)\b/i,
       /\b(?:kyc|aadhaar|pan)\b.{0,50}\b(?:click|tap|https?|bit\.ly)\b/i,
@@ -173,10 +240,19 @@ export const EXTENDED_RULES = Object.freeze([
     severity: 'high',
     messageKey: 'sms.warning.lotteryPrize',
     patterns: [
+      /\b(?:lottery|lucky draw)\b.{0,50}\b(?:winner list|winner|jeet(?:a|e))\b.{0,85}\bclaim(?:\s+karne ke liye)?\s*:?\s*(?:\+91[ -]?)?\d{10}\b/i,
       /\b(?:won|winner|congratulations|lucky\s*draw|jackpot|lottery|kbc)\b[^.\n]{0,50}\b(?:prize|lakh|crore|reward|cash|gift|claim)\b/i,
       /(?:लॉटरी|इनाम|विजेता|बधाई|लकी\s*ड्रॉ).{0,35}(?:लाख|करोड़|रुपये|जीत|क्लेम|ईनाम)/i,
       /(?:લોટરી|ઇનામ|ઈનામ|વિજેતા|અભિનંદન|લકી\s*ડ્રો).{0,35}(?:લાખ|કરોડ|રૂપિયા|જીત્યા|ક્લેમ)/i,
     ],
+  },
+  {
+    id: 'EXT-FEE-TRANSFER',
+    category: 'payment_request',
+    type: 'fee_transfer_request',
+    severity: 'high',
+    messageKey: 'sms.warning.feeTransfer',
+    patterns: FEE_TRANSFER_REQUESTS,
   },
   {
     id: 'EXT-ADVANCE-FEE',
@@ -188,6 +264,17 @@ export const EXTENDED_RULES = Object.freeze([
     patterns: [
       /\b(?:pay|send|transfer)\s+(?:(?:a|an|the|your)\s+)?(?:(?:advance|registration|processing|joining)\s+)?fee\s+(?:before\b|to\s+(?:unlock|release|receive|claim|get)\b)/i,
       /(?:पहले|पाने के लिए|मिलने से पहले|પહેલાં|પહેલા|માટે|\b(?:pehle|pehla|ke liye|mate)\b)\s+(?:(?:रजिस्ट्रेशन|प्रोसेसिंग|નોંધણી|પ્રોસેસિંગ|registration|processing|advance|joining)\s+)?(?:फीस?|शुल्क|ફી|શુલ્ક|fee)\s+(?:भेजें|भेजो|भरें|મોકલો|ભરો|ચૂકવો|bhejo\b|moklo\b|bharo\b)/iu,
+    ],
+  },
+  {
+    id: 'EXT-JOB-ADVANCE-DEPOSIT',
+    category: 'job_scam',
+    type: 'fake_job_offer',
+    severity: 'high',
+    messageKey: 'sms.warning.jobScam',
+    context: /\b(?:job|naukri|joining|form filling|ghar se kaam)\b/i,
+    patterns: [
+      new RegExp(String.raw`\b(?:advance (?:mein|me)|pehle)\s+(?:${MONEY_AMOUNT}\s+)?security deposit\s+(?:lagega|dena (?:hoga|padega)|jama karo)\b`, 'i'),
     ],
   },
   {
@@ -276,6 +363,7 @@ export const EXTENDED_RULES = Object.freeze([
     messageKey: 'sms.warning.refundScreenControl',
     context: /\brefund(?:s|ed)?\b|र[िी]फ़?ंड|રિફંડ|રીફંડ/i,
     patterns: [
+      new RegExp(String.raw`\b(?:anydesk|teamviewer|remote (?:access|desktop))(?:\s+app)?\s+${INSTALL_REQUEST}`, 'iu'),
       /\b(?:allow|let|enable)\s+(?:us|me|support|(?:our|the) (?:support )?agent)\s+(?:to\s+)?control\s+your\s+screen\b/i,
       /\b(?:needs?|requires?)\s+(?:access|permission)\s+to\s+control\s+your\s+screen\b/i,
       /\b(?:give|grant|allow)\s+(?:(?:us|me|support|(?:our|the) agent)\s+)?(?:remote\s+)?(?:control\s+of\s+your\s+screen|screen\s+control)\b/i,
@@ -302,8 +390,11 @@ export const EXTENDED_RULES = Object.freeze([
     type: 'investment_scam',
     severity: 'high',
     messageKey: 'sms.warning.investmentScam',
-    context: /\b(?:paisa|paise|pese)\s+(?:double|dugna|duguna)\b/i,
+    context: RETURN_PROMISE,
     patterns: [
+      new RegExp(String.raw`\b(?:pehle|pahle)\s+${MONEY_AMOUNT}\s+(?:lagana|lagaana)\s+(?:padega|hoga)\b`, 'i'),
+      new RegExp(String.raw`${MONEY_AMOUNT}\s+(?:jama|deposit)\s+(?:karo|karein)\b`, 'i'),
+      new RegExp(String.raw`\bgroup\s+(?:ka|ki)\s+fees?\s+${MONEY_AMOUNT}\s+hai[.!,:;\s]{1,8}${PAYMENT_DESTINATION}\s+par\s+${HINGLISH_SEND}`, 'i'),
       /\b(?:deposit|paise|paisa|amount)\s+(?:bhejo|bhejein|moklo|transfer karo)\b/i,
       /\b(?:send|transfer)\s+(?:(?:a|the|your)\s+)?deposit\b/i,
     ],
