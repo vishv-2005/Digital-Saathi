@@ -9,12 +9,14 @@ COPY public ./public
 RUN VITE_API_BASE_URL=/api npm run build
 
 FROM caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0 AS web
+RUN apk upgrade --no-cache
 COPY deploy/Caddyfile /etc/caddy/Caddyfile
 COPY --from=frontend /app/dist /srv
 HEALTHCHECK --interval=10s --timeout=4s --start-period=20s --retries=3 CMD test -s /srv/index.html && wget -qO /dev/null http://127.0.0.1:2019/config/
 
 FROM node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS api
-RUN apt-get update && apt-get install -y --no-install-recommends python3-venv ffmpeg libgomp1 ca-certificates \
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --no-install-recommends \
+    && apt-get install -y --no-install-recommends python3-venv ffmpeg libgomp1 ca-certificates \
     && python3 -m venv /opt/voice \
     && /opt/voice/bin/pip install --no-cache-dir --only-binary=:all: numpy==2.2.6 onnxruntime==1.22.1 \
     && rm -rf /var/lib/apt/lists/*

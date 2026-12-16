@@ -55,7 +55,7 @@ export default function Home() {
         <div className="home-guide-cards">
           {['kids', 'adults', 'elderly'].map(portal => (
             <Link className="home-guide-link" key={portal} to={'/' + portal}>
-              <img src={`${import.meta.env.BASE_URL}images/home/guide-${portal}.webp`} width="400" height="400" alt="" />
+              <img src={`${import.meta.env.BASE_URL}images/home/guide-${portal}.webp`} width="400" height="400" loading="lazy" alt="" />
               <strong>{portal === 'adults' ? adultName : copy[portal][0]}</strong>
               <span>{portal === 'adults' ? copy.adults : copy[portal][1]}</span>
               <ArrowRight size={22} aria-hidden="true" />
