@@ -63,7 +63,7 @@ jobs:
             printf "%s\n" "$GH_TOKEN" >&3
             while IFS= read -r line <&4; do
               if [[ $line == READY ]]; then
-                if curl -fsS --max-time 15 "https://$HOST/" | grep -q "Digital Saathi" &&
+                if curl -fsS --max-time 15 "https://$HOST/" | grep -Eq "Digital Sh?aathi" &&
                    curl -fsS --max-time 15 "https://$HOST/api/health" | jq -e '.ok == true and .database == "postgres"'; then
                   echo VERIFIED >&3
                 else

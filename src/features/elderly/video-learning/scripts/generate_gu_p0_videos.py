@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Digital Saathi Phase 9 — Reproducible Gujarati P0 Educational Video Generator
+Digital Shaathi Phase 9 — Reproducible Gujarati P0 Educational Video Generator
 Uses local Indic Tiny TTS Gujarati (CC BY 4.0), Pillow (Gujarati Sangam MN), and FFmpeg/FFprobe.
 Supports --out-dir, --model-dir, --work-dir, and --pilot for isolated reproducibility testing.
 """
@@ -332,7 +332,7 @@ def render_slide(lesson: dict, scene: dict, out_png: Path, step_idx: int, total_
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate Gujarati P0 educational videos for Digital Saathi")
+    parser = argparse.ArgumentParser(description="Generate Gujarati P0 educational videos for Digital Shaathi")
     parser.add_argument("--out-dir", default="public/videos/elderly", help="Output directory for MP4/VTT")
     parser.add_argument("--model-dir", default="/tmp/gu_tts_model", help="Path to indic-tiny-tts-gujarati model")
     parser.add_argument("--work-dir", default="/tmp/gu_media_work", help="Temporary intermediate render dir")

@@ -79,7 +79,7 @@ export async function loadDigitalSaathiArticlesAdapter() {
       page_count: 1,
       autoApprove: true,
       metadata: {
-        sourceReference: 'Digital Saathi Safety Guide & I4C 1930',
+        sourceReference: 'Digital Shaathi Safety Guide & I4C 1930',
       },
     });
   }
@@ -113,11 +113,11 @@ export async function loadDigitalSaathiArticlesAdapter() {
         audience: 'kids',
         published_at: art.verifiedAt ? new Date(art.verifiedAt).toISOString() : new Date().toISOString(),
         page_count: 1,
-        autoApprove: true, // Authored & verified Digital Saathi curriculum
+        autoApprove: true, // Authored & verified Digital Shaathi curriculum
         metadata: {
           articleId: art.id,
           relatedLessonId: art.relatedLessonId || 1,
-          sourceReference: art.sourceReference || 'Digital Saathi Curriculum',
+          sourceReference: art.sourceReference || 'Digital Shaathi Curriculum',
           verifiedAt: art.verifiedAt || null,
         },
       });

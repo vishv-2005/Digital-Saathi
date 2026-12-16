@@ -10,7 +10,7 @@ export const PAYMENT_TRANSLATIONS = {
       'Practise safe payments, amount checks, pending/failed status, and fraud defense in a 100% fictional sandbox.',
     practiceBanner: 'PRACTICE MODE — NO REAL MONEY',
     practiceSubnote:
-      'Digital Saathi Practice Pay uses fictional balances and contacts only. Never enter a real UPI PIN, OTP, or bank details here.',
+      'Digital Shaathi Practice Pay uses fictional balances and contacts only. Never enter a real UPI PIN, OTP, or bank details here.',
     balanceLabel: 'Fictional Practice Balance',
     progressLabel: 'Activities Practised',
     modeTitle: 'Choose Learning Mode',
@@ -42,7 +42,7 @@ export const PAYMENT_TRANSLATIONS = {
       'Browser storage is unavailable right now. Your practice continues in this tab, but progress cannot be saved after reload.',
     resetWarning:
       'Could not clear saved storage completely. Older saved records may reappear after reloading the page.',
-    phoneBrand: 'Digital Saathi Practice Pay',
+    phoneBrand: 'Digital Shaathi Practice Pay',
     phonePracticeTag: 'PRACTICE MODE — NO REAL MONEY',
     phoneHomeBtn: 'Home',
     phoneBackBtn: 'Back',
@@ -69,7 +69,7 @@ export const PAYMENT_TRANSLATIONS = {
       continueToAuth: 'Continue to Safety Check',
       cancelPayment: 'Cancel Payment',
       authTitle: 'Authorization Safety Check',
-      authNoPinNotice: 'Digital Saathi NEVER asks for or accepts a real UPI PIN.',
+      authNoPinNotice: 'Digital Shaathi NEVER asks for or accepts a real UPI PIN.',
       readyConfirmTitle: 'Ready to Confirm Practice Payment',
       confirmPaymentBtn: 'Confirm Practice Payment',
       receiptBanner: 'FICTIONAL PRACTICE RECEIPT — NOT PROOF OF PAYMENT',
@@ -96,7 +96,7 @@ export const PAYMENT_TRANSLATIONS = {
       fraudTitle: 'Fraud Response Practice',
       genuineHelpTitle: 'Genuine Official Help (Outside Simulation)',
       genuineHelpNote:
-        'In a real financial fraud emergency in India, call National Helpline 1930, contact your bank via official channels, and report at cybercrime.gov.in. Digital Saathi never collects real transaction details.',
+        'In a real financial fraud emergency in India, call National Helpline 1930, contact your bank via official channels, and report at cybercrime.gov.in. Digital Shaathi never collects real transaction details.',
     },
     errors: {
       'recipient-mismatch': 'That recipient does not match this scenario. Check the store name carefully.',
@@ -115,7 +115,7 @@ export const PAYMENT_TRANSLATIONS = {
       '100% काल्पनिक अभ्यास वातावरण में सुरक्षित भुगतान, राशि जांच, लंबित/विफल स्थिति और ठगी से बचाव सीखें।',
     practiceBanner: 'अभ्यास मोड — कोई असली पैसा नहीं',
     practiceSubnote:
-      'Digital Saathi अभ्यास पे केवल काल्पनिक बैलेंस और नामों का उपयोग करता है। यहाँ कभी असली UPI PIN, OTP या बैंक विवरण न डालें।',
+      'Digital Shaathi अभ्यास पे केवल काल्पनिक बैलेंस और नामों का उपयोग करता है। यहाँ कभी असली UPI PIN, OTP या बैंक विवरण न डालें।',
     balanceLabel: 'काल्पनिक अभ्यास बैलेंस',
     progressLabel: 'अभ्यास पूरे हुए',
     modeTitle: 'सीखने का तरीका चुनें',
@@ -147,7 +147,7 @@ export const PAYMENT_TRANSLATIONS = {
       'ब्राउज़र स्टोरेज अभी उपलब्ध नहीं है। आपका अभ्यास इस टैब में जारी रहेगा, लेकिन रीलोड के बाद सहेजा नहीं जा सकेगा।',
     resetWarning:
       'सहेजा गया डेटा पूरी तरह साफ नहीं हो सका। पेज रीलोड करने पर पुरानी प्रविष्टियाँ दिख सकती हैं।',
-    phoneBrand: 'Digital Saathi अभ्यास पे',
+    phoneBrand: 'Digital Shaathi अभ्यास पे',
     phonePracticeTag: 'अभ्यास मोड — कोई असली पैसा नहीं',
     phoneHomeBtn: 'होम',
     phoneBackBtn: 'पीछे',
@@ -174,7 +174,7 @@ export const PAYMENT_TRANSLATIONS = {
       continueToAuth: 'सुरक्षा जांच पर जाएं',
       cancelPayment: 'भुगतान रद्द करें',
       authTitle: 'अनुमति सुरक्षा जांच',
-      authNoPinNotice: 'Digital Saathi कभी भी असली UPI PIN नहीं मांगता या स्वीकार नहीं करता।',
+      authNoPinNotice: 'Digital Shaathi कभी भी असली UPI PIN नहीं मांगता या स्वीकार नहीं करता।',
       readyConfirmTitle: 'अभ्यास भुगतान की पुष्टि करें',
       confirmPaymentBtn: 'अभ्यास भुगतान की पुष्टि करें',
       receiptBanner: 'काल्पनिक अभ्यास रसीद — भुगतान का प्रमाण नहीं',
@@ -220,7 +220,7 @@ export const PAYMENT_TRANSLATIONS = {
       '100% કાલ્પનિક વાતાવરણમાં સુરક્ષિત ચુકવણી, રકમ તપાસ, પેન્ડિંગ/નિષ્ફળ સ્થિતિ અને છેતરપિંડીથી બચાવ શીખો.',
     practiceBanner: 'પ્રેક્ટિસ મોડ — કોઈ સાચા પૈસા નહીં',
     practiceSubnote:
-      'Digital Saathi પ્રેક્ટિસ પે ફક્ત કાલ્પનિક બેલેન્સ અને નામો વાપરે છે. અહીં ક્યારેય સાચો UPI PIN, OTP કે બેંક વિગત ન નાખો.',
+      'Digital Shaathi પ્રેક્ટિસ પે ફક્ત કાલ્પનિક બેલેન્સ અને નામો વાપરે છે. અહીં ક્યારેય સાચો UPI PIN, OTP કે બેંક વિગત ન નાખો.',
     balanceLabel: 'કાલ્પનિક પ્રેક્ટિસ બેલેન્સ',
     progressLabel: 'પૂર્ણ કરેલ પ્રવૃત્તિઓ',
     modeTitle: 'શીખવાની રીત પસંદ કરો',
@@ -252,7 +252,7 @@ export const PAYMENT_TRANSLATIONS = {
       'બ્રાઉઝર સ્ટોરેજ હાલ ઉપલબ્ધ નથી. તમારી પ્રેક્ટિસ આ ટેબમાં ચાલુ રહેશે, પણ પેજ રિલોડ કર્યા પછી સેવ નહીં થાય.',
     resetWarning:
       'સેવ કરેલ ડેટા સંપૂર્ણ સાફ થઈ શક્યો નથી. પેજ રિલોડ કર્યા પછી જૂની નોંધ દેખાઈ શકે છે.',
-    phoneBrand: 'Digital Saathi પ્રેક્ટિસ પે',
+    phoneBrand: 'Digital Shaathi પ્રેક્ટિસ પે',
     phonePracticeTag: 'પ્રેક્ટિસ મોડ — કોઈ સાચા પૈસા નહીં',
     phoneHomeBtn: 'હોમ',
     phoneBackBtn: 'પાછળ',
@@ -279,7 +279,7 @@ export const PAYMENT_TRANSLATIONS = {
       continueToAuth: 'સુરક્ષા તપાસ પર જાઓ',
       cancelPayment: 'ચુકવણી રદ કરો',
       authTitle: 'મંજૂરી સુરક્ષા તપાસ',
-      authNoPinNotice: 'Digital Saathi ક્યારેય સાચો UPI PIN માંગતું કે સ્વીકારતું નથી.',
+      authNoPinNotice: 'Digital Shaathi ક્યારેય સાચો UPI PIN માંગતું કે સ્વીકારતું નથી.',
       readyConfirmTitle: 'પ્રેક્ટિસ ચુકવણીની ખાતરી કરો',
       confirmPaymentBtn: 'પ્રેક્ટિસ ચુકવણીની ખાતરી કરો',
       receiptBanner: 'કાલ્પનિક પ્રેક્ટિસ રસીદ — ચુકવણીનો પુરાવો નથી',

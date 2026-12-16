@@ -100,7 +100,7 @@ async function main() {
   assert.equal(vecCheck.rows[0].dimensions, 384);
   assert.equal(vecCheck.rows[0].pgvector_dims, 384);
 
-  // 2. Ingest Digital Saathi curriculum articles into PostgreSQL (EN/HI/GU)
+  // 2. Ingest Digital Shaathi curriculum articles into PostgreSQL (EN/HI/GU)
   const curriculumRes = await runSourceIngestion('src-digital-saathi-articles');
   console.log('2a. Curriculum ingestion into PostgreSQL:', curriculumRes);
 

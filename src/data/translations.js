@@ -3,12 +3,12 @@ import { kidsExtraTranslations } from './kidsTranslations.js';
 export const translations = {
   en: {
     brand: {
-      name: 'Digital Saathi',
+      name: 'Digital Shaathi',
       subtitle: 'Digital Literacy & Cyber Safety',
       exhibition: 'KHOJ Exhibition – KHJ227',
       university: 'Navrachna University',
       safetyNote: 'Safe technology starts with awareness. Learn, verify, and stay confident online.',
-      copyright: '© 2026 Digital Saathi',
+      copyright: '© 2026 Digital Shaathi',
     },
     nav: {
       home: 'Home',
@@ -31,14 +31,14 @@ export const translations = {
     },
     home: {
       heroBadge: 'KHOJ Exhibition Project • KHJ227',
-      heroTitle: 'Digital Saathi — Learn. Explore. Stay Safe Online!',
+      heroTitle: 'Digital Shaathi — Learn. Explore. Stay Safe Online!',
       heroSubtitle:
         'Empowering everyone with the knowledge and confidence to use digital technology safely.',
       exploreSectionsBtn: 'Explore Learning Sections',
       discoverSafetyBtn: 'Discover Digital Safety',
-      aboutTitle: 'What is Digital Saathi?',
+      aboutTitle: 'What is Digital Shaathi?',
       aboutDesc:
-        'Digital Saathi is an awareness initiative designed to help people understand digital technology, develop essential digital skills and protect themselves from online risks. Through simple lessons, interactive activities and practical examples, we aim to make the digital world safer and easier for everyone.',
+        'Digital Shaathi is an awareness initiative designed to help people understand digital technology, develop essential digital skills and protect themselves from online risks. Through simple lessons, interactive activities and practical examples, we aim to make the digital world safer and easier for everyone.',
       statTopics: '8+ Core Topics',
       statLanguages: '3 Languages',
       statGames: '4+ Safety Games',
@@ -267,9 +267,9 @@ export const translations = {
       ],
       startLearningBtn: 'Start Step-by-Step Guides',
       practiceBtn: 'Try Safe Practice Lab',
-      emblemCaption: 'Digital Saathi — Senior Citizens Portal',
+      emblemCaption: 'Digital Shaathi — Senior Citizens Portal',
       readHeroAloud:
-        'Welcome to Digital Saathi for Senior Citizens. Learn smartphone basics, safe UPI payments, and how to spot phone and message scams at your own calm pace.',
+        'Welcome to Digital Shaathi for Senior Citizens. Learn smartphone basics, safe UPI payments, and how to spot phone and message scams at your own calm pace.',
       subnav: {
         overview: 'Overview',
         lessons: 'Step-by-Step Guides',

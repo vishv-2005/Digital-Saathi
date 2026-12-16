@@ -193,7 +193,7 @@ export default function Admin() {
                   href={import.meta.env.BASE_URL}
                   style={{ color: 'var(--ds-primary)', textDecoration: 'underline' }}
                 >
-                  Return to Digital Saathi
+                  Return to Digital Shaathi
                 </a>
               </p>
             </div>

@@ -1356,7 +1356,7 @@ export const kidsArticles = [
         explanation:
           'AI can mimic faces and voices in fake videos. Always verify surprising offers with a trusted adult.',
       },
-      relatedActivityLabel: 'Ask Digital Saathi – AI Learning Assistant',
+      relatedActivityLabel: 'Ask Digital Shaathi – AI Learning Assistant',
       keyTakeaways: [
         'AI is a helpful tool for learning, not a human friend.',
         'AI can generate fake images and voices (deepfakes) — always verify.',

@@ -108,7 +108,7 @@ export const ASSESSMENT_TRANSLATIONS = {
       subtitle:
         'A calm summary of your before and after check-ins, comfort ratings, and helpful guides to revisit.',
       printBtn: 'Print Report',
-      printHeaderTitle: 'Digital Saathi (KHJ227) — Elderly Portal Learning Summary',
+      printHeaderTitle: 'Digital Shaathi (KHJ227) — Elderly Portal Learning Summary',
       printHeaderMeta: 'Assessment Version',
       noPersonalDetailsNote: 'No personal names or private details are collected or printed.',
       emptyTitle: 'No check-in results yet',
@@ -163,7 +163,7 @@ export const ASSESSMENT_TRANSLATIONS = {
       safeChoiceLabel: 'Safe answer',
     },
     feedback: {
-      title: 'Optional Feedback on Digital Saathi',
+      title: 'Optional Feedback on Digital Shaathi',
       subtitle:
         'Share how this website felt for you. Stored only on this device unless your faculty coordinator uses an approved study process.',
       localOnlyNotice:

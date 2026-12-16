@@ -24,7 +24,7 @@ async function bootstrap() {
   }
 
   app.listen(env.port, () => {
-    console.log(`Digital Saathi backend listening on http://localhost:${env.port}`);
+    console.log(`Digital Shaathi backend listening on http://localhost:${env.port}`);
   });
 }
 

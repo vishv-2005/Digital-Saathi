@@ -501,7 +501,7 @@ export default function KidsAIAssistant({ onNavigateSection, onJumpToLesson, onO
                   className="ai-avatar-img"
                 />
                 <div className="ai-bubble assistant" role="status">
-                  <span>Thinking with verified Digital Saathi knowledge...</span>
+                  <span>Thinking with verified Digital Shaathi knowledge...</span>
                 </div>
               </div>
             )}

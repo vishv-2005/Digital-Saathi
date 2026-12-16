@@ -56,7 +56,7 @@ def make_slide(title, body, lang, artwork, accent):
     readable = slide_font(lang, 30)
     brand = slide_font("en", 22, brand=True)
     draw.rounded_rectangle((26, 26, 934, 514), 18, fill="white", outline="#e3d9c8", width=2)
-    draw.text((50, 48), "Digital Saathi", fill=accent, font=brand)
+    draw.text((50, 48), "Digital Shaathi", fill=accent, font=brand)
     draw.line((50, 88, 608, 88), fill=accent, width=2)
     title_lines = wrapped(draw, title, heading, 548)
     draw.multiline_text((50, 104), title_lines, font=heading, fill=accent, spacing=8)

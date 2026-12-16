@@ -13,7 +13,7 @@ export default function HomeHeroIllustration() {
       <circle cx="95" cy="70" r="46" fill="#CCFBF1" />
       <circle cx="370" cy="255" r="56" fill="#E0F2FE" />
 
-      {/* Central Digital Saathi Shield */}
+      {/* Central Digital Shaathi Shield */}
       <path
         d="M230 28L178 50V106C178 148 200 182 230 194C260 182 282 148 282 106V50L230 28Z"
         fill="#0F766E"
