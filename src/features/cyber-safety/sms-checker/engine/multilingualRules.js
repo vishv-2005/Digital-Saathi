@@ -14,6 +14,9 @@ const NEGATED_ACTION = new RegExp(
 // Gujarati puts “is not needed” after the PIN or PIN-entry phrase.
 const GUJARATI_PIN_NOT_NEEDED =
   /(?:પિન|\bpin\b)(?:\s*ની|\s+(?:નાખવ|આપવ|(?:દાખલ|એન્ટર)\s+કરવ)(?:ાની|ો|ું))?\s+(?:કોઈ\s+)?(?:જરૂર|જરૂરી|જરૂરિયાત)\s+(?:(?:પડતી|હોતી)\s+)?નથી/giu;
+// Mask the PIN with its negated sharing instruction so refund wording alone cannot trigger a warning.
+const GUJARATI_PIN_DO_NOT_SHARE =
+  /(?:પિન|\bpin\b)\s+(?:કોઈને\s+(?:પણ\s+)?)?(?:(?:ન|નહીં)\s+શેર\s+કરો|શેર\s+(?:(?:ન|નહીં)\s+કરો|કરશો\s+(?:નહીં|નહિ)))/giu;
 const GUJARATI_MONEY = '(?:પૈસા|રૂપિયા|રિફંડ)';
 const GUJARATI_RECEIVE_MONEY = String.raw`${GUJARATI_MONEY}[^.!?;।]{0,30}(?:મેળવવા|લેવા)`;
 const GUJARATI_ENTER_PIN = String.raw`(?:પિન|\bpin\b)\s+(?:નાખો|(?:દાખલ|એન્ટર)\s+કરો)`;
@@ -23,10 +26,11 @@ function maskAdvice(text) {
   return text
     .replace(/\b(?:do not|don't|does not|doesn't|never)\s+(?:need|require)\s+(?:access|permission)\b/gi, '.')
     .replace(GUJARATI_PIN_NOT_NEEDED, '.')
+    .replace(GUJARATI_PIN_DO_NOT_SHARE, '.')
     .replace(/\b(?:never|do not|don't|dont) click[^.!\n]{0,28}\bto (?:update|verify)\b/gi, '.')
     .replace(/\b(?:no need to|(?:do not|don't|dont) (?:have|need) to) (?:pay|enter)\b/gi, '.')
     .replace(NEGATED_ACTION, '.')
-    .replace(/(?<![\p{L}\p{M}])(?:न|मत|नहीं)\s*(?:बताएं|बताएँ|बताइए|भेजें|दें|करें|डालें|साझा करें|शेयर करें)|(?:ન|નહીં)\s*(?:આપો|મોકલો|જણાવો|કરો|શેર કરો)/gu, '.')
+    .replace(/(?<![\p{L}\p{M}])(?:न|मत|नहीं)\s*(?:बताएं|बताएँ|बताइए|भेजें|दें|करें|डालें|साझा करें|शेयर करें)|(?<![\p{L}\p{M}])(?:ન|નહીં)\s*(?:આપો|મોકલો|જણાવો|કરો|શેર કરો)/gu, '.')
     .replace(/\b(?:mat|nahi|na)\s+(?:karo|karna|bhejo|aapo|moklo|batana)\b/gi, '.');
 }
 
@@ -113,6 +117,11 @@ const FEE_TRANSFER_REQUESTS = [
 
 const DAILY_RETURN_PROMISE = String.raw`\b(?:daily|roz|har din)\s+\d{1,7}(?:\s*[-–]\s*\d{1,7})?\s*(?:%|percent|rupaye|rupees)?\s+returns?\s+(?:company\s+)?(?:milta hai|milenge|milega|degi|denge)\b`;
 const RETURN_PROMISE = new RegExp(String.raw`\b(?:paisa|paise|pese)\s+(?:double|dugna|duguna)\b(?!\s+(?:hue|hua|huye|nahi|nahin)\b)|${DAILY_RETURN_PROMISE}`, 'i');
+
+const GUJARATI_RUPEE_AMOUNT = String.raw`(?:₹\s*)?\p{Nd}[\p{Nd},]{0,12}(?:\s*રૂપિયા)?`;
+const GUJARATI_PAY_FEE = String.raw`(?:ભરો|ચૂકવો|ચુકવો|મોકલો)(?![\p{L}\p{M}]|\s+(?:નહીં|નહિ))`;
+const GUJARATI_JOB_FEE = String.raw`(?:ભરતી|નોકરી|જોબ).{0,160}?${GUJARATI_RUPEE_AMOUNT}\s+(?:નોંધણી|રજિસ્ટ્રેશન)\s+ફી`;
+const GUJARATI_CODE_REQUEST = String.raw`(?:\p{Nd}{1,2}|ચાર|છ|આઠ)\s+અંકનો\s+કોડ\s+(?:જણાવો|મોકલો|શેર કરો)(?![\p{L}\p{M}]|\s+(?:નહીં|નહિ))`;
 
 const HINDI_RUPEE_AMOUNT = String.raw`(?:₹\s*)?\p{Nd}[\p{Nd},]{0,12}(?:\s*(?:रुपये|रुपए|रुपया))?`;
 const HINDI_UPFRONT_FEE = String.raw`(?:(?:एकमुश्त|पंजीकरण|रजिस्ट्रेशन|प्रोसेसिंग|प्रसंस्करण)\s+){0,2}(?:शुल्क|फीस)`;
@@ -271,6 +280,17 @@ export const EXTENDED_RULES = Object.freeze([
     patterns: FEE_TRANSFER_REQUESTS,
   },
   {
+    id: 'EXT-GUJARATI-JOB-PAYOUT-FEE',
+    category: 'payment_request',
+    type: 'advance_fee_request',
+    severity: 'high',
+    messageKey: 'sms.warning.advanceFee',
+    patterns: [
+      new RegExp(String.raw`${GUJARATI_JOB_FEE}(?:\s+${GUJARATI_PAY_FEE}|[.!।,\s]{1,8}(?:વોટ્સએપ|વોટ્સઍપ|whatsapp)\s+કરો\s+(?:\+91[ -]?)?\p{Nd}{10})`, 'iu'),
+      new RegExp(String.raw`(?:પોલિસી|વીમા|બોનસ).{0,140}?રકમ\s+(?:છોડવા|મેળવવા|લેવા)\s+માટે\s+(?:પહેલાં?\s+)?(?:${GUJARATI_RUPEE_AMOUNT}\s+)?(?:એક વખતની\s+)?પ્રોસેસિંગ\s+ફી\s+${GUJARATI_PAY_FEE}`, 'u'),
+    ],
+  },
+  {
     id: 'EXT-HINDI-JOB-PAYOUT-FEE',
     category: 'payment_request',
     type: 'advance_fee_request',
@@ -380,6 +400,16 @@ export const EXTENDED_RULES = Object.freeze([
       /\b(?:free\s*uc|free\s*diamonds|robux|v-bucks|skin\s*giveaway|gaming\s*reward)\b/i,
       /(?:फ्री\s*डायमंड|गेम\s*इनाम|मुफ्त\s*स्किन)/i,
       /(?:ફ્રી\s*ડાયમંડ|ગેમ\s*ઇનામ|મફત\s*સ્કિન)/i,
+    ],
+  },
+  {
+    id: 'EXT-REMOTE-APP-CODE',
+    category: 'account_phishing',
+    type: 'remote_access_code',
+    severity: 'high',
+    messageKey: 'sms.warning.remoteAccessCode',
+    patterns: [
+      new RegExp(String.raw`(?:anydesk|teamviewer|રિમોટ એક્સેસ)\s+(?:એપ|ઍપ|એપ્લિકેશન|app)\s+${INSTALL_REQUEST}(?:\s+અને|[.,।])\s+(?:(?:અમારા\s+)?(?:પ્રતિનિધિને|એજન્ટને|સહાયકને)\s+)?${GUJARATI_CODE_REQUEST}`, 'iu'),
     ],
   },
   {

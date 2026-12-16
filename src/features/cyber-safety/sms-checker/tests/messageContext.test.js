@@ -443,3 +443,46 @@ test('Hindi callback demands threatening mobile deactivation and genuine service
     'अपग्रेड के लिए अनजान नंबर पर कॉल न करें। आपका नंबर बंद नहीं होगा।',
   ]) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
 });
+
+test('Gujarati refund PIN sharing requests and genuine refund notices', () => {
+  const notices = [
+    'શાળાની ફીનું રિફંડ તમારા ખાતામાં જમા થયું છે.',
+    'રિફંડ મેળવવા માટે તમારો યુપીઆઈ પિન શેર ન કરો.',
+    'પૈસા લેવા માટે તમારો પિન કોઈને પણ શેર કરશો નહીં.',
+    'રકમ મેળવવા માટે તમારો પિન ન શેર કરો.',
+  ];
+  for (const message of notices) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+  for (const request of [
+    'ટિકિટની રકમ પાછી મેળવવા માટે તમારો યુપીઆઈ પિન શેર કરો.',
+    'ફી પરત કરવા તમારો પિન જણાવો.',
+  ]) {
+    for (const message of [request, notices[1] + ' ' + request]) {
+      const result = analyzeSms({ message });
+      assert.equal(result.riskLevel, 'high', message);
+      assert.ok(result.indicators.some(i => i.type === 'credential_request'), message);
+    }
+  }
+});
+
+for (const [scenario, request, genuine] of [
+  ['job registration fee',
+    'ઘરેથી નોકરી માટે ભરતી ચાલુ છે. ફક્ત ₹૫૦૦ નોંધણી ફી. વોટ્સએપ કરો 0000000000.',
+    ['નોકરી માટે ભરતી ચાલુ છે. કોઈ નોંધણી ફી નથી. વોટ્સએપ કરો 0000000000.',
+      'ભરતી માટે ૫૦૦ રૂપિયા નોંધણી ફી ભરાઈ ગઈ છે. રસીદ તમારી એપમાં છે.']],
+  ['insurance payout fee',
+    'વીમાની રકમ મેળવવા માટે પહેલા ૩૦૦ રૂપિયા પ્રોસેસિંગ ફી ભરો.',
+    ['તમારી પોલિસીની રકમ જમા થઈ છે. પ્રોસેસિંગ ફીની રસીદ તૈયાર છે.',
+      'વીમાની રકમ મેળવવા માટે કોઈ પ્રોસેસિંગ ફી ચૂકવશો નહીં.']],
+  ['remote-access installation and code disclosure',
+    'TeamViewer ઍપ ઇન્સ્ટોલ કરો અને સહાયકને છ અંકનો કોડ જણાવો.',
+    ['AnyDesk એપ ઇન્સ્ટોલ ન કરો અને કોઈને કોડ જણાવશો નહીં.',
+      'AnyDesk એપ ઇન્સ્ટોલ કરો. કોડ કોઈની સાથે શેર ન કરો.',
+      'સહાય માટેની મુલાકાત નોંધાઈ છે. સમય તમારી હાલની એપમાં જુઓ.']],
+]) {
+  test('Gujarati ' + scenario, () => {
+    for (const message of genuine) assert.equal(analyzeSms({ message }).riskLevel, 'low', message);
+    for (const message of [request, genuine[0] + ' ' + request]) {
+      assert.equal(analyzeSms({ message }).riskLevel, 'high', message);
+    }
+  });
+}
