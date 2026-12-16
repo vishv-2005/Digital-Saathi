@@ -39,7 +39,7 @@ The backend runs migrations and ingestion on boot. An image rollback cannot reve
 | .github/workflows/ci.yml | PR checks, manual CI, main publication and gated deployment call |
 | .github/actions/images/action.yml | Shared scan, build, smoke test and image policy |
 | .github/workflows/deploy-production.yml | Protected SSH deployment, external confirmation and manual rollback |
-| .github/dependabot.yml | Weekly npm, Actions and Docker update PRs |
+| .github/dependabot.yml | One monthly maintenance group for npm, Actions and Docker. Major version proposals are excluded. Security alerts remain separate. |
 | deploy/Dockerfile | Existing multi-stage build with health checks, API runs as node |
 | .dockerignore and .gitignore | Keep local state and key files out |
 | deploy/check-assets.py and deploy/smoke.sh | Validate dist and a disposable Compose stack |
@@ -104,6 +104,8 @@ gh secret set OCI_HOST --env production <<< "$HOST"
 gh secret set OCI_SSH_PRIVATE_KEY --env production < "$KEY"
 gh secret set OCI_SSH_KNOWN_HOSTS --env production < "$KEY.hosts"
 gh secret list --env production
+# Verify the restricted key and current containers without switching images.
+ssh -T -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KEY.hosts" -i "$KEY" "ubuntu@$HOST" check
 ```
 
 Keep SITE_HOST, DB_PASSWORD, ADMIN_API_KEY and REVIEWER_API_KEY in the existing protected VM env file. Never print rendered Compose config. No persistent registry login is required. The VM uses a temporary credentials directory during pulls. Limit production environment access because deploying arbitrary container code is powerful even with a forced SSH command.

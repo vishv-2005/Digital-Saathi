@@ -20,7 +20,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends python3-venv ff
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app/backend
 COPY backend/package*.json ./
-RUN npm ci --omit=dev
+# Remove build tools and their bundled dependencies from the runtime filesystem.
+RUN npm ci --omit=dev \
+    && /opt/voice/bin/pip uninstall -y setuptools pip \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /root/.npm
 COPY backend/server.js ./
 COPY backend/src ./src
 WORKDIR /app

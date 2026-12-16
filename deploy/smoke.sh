@@ -22,3 +22,5 @@ trap '"${stack[@]}" down --volumes' EXIT
 "${stack[@]}" pull db
 "${stack[@]}" up -d --no-build --pull never --wait --wait-timeout 180
 deploy/health-check.sh http://127.0.0.1:18080
+"${stack[@]}" exec -T api /opt/voice/bin/python -c 'import numpy, onnxruntime'
+"${stack[@]}" exec -T api ffmpeg -version >/dev/null

@@ -17,18 +17,11 @@ df -h .
 free -m
 [[ $(df -Pk . | awk 'END {print $4}') -gt 4194304 ]]
 [[ $(awk '/MemAvailable:/{print $2}' /proc/meminfo) -gt 98304 ]]
-mkdir -p "$state/backups"
-run=$(mktemp -d "$state/backups/$(date -u +%Y%m%dT%H%M%S)-XXXX")
-cp compose.production.yaml .env.production.local deploy/Caddyfile "$run/"
-for file in replySpeech.mjs scripts/narration/render.py; do
-  if [[ -f $file ]]; then cp "$file" "$run/"; fi
-done
-
 # Snapshots contain only locally tagged image IDs, never interpolated secrets.
 snapshot() {
   local service container id tag
   for service in web api; do
-    container=$("${base[@]}" ps -q "$service") || return 1
+    container=$("${base[@]}" ps -aq "$service") || return 1
     [[ -n $container ]] || return 1
     id=$(docker inspect -f '{{.Image}}' "$container") || return 1
     [[ $id =~ ^sha256:[a-f0-9]{64}$ ]] || return 1
@@ -56,15 +49,34 @@ activate() {
   local stack=("${base[@]}" -f "$run/override.yaml")
   "${stack[@]}" config -q || return 1
   "${stack[@]}" up -d --no-build --no-deps --pull never --wait --wait-timeout 180 api web || return 1
+  # Require the exact requested images, even when Compose reports success.
+  local svc expected container
+  for svc in web api; do
+    expected=$(docker image inspect -f '{{.Id}}' "${!svc}") || return 1
+    container=$("${base[@]}" ps -q "$svc") || return 1
+    [[ -n $expected && $(docker inspect -f '{{.Image}}' "$container") == "$expected" ]] || return 1
+  done
   for attempt in {1..12}; do
     if verify; then return 0; fi
     sleep 5
   done
   return 1
 }
+if [[ ${1:-} == check ]]; then
+  [[ ! -f $state/pending ]]
+  verify </dev/null
+  exit 0
+fi
+mkdir -p "$state/backups"
+run=$(mktemp -d "$state/backups/$(date -u +%Y%m%dT%H%M%S)-XXXX")
+cp compose.production.yaml .env.production.local deploy/Caddyfile "$run/"
+for file in replySpeech.mjs scripts/narration/render.py; do
+  if [[ -f $file ]]; then cp "$file" "$run/"; fi
+done
+
 if [[ -f $state/pending ]]; then
   echo 'Recovering interrupted deployment'
-  activate "$state/pending"
+  activate "$state/pending" </dev/null
   mv "$state/pending" "$run/recovered"
   echo 'Recovered. Re-run the requested release separately.'
   exit 1
