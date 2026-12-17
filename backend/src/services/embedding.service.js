@@ -21,8 +21,11 @@ function normalizeVector(vec) {
 const EMB_STOP_WORDS = new Set([
   'what', 'is', 'the', 'of', 'a', 'an', 'in', 'on', 'to', 'for', 'and', 'or', 'how', 'do', 'i',
   'can', 'are', 'my', 'your', 'with', 'that', 'this', 'it', 'be', 'from', 'by', 'at', 'as', 'about', 'tell',
-  'क्या', 'है', 'हैं', 'और', 'के', 'का', 'की', 'को', 'में', 'से', 'पर', 'कैसे', 'मुझे', 'बारे', 'बताएं', 'बताओ', 'करें', 'यह', 'वह', 'ये',
-  'શું', 'છે', 'અને', 'ના', 'ની', 'નો', 'ને', 'માં', 'થી', 'પર', 'કેવી', 'રીતે', 'મને', 'વિશે', 'કહો', 'કરો', 'માટે', 'આ', 'તે',
+  'make', 'made', 'create', 'give', 'take', 'get', 'got', 'have', 'has', 'had', 'use', 'used', 'using',
+  'want', 'need', 'like', 'know', 'please', 'someone', 'something', 'anything', 'thing', 'things', 'way', 'ways',
+  'good', 'best', 'will', 'would', 'could', 'should', 'when', 'where', 'why', 'who', 'which', 'me', 'you',
+  'क्या', 'है', 'हैं', 'और', 'के', 'का', 'की', 'को', 'में', 'से', 'पर', 'कैसे', 'मुझे', 'बारे', 'बताएं', 'बताओ', 'करें', 'यह', 'वह', 'ये', 'बनाएं', 'बनाना',
+  'શું', 'છે', 'અને', 'ના', 'ની', 'નો', 'ને', 'માં', 'થી', 'પર', 'કેવી', 'રીતે', 'મને', 'વિશે', 'કહો', 'કરો', 'માટે', 'આ', 'તે', 'બનાવવું',
 ]);
 
 export function generateLocalMultilingualEmbedding(text = '', dimensions = env.embeddingDimensions) {

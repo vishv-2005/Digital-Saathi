@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FileText, Send, ShieldAlert, Trash2, Volume2, X } from 'lucide-react';
-import { useLanguage } from '../hooks/useLanguage';
-import { askAiAssistant, getDocumentDetails } from '../services/api';
+import { SUPPORTED_LANGUAGES, useLanguage } from '../hooks/useLanguage';
+import { askAiAssistant, getDocumentDetails, translateChatHistory } from '../services/api';
 import { getOfflineAiReply } from '../data/aiKnowledgeBase';
 import { speakText, stopSpeaking } from '../utils/speech';
 import MarkdownMessage from './MarkdownMessage';
@@ -13,7 +13,7 @@ import { chatNarration, replyLanguage } from '../utils/chatNarration';
 function makeWelcomeMessage(language) {
   const copy = CHATBOT_COPY[language] || CHATBOT_COPY.en;
   return {
-    id: `welcome-${language}`,
+    id: 'welcome',
     role: 'assistant',
     language,
     text: copy.welcome,
@@ -22,13 +22,14 @@ function makeWelcomeMessage(language) {
 }
 
 export default function ChatbotWidget() {
-  const { language, t } = useLanguage();
+  const { language, setLanguage, t } = useLanguage();
   const copy = CHATBOT_COPY[language] || CHATBOT_COPY.en;
 
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [inputError, setInputError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [translating, setTranslating] = useState(false);
   const [backendConnected, setBackendConnected] = useState(false);
   const speechOwner = useRef(Symbol());
   const [speechErrorId, setSpeechErrorId] = useState(null);
@@ -39,15 +40,85 @@ export default function ChatbotWidget() {
   const launcherRef = useRef(null);
   const inputRef = useRef(null);
   const messagesEndRef = useRef(null);
+  const messagesRef = useRef(messages);
+  const latestLangRef = useRef(language);
 
-  // Refresh greeting when user has not sent a message yet and switches language
   useEffect(() => {
-    setMessages((prev) => {
-      if (prev.length === 1 && prev[0].id.startsWith('welcome-')) {
-        return [makeWelcomeMessage(language)];
+    messagesRef.current = messages;
+  }, [messages]);
+
+  // Translate existing conversation messages when switching language
+  useEffect(() => {
+    latestLangRef.current = language;
+    const currentMsgs = messagesRef.current;
+
+    // Immediately swap welcome message and any already-cached translations
+    setMessages((prev) =>
+      prev.map((msg) => {
+        if (msg.id === 'welcome' || msg.id.startsWith('welcome-')) {
+          return makeWelcomeMessage(language);
+        }
+        const cached = msg.translations?.[language];
+        if (cached) {
+          return {
+            ...msg,
+            language,
+            text: cached.text,
+            speechUrl: cached.speechUrl,
+          };
+        }
+        return msg;
+      })
+    );
+
+    const pending = currentMsgs
+      .filter(
+        (msg) =>
+          msg.id !== 'welcome' &&
+          !msg.id.startsWith('welcome-') &&
+          !msg.translations?.[language]
+      )
+      .map((msg) => ({
+        id: msg.id,
+        role: msg.role,
+        text: msg.text,
+      }));
+
+    if (pending.length === 0) {
+      setTranslating(false);
+      return;
+    }
+
+    let cancelled = false;
+    setTranslating(true);
+    translateChatHistory({ items: pending, targetLanguage: language }).then((res) => {
+      if (cancelled || latestLangRef.current !== language) return;
+      setTranslating(false);
+      if (!res?.translated || !Array.isArray(res.translations) || res.translations.length === 0) {
+        return;
       }
-      return prev;
+      const byId = new Map(res.translations.map((t) => [t.id, t]));
+      setMessages((prev) =>
+        prev.map((msg) => {
+          const hit = byId.get(msg.id);
+          if (!hit) return msg;
+          return {
+            ...msg,
+            language,
+            text: hit.text,
+            speechUrl: hit.speechUrl,
+            translations: {
+              ...(msg.translations || {}),
+              [language]: { text: hit.text, speechUrl: hit.speechUrl },
+            },
+          };
+        })
+      );
     });
+
+    return () => {
+      cancelled = true;
+    };
   }, [language]);
 
   // Focus input when opening and scroll to latest message
@@ -147,7 +218,14 @@ export default function ChatbotWidget() {
     }
 
     setInputError('');
-    const userMsg = { id: `u-${Date.now()}`, role: 'user', text: query };
+    const userLang = replyLanguage(query, language);
+    const userMsg = {
+      id: `u-${Date.now()}`,
+      role: 'user',
+      language: userLang,
+      text: query,
+      translations: { [userLang]: { text: query } },
+    };
     setMessages((prev) => [...prev, userMsg]);
     if (overrideText === undefined) {
       setInput('');
@@ -169,13 +247,15 @@ export default function ChatbotWidget() {
       replyObj = getOfflineAiReply(query, language);
     }
 
+    const aiLang = replyLanguage(replyObj.reply, language);
     const aiMsg = {
       id: `a-${Date.now()}`,
       role: 'assistant',
       speechUrl: replyObj.speechUrl,
-      language: replyLanguage(replyObj.reply, language),
+      language: aiLang,
       text: replyObj.reply,
       citations: Array.isArray(replyObj.citations) ? replyObj.citations : [],
+      translations: { [aiLang]: { text: replyObj.reply, speechUrl: replyObj.speechUrl } },
     };
     setMessages((prev) => [...prev, aiMsg]);
     setLoading(false);
@@ -193,16 +273,7 @@ export default function ChatbotWidget() {
           <header className="saathi-chatbot-header">
             <div className="saathi-chatbot-brand">
               <img src={`${import.meta.env.BASE_URL}images/logo/saathi-book.png`} alt="" aria-hidden="true" />
-              <div>
-                <h2 className="saathi-chatbot-title">{copy.title}</h2>
-                <span className="saathi-chatbot-status">
-                  <span
-                    className={`saathi-chatbot-status-dot ${backendConnected ? '' : 'offline'}`}
-                    aria-hidden="true"
-                  />
-                  {backendConnected ? copy.liveStatus : copy.localStatus}
-                </span>
-              </div>
+              <h2 className="saathi-chatbot-title">{copy.title}</h2>
             </div>
 
             <div className="saathi-chatbot-header-actions">
@@ -231,6 +302,20 @@ export default function ChatbotWidget() {
               </button>
             </div>
           </header>
+
+          <div className="saathi-chatbot-lang-bar" role="group" aria-label={t('nav.languageLabel', 'Select language')}>
+            {SUPPORTED_LANGUAGES.map((lang) => (
+              <button
+                key={lang.code}
+                type="button"
+                className={`saathi-chatbot-lang-btn ${language === lang.code ? 'is-active' : ''}`}
+                aria-pressed={language === lang.code}
+                onClick={() => setLanguage(lang.code)}
+              >
+                {lang.label}
+              </button>
+            ))}
+          </div>
 
           <div className="saathi-chatbot-safety-bar">
             <ShieldAlert size={15} color="#b45309" style={{ flexShrink: 0 }} aria-hidden="true" />
@@ -295,6 +380,12 @@ export default function ChatbotWidget() {
                 </div>
               </div>
             ))}
+
+            {translating && (
+              <div className="saathi-chatbot-translating" role="status" aria-live="polite">
+                {copy.translating}
+              </div>
+            )}
 
             {loading && (
               <div className="saathi-chatbot-msg assistant">

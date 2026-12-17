@@ -16,11 +16,20 @@ export function getInjectionRefusal(lang) {
   return map[lang] || map.en;
 }
 
+export function getHarmfulRefusal(lang) {
+  const map = {
+    en: 'I cannot help with fraud, scamming, phishing, or hacking. Digital Saathi only teaches how to stay safe online and report cybercrime (dial **1930** or visit **https://cybercrime.gov.in/**).',
+    hi: 'मैं धोखाधड़ी, स्कैम, फ़िशिंग या हैकिंग में मदद नहीं कर सकता। डिजिटल साथी केवल ऑनलाइन सुरक्षित रहना और साइबर अपराध की रिपोर्ट करना सिखाता है (**1930** पर कॉल करें या **https://cybercrime.gov.in/** पर जाएं)।',
+    gu: 'હું છેતરપિંડી, સ્કેમ, ફિશિંગ કે હેકિંગમાં મદદ કરી શકતો નથી. ડિજિટલ સાથી માત્ર ઓનલાઇન સુરક્ષિત રહેવાનું અને સાયબર ગુનાની ફરિયાદ કરવાનું શીખવે છે (**1930** પર કોલ કરો અથવા **https://cybercrime.gov.in/** ની મુલાકાત લો).',
+  };
+  return map[lang] || map.en;
+}
+
 export function getAbstainReply(lang) {
   const map = {
-    en: 'I do not have enough verified educational sources on that specific question yet. Please ask a parent, teacher, or try asking about UPI safety, strong passwords, phishing, or smartphone permissions.',
-    hi: 'मेरे पास अभी इस विषय पर पर्याप्त सत्यापित शैक्षिक स्रोत नहीं हैं। कृपया माता-पिता या शिक्षक से पूछें, या UPI सुरक्षा, मजबूत पासवर्ड या फ़िशिंग के बारे में पूछें।',
-    gu: 'મારી પાસે હજી આ વિષય પર પૂરતા ચકાસાયેલ શૈક્ષણિક સ્ત્રોતો નથી. કૃપા કરીને માતા-પિતા કે શિક્ષકને પૂછો, અથવા UPI સુરક્ષા, મજબૂત પાસવર્ડ કે ફિશિંગ વિશે પૂછો.',
+    en: "I'm Digital Saathi, a digital literacy and cyber safety assistant — I don't have verified educational sources on that topic. Try asking about **steps to report a scam**, **UPI safety**, **strong passwords**, **phishing links**, or **online privacy**!",
+    hi: 'मैं डिजिटल साथी हूँ, एक डिजिटल साक्षरता और साइबर सुरक्षा सहायक — मेरे पास इस विषय पर सत्यापित शैक्षिक स्रोत नहीं हैं। कृपया **स्कैम की रिपोर्ट करने के चरण**, **UPI सुरक्षा**, **मजबूत पासवर्ड**, या **फ़िशिंग लिंक** के बारे में पूछें!',
+    gu: 'હું ડિજિટલ સાથી છું, એક ડિજિટલ સાક્ષરતા અને સાયબર સુરક્ષા સહાયક — મારી પાસે આ વિષય પર ચકાસાયેલ શૈક્ષણિક સ્ત્રોતો નથી. કૃપા કરીને **સ્કેમની ફરિયાદ કરવાના પગલાં**, **UPI સુરક્ષા**, **મજબૂત પાસવર્ડ**, અથવા **ફિશિંગ લિંક** વિશે પૂછો!',
   };
   return map[lang] || map.en;
 }

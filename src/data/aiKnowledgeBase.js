@@ -71,16 +71,41 @@ const general = {
 
 export const offlineReplies = [warn, reportSteps, upi, pwd, scam, gov, general];
 
+function resolveOfflineLanguage(query = '', preferred = 'en') {
+  const s = String(query || '');
+  if (/[\u0A80-\u0AFF]/.test(s)) return 'gu';
+  if (/[\u0900-\u097F]/.test(s)) return 'hi';
+  return ['en', 'hi', 'gu'].includes(preferred) ? preferred : 'en';
+}
+
 export function getOfflineAiReply(query = '', language = 'en') {
+  const activeLang = resolveOfflineLanguage(query, language);
   const q = query.trim().toLowerCase();
 
   // Child-safety check: if user appears to be sharing sensitive digits or asking to enter PIN/OTP
   if (/\b\d{4,12}\b/.test(q) && SENSITIVE_PATTERN.test(q)) {
     return {
-      reply: warn[language] || warn.en,
+      reply: warn[activeLang] || warn.en,
       relatedLessonIndex: 1,
       relatedSection: 'kids-help',
       mode: 'demo',
+    };
+  }
+
+  if (
+    /\b(how to|steps to|ways to|help me|teach me)\s+(fraud|scam|hack|phish|steal|cheat|extort|blackmail|impersonate)\b|\b(fraud|scam|hack)\s+(someone|anyone|people|friends|accounts?|banks?)\b|(ठगी|धोखा|हैक|फ़िशिंग)\s*(कैसे|करना|सिखाओ)|(છેતરપિંડી|હેક|ફિશિંગ)\s*(કેવી રીતે|કરવું|શીખવો)/i.test(q)
+  ) {
+    const refusal = {
+      en: 'I cannot help with fraud, scamming, phishing, or hacking. Digital Saathi only teaches how to stay safe online and report cybercrime (dial **1930** or visit **https://cybercrime.gov.in/**).',
+      hi: 'मैं धोखाधड़ी, स्कैम, फ़िशिंग या हैकिंग में मदद नहीं कर सकता। डिजिटल साथी केवल ऑनलाइन सुरक्षित रहना और साइबर अपराध की रिपोर्ट करना सिखाता है (**1930** पर कॉल करें या **https://cybercrime.gov.in/** पर जाएं)।',
+      gu: 'હું છેતરપિંડી, સ્કેમ, ફિશિંગ કે હેકિંગમાં મદદ કરી શકતો નથી. ડિજિટલ સાથી માત્ર ઓનલાઇન સુરક્ષિત રહેવાનું અને સાયબર ગુનાની ફરિયાદ કરવાનું શીખવે છે (**1930** પર કોલ કરો અથવા **https://cybercrime.gov.in/** ની મુલાકાત લો).',
+    };
+    return {
+      reply: refusal[activeLang] || refusal.en,
+      relatedLessonIndex: 3,
+      relatedSection: 'kids-help',
+      abstained: true,
+      mode: 'guardrail',
     };
   }
 
@@ -89,7 +114,7 @@ export function getOfflineAiReply(query = '', language = 'en') {
     /(scam|स्कैम|સ્કેમ|scanm|fraud|cyber|phish|upi|money|bank|hack|arrest|fake|धोखा|ठगी|છેતરપિંડી|સાયબર|साइबर)/i.test(q)
   ) {
     return {
-      reply: reportSteps[language] || reportSteps.en,
+      reply: reportSteps[activeLang] || reportSteps.en,
       relatedLessonIndex: 3,
       relatedSection: 'kids-help',
       mode: 'demo',
@@ -98,7 +123,7 @@ export function getOfflineAiReply(query = '', language = 'en') {
 
   if (q.includes('upi') || q.includes('pay') || q.includes('qr') || q.includes('પૈસા') || q.includes('पैसे')) {
     return {
-      reply: upi[language] || upi.en,
+      reply: upi[activeLang] || upi.en,
       relatedLessonIndex: 6,
       relatedSection: 'kids-play',
       practiceTab: 'payment',
@@ -108,7 +133,7 @@ export function getOfflineAiReply(query = '', language = 'en') {
 
   if (q.includes('password') || q.includes('पासवर्ड') || q.includes('પાસવર્ડ')) {
     return {
-      reply: pwd[language] || pwd.en,
+      reply: pwd[activeLang] || pwd.en,
       relatedLessonIndex: 2,
       relatedSection: 'kids-play',
       practiceTab: 'games',
@@ -118,7 +143,7 @@ export function getOfflineAiReply(query = '', language = 'en') {
 
   if (q.includes('scam') || q.includes('fake') || q.includes('prize') || q.includes('धोखा') || q.includes('इनाम') || q.includes('ઈનામ') || q.includes('છેતરપિંડી')) {
     return {
-      reply: scam[language] || scam.en,
+      reply: scam[activeLang] || scam.en,
       relatedLessonIndex: 3,
       relatedSection: 'kids-play',
       practiceTab: 'scam',
@@ -128,16 +153,33 @@ export function getOfflineAiReply(query = '', language = 'en') {
 
   if (q.includes('digilocker') || q.includes('aadhaar') || q.includes('umang') || q.includes('government')) {
     return {
-      reply: gov[language] || gov.en,
+      reply: gov[activeLang] || gov.en,
       relatedLessonIndex: 0,
       relatedSection: 'kids-services',
       mode: 'demo',
     };
   }
 
+  const DOMAIN_HINT =
+    /(digital|cyber|online|internet|phone|smartphone|app|link|url|sms|email|whatsapp|instagram|facebook|hack|scam|scanm|fraud|phish|upi|qr|pay|otp|pin|password|privacy|bully|ai|deepfake|digilocker|aadhaar|umang|1930|safety|safe|report|વિશે|સુરક્ષા|સાયબર|ફોન|છેતરપિંડી|ફરિયાદ|इंटरनेट|साइबर|सुरक्षा|फ़ोन|धोखा|शिकायत)/i;
+
+  if (!DOMAIN_HINT.test(q)) {
+    const outOfScope = {
+      en: "I'm Digital Saathi, a digital literacy and cyber safety assistant — I can't help with general non-cyber topics. Try asking about **steps to report a scam**, **UPI safety**, **strong passwords**, **phishing links**, or **online privacy**!",
+      hi: 'मैं डिजिटल साथी हूँ, एक डिजिटल साक्षरता और साइबर सुरक्षा सहायक — मैं केवल डिजिटल सुरक्षा से जुड़े सवालों में मदद कर सकता हूँ। कृपया **स्कैम की रिपोर्ट कैसे करें**, **UPI सुरक्षा**, या **मजबूत पासवर्ड** के बारे में पूछें!',
+      gu: 'હું ડિજિટલ સાથી છું, એક ડિજિટલ સાક્ષરતા અને સાયબર સુરક્ષા સહાયક — હું માત્ર ડિજિટલ સુરક્ષા સંબંધિત પ્રશ્નોમાં મદદ કરી શકું છું. કૃપા કરીને **સ્કેમની ફરિયાદ કેવી રીતે કરવી**, **UPI સુરક્ષા**, અથવા **મજબૂત પાસવર્ડ** વિશે પૂછો!',
+    };
+    return {
+      reply: outOfScope[activeLang] || outOfScope.en,
+      relatedLessonIndex: 0,
+      relatedSection: 'kids-learn',
+      abstained: true,
+      mode: 'demo',
+    };
+  }
 
   return {
-    reply: general[language] || general.en,
+    reply: general[activeLang] || general.en,
     relatedLessonIndex: 0,
     relatedSection: 'kids-learn',
     mode: 'demo',

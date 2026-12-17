@@ -164,6 +164,39 @@
   background: rgba(255, 255, 255, 0.24);
 }
 
+.saathi-chatbot-lang-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.saathi-chatbot-lang-btn {
+  flex: 1;
+  min-height: 32px;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--ds-navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.saathi-chatbot-lang-btn:hover {
+  border-color: var(--ds-teal);
+  color: var(--ds-teal);
+}
+
+.saathi-chatbot-lang-btn.is-active {
+  background: var(--ds-teal);
+  border-color: var(--ds-teal);
+  color: #ffffff;
+}
+
 .saathi-chatbot-safety-bar {
   display: flex;
   align-items: center;
@@ -185,6 +218,16 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.saathi-chatbot-translating {
+  align-self: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: #e0f2fe;
+  color: #075985;
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 .saathi-chatbot-msg {
