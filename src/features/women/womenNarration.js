@@ -119,19 +119,16 @@ export function servicesNarration(wt, services = []) {
 }
 
 export function progressNarration(wt, stats) {
-  const summary = stats.hasActivity
-    ? wt('progress.summaryActive', {
-        lessons: stats.lessonsDone,
-        totalLessons: stats.totalLessons,
-        scenarios: stats.scenariosDone,
-        totalScenarios: stats.totalScenarios,
-      })
-    : wt('progress.summaryEmpty');
-  return sentenceList([
-    wt('progress.title'),
-    wt('progress.sub'),
-    summary,
-    `${wt('progress.lessonsCompleted')}: ${stats.lessonsDone} / ${stats.totalLessons}.`,
-    `${wt('progress.scenariosCorrect')}: ${stats.correctScenarios} / ${stats.totalScenarios}.`,
-  ]);
+  const header = sentenceList([wt('progress.title'), wt('progress.sub')]);
+  if (!stats.hasActivity) return [header, sentenceList([wt('progress.summaryEmpty')])];
+  return [
+    header,
+    sentenceList([wt('progress.lessonsCompleted'), wt('progress.lessonsOf', {
+      done: stats.lessonsDone, total: stats.totalLessons,
+    })]),
+    sentenceList([wt('practice.statAria', { done: stats.scenariosDone, total: stats.totalScenarios })]),
+    sentenceList([wt('progress.scenariosCorrect'), wt('progress.completeOf', {
+      done: stats.correctScenarios, total: stats.totalScenarios,
+    })]),
+  ];
 }

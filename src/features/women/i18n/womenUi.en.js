@@ -150,7 +150,7 @@ export const WOMEN_UI_EN = {
   },
   services: {
     kicker: 'Government services',
-    title: 'Official help and schemes for women',
+    title: 'Official help and government schemes',
     sub: 'Verified government portals for safety, complaints and savings. No agent, no fee, no middleman.',
     badge: 'Official links only',
     purpose: 'What it is for',

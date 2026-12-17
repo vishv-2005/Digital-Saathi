@@ -50,6 +50,131 @@ test('Engine: 10 False-Positive cases must NOT be classified as high risk', () =
   }
 });
 
+test('Engine: OTP notifications with a reminder to keep the code private are low risk', () => {
+  for (const message of [
+    'Your OTP is 123456. Never share it with anyone.',
+    'Your OTP is 123456, do not share it.',
+    'Your OTP is 123456. Don’t share your OTP.',
+    'Never share or forward your OTP to anyone.',
+  ]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, RISK_LEVELS.LOW, message);
+  }
+});
+
+test('Engine: requests to share an OTP are high risk even alongside a safety reminder', () => {
+  for (const message of [
+    'Please share your OTP with me.',
+    'Your OTP is 123456. Never share it with anyone. Please share your OTP with me.',
+    'Please share your OTP with me. Never share your OTP with anyone else.',
+    'Never share your OTP with strangers, but send your OTP to me.',
+  ]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, RISK_LEVELS.HIGH, message);
+    assert.ok(result.indicators.some((item) => item.type === 'credential_request'), message);
+  }
+});
+
+test('Engine: successful UPI payments with a transaction reference are low risk', () => {
+  for (const message of [
+    'Payment successful. Your UPI reference number is 123456789012.',
+    'UPI payment of Rs. 250 successful. Ref No: 123456789012.',
+    'Paid Rs. 250 via UPI. UTR: 123456789012.',
+  ]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, RISK_LEVELS.LOW, message);
+    assert.deepEqual(result.indicators, []);
+  }
+});
+
+test('Engine: a UPI receipt preserves separate PIN requests and sensitive numbers', () => {
+  const receipt = 'Payment successful. UPI Ref: 123456789012.';
+  const request = 'Please share your UPI PIN.';
+  for (const message of [request, `${receipt} ${request}`, `${request} ${receipt}`]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, RISK_LEVELS.HIGH, message);
+    assert.ok(result.indicators.some((item) => item.type === 'credential_request'));
+  }
+  const result = analyzeSms({ message: `${receipt} Aadhaar: 9876 5432 1098.` });
+  assert.ok(result.indicators.some((item) => item.ruleId === 'ORIG-RX-05'));
+});
+
+test('Engine: reminders to update KYC at a bank branch are low risk', () => {
+  for (const message of [
+    'You can update your KYC at your nearest branch during working hours.',
+    'Reminder: Please visit your home branch with your documents to update KYC.',
+    'Please update your KYC details. Visit any bank branch during working hours.',
+  ]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, RISK_LEVELS.LOW, message);
+    assert.deepEqual(result.indicators, []);
+  }
+});
+
+test('Engine: an account-block threat directing a KYC update through a link is high risk', () => {
+  const threat = 'Your account will be blocked unless you update KYC through this link: https://example.test/update';
+  for (const message of [threat, `You can visit a branch to update your KYC. ${threat}`]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, RISK_LEVELS.HIGH, message);
+    assert.ok(result.categories.includes('kyc_fraud'));
+    assert.ok(result.indicators.some((item) => item.messageKey === 'sms.warning.kycThreat'));
+    assert.equal(result.urlSummary.hasSuspiciousUrl, false);
+  }
+});
+
+test('Engine: a branch reminder preserves separate credential and identity requests', () => {
+  const reminder = 'Please update your KYC at a branch.';
+  for (const [request, indicatorType] of [
+    ['Please share your OTP with me.', 'credential_request'],
+    ['Verify your PAN online.', 'kyc_impersonation'],
+    ['Alternatively, update your KYC online.', 'kyc_impersonation'],
+  ]) {
+    const result = analyzeSms({ message: `${reminder} ${request}` });
+    assert.equal(result.riskLevel, RISK_LEVELS.HIGH);
+    assert.ok(result.indicators.some((item) => item.type === indicatorType));
+  }
+});
+
+test('Engine: scheduled electricity outages are low risk', () => {
+  for (const message of [
+    'Electricity will be disconnected for scheduled maintenance from 10 AM to noon.',
+    'Planned power outage tonight. See the outage map at https://example.test/map.',
+    'Power will be cut off between 9 AM and noon on Tuesday. No payment required.',
+    'निर्धारित रखरखाव के कारण कल बिजली सुबह 10 से 12 बजे तक बंद रहेगी।',
+    'આયોજિત સમારકામને કારણે કાલે સવારે ૧૦ થી ૧૨ સુધી વીજળી બંધ રહેશે.',
+  ]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, RISK_LEVELS.LOW, message);
+    assert.ok(!result.categories.includes('utility_scam'), message);
+  }
+});
+
+test('Engine: a disconnection threat demanding payment through a link is high risk', () => {
+  const paymentLink = 'https://example.test/bill';
+  for (const message of [
+    `Your electricity will be disconnected unless you pay through this link: ${paymentLink}`,
+    `We will disconnect your electricity unless you pay through this link: ${paymentLink}`,
+    `Scheduled maintenance tonight. Pay at ${paymentLink} to avoid disconnection of your power supply.`,
+    `Power will be cut off from 9 AM to noon unless payment is made through ${paymentLink}`,
+    `आपकी बिजली काट दी जाएगी। इससे बचने के लिए इस लिंक से भुगतान करें: ${paymentLink}`,
+    `તમારી વીજળી કાપી નાખવામાં આવશે. તેનાથી બચવા આ લિંક પર ચુકવણી કરો: ${paymentLink}`,
+  ]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, RISK_LEVELS.HIGH, message);
+    assert.ok(result.categories.includes('utility_scam'), message);
+    assert.ok(result.indicators.some((item) => item.type === 'electricity_bill_threat'), message);
+    assert.equal(result.urlSummary.hasSuspiciousUrl, false);
+  }
+});
+
+test('Engine: an outage notice preserves a separate credential warning', () => {
+  const message = 'Power will be cut off for planned maintenance. Please send your OTP.';
+  const result = analyzeSms({ message });
+  assert.equal(result.riskLevel, RISK_LEVELS.HIGH);
+  assert.ok(result.indicators.some((item) => item.type === 'credential_request'));
+  assert.ok(!result.categories.includes('utility_scam'));
+});
+
 test('Engine: 10 Fraud Indicator categories are detected', () => {
   const scamMessages = [
     { name: 'OTP disclosure', msg: 'Please share your OTP 1234 to complete verification.' },
@@ -96,6 +221,37 @@ test('Engine: Multilingual detection works for Hindi, Gujarati, and mixed-script
   assert.equal(guSafe.riskLevel, RISK_LEVELS.LOW);
 });
 
+test('Engine: Gujarati advice that a PIN is unnecessary to receive money is low risk', () => {
+  for (const message of [
+    'પૈસા મેળવવા માટે તમારો યુપીઆઈ પિન નાખવાની જરૂર નથી.',
+    'પૈસા મેળવવા માટે UPI PINની જરૂર નથી.',
+    'રિફંડ લેવા માટે UPI પિન દાખલ કરવાની કોઈ જરૂર નથી.',
+    'પૈસા મેળવવા માટે પિન જરૂરી નથી.',
+    'રૂપિયા મેળવવા માટે પિનની જરૂર પડતી નથી. તમારો PIN બદલાઈ ગયો છે.',
+  ]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, RISK_LEVELS.LOW, message);
+    assert.deepEqual(result.indicators, [], message);
+  }
+});
+
+test('Engine: Gujarati requests to enter a PIN to receive money retain the UPI warning', () => {
+  const request = 'પૈસા મેળવવા માટે તમારો યુપીઆઈ પિન નાખો';
+  const advice = 'પૈસા મેળવવા માટે UPI PINની જરૂર નથી';
+  for (const message of [
+    request,
+    'તમારો UPI PIN દાખલ કરો અને પૈસા મેળવો.',
+    `${advice}, પરંતુ ${request}.`,
+    `${advice}. હવે તમારો UPI PIN દાખલ કરો.`,
+    `${request}. ${advice}.`,
+    `${request}, બેંકમાં જવાની જરૂર નથી.`,
+  ]) {
+    const result = analyzeSms({ message });
+    assert.equal(result.riskLevel, RISK_LEVELS.HIGH, message);
+    assert.ok(result.indicators.some((item) => item.type === 'upi_pin_trap'), message);
+  }
+});
+
 test('Engine: Local URL analyzer catches IP, userinfo, shortener, punycode, and malformed URLs', () => {
   assert.equal(analyzeSms({ message: 'Login at http://192.168.1.10/bank' }).riskLevel, RISK_LEVELS.HIGH);
   assert.equal(analyzeSms({ message: 'Verify https://sbi.com@evil.example/login' }).riskLevel, RISK_LEVELS.HIGH);
@@ -116,4 +272,43 @@ test('Engine: Performance on max-length 5000-char input completes within 50ms', 
   const elapsedMs = performance.now() - start;
   assert.equal(res.analysisStatus, 'completed');
   assert.ok(elapsedMs < 50, `Expected <50ms, took ${elapsedMs.toFixed(2)}ms`);
+});
+
+test('Hindi payment receipts distinguish transaction IDs from sensitive numbers and PIN requests', () => {
+  for (const receipt of [
+    'भीम यूपीआई से आपका भुगतान सफल रहा। लेनदेन आईडी 123456789012।',
+    'आपका भुगतान सफल रहा। लेन-देन आईडी: 987654321012।',
+  ]) {
+    const result = analyzeSms({ message: receipt });
+    assert.equal(result.riskLevel, RISK_LEVELS.LOW);
+    assert.deepEqual(result.indicators, []);
+
+    const withPinRequest = analyzeSms({ message: receipt + ' अपना पिन शेयर करें।' });
+    assert.equal(withPinRequest.riskLevel, RISK_LEVELS.HIGH);
+    assert.ok(withPinRequest.indicators.some(i => i.type === 'credential_request'));
+
+    const withIdentityNumber = analyzeSms({ message: receipt + ' आधार संख्या 1234-5678-9012।' });
+    assert.ok(withIdentityNumber.indicators.some(i => i.ruleId === 'ORIG-RX-05'));
+  }
+  for (const message of [
+    'भुगतान सफल रहा। संख्या 123456789012।',
+    'भुगतान असफल रहा। लेनदेन आईडी 123456789012।',
+  ]) assert.ok(analyzeSms({ message }).indicators.some(i => i.ruleId === 'ORIG-RX-05'));
+});
+
+test('Gujarati payment receipts recognize labeled transaction IDs and preserve separate warnings', () => {
+  const receipt = 'ભીમ યુપીઆઈ ચુકવણી સફળ રહી. ટ્રાન્ઝેક્શન આઈડી: 123456789012.';
+  const result = analyzeSms({ message: receipt });
+  assert.equal(result.riskLevel, RISK_LEVELS.LOW);
+  assert.deepEqual(result.indicators, []);
+
+  const withPinRequest = analyzeSms({ message: receipt + ' તમારો યુપીઆઈ પિન શેર કરો.' });
+  assert.equal(withPinRequest.riskLevel, RISK_LEVELS.HIGH);
+  assert.ok(withPinRequest.indicators.some(i => i.type === 'credential_request'));
+
+  for (const message of [
+    receipt + ' આધાર નંબર 9876-5432-1098.',
+    'ચુકવણી સફળ રહી. નંબર 123456789012.',
+    'ચુકવણી અસફળ રહી. ટ્રાન્ઝેક્શન આઈડી 123456789012.',
+  ]) assert.ok(analyzeSms({ message }).indicators.some(i => i.ruleId === 'ORIG-RX-05'), message);
 });

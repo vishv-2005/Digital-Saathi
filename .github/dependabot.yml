@@ -1,0 +1,29 @@
+version: 2
+# Group routine updates. Vulnerability alerts remain independent of this schedule.
+multi-ecosystem-groups:
+  monthly-maintenance:
+    schedule:
+      interval: monthly
+
+updates:
+  - package-ecosystem: npm
+    directories: ["/", "/backend"]
+    patterns: ["*"]
+    multi-ecosystem-group: monthly-maintenance
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: monthly-maintenance
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: docker
+    directory: "/deploy"
+    patterns: ["*"]
+    multi-ecosystem-group: monthly-maintenance
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

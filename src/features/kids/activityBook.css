@@ -1,42 +1,129 @@
 .kids-page.activity-book { background: #faf7ef; color: #203c32; padding-bottom: 3.75rem; }
 .book-next, .book-hint { display: flex; align-items: center; gap: 8px; }
-.book-story { padding-block: clamp(32px,4vw,56px); scroll-margin-top: 5rem; }
-.book-story-panel {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 18px clamp(24px, 5vw, 64px);
-  padding: clamp(18px, 3vw, 40px);
-  border: 1px solid var(--guide-rule);
-  border-radius: 14px;
-  background: var(--guide-tint);
+.module-guide .book-opening { padding-block: clamp(26px, 3vw, 44px); }
+.book-intro { text-align: center; margin-bottom: clamp(24px, 3vw, 40px); }
+.book-intro h1 {
+  font: 500 clamp(2.2rem, 4.1vw, 3.75rem)/1.2 var(--guide-heading);
+  color: #203c32;
+  margin: 0;
+  text-wrap: balance;
 }
-.book-story-header { grid-column: 1 / -1; }
+.book-intro h1 em { color: #99451e; }
+html:not(:lang(en)) .book-intro h1 { line-height: 1.45; }
+html:not(:lang(en)) .book-intro h1 em { font-style: normal; }
+.book-intro p { margin: 12px auto 20px; font-size: 1.125rem; text-wrap: pretty; }
+.book-intro .guide-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 16px; }
+.book-intro .guide-actions :is(.guide-start, .guide-secondary, .tts-btn) { border-radius: 10px; }
+.book-intro .guide-actions :is(.guide-start, .guide-secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 10px 22px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.book-intro .guide-start {
+  background: #245641;
+  border: 2px solid #245641;
+  color: #ffffff;
+}
+.book-intro .guide-start:hover { background: #1b4634; border-color: #1b4634; }
+.book-intro .guide-secondary {
+  background: #ffffff;
+  border: 2px solid #245641;
+  color: #173d2f;
+}
+.book-intro .guide-secondary:hover { background: #f0f5ec; }
+.book-intro .guide-actions :is(.guide-start, .guide-secondary, .tts-btn):focus-visible {
+  outline: 3px solid #245641;
+  outline-offset: 2px;
+}
+.book-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 3vw, 40px);
+}
+.book-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 5px 0 #e9d9b8;
+}
+.book-story-panel {
+  scroll-margin-top: 6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: clamp(16px, 2vw, 26px);
+  border: 1px solid #e5ddc8;
+  border-top: 5px solid #d59836;
+  border-radius: 16px;
+  background: white;
+}
+@media (max-width: 900px) {
+  .book-story { grid-template-columns: minmax(0, 1fr); max-width: 600px; margin-inline: auto; }
+  .book-intro h1 em { display: block; }
+}
+@media (max-width: 480px) {
+  .module-guide-kids .book-intro .guide-actions {
+    gap: 8px;
+    grid-template-columns: repeat(auto-fit, minmax(146px, 1fr));
+  }
+  .book-intro .guide-start { grid-column: 1 / -1; }
+  .book-intro .guide-actions :is(.guide-start, .guide-secondary, .tts-btn) { padding-inline: 8px; }
+}
 .book-story-header p { margin: 0; }
-.book-picture { overflow: hidden; background: #fff; border: 1px solid #cbbfa5; border-radius: 14px; }
-.book-picture img { width: 112px; height: 112px; margin: 14px auto; display: block; }
-.book-picture blockquote { margin: 0; padding: 16px 22px; color: #273f54; font-weight: 700; font-size: 1.2rem; background: #f2f7fa; border-top: 1px solid #cbdbe2; }
-.module-guide-kids .book-story h2 { margin-bottom: 12px; }
-.book-question h3 { font: 500 clamp(1.35rem, 2.4vw, 1.9rem)/1.2 var(--heading-font); text-wrap: balance; margin: 0 0 12px; }
-.book-answers { display: flex; gap: 12px; flex-wrap: wrap; margin-block: 18px 8px; }
+.book-picture {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  color: #503811;
+  background: #fff1c9;
+  border: 1px solid #efd391;
+  border-radius: 18px 18px 18px 3px;
+}
+.book-picture svg { flex: none; color: #865511; }
+.book-picture blockquote { margin: 0; font-weight: 700; font-size: 1.2rem; line-height: 1.55; }
+.book-picture mark { background: #ffda67; color: inherit; text-decoration: underline; }
+.module-guide-kids .book-story h2 { margin: 0 0 8px; font-size: clamp(1.6rem, 2.45vw, 2rem); }
+.book-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
+.book-tools .tts-controls { margin: 0; }
+.book-answers button { flex: 1 1 135px; }
+.book-question h3 { font: 500 clamp(1.3rem, 1.8vw, 1.55rem)/1.2 var(--heading-font); text-wrap: balance; margin: 0 0 12px; }
+.book-answers { display: flex; gap: 12px; flex-wrap: wrap; margin-block: 12px; }
 .book-question button { min-height: 48px; font-size: 1.05rem; }
 .book-answers button, .book-next { border: 2px solid #245641; background: white; color: #173d2f; border-radius: 8px; padding: 8px 16px; font-weight: 700; }
 .book-answers button[aria-pressed=true], .book-next { background: #245641; color: white; }
 .book-hint { border: 0; background: transparent; color: #614109; font-weight: 700; text-decoration: underline; }
-.book-buddy { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; background: #fff1bf; }
-.book-buddy p { margin: 0; }
-.book-buddy img { flex: none; }
+.book-clue { padding: 12px; border-radius: 10px; background: #fff1bf; margin-block: 12px; }
 .book-feedback { padding: 12px 16px; border-inline-start: 4px solid #38604b; background: #e5efdF; }
-.book-games { background: #eaf2f5; border-block: 1px solid #c7dade; padding-block: clamp(26px,4vw,48px); }
+.book-games { background: transparent; border-block: 1px solid #e5ddc8; padding-block: clamp(26px,4vw,48px); }
 .book-covers { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
-.book-covers a { background: white; padding: 10px; border-radius: 12px; border: 1px solid #bfd0d3; }
+.book-covers a { background: white; padding: 10px; border-radius: 12px; border: 1px solid #e5ddc8; box-shadow: var(--shadow-sm); }
 .book-covers strong { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 4px 4px; font-size: 1.16rem; }
 .book-covers svg, .book-library svg { flex-shrink: 0; }
 .book-covers a:hover strong { text-decoration: underline; }
 .book-library { display: flex; flex-direction: column; gap: 36px; padding-block: clamp(28px,4vw,44px); }
 .book-nav-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
-.book-nav-card { display: flex; flex-direction: column; background: white; padding: 10px; border-radius: 12px; border: 1px solid #bfd0d3; color: inherit; text-decoration: none; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
-.book-nav-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: #93b0b5; }
+
+.book-covers a > div {
+  display: grid;
+  place-items: center;
+  min-height: 104px;
+  border-radius: 8px;
+  color: #80540e;
+  background: #fff0c8;
+}
+.book-covers a:nth-child(2) > div { color: #275a41; background: #e4efdf; }
+.book-covers a:nth-child(3) > div { color: #974624; background: #fae5d6; }
+.book-games h2 { margin: 0 0 20px; }
+.book-nav-card { display: flex; flex-direction: column; background: white; padding: 10px; border-radius: 12px; border: 1px solid #e5ddc8; color: inherit; text-decoration: none; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+.book-nav-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: #b9a98a; }
 .book-nav-card:hover .book-nav-card-title span { text-decoration: underline; text-underline-offset: 4px; }
 .book-nav-card-art { display: flex; align-items: center; justify-content: center; height: 132px; padding: 10px; border-radius: 16px; border: 1.5px solid; }
 .book-nav-card-frame { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #ffffff; border-radius: 14px; border: 2px solid; }
@@ -46,7 +133,6 @@
   .book-nav-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 720px) {
-  .book-story-panel { grid-template-columns: minmax(0, 1fr); }
   .book-covers { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {

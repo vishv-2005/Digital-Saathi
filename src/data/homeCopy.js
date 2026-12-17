@@ -7,7 +7,7 @@ export const homeCopy = {
     exercise: 'Try a safety exercise',
     kids: ['Children', 'Play a game about sharing safely.'],
     adults: "Practise spotting scams while shopping, chatting or handling money.",
-    elderly: ['Older adults', 'Use your phone and recognise suspicious messages.'],
+    elderly: ['Elderly People', 'Use your phone and recognise suspicious messages.'],
   },
   hi: {
     title: 'रोज़मर्रा के काम',

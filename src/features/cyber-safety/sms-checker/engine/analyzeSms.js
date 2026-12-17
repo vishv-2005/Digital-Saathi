@@ -11,6 +11,17 @@ const RISK_LABEL_KEYS = Object.freeze({
   [RISK_LEVELS.UNKNOWN]: 'sms.risk.unknown',
 });
 
+const PAYMENT_REFERENCE =
+  /(?:\b(?:ref(?:erence)?(?:\s*(?:no\.?|number|id))?|utr|rrn|(?:txn|transaction)\s*id)|लेन[ -]?देन\s+आईडी|संदर्भ\s+(?:संख्या|क्रमांक|नंबर)|ટ્રાન્ઝેક્શન\s+આઈડી|સંદર્ભ\s+(?:ક્રમાંક|નંબર|સંખ્યા))\s*(?:is\s+)?[:#.-]?\s*\d{12}\b/gi;
+
+function hasOnlyReceiptReferences(text, numberPattern) {
+  if (!/\b(?:upi|payment|paid)\b|यूपीआई|भुगतान|યુપીઆઈ|ચુકવણી|ચૂકવણી/i.test(text) ||
+      !/\b(?:success(?:ful(?:ly)?)?|completed|paid|debited|credited|sent|received|transferred)\b|(?<![\p{L}\p{M}])(?:सफल|સફળ)/iu.test(text)) {
+    return false;
+  }
+  return !numberPattern.test(text.replace(PAYMENT_REFERENCE, ' '));
+}
+
 function selectRecommendations(riskLevel, categories, urlSummary) {
   if (riskLevel === RISK_LEVELS.UNKNOWN) {
     return ['sms.advice.checkInputAndRetry'];
@@ -107,6 +118,9 @@ export function analyzeSms({ message } = {}) {
   }
 
   for (const origRule of original.matchedRegexes) {
+    if (origRule.id === 'ORIG-RX-05' && hasOnlyReceiptReferences(normalized, origRule.regex)) {
+      continue;
+    }
     if (['ORIG-RX-01', 'ORIG-RX-04'].includes(origRule.id)) {
       continue;
     }

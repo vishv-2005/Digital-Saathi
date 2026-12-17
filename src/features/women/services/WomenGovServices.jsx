@@ -33,7 +33,7 @@ export default function WomenGovServices() {
 
       <div className="wsa-service-grid">
         {services.map((service) => (
-          <article key={service.id} className={`wsa-service-card wsa-tone-${service.tone}`}>
+          <article key={service.id} data-service={service.id} className={`wsa-service-card wsa-tone-${service.tone}`}>
             <span className="wsa-service-icon" aria-hidden="true">
               <WomenIcon name={service.icon} size={23} />
             </span>
