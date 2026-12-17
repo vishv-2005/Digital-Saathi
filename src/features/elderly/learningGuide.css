@@ -217,11 +217,13 @@ html.large-text body:has(.learning-guide) .navbar-right { flex-wrap: wrap; justi
 .learning-guide :is(.elderly-stat-value, .elderly-review-chip) { font-variant-numeric: tabular-nums; }
 .learning-guide :is(.elderly-review-chip, .elderly-review-chip-status, .elderly-source-note) { font-size: 1rem; }
 .learning-guide .elderly-choice-btn[aria-disabled="true"] { cursor: default; }
-body:has(.learning-guide) .back-to-top-btn {
-  position: static;
-  align-self: flex-end;
-  min-height: 48px;
-  margin: 8px 20px;
+@media (min-width: 769px) {
+  body:has(.learning-guide) .back-to-top-btn {
+    position: static;
+    align-self: flex-end;
+    min-height: 48px;
+    margin: 8px 20px;
+  }
 }
 
 .guide-activity-art { grid-column: 1/-1; }
