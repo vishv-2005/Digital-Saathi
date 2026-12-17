@@ -324,7 +324,7 @@ export default function SourceDetailModal({ source, onClose }) {
                   ? 'यह डिजिटल साथी का आंतरिक शैक्षिक संसाधन है।'
                   : language === 'gu'
                   ? 'આ ડિજિટલ સાથીનું આંતરિક શૈક્ષણિક સંસાધન છે.'
-                  : 'This is an internal Digital Shaathi educational resource.'}
+                  : 'This is an internal Digital Saathi educational resource.'}
               </span>
             </div>
           )}

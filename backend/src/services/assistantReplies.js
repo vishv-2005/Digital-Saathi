@@ -1,6 +1,6 @@
 export function getSafetyWarning(lang) {
   const map = {
-    en: 'Please do not share real OTPs, PINs, passwords, Aadhaar numbers, or bank details. Digital Shaathi is an educational assistant and never collects private information.',
+    en: 'Please do not share real OTPs, PINs, passwords, Aadhaar numbers, or bank details. Digital Saathi is an educational assistant and never collects private information.',
     hi: 'कृपया असली OTP, पिन, पासवर्ड, आधार नंबर या बैंक विवरण साझा न करें। डिजिटल साथी कभी निजी जानकारी नहीं मांगता।',
     gu: 'કૃપા કરીને અસલી OTP, પિન, પાસવર્ડ, આધાર નંબર કે બેંક વિગતો શેર કરશો નહીં. ડિજિટલ સાથી ક્યારેય અંગત માહિતી માંગતું નથી.',
   };

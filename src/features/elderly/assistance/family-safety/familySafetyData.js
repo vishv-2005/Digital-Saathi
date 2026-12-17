@@ -39,19 +39,19 @@ export const CODE_WORD_GUIDE = {
   points: {
     en: [
       'Trusted people can agree in person on a private verification phrase for emergencies.',
-      'Digital Shaathi NEVER asks you to type or save your real family code word.',
+      'Digital Saathi NEVER asks you to type or save your real family code word.',
       'A code word is an extra check — always verify urgent money requests independently too.',
       'If a code word may have been exposed, agree on a new one privately in person.',
     ],
     hi: [
       'भरोसेमंद परिजन आमने-सामने मिलकर एक निजी पहचान शब्द तय कर सकते हैं।',
-      'Digital Shaathi कभी आपका असली पारिवारिक कोड-वर्ड नहीं मांगता और न सहेजता है।',
+      'Digital Saathi कभी आपका असली पारिवारिक कोड-वर्ड नहीं मांगता और न सहेजता है।',
       'कोड-वर्ड एक अतिरिक्त जांच है — फिर भी पैसे के अनुरोध की स्वतंत्र जांच करें।',
       'यदि कोड-वर्ड किसी को पता चल जाए, तो आपस में नया शब्द तय कर लें।',
     ],
     gu: [
       'વિશ્વસનીય પરિવારજનો રૂબરૂમાં એક ખાનગી ઓળખ શબ્દ નક્કી કરી શકે છે.',
-      'Digital Shaathi ક્યારેય તમારો સાચો કૌટુંબિક કોડ-વર્ડ માંગતું કે સેવ કરતું નથી.',
+      'Digital Saathi ક્યારેય તમારો સાચો કૌટુંબિક કોડ-વર્ડ માંગતું કે સેવ કરતું નથી.',
       'કોડ-વર્ડ વધારાની તપાસ છે — છતાં પૈસાની વિનંતીની સ્વતંત્ર ચકાસણી કરો.',
       'જો કોડ-વર્ડ જાહેર થઈ જાય, તો રૂબરૂમાં નવો શબ્દ નક્કી કરો.',
     ],

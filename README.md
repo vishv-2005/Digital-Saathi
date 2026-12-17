@@ -1,8 +1,8 @@
-# Digital Shaathi
+# Digital Saathi
 
 [Open digitalshaathi.com](https://digitalshaathi.com/) · [CI runs](https://github.com/vishv-2005/Digital-Saathi/actions/workflows/ci.yml) · [Release guide](docs/CI-CD-DEPLOYMENT.md)
 
-Digital Shaathi teaches everyday digital skills and cyber safety in **English, Hindi and Gujarati**. Learners can practise phone tasks, watch captioned lessons, listen to instructions and check a suspicious message.
+Digital Saathi teaches everyday digital skills and cyber safety in **English, Hindi and Gujarati**. Learners can practise phone tasks, watch captioned lessons, listen to instructions and check a suspicious message.
 
 | Public page | What to try |
 | --- | --- |
@@ -11,7 +11,7 @@ Digital Shaathi teaches everyday digital skills and cyber safety in **English, H
 | [Elderly People](https://digitalshaathi.com/elderly) | Try phone settings and payments in a simulation, with larger text and spoken guidance. |
 | [Message Safety Checker](https://digitalshaathi.com/cyber-safety/message-checker) | Paste text from an SMS, WhatsApp, email or another messaging service. Review the warning signs and risk level. |
 
-The project is part of **KHOJ Winter School 2026–27**, KHJ227, School of Engineering and Technology, Navrachana University, Vadodara. Faculty mentors are Ms. Shraddha Doshi and Ms. Dhruvisha Panchal. The public brand uses **Shaathi**. The repository, Docker names and browser storage keys retain the original spelling for compatibility.
+The project is part of **KHOJ Winter School 2026–27**, KHJ227, School of Engineering and Technology, Navrachana University, Vadodara. Faculty mentors are Ms. Shraddha Doshi and Ms. Dhruvisha Panchal. Use **Digital Saathi** for the project name and `digitalshaathi.com` for the website address.
 
 ## System architecture
 

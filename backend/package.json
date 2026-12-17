@@ -1,7 +1,7 @@
 {
   "name": "digital-saathi-backend",
   "version": "1.0.0",
-  "description": "Node.js + Express + PostgreSQL REST API for Digital Shaathi",
+  "description": "Node.js + Express + PostgreSQL REST API for Digital Saathi",
   "type": "module",
   "main": "server.js",
   "scripts": {

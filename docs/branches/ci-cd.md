@@ -1,4 +1,4 @@
-# Digital Shaathi · Continuous integration and delivery
+# Digital Saathi · Continuous integration and delivery
 
 The `feature/ci-cd` branch defines how a pull request is validated and how a revision on `main` can reach the production VM. The deliverables are separate web and API container images.
 

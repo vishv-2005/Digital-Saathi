@@ -7,7 +7,7 @@
 
 export const WOMEN_UI_EN = {
   portal: {
-    brandName: 'Shaathi',
+    brandName: 'Saathi',
     brandAccent: 'for Women',
     brandTagline: 'Learn · Recognise · Protect',
     goToDashboard: '— go to dashboard',
@@ -32,7 +32,7 @@ export const WOMEN_UI_EN = {
     language: 'Language',
     languageSelectLabel: 'Choose the language for all Women content and voice',
     back: 'Back',
-    womenPortal: 'Shaathi for Women',
+    womenPortal: 'Saathi for Women',
   },
   nav: {
     home: 'Dashboard',
@@ -50,7 +50,7 @@ export const WOMEN_UI_EN = {
   },
   dashboard: {
     heroKicker: 'A private space for digital confidence',
-    heroTitleTop: 'Digital Shaathi',
+    heroTitleTop: 'Digital Saathi',
     heroTitleSub: 'Learn. Recognise. Protect.',
     heroLead:
       'Practical help for everyday online life — from UPI and WhatsApp to suspicious links and emergencies. No judgement. No jargon. No account needed.',

@@ -1,4 +1,4 @@
-# Digital Shaathi releases on OCI
+# Digital Saathi releases on OCI
 
 The production repository has automatic releases enabled. Pull requests run validation and a disposable container test. A push or merge to `main` publishes the tested images and triggers the protected SSH release when `OCI_CD_ENABLED=true`. New installations need the environment, key and server scripts below before enabling releases.
 

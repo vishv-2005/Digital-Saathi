@@ -1,4 +1,4 @@
-# Digital Shaathi on one server
+# Digital Saathi on one server
 
 Use one Linux VM with Docker Engine and the Compose plugin. The production stack is separate from the development database in docker-compose.yml. Caddy serves the built site, saved audio and videos and forwards /api to Express. PostgreSQL with pgvector, knowledge retrieval and Python speech generation run on the same VM. Only the web server publishes ports.
 
@@ -35,7 +35,7 @@ The chatbot retrieves sources and assembles answers with the project's built-in 
 
 ## Database backups
 
-Run the following from the production project directory on the Docker host with permission to use Docker. Verify the database container belongs to Digital Shaathi first.
+Run the following from the production project directory on the Docker host with permission to use Docker. Verify the database container belongs to Digital Saathi first.
 
 ```sh
 docker compose -p digital-saathi --env-file .env.production.local -f compose.production.yaml ps db

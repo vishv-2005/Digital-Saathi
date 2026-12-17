@@ -1,7 +1,7 @@
 const SENSITIVE_PATTERN = /\b(otp|pin|password|aadhaar|aadhar|pan\s*card|bank\s*account|cvv)\b/i;
 
 const warn = {
-  en: 'Please do not type real OTPs, PINs, passwords, Aadhaar numbers, or bank details here! Remember: Digital Shaathi is an educational assistant and never collects private information.',
+  en: 'Please do not type real OTPs, PINs, passwords, Aadhaar numbers, or bank details here! Remember: Digital Saathi is an educational assistant and never collects private information.',
   hi: 'कृपया यहाँ असली OTP, पिन, पासवर्ड, आधार नंबर या बैंक विवरण टाइप न करें! याद रखें: डिजिटल साथी एक शैक्षिक सहायक है और कभी निजी जानकारी नहीं मांगता।',
   gu: 'કૃપા કરીને અહીં અસલી OTP, પિન, પાસવર્ડ, આધાર નંબર કે બેંક વિગતો લખશો નહીં! યાદ રાખો: ડિજિટલ સાથી એક શૈક્ષણિક સહાયક છે અને ક્યારેય અંગત માહિતી માંગતું નથી.',
 };
@@ -58,7 +58,7 @@ const scam = {
 };
 
 const gov = {
-  en: 'DigiLocker is an official Indian digital document wallet used by citizens (with parent/guardian help for students) to store certificates like marksheets safely. Note: This is educational information — Digital Shaathi is not a government portal and never asks for Aadhaar numbers.',
+  en: 'DigiLocker is an official Indian digital document wallet used by citizens (with parent/guardian help for students) to store certificates like marksheets safely. Note: This is educational information — Digital Saathi is not a government portal and never asks for Aadhaar numbers.',
   hi: 'DigiLocker भारत की एक आधिकारिक डिजिटल दस्तावेज़ सेवा है जहाँ नागरिक (और माता-पिता की मदद से छात्र) मार्कशीट जैसे प्रमाणपत्र सुरक्षित रख सकते हैं। नोट: यह केवल शैक्षिक जानकारी है — डिजिटल साथी कोई सरकारी पोर्टल नहीं है।',
   gu: 'DigiLocker એ ભારતની એક સત્તાવાર ડિજિટલ દસ્તાવેજ સેવા છે જ્યાં નાગરિકો (અને માતા-પિતાની મદદથી વિદ્યાર્થીઓ) માર્કશીટ જેવા પ્રમાણપત્રો સુરક્ષિત રાખી શકે છે. નોંધ: આ માત્ર શૈક્ષણિક માહિતી છે — ડિજિટલ સાથી કોઈ સરકારી પોર્ટલ નથી.',
 };

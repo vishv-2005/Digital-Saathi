@@ -1,4 +1,4 @@
-# Digital Shaathi · Older-adult learning guide
+# Digital Saathi · Older-adult learning guide
 
 The `Elderly` branch develops the guide at `/elderly`. A learner can practise a phone task, rehearse a payment, evaluate a suspicious call or message, and review progress. Families, workshop facilitators and volunteers can open activities directly.
 

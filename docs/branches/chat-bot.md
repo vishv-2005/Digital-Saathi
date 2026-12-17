@@ -1,4 +1,4 @@
-# Digital Shaathi · Knowledge-grounded chatbot
+# Digital Saathi · Knowledge-grounded chatbot
 
 The `chat-bot` branch implements the assistant that answers digital literacy and cyber-safety questions using a reviewed knowledge collection. It supports English, Hindi and Gujarati. The chatbot uses an Express API; the browser sends the question to the server.
 

@@ -1,6 +1,6 @@
-Digital Shaathi lesson narration
+Digital Saathi lesson narration
 
-These are synthetic recordings of Digital Shaathi's English, Hindi, and Gujarati learning materials.
+These are synthetic recordings of Digital Saathi's English, Hindi, and Gujarati learning materials.
 Generated locally with Sulabh Katiyar's Indic Tiny TTS models.
 The generator adjusts speaking speed and acronym pronunciation, normalizes loudness, and encodes mono MP3.
 The app serves these recordings as static assets. Only the selected narration is loaded. Gujarati clips use a pronunciation glossary for common technology terms.

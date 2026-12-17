@@ -1,4 +1,4 @@
-# Digital Shaathi · Release verification and recovery
+# Digital Saathi · Release verification and recovery
 
 The `feature/release-hardening` branch strengthens the existing container release process and groups routine dependency updates. It addresses a specific operational question: did the server start the exact web and API images selected by CI, and can it restore the previous pair?
 
