@@ -1,13 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { execFileSync } from 'node:child_process';
-import fs from 'node:fs';
 import { evaluateOriginalRules } from '../engine/originalRules.js';
 
-const PYTHON_SCRIPT_PATH =
-  '/Users/hemgabhawala/.gemini/antigravity/brain/36c9ba6f-fb70-4df0-8087-29c7bc8b9081/scratch/Fake-SMS-Detection-System/Fake Sms Detection System/final_script.py';
-
-const hasPythonSource = fs.existsSync(PYTHON_SCRIPT_PATH);
+const PYTHON_SCRIPT_PATH = process.env.SMS_REFERENCE_SCRIPT;
 
 const PARITY_FIXTURES = [
   {
@@ -85,8 +81,8 @@ print(json.dumps(out))
 }
 
 test('Stage 10.2: JavaScript originalRules matches Python final_script.py across all parity fixtures', (t) => {
-  if (!hasPythonSource) {
-    t.skip('Original Python source not present in scratch path');
+  if (!PYTHON_SCRIPT_PATH) {
+    t.skip('Set SMS_REFERENCE_SCRIPT to the trusted original final_script.py to run this comparison');
     return;
   }
 

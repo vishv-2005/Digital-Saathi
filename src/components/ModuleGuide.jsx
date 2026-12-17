@@ -31,7 +31,7 @@ export function GuideHero({ title, intro, image, imageSize, actionsClass = 'home
           <div className={actionsClass}>{children}</div>
         </div>
         <img className="home-scene" src={import.meta.env.BASE_URL + image}
-          width={imageSize[0]} height={imageSize[1]} alt="" fetchPriority="high" />
+          width={imageSize[0]} height={imageSize[1]} alt="" fetchpriority="high" />
       </div>
     </section>
   );
@@ -47,7 +47,7 @@ export function GuideTask({ to, icon: Icon, title, children }) {
   );
 }
 
-export function GuideDirectory({ id, title, tasks, groups, children }) {
+export function GuideDirectory({ id, title, tasks, groups, shelvesOpen = false, children }) {
   const headingId = useId();
   return (
     <div className="container guide-directory" id={id}>
@@ -60,16 +60,16 @@ export function GuideDirectory({ id, title, tasks, groups, children }) {
           ))}
         </div>
       </section>
-      <GuideShelves groups={groups} />
+      <GuideShelves groups={groups} open={shelvesOpen} />
     </div>
   );
 }
 
-function GuideShelves({ groups }) {
+function GuideShelves({ groups, open }) {
   return (
     <div className="guide-shelves">
       {groups.map(({ title, icon: Icon, links }) => (
-        <details key={title}>
+        <details key={title} open={open || undefined}>
           <summary><Icon size={22} aria-hidden="true" /><span>{title}</span></summary>
           <ul>
             {links.map(({ to, label }) => <li key={to}><Link to={to}>{label}</Link></li>)}
