@@ -1,4 +1,4 @@
-# Digital Shaathi · Children’s activity book
+# Digital Saathi · Children’s activity book
 
 The `kids` branch develops the child-facing guide at `/kids`. Its starting activity gives a child a message, asks what they would share, and lets them try a safer answer. The same guide opens lessons, games, quizzes, short videos and help.
 

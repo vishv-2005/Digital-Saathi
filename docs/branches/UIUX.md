@@ -1,4 +1,4 @@
-# Digital Shaathi · Interface, navigation and accessibility
+# Digital Saathi · Interface, navigation and accessibility
 
 The `UIUX` branch connects the audience guides through a multilingual homepage, consistent navigation and spoken instructions. It also develops the way illustrations, safety challenges, video posters and emergency help appear across the site.
 

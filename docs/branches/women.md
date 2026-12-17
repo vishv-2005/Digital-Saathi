@@ -1,4 +1,4 @@
-# Digital Shaathi · Adults learning guide
+# Digital Saathi · Adults learning guide
 
 The `women` branch contains the work on the original women’s portal and its development into the Adults guide. The public entry point is `/adults`. Existing `/women` links redirect there, and the implementation keeps its original directory and storage names.
 

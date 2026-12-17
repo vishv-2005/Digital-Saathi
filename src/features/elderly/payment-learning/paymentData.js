@@ -611,7 +611,7 @@ export const PAYMENT_SCENARIOS = [
     translations: {
       en: {
         title: 'Understand Safe UPI PIN Use',
-        objective: 'Learn where a UPI PIN belongs and why Digital Shaathi never collects a PIN.',
+        objective: 'Learn where a UPI PIN belongs and why Digital Saathi never collects a PIN.',
         prompt: AUTH_EDUCATION_QUESTION.prompts.en,
         successMessage: 'Correct! Your UPI PIN belongs only inside your own trusted payment app’s authorization screen — never in messages, calls, or practice apps.',
         wrongMessage: 'Never share your UPI PIN with a person, caller, or message. Only enter it inside your own trusted payment app.',
@@ -619,7 +619,7 @@ export const PAYMENT_SCENARIOS = [
       },
       hi: {
         title: 'सुरक्षित UPI PIN उपयोग समझें',
-        objective: 'समझें कि UPI PIN कहाँ डालना चाहिए और Digital Shaathi कभी PIN नहीं मांगता।',
+        objective: 'समझें कि UPI PIN कहाँ डालना चाहिए और Digital Saathi कभी PIN नहीं मांगता।',
         prompt: AUTH_EDUCATION_QUESTION.prompts.hi,
         successMessage: 'सही! आपका UPI PIN केवल आपके भरोसेमंद भुगतान ऐप की अनुमति स्क्रीन के लिए है — किसी कॉल या संदेश के लिए नहीं।',
         wrongMessage: 'अपना UPI PIN कभी किसी व्यक्ति, कॉलर या संदेश में न बताएं।',
@@ -627,7 +627,7 @@ export const PAYMENT_SCENARIOS = [
       },
       gu: {
         title: 'સુરક્ષિત UPI PIN ઉપયોગ સમજો',
-        objective: 'સમજો કે UPI PIN ક્યાં નાખવો જોઈએ અને Digital Shaathi ક્યારેય PIN માંગતું નથી.',
+        objective: 'સમજો કે UPI PIN ક્યાં નાખવો જોઈએ અને Digital Saathi ક્યારેય PIN માંગતું નથી.',
         prompt: AUTH_EDUCATION_QUESTION.prompts.gu,
         successMessage: 'સાચું! તમારો UPI PIN ફક્ત તમારી વિશ્વસનીય ચુકવણી એપની મંજૂરી સ્ક્રીન માટે જ છે — કોઈ કૉલ કે મેસેજ માટે નહીં.',
         wrongMessage: 'તમારો UPI PIN ક્યારેય કોઈ વ્યક્તિ, કૉલર કે મેસેજમાં ન આપો.',

@@ -15,7 +15,7 @@ export const ELDERLY_LESSONS = [
     estimatedMinutes: 5,
     sources: [
       {
-        title: 'Digital Shaathi Accessibility Guidelines (WCAG 2.2 AA)',
+        title: 'Digital Saathi Accessibility Guidelines (WCAG 2.2 AA)',
         url: 'https://www.w3.org/TR/WCAG22/',
         verifiedOn: '2026-12-09',
       },
@@ -42,7 +42,7 @@ export const ELDERLY_LESSONS = [
       realWorldRelevance:
         'When text is large and clear, you are less likely to tap the wrong button or miss an important warning message.',
       dos: [
-        'Use the Larger Text button at the top of Digital Shaathi anytime.',
+        'Use the Larger Text button at the top of Digital Saathi anytime.',
         'Keep your phone screen brightness comfortable for your eyes.',
         'Ask a trusted family member to help save emergency contacts on speed dial.',
       ],
@@ -166,7 +166,7 @@ export const ELDERLY_LESSONS = [
     estimatedMinutes: 6,
     sources: [
       {
-        title: 'Digital Shaathi Safe Communication Guidance',
+        title: 'Digital Saathi Safe Communication Guidance',
         url: 'https://www.cert-in.org.in/',
         verifiedOn: '2026-12-09',
       },
@@ -317,7 +317,7 @@ export const ELDERLY_LESSONS = [
     estimatedMinutes: 5,
     sources: [
       {
-        title: 'Digital Shaathi Media Literacy Guidance',
+        title: 'Digital Saathi Media Literacy Guidance',
         url: 'https://www.cert-in.org.in/',
         verifiedOn: '2026-12-09',
       },

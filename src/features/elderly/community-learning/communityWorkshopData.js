@@ -65,7 +65,7 @@ export const SESSION_TIMELINE_45M = [
       gu: 'કાલ્પનિક સિમ્યુલેટરમાં અભ્યાસ',
     },
     detail: {
-      en: 'Let the learner tap and try the Digital Shaathi practice screen independently with gentle hints.',
+      en: 'Let the learner tap and try the Digital Saathi practice screen independently with gentle hints.',
       hi: 'सीखने वाले को स्वयं अभ्यास स्क्रीन पर प्रयास करने दें और आवश्यकता पर हल्का संकेत दें।',
       gu: 'શીખનારને જાતે પ્રેક્ટિસ સ્ક્રીન પર પ્રયાસ કરવા દો અને જરૂર પડ્યે હળવો સંકેત આપો.',
     },
@@ -207,7 +207,7 @@ export const VOLUNTEER_PRINCIPLES = {
     'NEVER ask for real passwords, UPI PINs, OTPs, or bank details.',
     'NEVER handle real financial transactions or collect government ID documents.',
     'NEVER record photos, audio, or video of learners without explicit consent.',
-    'Use only Digital Shaathi fictional simulations during practice.',
+    'Use only Digital Saathi fictional simulations during practice.',
     'Note: Viewing this toolkit does not certify a volunteer; use official helplines (112 / 1930) for real incidents.',
   ],
   hi: [

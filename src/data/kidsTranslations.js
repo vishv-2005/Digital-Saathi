@@ -107,10 +107,10 @@ export const kidsExtraTranslations = {
       },
     },
     aiAssistant: {
-      title: 'Digital Shaathi – AI Learning Assistant',
+      title: 'Digital Saathi – AI Learning Assistant',
       subtitle: 'Ask questions about digital literacy, online safety, UPI awareness, or suspicious messages in English, Hindi, or Gujarati.',
       demoBadge: 'Educational Demo Mode (Safe Offline Knowledge Base)',
-      liveBadge: 'Connected to Digital Shaathi Backend',
+      liveBadge: 'Connected to Digital Saathi Backend',
       placeholder: 'Ask a digital safety question (e.g., "Teach me how UPI works safely")...',
       sendBtn: 'Ask',
       voiceStart: 'Speak Question',
@@ -119,7 +119,7 @@ export const kidsExtraTranslations = {
       startLearningBtn: 'Start Learning',
       relatedLessonBtn: 'Related Lesson',
       safetyNotice:
-        'Child Safety Rule: Digital Shaathi never asks for passwords, OTPs, UPI PINs, bank details, or home addresses. Educational explanations are distinct from official government portals.',
+        'Child Safety Rule: Digital Saathi never asks for passwords, OTPs, UPI PINs, bank details, or home addresses. Educational explanations are distinct from official government portals.',
       suggestedTitle: 'Try asking:',
       suggestions: [
         'Teach me how UPI works safely',
@@ -132,7 +132,7 @@ export const kidsExtraTranslations = {
       title: 'Awareness of Government Digital Services',
       subtitle: 'Learn how official digital public services help citizens — for educational awareness only.',
       disclaimer:
-        'Educational Awareness Notice: Digital Shaathi is an educational platform and is NOT affiliated with or endorsed by any government portal. Never enter Aadhaar numbers, OTPs, or personal documents here.',
+        'Educational Awareness Notice: Digital Saathi is an educational platform and is NOT affiliated with or endorsed by any government portal. Never enter Aadhaar numbers, OTPs, or personal documents here.',
       purposeLabel: 'Purpose',
       whoUsesLabel: 'Who Uses It',
       benefitsLabel: 'Key Benefits',
