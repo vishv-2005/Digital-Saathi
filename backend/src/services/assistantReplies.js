@@ -27,9 +27,9 @@ export function getHarmfulRefusal(lang) {
 
 export function getAbstainReply(lang) {
   const map = {
-    en: "I'm Digital Saathi, a digital literacy and cyber safety assistant — I don't have verified educational sources on that topic. Try asking about **steps to report a scam**, **UPI safety**, **strong passwords**, **phishing links**, or **online privacy**!",
-    hi: 'मैं डिजिटल साथी हूँ, एक डिजिटल साक्षरता और साइबर सुरक्षा सहायक — मेरे पास इस विषय पर सत्यापित शैक्षिक स्रोत नहीं हैं। कृपया **स्कैम की रिपोर्ट करने के चरण**, **UPI सुरक्षा**, **मजबूत पासवर्ड**, या **फ़िशिंग लिंक** के बारे में पूछें!',
-    gu: 'હું ડિજિટલ સાથી છું, એક ડિજિટલ સાક્ષરતા અને સાયબર સુરક્ષા સહાયક — મારી પાસે આ વિષય પર ચકાસાયેલ શૈક્ષણિક સ્ત્રોતો નથી. કૃપા કરીને **સ્કેમની ફરિયાદ કરવાના પગલાં**, **UPI સુરક્ષા**, **મજબૂત પાસવર્ડ**, અથવા **ફિશિંગ લિંક** વિશે પૂછો!',
+    en: 'I do not have enough verified educational sources on that specific question yet. Please ask a parent, teacher, or try asking about UPI safety, strong passwords, phishing, or smartphone permissions.',
+    hi: 'मेरे पास अभी इस विषय पर पर्याप्त सत्यापित शैक्षिक स्रोत नहीं हैं। कृपया माता-पिता या शिक्षक से पूछें, या UPI सुरक्षा, मजबूत पासवर्ड या फ़िशिंग के बारे में पूछें।',
+    gu: 'મારી પાસે હજી આ વિષય પર પૂરતા ચકાસાયેલ શૈક્ષણિક સ્ત્રોતો નથી. કૃપા કરીને માતા-પિતા કે શિક્ષકને પૂછો, અથવા UPI સુરક્ષા, મજબૂત પાસવર્ડ કે ફિશિંગ વિશે પૂછો.',
   };
   return map[lang] || map.en;
 }
