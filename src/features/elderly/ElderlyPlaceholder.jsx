@@ -28,7 +28,7 @@ export default function ElderlyPlaceholder() {
 
           <div className="elderly-emblem-card">
             <img
-              src="/images/elderly/elderly-emblem.svg"
+              src={`${import.meta.env.BASE_URL}images/elderly/elderly-emblem.svg`}
               alt="Elderly people technology made easy emblem"
             />
             <strong>{t('brand.name')} — {t('nav.elderly')}</strong>

@@ -1,5 +1,5 @@
 .kids-page {
-  background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 320px);
+  background: var(--ds-bg);
 }
 
 .kids-hero {
@@ -92,8 +92,8 @@
   top: 76px;
   z-index: 800;
   background: #ffffff;
-  border-bottom: 2px solid #bae6fd;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+  border-bottom: 2px solid #e5ddc8;
+  box-shadow: 0 4px 12px rgba(31, 61, 50, 0.08);
 }
 
 /* Voice Mode Styles */
@@ -594,7 +594,7 @@
   font-family: var(--font-display);
   margin: 0 0 6px;
   font-size: clamp(1.6rem, 2.8vw, 2.2rem);
-  color: var(--ds-navy);
+  color: var(--ds-teal);
 }
 
 .kids-section-desc {
@@ -607,7 +607,7 @@
 .kids-progress-panel {
   background: #ffffff;
   border-radius: var(--radius-lg);
-  border: 2px solid #bae6fd;
+  border: 2px solid #e5ddc8;
   box-shadow: var(--shadow-md);
   padding: 28px;
 }
@@ -731,7 +731,7 @@
 .lesson-detail-card {
   background: #ffffff;
   border-radius: var(--radius-lg);
-  border: 2px solid #bae6fd;
+  border: 2px solid #e5ddc8;
   box-shadow: var(--shadow-md);
   padding: 30px;
 }
@@ -757,8 +757,8 @@
   width: 64px;
   height: 64px;
   border-radius: 18px;
-  background: linear-gradient(135deg, #e0f2fe, #fef9c3);
-  color: var(--kids-sky);
+  background: linear-gradient(135deg, #e7f0e6, #fdecc8);
+  color: var(--ds-teal);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -918,9 +918,9 @@
 }
 
 .message-sim-card {
-  background: #f8fafc;
-  border: 2px solid #cbd5e1;
-  border-left: 6px solid var(--kids-sky);
+  background: #fdfaf2;
+  border: 2px solid #e5ddc8;
+  border-left: 6px solid var(--ds-teal);
   border-radius: var(--radius-md);
   padding: 20px;
   margin: 18px 0;
@@ -936,16 +936,16 @@
 .password-chip {
   padding: 9px 14px;
   border-radius: var(--radius-pill);
-  border: 2px solid #bae6fd;
-  background: #f0f9ff;
-  color: #0369a1;
+  border: 2px solid #e8d9a8;
+  background: #fdf6e3;
+  color: #7c5a12;
   font-weight: 700;
   font-size: 0.92rem;
 }
 
 .password-chip.selected {
-  background: var(--kids-sky);
-  border-color: var(--kids-sky);
+  background: var(--ds-teal);
+  border-color: var(--ds-teal);
   color: #ffffff;
 }
 
@@ -978,8 +978,8 @@
 }
 
 .level-tile.unlocked {
-  background: #f0f9ff;
-  border-color: var(--kids-sky);
+  background: #f0fdf4;
+  border-color: #86c9a4;
   color: var(--ds-navy);
 }
 
@@ -1057,14 +1057,14 @@
 .quiz-card-box {
   background: #ffffff;
   border-radius: var(--radius-lg);
-  border: 2px solid #bae6fd;
+  border: 2px solid #e5ddc8;
   box-shadow: var(--shadow-md);
   padding: 28px;
 }
 
 /* Help Section */
 .help-banner {
-  background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+  background: linear-gradient(135deg, #0f4c3a 0%, #1f6b4f 100%);
   color: #ffffff;
   border-radius: var(--radius-lg);
   padding: 36px;
@@ -1131,8 +1131,13 @@
     padding: 16px !important;
   }
 
-  .sim-phone-frame {
-    border-radius: 16px;
+  .sim-phone {
+    border-radius: 44px;
+    padding: 10px;
+  }
+
+  .sim-phone-inner {
+    border-radius: 36px;
   }
 }
 
@@ -1324,13 +1329,18 @@
     justify-content: center;
   }
 
-  .sim-phone-frame {
-    border-radius: 12px;
-    border-width: 2px;
+  .sim-phone {
+    border-radius: 38px;
+    padding: 8px;
+    height: min(600px, 72vh);
+  }
+
+  .sim-phone-inner {
+    border-radius: 32px;
   }
 
   .sim-phone-screen {
-    padding: 14px;
+    padding: 10px 12px 14px;
   }
 
   .quiz-summary-grid {
@@ -1549,60 +1559,307 @@
 /* Practice Centre Simulators */
 .sim-shell {
   background: #ffffff;
+  border: 1.5px solid #e5ddc8;
   border-radius: var(--radius-lg);
-  border: 1.5px solid var(--ds-border);
   box-shadow: var(--shadow-md);
   padding: 24px;
 }
 
-.sim-phone-frame {
-  max-width: 720px;
-  margin: 0 auto;
-  border-radius: 24px;
-  border: 3px solid #1e293b;
-  background: #f8fafc;
-  overflow: hidden;
+.sim-shell-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
-.sim-phone-notch {
-  background: #0f172a;
-  color: #e2e8f0;
-  padding: 10px 18px;
+.sim-title {
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ds-teal);
+}
+
+.sim-subtitle {
+  margin: 0;
+  color: var(--ds-text-muted);
+  font-size: 0.94rem;
+}
+
+.sim-count-badge {
+  margin-bottom: 0;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #14532d;
+}
+
+.sim-stage {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.sim-phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 392px);
+  max-width: 100%;
+  height: min(680px, 78vh);
+  padding: 12px;
+  border-radius: 52px;
+  background: linear-gradient(160deg, #46544d, #17231e 62%);
+  box-shadow: 0 26px 48px rgba(23, 35, 30, 0.28), inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+
+.sim-side-btn {
+  position: absolute;
+  width: 4px;
+  border-radius: 4px;
+  background: #2b352f;
+}
+
+.sim-side-btn--power { right: -4px; top: 158px; height: 58px; }
+.sim-side-btn--vol-up { left: -4px; top: 124px; height: 38px; }
+.sim-side-btn--vol-down { left: -4px; top: 172px; height: 38px; }
+
+.sim-phone-inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  border-radius: 42px;
+  overflow: hidden;
+  background: #fdfaf2;
+}
+
+.sim-status-bar {
+  position: relative;
   display: flex;
   justify-content: space-between;
-  font-size: 0.82rem;
-  font-weight: 700;
+  align-items: center;
+  padding: 12px 24px 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #1f3d32;
+}
+
+.sim-island {
+  position: absolute;
+  left: 50%;
+  top: 9px;
+  transform: translateX(-50%);
+  width: 94px;
+  height: 25px;
+  border-radius: 999px;
+  background: #101613;
+}
+
+.sim-status-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sim-app {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.sim-app-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 18px 10px;
+}
+
+.sim-app-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #e7f0e6;
+  color: #1f6b4f;
+  flex: none;
+}
+
+.sim-app-heading {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.sim-app-heading strong {
+  color: #1f3d32;
+  font-size: 1rem;
+}
+
+.sim-app-heading span {
+  color: #6b7d72;
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .sim-phone-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 12px 16px;
-  background: #e2e8f0;
+  gap: 6px;
+  padding: 0 14px 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #86c9a4 transparent;
 }
+
+.sim-phone-tabs::-webkit-scrollbar { height: 4px; }
+.sim-phone-tabs::-webkit-scrollbar-track { background: transparent; }
+.sim-phone-tabs::-webkit-scrollbar-thumb { background: #86c9a4; border-radius: 999px; }
 
 .sim-phone-tab {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  border-radius: 9999px;
-  border: 1.5px solid #cbd5e1;
-  background: #ffffff;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  background: #f4f0e4;
+  color: #4b5d54;
   font-weight: 700;
-  font-size: 0.86rem;
+  font-size: 0.74rem;
+  white-space: nowrap;
+  flex: none;
 }
 
 .sim-phone-tab.active {
-  background: var(--kids-sky);
+  background: #1f6b4f;
   color: #ffffff;
-  border-color: var(--kids-sky);
 }
 
+.sim-phone-tab.done {
+  border-color: #86c9a4;
+}
+
+.sim-phone-tab.active.done {
+  border-color: #d9f0e2;
+}
+
+.sim-tab-done { color: #16a34a; }
+.sim-phone-tab.active .sim-tab-done { color: #d9f0e2; }
+
 .sim-phone-screen {
-  padding: 20px;
+  flex: 1;
+  min-height: 0;
+  padding: 12px 16px 16px;
+  background: #fdfaf2;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sim-task-card {
   background: #ffffff;
+  border: 1.5px solid #e5ddc8;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.sim-task-label {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #1f6b4f;
+  background: #e7f0e6;
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.sim-task-card h4 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #1f3d32;
+}
+
+.sim-choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sim-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1.5px solid #e5ddc8;
+  background: #ffffff;
+  color: #1f3d32;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.sim-choice:hover { border-color: #86c9a4; }
+
+.sim-choice:focus-visible {
+  outline: 3px solid #1f6b4f;
+  outline-offset: 2px;
+}
+
+.sim-choice-radio {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #d8d2c0;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #ffffff;
+}
+
+.sim-choice-label { flex: 1; }
+.sim-choice-chevron { color: #9ca3af; flex: none; }
+
+.sim-choice.is-safe {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.sim-choice.is-safe .sim-choice-radio {
+  border-color: #16a34a;
+  background: #16a34a;
+}
+
+.sim-choice.is-risk {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.sim-choice.is-risk .sim-choice-radio {
+  border-color: #dc2626;
+  background: #dc2626;
+}
+
+.sim-feedback { margin-top: 12px; }
+
+.sim-home-indicator {
+  width: 118px;
+  height: 5px;
+  border-radius: 999px;
+  background: #1f3d32;
+  opacity: 0.25;
+  margin: 8px auto 10px;
 }
 
 .payment-demo-grid {
@@ -1638,8 +1895,8 @@
 }
 
 .adventure-node.active {
-  border-color: var(--kids-sky);
-  background: #e0f2fe;
+  border-color: #10b981;
+  background: #ecfdf5;
 }
 
 .adventure-node.done {
@@ -1728,8 +1985,8 @@
 }
 
 .ai-bubble.assistant {
-  background: #f0f9ff;
-  border: 1.5px solid #bae6fd;
+  background: #f7f6ef;
+  border: 1.5px solid #e5ddc8;
   color: var(--ds-navy);
 }
 

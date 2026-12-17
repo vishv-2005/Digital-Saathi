@@ -1,0 +1,1292 @@
+{
+  "lessons": [
+    {
+      "lessonNumber": 1,
+      "lessonId": "kv-1",
+      "title": {
+        "en": "What is the Internet?",
+        "hi": "इंटरनेट क्या है?",
+        "gu": "ઇન્ટરનેટ શું છે?"
+      },
+      "scenes": {
+        "en": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "Welcome",
+            "visual": "Cyber Buddy waves beside the lesson title.",
+            "text": "Hi friend! I am Cyber Buddy. Today we find out what the internet is.",
+            "tone": "info",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "Imagine This",
+            "visual": "A cartoon of the everyday situation.",
+            "text": "Think of the internet like a giant highway. It connects phones, tablets and computers all over the world.",
+            "tone": "neutral",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "What To Do",
+            "visual": "Numbered step cards appear.",
+            "text": "People use it to learn, play, talk to family and find answers. You are already travelling on it when you open a website.",
+            "tone": "safe",
+            "seconds": 12
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "Avoid This Trap",
+            "visual": "A red warning card appears.",
+            "text": "The highway is busy! Do not click strange pop-ups or talk to strangers you meet there.",
+            "tone": "warn",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "Remember",
+            "visual": "A trophy shows the key rule.",
+            "text": "The internet is a tool. Use it for learning and fun, with a grown-up nearby.",
+            "tone": "safe",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "Try It",
+            "visual": "An arrow points to the practice activity.",
+            "text": "Now open the kids video lesson and see if you can spot safe internet use.",
+            "tone": "info",
+            "seconds": 9
+          }
+        ],
+        "hi": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "स्वागत है",
+            "visual": "साइबर बडी पाठ के शीर्षक के पास हाथ हिलाता है।",
+            "text": "हैलो दोस्त! मैं साइबर बडी हूँ। आज हम जानेंगे कि इंटरनेट क्या है।",
+            "tone": "info",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "ऐसा सोचो",
+            "visual": "रोज़मर्रा की स्थिति का कार्टून चित्र।",
+            "text": "इंटरनेट को एक बड़े राजमार्ग की तरह सोचो। यह दुनिया भर के फ़ोन, टैबलेट और कंप्यूटर को जोड़ता है।",
+            "tone": "neutral",
+            "seconds": 11
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "क्या करना है",
+            "visual": "क्रमांकित चरण कार्ड दिखते हैं।",
+            "text": "लोग इसका इस्तेमाल सीखने, खेलने, परिवार से बात करने और जवाब खोजने के लिए करते हैं। जब आप कोई वेबसाइट खोलते हैं तो आप भी इस पर सफ़र कर रहे होते हैं।",
+            "tone": "safe",
+            "seconds": 16
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "इस जाल से बचो",
+            "visual": "लाल चेतावनी कार्ड दिखता है।",
+            "text": "यह राजमार्ग व्यस्त है! अजीब पॉप-अप पर क्लिक न करें और वहाँ मिले अनजान लोगों से बात न करें।",
+            "tone": "warn",
+            "seconds": 11
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "याद रखो",
+            "visual": "ट्रॉफी मुख्य नियम दिखाती है।",
+            "text": "इंटरनेट एक औज़ार है। इसे बड़ों के साथ सीखने और मज़े के लिए इस्तेमाल करें।",
+            "tone": "safe",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "अभ्यास करो",
+            "visual": "तीर अभ्यास गतिविधि की ओर इशारा करता है।",
+            "text": "अब बच्चों वाला वीडियो पाठ आज़माएं और देखें कि आप सुरक्षित इंटरनेट उपयोग पहचान पाते हैं या नहीं।",
+            "tone": "info",
+            "seconds": 10
+          }
+        ],
+        "gu": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "સ્વાગત છે",
+            "visual": "સાયબર બડી પાઠના શીર્ષક પાસે હાથ હલાવે છે.",
+            "text": "હેલો મિત્ર! હું સાયબર બડી છું. આજે આપણે જાણીશું કે ઇન્ટરનેટ શું છે.",
+            "tone": "info",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "એવું વિચારો",
+            "visual": "રોજિંદી પરિસ્થિતિનું કાર્ટૂન ચિત્ર.",
+            "text": "ઇન્ટરનેટને એક મોટા માર્ગ જેવું વિચારો. તે દુનિયાભરના ફોન, ટેબ્લેટ અને કમ્પ્યુટરને જોડે છે.",
+            "tone": "neutral",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "શું કરવું",
+            "visual": "ક્રમાંકિત પગલાં કાર્ડ દેખાય છે.",
+            "text": "લોકો તેનો ઉપયોગ શીખવા, રમવા, પરિવાર સાથે વાત કરવા અને જવાબ શોધવા માટે કરે છે. જ્યારે તમે વેબસાઇટ ખોલો છો ત્યારે તમે પણ આ માર્ગ પર મુસાફરી કરો છો.",
+            "tone": "safe",
+            "seconds": 15
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "આ જાળ ટાળો",
+            "visual": "લાલ ચેતવણી કાર્ડ દેખાય છે.",
+            "text": "આ માર્ગ વ્યસ્ત છે! અજીબ પોપ-અપ પર ક્લિક ન કરો અને ત્યાં મળેલા અજાણ્યા લોકો સાથે વાત ન કરો.",
+            "tone": "warn",
+            "seconds": 11
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "યાદ રાખો",
+            "visual": "ટ્રોફી મુખ્ય નિયમ બતાવે છે.",
+            "text": "ઇન્ટરનેટ એક સાધન છે. તેનો ઉપયોગ વડીલો સાથે શીખવા અને મજા માટે કરો.",
+            "tone": "safe",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "પ્રેક્ટિસ કરો",
+            "visual": "તીર પ્રેક્ટિસ પ્રવૃત્તિ તરફ ઇશારો કરે છે.",
+            "text": "હવે બાળકોનો વિડિયો પાઠ અજમાવો અને જુઓ કે તમે સુરક્ષિત ઇન્ટરનેટ ઉપયોગ ઓળખી શકો છો કે નહીં.",
+            "tone": "info",
+            "seconds": 10
+          }
+        ]
+      }
+    },
+    {
+      "lessonNumber": 2,
+      "lessonId": "kv-2",
+      "title": {
+        "en": "Protect Your Personal Information",
+        "hi": "अपनी व्यक्तिगत जानकारी सुरक्षित रखें",
+        "gu": "તમારી અંગત માહિતી સુરક્ષિત રાખો"
+      },
+      "scenes": {
+        "en": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "Welcome",
+            "visual": "Cyber Buddy waves beside the lesson title.",
+            "text": "Hi friend! Today we learn about your personal information.",
+            "tone": "info",
+            "seconds": 6
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "Imagine This",
+            "visual": "A cartoon of the everyday situation.",
+            "text": "Some things belong only to you: your full name, address, school, phone number and passwords.",
+            "tone": "neutral",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "What To Do",
+            "visual": "Numbered step cards appear.",
+            "text": "Keep them private. Use a fun nickname online, and ask a parent before sharing anything about yourself.",
+            "tone": "safe",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "Avoid This Trap",
+            "visual": "A red warning card appears.",
+            "text": "A friendly stranger online may ask where you live or which school you go to. That is a warning sign!",
+            "tone": "warn",
+            "seconds": 11
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "Remember",
+            "visual": "A trophy shows the key rule.",
+            "text": "Remember: private means safe. Never share your address, school or phone number with people you only know online.",
+            "tone": "safe",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "Try It",
+            "visual": "An arrow points to the practice activity.",
+            "text": "Try the practice activity and sort what is safe to share and what is private.",
+            "tone": "info",
+            "seconds": 9
+          }
+        ],
+        "hi": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "स्वागत है",
+            "visual": "साइबर बडी पाठ के शीर्षक के पास हाथ हिलाता है।",
+            "text": "हैलो दोस्त! आज हम तुम्हारी व्यक्तिगत जानकारी के बारे में सीखेंगे।",
+            "tone": "info",
+            "seconds": 7
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "ऐसा सोचो",
+            "visual": "रोज़मर्रा की स्थिति का कार्टून चित्र।",
+            "text": "कुछ चीज़ें सिर्फ़ तुम्हारी होती हैं: तुम्हारा पूरा नाम, पता, स्कूल, फ़ोन नंबर और पासवर्ड।",
+            "tone": "neutral",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "क्या करना है",
+            "visual": "क्रमांकित चरण कार्ड दिखते हैं।",
+            "text": "इन्हें गुप्त रखो। ऑनलाइन मज़ेदार उपनाम का इस्तेमाल करो, और अपने बारे में कुछ भी बताने से पहले माता-पिता से पूछो।",
+            "tone": "safe",
+            "seconds": 12
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "इस जाल से बचो",
+            "visual": "लाल चेतावनी कार्ड दिखता है।",
+            "text": "ऑनलाइन कोई मिलनसार अनजान व्यक्ति पूछ सकता है कि तुम कहाँ रहते हो या किस स्कूल जाते हो। यह खतरे का संकेत है!",
+            "tone": "warn",
+            "seconds": 12
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "याद रखो",
+            "visual": "ट्रॉफी मुख्य नियम दिखाती है।",
+            "text": "याद रखो: निजी का मतलब सुरक्षित। अपना पता, स्कूल या फ़ोन नंबर सिर्फ़ ऑनलाइन जाने-पहचाने लोगों को कभी न बताओ।",
+            "tone": "safe",
+            "seconds": 11
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "अभ्यास करो",
+            "visual": "तीर अभ्यास गतिविधि की ओर इशारा करता है।",
+            "text": "अभ्यास गतिविधि आज़माओ और सोचो कि क्या बाँटना सुरक्षित है और क्या निजी है।",
+            "tone": "info",
+            "seconds": 8
+          }
+        ],
+        "gu": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "સ્વાગત છે",
+            "visual": "સાયબર બડી પાઠના શીર્ષક પાસે હાથ હલાવે છે.",
+            "text": "હેલો મિત્ર! આજે આપણે તમારી અંગત માહિતી વિશે શીખીશું.",
+            "tone": "info",
+            "seconds": 6
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "એવું વિચારો",
+            "visual": "રોજિંદી પરિસ્થિતિનું કાર્ટૂન ચિત્ર.",
+            "text": "કેટલીક વસ્તુઓ ફક્ત તમારી જ છે: તમારું પૂરું નામ, સરનામું, શાળા, ફોન નંબર અને પાસવર્ડ.",
+            "tone": "neutral",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "શું કરવું",
+            "visual": "ક્રમાંકિત પગલાં કાર્ડ દેખાય છે.",
+            "text": "તેમને ખાનગી રાખો. ઓનલાઇન મજાનું ઉપનામ વાપરો, અને તમારા વિશે કંઈપણ શેર કરતા પહેલા માતા-પિતાને પૂછો.",
+            "tone": "safe",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "આ જાળ ટાળો",
+            "visual": "લાલ ચેતવણી કાર્ડ દેખાય છે.",
+            "text": "ઓનલાઇન કોઈ મિત્રતાભર્યો અજાણ્યો વ્યક્તિ પૂછી શકે છે કે તમે ક્યાં રહો છો કે કઈ શાળામાં જાઓ છો. તે ચેતવણીનો સંકેત છે!",
+            "tone": "warn",
+            "seconds": 12
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "યાદ રાખો",
+            "visual": "ટ્રોફી મુખ્ય નિયમ બતાવે છે.",
+            "text": "યાદ રાખો: ખાનગી એટલે સુરક્ષિત. તમારું સરનામું, શાળા કે ફોન નંબર ફક્ત ઓનલાઇન મળેલા લોકોને ક્યારેય ન આપો.",
+            "tone": "safe",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "પ્રેક્ટિસ કરો",
+            "visual": "તીર પ્રેક્ટિસ પ્રવૃત્તિ તરફ ઇશારો કરે છે.",
+            "text": "પ્રેક્ટિસ પ્રવૃત્તિ અજમાવો અને વિચારો કે શું શેર કરવું સુરક્ષિત છે અને શું ખાનગી છે.",
+            "tone": "info",
+            "seconds": 9
+          }
+        ]
+      }
+    },
+    {
+      "lessonNumber": 3,
+      "lessonId": "kv-3",
+      "title": {
+        "en": "Strong Passwords",
+        "hi": "मज़बूत पासवर्ड",
+        "gu": "મજબૂત પાસવર્ડ"
+      },
+      "scenes": {
+        "en": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "Welcome",
+            "visual": "Cyber Buddy waves beside the lesson title.",
+            "text": "Hi friend! I am Cyber Buddy. Today you will learn how to build a super-strong password.",
+            "tone": "info",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "Imagine This",
+            "visual": "A cartoon of the everyday situation.",
+            "text": "Imagine your favourite game asks you to make a password. What should you type?",
+            "tone": "neutral",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "What To Do",
+            "visual": "Numbered step cards appear.",
+            "text": "First, make it long. Second, mix words, numbers and a symbol. Third, keep it secret, like your toothbrush.",
+            "tone": "safe",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "Avoid This Trap",
+            "visual": "A red warning card appears.",
+            "text": "Do not use 123456 or your birthday. Anyone can guess those in seconds.",
+            "tone": "warn",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "Remember",
+            "visual": "A trophy shows the key rule.",
+            "text": "Remember: long, mixed and secret. That is a strong password!",
+            "tone": "safe",
+            "seconds": 7
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "Try It",
+            "visual": "An arrow points to the practice activity.",
+            "text": "Now open the Password Builder and make a pretend password. Never type your real one!",
+            "tone": "info",
+            "seconds": 9
+          }
+        ],
+        "hi": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "स्वागत है",
+            "visual": "साइबर बडी पाठ के शीर्षक के पास हाथ हिलाता है।",
+            "text": "हैलो दोस्त! मैं साइबर बडी हूँ। आज तुम सुपर मज़बूत पासवर्ड बनाना सीखोगे।",
+            "tone": "info",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "ऐसा सोचो",
+            "visual": "रोज़मर्रा की स्थिति का कार्टून चित्र।",
+            "text": "सोचो तुम्हारा पसंदीदा गेम पासवर्ड बनाने को कहे। तुम क्या लिखोगे?",
+            "tone": "neutral",
+            "seconds": 7
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "क्या करना है",
+            "visual": "क्रमांकित चरण कार्ड दिखते हैं।",
+            "text": "पहले इसे लंबा बनाओ। दूसरे शब्द, नंबर और एक चिह्न मिलाओ। तीसरे इसे गुप्त रखो, जैसे अपना टूथब्रश।",
+            "tone": "safe",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "इस जाल से बचो",
+            "visual": "लाल चेतावनी कार्ड दिखता है।",
+            "text": "123456 या अपना जन्मदिन मत लिखो। कोई भी उन्हें सेकंडों में अनुमान लगा सकता है।",
+            "tone": "warn",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "याद रखो",
+            "visual": "ट्रॉफी मुख्य नियम दिखाती है।",
+            "text": "याद रखो: लंबा, मिला-जुला और गुप्त। यही मज़बूत पासवर्ड है!",
+            "tone": "safe",
+            "seconds": 7
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "अभ्यास करो",
+            "visual": "तीर अभ्यास गतिविधि की ओर इशारा करता है।",
+            "text": "अब पासवर्ड बिल्डर खोलो और काल्पनिक पासवर्ड बनाओ। अपना असली पासवर्ड कभी न लिखो!",
+            "tone": "info",
+            "seconds": 8
+          }
+        ],
+        "gu": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "સ્વાગત છે",
+            "visual": "સાયબર બડી પાઠના શીર્ષક પાસે હાથ હલાવે છે.",
+            "text": "હેલો મિત્ર! હું સાયબર બડી છું. આજે તમે સુપર મજબૂત પાસવર્ડ બનાવતા શીખશો.",
+            "tone": "info",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "એવું વિચારો",
+            "visual": "રોજિંદી પરિસ્થિતિનું કાર્ટૂન ચિત્ર.",
+            "text": "વિચારો તમારી પ્રિય રમત પાસવર્ડ બનાવવા કહે છે. તમે શું લખશો?",
+            "tone": "neutral",
+            "seconds": 7
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "શું કરવું",
+            "visual": "ક્રમાંકિત પગલાં કાર્ડ દેખાય છે.",
+            "text": "પહેલા તેને લાંબો બનાવો. બીજું શબ્દો, નંબરો અને એક ચિહ્ન ભેગા કરો. ત્રીજું તેને ખાનગી રાખો, જેમ તમારું ટૂથબ્રશ.",
+            "tone": "safe",
+            "seconds": 11
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "આ જાળ ટાળો",
+            "visual": "લાલ ચેતવણી કાર્ડ દેખાય છે.",
+            "text": "123456 કે તમારો જન્મદિવસ ન વાપરો. કોઈપણ તેમને સેકન્ડોમાં અનુમાન કરી શકે છે.",
+            "tone": "warn",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "યાદ રાખો",
+            "visual": "ટ્રોફી મુખ્ય નિયમ બતાવે છે.",
+            "text": "યાદ રાખો: લાંબો, મિશ્રિત અને ખાનગી. એ જ મજબૂત પાસવર્ડ છે!",
+            "tone": "safe",
+            "seconds": 7
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "પ્રેક્ટિસ કરો",
+            "visual": "તીર પ્રેક્ટિસ પ્રવૃત્તિ તરફ ઇશારો કરે છે.",
+            "text": "હવે પાસવર્ડ બિલ્ડર ખોલો અને કાલ્પનિક પાસવર્ડ બનાવો. તમારો અસલી પાસવર્ડ ક્યારેય ન લખો!",
+            "tone": "info",
+            "seconds": 8
+          }
+        ]
+      }
+    },
+    {
+      "lessonNumber": 4,
+      "lessonId": "kv-4",
+      "title": {
+        "en": "Identify Fake Messages and Links",
+        "hi": "नकली संदेश और लिंक पहचानें",
+        "gu": "નકલી સંદેશા અને લિંક્સ ઓળખો"
+      },
+      "scenes": {
+        "en": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "Welcome",
+            "visual": "Cyber Buddy waves beside the lesson title.",
+            "text": "Hi friend! Today we become message detectives.",
+            "tone": "info",
+            "seconds": 5
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "Imagine This",
+            "visual": "A cartoon of the everyday situation.",
+            "text": "A fake message often rushes you: “Click now or your account will close!”",
+            "tone": "neutral",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "What To Do",
+            "visual": "Numbered step cards appear.",
+            "text": "Check three clues: Is it urgent? Does it ask for a password or money? Is the link strange? If yes, stop.",
+            "tone": "safe",
+            "seconds": 12
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "Avoid This Trap",
+            "visual": "A red warning card appears.",
+            "text": "Never click a prize link you did not expect, and never type your password after clicking a link.",
+            "tone": "warn",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "Remember",
+            "visual": "A trophy shows the key rule.",
+            "text": "Remember: stop, check, and show a trusted adult. Real friends and real apps do not rush you.",
+            "tone": "safe",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "Try It",
+            "visual": "An arrow points to the practice activity.",
+            "text": "Play Spot the Fake Message and test your detective eyes.",
+            "tone": "info",
+            "seconds": 7
+          }
+        ],
+        "hi": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "स्वागत है",
+            "visual": "साइबर बडी पाठ के शीर्षक के पास हाथ हिलाता है।",
+            "text": "हैलो दोस्त! आज हम संदेश जासूस बनेंगे।",
+            "tone": "info",
+            "seconds": 5
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "ऐसा सोचो",
+            "visual": "रोज़मर्रा की स्थिति का कार्टून चित्र।",
+            "text": "नकली संदेश अक्सर जल्दी करने को कहता है: “अभी क्लिक करो वरना खाता बंद हो जाएगा!”",
+            "tone": "neutral",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "क्या करना है",
+            "visual": "क्रमांकित चरण कार्ड दिखते हैं।",
+            "text": "तीन संकेत जाँचो: क्या यह जल्दबाज़ी कर रहा है? क्या यह पासवर्ड या पैसे माँग रहा है? क्या लिंक अजीब है? अगर हाँ, तो रुको।",
+            "tone": "safe",
+            "seconds": 13
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "इस जाल से बचो",
+            "visual": "लाल चेतावनी कार्ड दिखता है।",
+            "text": "ऐसे इनाम लिंक पर कभी क्लिक न करो जिसकी तुम्हें उम्मीद नहीं थी, और लिंक खोलने के बाद कभी पासवर्ड न लिखो।",
+            "tone": "warn",
+            "seconds": 12
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "याद रखो",
+            "visual": "ट्रॉफी मुख्य नियम दिखाती है।",
+            "text": "याद रखो: रुको, जाँचो और किसी भरोसेमंद बड़े को दिखाओ। असली दोस्त और असली ऐप जल्दी नहीं कराते।",
+            "tone": "safe",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "अभ्यास करो",
+            "visual": "तीर अभ्यास गतिविधि की ओर इशारा करता है।",
+            "text": "“नकली संदेश पकड़ो” खेलो और अपनी जासूसी नज़र जाँचो।",
+            "tone": "info",
+            "seconds": 6
+          }
+        ],
+        "gu": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "સ્વાગત છે",
+            "visual": "સાયબર બડી પાઠના શીર્ષક પાસે હાથ હલાવે છે.",
+            "text": "હેલો મિત્ર! આજે આપણે સંદેશ ડિટેક્ટિવ બનીશું.",
+            "tone": "info",
+            "seconds": 5
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "એવું વિચારો",
+            "visual": "રોજિંદી પરિસ્થિતિનું કાર્ટૂન ચિત્ર.",
+            "text": "નકલી સંદેશ ઘણી વાર ઉતાવળ કરાવે છે: “હમણાં ક્લિક કરો નહીં તો એકાઉન્ટ બંધ થઈ જશે!”",
+            "tone": "neutral",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "શું કરવું",
+            "visual": "ક્રમાંકિત પગલાં કાર્ડ દેખાય છે.",
+            "text": "ત્રણ સંકેત તપાસો: શું તે ઉતાવળ કરાવે છે? શું તે પાસવર્ડ કે પૈસા માંગે છે? શું લિંક અજીબ છે? જો હા, તો થોભો.",
+            "tone": "safe",
+            "seconds": 12
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "આ જાળ ટાળો",
+            "visual": "લાલ ચેતવણી કાર્ડ દેખાય છે.",
+            "text": "જે ઇનામની લિંકની તમે અપેક્ષા ન રાખી હોય તેના પર ક્યારેય ક્લિક ન કરો, અને લિંક ખોલ્યા પછી ક્યારેય પાસવર્ડ ન લખો.",
+            "tone": "warn",
+            "seconds": 12
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "યાદ રાખો",
+            "visual": "ટ્રોફી મુખ્ય નિયમ બતાવે છે.",
+            "text": "યાદ રાખો: થોભો, તપાસો અને વિશ્વાસુ વડીલને બતાવો. સાચા મિત્રો અને સાચી એપ્સ ઉતાવળ કરાવતા નથી.",
+            "tone": "safe",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "પ્રેક્ટિસ કરો",
+            "visual": "તીર પ્રેક્ટિસ પ્રવૃત્તિ તરફ ઇશારો કરે છે.",
+            "text": "“નકલી સંદેશ પકડો” રમત રમો અને તમારી ડિટેક્ટિવ નજર કસો.",
+            "tone": "info",
+            "seconds": 7
+          }
+        ]
+      }
+    },
+    {
+      "lessonNumber": 5,
+      "lessonId": "kv-5",
+      "title": {
+        "en": "Cyberbullying",
+        "hi": "साइबरबुलिंग",
+        "gu": "સાયબરબુલિંગ"
+      },
+      "scenes": {
+        "en": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "Welcome",
+            "visual": "Cyber Buddy waves beside the lesson title.",
+            "text": "Hi friend! Today we talk about being kind online.",
+            "tone": "info",
+            "seconds": 6
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "Imagine This",
+            "visual": "A cartoon of the everyday situation.",
+            "text": "Cyberbullying is when someone keeps sending mean messages, teasing or leaving someone out online. It hurts, and it is not okay.",
+            "tone": "neutral",
+            "seconds": 12
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "What To Do",
+            "visual": "Numbered step cards appear.",
+            "text": "If it happens to you: do not reply, take a screenshot, block the person, and tell a parent or teacher.",
+            "tone": "safe",
+            "seconds": 11
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "Avoid This Trap",
+            "visual": "A red warning card appears.",
+            "text": "Do not join in, and do not forward mean messages. Laughing along makes the hurt bigger.",
+            "tone": "warn",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "Remember",
+            "visual": "A trophy shows the key rule.",
+            "text": "Remember: it is not your fault, and you are not alone. A trusted adult can help.",
+            "tone": "safe",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "Try It",
+            "visual": "An arrow points to the practice activity.",
+            "text": "Try the Cyber Safety Challenge and choose the kindest, safest action.",
+            "tone": "info",
+            "seconds": 7
+          }
+        ],
+        "hi": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "स्वागत है",
+            "visual": "साइबर बडी पाठ के शीर्षक के पास हाथ हिलाता है।",
+            "text": "हैलो दोस्त! आज हम ऑनलाइन दयालु रहने के बारे में बात करेंगे।",
+            "tone": "info",
+            "seconds": 7
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "ऐसा सोचो",
+            "visual": "रोज़मर्रा की स्थिति का कार्टून चित्र।",
+            "text": "साइबरबुलिंग तब होती है जब कोई बार-बार बुरे संदेश भेजे, चिढ़ाए या किसी को ऑनलाइन अलग रखे। इससे दुख होता है, और यह सही नहीं है।",
+            "tone": "neutral",
+            "seconds": 14
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "क्या करना है",
+            "visual": "क्रमांकित चरण कार्ड दिखते हैं।",
+            "text": "अगर तुम्हारे साथ ऐसा हो: जवाब मत दो, स्क्रीनशॉट लो, उस व्यक्ति को ब्लॉक करो और माता-पिता या शिक्षक को बताओ।",
+            "tone": "safe",
+            "seconds": 12
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "इस जाल से बचो",
+            "visual": "लाल चेतावनी कार्ड दिखता है।",
+            "text": "इसमें शामिल मत हो, और बुरे संदेश आगे मत भेजो। साथ हँसने से दुख बढ़ता है।",
+            "tone": "warn",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "याद रखो",
+            "visual": "ट्रॉफी मुख्य नियम दिखाती है।",
+            "text": "याद रखो: यह तुम्हारी गलती नहीं है, और तुम अकेले नहीं हो। कोई भरोसेमंद बड़ा मदद कर सकता है।",
+            "tone": "safe",
+            "seconds": 11
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "अभ्यास करो",
+            "visual": "तीर अभ्यास गतिविधि की ओर इशारा करता है।",
+            "text": "साइबर सुरक्षा चैलेंज खेलो और सबसे दयालु और सुरक्षित कदम चुनो।",
+            "tone": "info",
+            "seconds": 7
+          }
+        ],
+        "gu": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "સ્વાગત છે",
+            "visual": "સાયબર બડી પાઠના શીર્ષક પાસે હાથ હલાવે છે.",
+            "text": "હેલો મિત્ર! આજે આપણે ઓનલાઇન દયાળુ રહેવા વિશે વાત કરીશું.",
+            "tone": "info",
+            "seconds": 7
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "એવું વિચારો",
+            "visual": "રોજિંદી પરિસ્થિતિનું કાર્ટૂન ચિત્ર.",
+            "text": "સાયબરબુલિંગ ત્યારે થાય છે જ્યારે કોઈ વારંવાર ખરાબ સંદેશા મોકલે, ચીડવે અથવા કોઈને ઓનલાઇન અલગ રાખે. તેમાં દુઃખ થાય છે, અને તે યોગ્ય નથી.",
+            "tone": "neutral",
+            "seconds": 13
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "શું કરવું",
+            "visual": "ક્રમાંકિત પગલાં કાર્ડ દેખાય છે.",
+            "text": "જો તમારી સાથે એવું થાય: જવાબ ન આપો, સ્ક્રીનશોટ લો, તે વ્યક્તિને બ્લોક કરો અને માતા-પિતા કે શિક્ષકને જણાવો.",
+            "tone": "safe",
+            "seconds": 11
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "આ જાળ ટાળો",
+            "visual": "લાલ ચેતવણી કાર્ડ દેખાય છે.",
+            "text": "તેમાં જોડાશો નહીં, અને ખરાબ સંદેશા આગળ મોકલશો નહીં. સાથે હસવાથી દુઃખ વધે છે.",
+            "tone": "warn",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "યાદ રાખો",
+            "visual": "ટ્રોફી મુખ્ય નિયમ બતાવે છે.",
+            "text": "યાદ રાખો: આ તમારી ભૂલ નથી, અને તમે એકલા નથી. વિશ્વાસુ વડીલ મદદ કરી શકે છે.",
+            "tone": "safe",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "પ્રેક્ટિસ કરો",
+            "visual": "તીર પ્રેક્ટિસ પ્રવૃત્તિ તરફ ઇશારો કરે છે.",
+            "text": "સાયબર સુરક્ષા ચેલેન્જ રમો અને સૌથી દયાળુ અને સુરક્ષિત પગલું પસંદ કરો.",
+            "tone": "info",
+            "seconds": 7
+          }
+        ]
+      }
+    },
+    {
+      "lessonNumber": 6,
+      "lessonId": "kv-6",
+      "title": {
+        "en": "Online Gaming Safety",
+        "hi": "ऑनलाइन गेमिंग सुरक्षा",
+        "gu": "ઓનલાઇન ગેમિંગ સુરક્ષા"
+      },
+      "scenes": {
+        "en": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "Welcome",
+            "visual": "Cyber Buddy waves beside the lesson title.",
+            "text": "Hi friend! Let’s play games safely.",
+            "tone": "info",
+            "seconds": 5
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "Imagine This",
+            "visual": "A cartoon of the everyday situation.",
+            "text": "Games are fun, but some players are strangers. Use a nickname, not your real name or school.",
+            "tone": "neutral",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "What To Do",
+            "visual": "Numbered step cards appear.",
+            "text": "Never share your password or coin links. A real game admin will never ask for your password.",
+            "tone": "safe",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "Avoid This Trap",
+            "visual": "A red warning card appears.",
+            "text": "If someone asks to meet, offers free coins, or makes you uncomfortable, stop and tell an adult.",
+            "tone": "warn",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "Remember",
+            "visual": "A trophy shows the key rule.",
+            "text": "Remember: play smart. Block, report, and keep your private info out of chat.",
+            "tone": "safe",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "Try It",
+            "visual": "An arrow points to the practice activity.",
+            "text": "Try the gaming practice and spot the unsafe player.",
+            "tone": "info",
+            "seconds": 6
+          }
+        ],
+        "hi": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "स्वागत है",
+            "visual": "साइबर बडी पाठ के शीर्षक के पास हाथ हिलाता है।",
+            "text": "हैलो दोस्त! चलो सुरक्षित तरीके से खेलें।",
+            "tone": "info",
+            "seconds": 5
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "ऐसा सोचो",
+            "visual": "रोज़मर्रा की स्थिति का कार्टून चित्र।",
+            "text": "गेम मज़ेदार होते हैं, लेकिन कुछ खिलाड़ी अनजान होते हैं। अपना असली नाम या स्कूल नहीं, उपनाम इस्तेमाल करो।",
+            "tone": "neutral",
+            "seconds": 11
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "क्या करना है",
+            "visual": "क्रमांकित चरण कार्ड दिखते हैं।",
+            "text": "अपना पासवर्ड या कॉइन लिंक कभी साझा न करो। असली गेम एडमिन कभी पासवर्ड नहीं मांगता।",
+            "tone": "safe",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "इस जाल से बचो",
+            "visual": "लाल चेतावनी कार्ड दिखता है।",
+            "text": "अगर कोई मिलने को कहे, मुफ़्त कॉइन दे या तुम्हें असहज करे, तो रुको और किसी बड़े को बताओ।",
+            "tone": "warn",
+            "seconds": 11
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "याद रखो",
+            "visual": "ट्रॉफी मुख्य नियम दिखाती है।",
+            "text": "याद रखो: समझदारी से खेलो। ब्लॉक करो, रिपोर्ट करो और अपनी निजी जानकारी चैट से बाहर रखो।",
+            "tone": "safe",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "अभ्यास करो",
+            "visual": "तीर अभ्यास गतिविधि की ओर इशारा करता है।",
+            "text": "गेमिंग अभ्यास आज़माओ और असुरक्षित खिलाड़ी पहचानो।",
+            "tone": "info",
+            "seconds": 5
+          }
+        ],
+        "gu": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "સ્વાગત છે",
+            "visual": "સાયબર બડી પાઠના શીર્ષક પાસે હાથ હલાવે છે.",
+            "text": "હેલો મિત્ર! ચાલો સુરક્ષિત રીતે રમીએ.",
+            "tone": "info",
+            "seconds": 5
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "એવું વિચારો",
+            "visual": "રોજિંદી પરિસ્થિતિનું કાર્ટૂન ચિત્ર.",
+            "text": "રમતો મજાની હોય છે, પણ કેટલાક ખેલાડી અજાણ્યા હોય છે. તમારું અસલી નામ કે શાળા નહીં, ઉપનામ વાપરો.",
+            "tone": "neutral",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "શું કરવું",
+            "visual": "ક્રમાંકિત પગલાં કાર્ડ દેખાય છે.",
+            "text": "તમારો પાસવર્ડ કે કોઇન લિંક ક્યારેય શેર ન કરો. સાચો ગેમ એડમિન ક્યારેય પાસવર્ડ માંગતો નથી.",
+            "tone": "safe",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "આ જાળ ટાળો",
+            "visual": "લાલ ચેતવણી કાર્ડ દેખાય છે.",
+            "text": "જો કોઈ મળવા કહે, મફત કોઇન આપે કે તમને અસ્વસ્થ કરે, તો થોભો અને વડીલને જણાવો.",
+            "tone": "warn",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "યાદ રાખો",
+            "visual": "ટ્રોફી મુખ્ય નિયમ બતાવે છે.",
+            "text": "યાદ રાખો: સમજદારીથી રમો. બ્લોક કરો, રિપોર્ટ કરો અને તમારી ખાનગી માહિતી ચેટની બહાર રાખો.",
+            "tone": "safe",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "પ્રેક્ટિસ કરો",
+            "visual": "તીર પ્રેક્ટિસ પ્રવૃત્તિ તરફ ઇશારો કરે છે.",
+            "text": "ગેમિંગ પ્રેક્ટિસ અજમાવો અને અસુરક્ષિત ખેલાડી ઓળખો.",
+            "tone": "info",
+            "seconds": 5
+          }
+        ]
+      }
+    },
+    {
+      "lessonNumber": 7,
+      "lessonId": "kv-7",
+      "title": {
+        "en": "Safe Social Media Usage",
+        "hi": "सोशल मीडिया का सुरक्षित उपयोग",
+        "gu": "સોશિયલ મીડિયાનો સુરક્ષિત ઉપયોગ"
+      },
+      "scenes": {
+        "en": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "Welcome",
+            "visual": "Cyber Buddy waves beside the lesson title.",
+            "text": "Hi friend! Let’s be smart on social media.",
+            "tone": "info",
+            "seconds": 6
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "Imagine This",
+            "visual": "A cartoon of the everyday situation.",
+            "text": "Keep your account private, and think before you post. A photo can stay online forever.",
+            "tone": "neutral",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "What To Do",
+            "visual": "Numbered step cards appear.",
+            "text": "Ask a friend before posting their photo, and never post your address, school or phone number.",
+            "tone": "safe",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "Avoid This Trap",
+            "visual": "A red warning card appears.",
+            "text": "A cartoon profile picture can still be a stranger. Do not trust a friendly picture alone.",
+            "tone": "warn",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "Remember",
+            "visual": "A trophy shows the key rule.",
+            "text": "Remember: pause before posting. If you would not show it to a parent, do not post it.",
+            "tone": "safe",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "Try It",
+            "visual": "An arrow points to the practice activity.",
+            "text": "Practise with the social media simulator and decide what is safe to share.",
+            "tone": "info",
+            "seconds": 8
+          }
+        ],
+        "hi": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "स्वागत है",
+            "visual": "साइबर बडी पाठ के शीर्षक के पास हाथ हिलाता है।",
+            "text": "हैलो दोस्त! चलो सोशल मीडिया पर समझदार बनें।",
+            "tone": "info",
+            "seconds": 6
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "ऐसा सोचो",
+            "visual": "रोज़मर्रा की स्थिति का कार्टून चित्र।",
+            "text": "अपना अकाउंट प्राइवेट रखो, और पोस्ट करने से पहले सोचो। कोई फ़ोटो ऑनलाइन हमेशा के लिए रह सकती है।",
+            "tone": "neutral",
+            "seconds": 11
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "क्या करना है",
+            "visual": "क्रमांकित चरण कार्ड दिखते हैं।",
+            "text": "दोस्त की फ़ोटो पोस्ट करने से पहले उससे पूछो, और अपना पता, स्कूल या फ़ोन नंबर कभी पोस्ट न करो।",
+            "tone": "safe",
+            "seconds": 11
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "इस जाल से बचो",
+            "visual": "लाल चेतावनी कार्ड दिखता है।",
+            "text": "कार्टून वाली प्रोफ़ाइल फ़ोटो भी अनजान व्यक्ति की हो सकती है। सिर्फ़ मिलनसार तस्वीर पर भरोसा न करो।",
+            "tone": "warn",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "याद रखो",
+            "visual": "ट्रॉफी मुख्य नियम दिखाती है।",
+            "text": "याद रखो: पोस्ट करने से पहले रुको। जो तुम माता-पिता को नहीं दिखाओगे, उसे पोस्ट मत करो।",
+            "tone": "safe",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "अभ्यास करो",
+            "visual": "तीर अभ्यास गतिविधि की ओर इशारा करता है।",
+            "text": "सोशल मीडिया सिम्युलेटर से अभ्यास करो और तय करो कि क्या साझा करना सुरक्षित है।",
+            "tone": "info",
+            "seconds": 9
+          }
+        ],
+        "gu": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "સ્વાગત છે",
+            "visual": "સાયબર બડી પાઠના શીર્ષક પાસે હાથ હલાવે છે.",
+            "text": "હેલો મિત્ર! ચાલો સોશિયલ મીડિયા પર સમજદાર બનીએ.",
+            "tone": "info",
+            "seconds": 6
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "એવું વિચારો",
+            "visual": "રોજિંદી પરિસ્થિતિનું કાર્ટૂન ચિત્ર.",
+            "text": "તમારું એકાઉન્ટ ખાનગી રાખો, અને પોસ્ટ કરતા પહેલા વિચારો. ફોટો ઓનલાઇન કાયમ રહી શકે છે.",
+            "tone": "neutral",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "શું કરવું",
+            "visual": "ક્રમાંકિત પગલાં કાર્ડ દેખાય છે.",
+            "text": "મિત્રનો ફોટો પોસ્ટ કરતા પહેલા તેને પૂછો, અને તમારું સરનામું, શાળા કે ફોન નંબર ક્યારેય પોસ્ટ ન કરો.",
+            "tone": "safe",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "આ જાળ ટાળો",
+            "visual": "લાલ ચેતવણી કાર્ડ દેખાય છે.",
+            "text": "કાર્ટૂન પ્રોફાઇલ ફોટો પણ અજાણ્યા વ્યક્તિનો હોઈ શકે. ફક્ત મિત્રતાભર્યા ચિત્ર પર ભરોસો ન કરો.",
+            "tone": "warn",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "યાદ રાખો",
+            "visual": "ટ્રોફી મુખ્ય નિયમ બતાવે છે.",
+            "text": "યાદ રાખો: પોસ્ટ કરતા પહેલા થોભો. જે તમે માતા-પિતાને ન બતાવો તે પોસ્ટ ન કરો.",
+            "tone": "safe",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "પ્રેક્ટિસ કરો",
+            "visual": "તીર પ્રેક્ટિસ પ્રવૃત્તિ તરફ ઇશારો કરે છે.",
+            "text": "સોશિયલ મીડિયા સિમ્યુલેટર સાથે પ્રેક્ટિસ કરો અને નક્કી કરો કે શું શેર કરવું સુરક્ષિત છે.",
+            "tone": "info",
+            "seconds": 9
+          }
+        ]
+      }
+    },
+    {
+      "lessonNumber": 8,
+      "lessonId": "kv-8",
+      "title": {
+        "en": "What to Do When Something Goes Wrong",
+        "hi": "कुछ गलत होने पर क्या करें",
+        "gu": "કંઈક ખોટું થાય ત્યારે શું કરવું"
+      },
+      "scenes": {
+        "en": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "Welcome",
+            "visual": "Cyber Buddy waves beside the lesson title.",
+            "text": "Hi friend! Everyone makes mistakes online. What matters is what you do next.",
+            "tone": "info",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "Imagine This",
+            "visual": "A cartoon of the everyday situation.",
+            "text": "If something feels wrong: stop, do not reply, and take a screenshot if you can.",
+            "tone": "neutral",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "What To Do",
+            "visual": "Numbered step cards appear.",
+            "text": "Tell a trusted adult right away: a parent, teacher or elder. You will not get in trouble for asking for help.",
+            "tone": "safe",
+            "seconds": 12
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "Avoid This Trap",
+            "visual": "A red warning card appears.",
+            "text": "For money fraud, call 1930. For danger, call 112. You can also visit cybercrime.gov.in with an adult.",
+            "tone": "warn",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "Remember",
+            "visual": "A trophy shows the key rule.",
+            "text": "Remember: you are not alone, and asking for help is brave, not silly.",
+            "tone": "safe",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "Try It",
+            "visual": "An arrow points to the practice activity.",
+            "text": "Check the Kids Help section to see the five safety steps.",
+            "tone": "info",
+            "seconds": 7
+          }
+        ],
+        "hi": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "स्वागत है",
+            "visual": "साइबर बडी पाठ के शीर्षक के पास हाथ हिलाता है।",
+            "text": "हैलो दोस्त! ऑनलाइन सबसे गलती करते हैं। ज़रूरी यह है कि आगे तुम क्या करते हो।",
+            "tone": "info",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "ऐसा सोचो",
+            "visual": "रोज़मर्रा की स्थिति का कार्टून चित्र।",
+            "text": "अगर कुछ गलत लगे: रुको, जवाब मत दो, और हो सके तो स्क्रीनशॉट लो।",
+            "tone": "neutral",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "क्या करना है",
+            "visual": "क्रमांकित चरण कार्ड दिखते हैं।",
+            "text": "तुरंत किसी भरोसेमंद बड़े को बताओ: माता-पिता, शिक्षक या बड़े। मदद माँगने पर तुम्हें डाँट नहीं पड़ेगी।",
+            "tone": "safe",
+            "seconds": 10
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "इस जाल से बचो",
+            "visual": "लाल चेतावनी कार्ड दिखता है।",
+            "text": "पैसे की धोखाधड़ी के लिए 1930 पर कॉल करो। खतरे में 112। किसी बड़े के साथ cybercrime.gov.in भी देख सकते हो।",
+            "tone": "warn",
+            "seconds": 12
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "याद रखो",
+            "visual": "ट्रॉफी मुख्य नियम दिखाती है।",
+            "text": "याद रखो: तुम अकेले नहीं हो, और मदद माँगना बहादुरी है, बेवकूफ़ी नहीं।",
+            "tone": "safe",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "अभ्यास करो",
+            "visual": "तीर अभ्यास गतिविधि की ओर इशारा करता है।",
+            "text": "बच्चों की मदद वाला हिस्सा देखो और पाँच सुरक्षा कदम जानो।",
+            "tone": "info",
+            "seconds": 7
+          }
+        ],
+        "gu": [
+          {
+            "sceneId": "s1-intro",
+            "heading": "સ્વાગત છે",
+            "visual": "સાયબર બડી પાઠના શીર્ષક પાસે હાથ હલાવે છે.",
+            "text": "હેલો મિત્ર! ઓનલાઇન દરેક ભૂલ કરે છે. મહત્ત્વનું એ છે કે તમે આગળ શું કરો.",
+            "tone": "info",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s2-situation",
+            "heading": "એવું વિચારો",
+            "visual": "રોજિંદી પરિસ્થિતિનું કાર્ટૂન ચિત્ર.",
+            "text": "જો કંઈ ખોટું લાગે: થોભો, જવાબ ન આપો, અને શક્ય હોય તો સ્ક્રીનશોટ લો.",
+            "tone": "neutral",
+            "seconds": 8
+          },
+          {
+            "sceneId": "s3-steps",
+            "heading": "શું કરવું",
+            "visual": "ક્રમાંકિત પગલાં કાર્ડ દેખાય છે.",
+            "text": "તરત જ વિશ્વાસુ વડીલને જણાવો: માતા-પિતા, શિક્ષક કે વડીલ. મદદ માંગવા બદલ તમને વઢવામાં નહીં આવે.",
+            "tone": "safe",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s4-mistake",
+            "heading": "આ જાળ ટાળો",
+            "visual": "લાલ ચેતવણી કાર્ડ દેખાય છે.",
+            "text": "પૈસાની છેતરપિંડી માટે 1930 પર કૉલ કરો. ખતરા માટે 112. વડીલ સાથે cybercrime.gov.in પણ જોઈ શકો.",
+            "tone": "warn",
+            "seconds": 9
+          },
+          {
+            "sceneId": "s5-takeaway",
+            "heading": "યાદ રાખો",
+            "visual": "ટ્રોફી મુખ્ય નિયમ બતાવે છે.",
+            "text": "યાદ રાખો: તમે એકલા નથી, અને મદદ માંગવી બહાદુરી છે, મૂર્ખાઈ નથી.",
+            "tone": "safe",
+            "seconds": 7
+          },
+          {
+            "sceneId": "s6-practice",
+            "heading": "પ્રેક્ટિસ કરો",
+            "visual": "તીર પ્રેક્ટિસ પ્રવૃત્તિ તરફ ઇશારો કરે છે.",
+            "text": "બાળકોની મદદ વિભાગ જુઓ અને પાંચ સુરક્ષા પગલાં જાણો.",
+            "tone": "info",
+            "seconds": 6
+          }
+        ]
+      }
+    }
+  ]
+}

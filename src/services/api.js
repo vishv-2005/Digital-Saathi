@@ -1,4 +1,5 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+export const API_BASE = import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV ? 'http://localhost:5000/api' : '/api');
 
 async function requestJson(path, options = {}) {
   const { timeoutMs = 5000, ...fetchOptions } = options;
@@ -30,7 +31,8 @@ export async function askAiAssistant({ message, language, sessionKey }) {
       timeoutMs: 15000,
       body: JSON.stringify({ message, language, sessionKey }),
     });
-    return { ...data, isBackendConnected: true };
+    const speechUrl = data.speechId ? `${API_BASE}/ai/speech/${encodeURIComponent(data.speechId)}` : undefined;
+    return { ...data, speechUrl, isBackendConnected: true };
   } catch (err) {
     return { isBackendConnected: false, fallback: true, error: err.message };
   }

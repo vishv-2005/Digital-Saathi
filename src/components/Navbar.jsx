@@ -3,17 +3,17 @@ import { NavLink, Link } from 'react-router-dom';
 import { Menu, X, Home, Sparkles, Shield, Users } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import LanguageSelector from './LanguageSelector';
-import AccessibilityToolbar from './AccessibilityToolbar';
+import { getAdultCopy } from '../features/adults/adultPaths';
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef(null);
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   const navItems = [
     { to: '/', label: t('nav.home'), icon: Home },
     { to: '/kids', label: t('nav.kids'), icon: Sparkles },
-    { to: '/women', label: t('nav.women'), icon: Shield },
+    { to: '/adults', label: getAdultCopy(language).name, icon: Shield },
     { to: '/elderly', label: t('nav.elderly'), icon: Users },
   ];
 
@@ -33,25 +33,11 @@ export default function Navbar() {
         {t('nav.skipToContent')}
       </a>
 
-      {/* Tier 1: Top Utility Bar */}
-      <div className="utility-bar">
-        <div className="container utility-bar-inner">
-          <span className="utility-bar-org">
-            {t('home.heroBadge')} • {t('brand.university')}
-          </span>
-          <div className="utility-bar-controls">
-            <LanguageSelector id="desktop-lang-select" />
-            <AccessibilityToolbar />
-          </div>
-        </div>
-      </div>
-
-      {/* Tier 2: Main Navbar */}
       <div className="site-navbar">
         <div className="container navbar-inner">
           <Link to="/" id="site-brand" className="navbar-brand" onClick={closeMenu}>
             <img
-              src="/images/logo/digital-saathi-logo.svg"
+              src={`${import.meta.env.BASE_URL}images/logo/saathi-book.png`}
               alt=""
               width="40"
               height="40"
@@ -81,7 +67,7 @@ export default function Navbar() {
             </ul>
           </nav>
 
-          <div className="navbar-mobile-language"><LanguageSelector id="mobile-lang-select" /></div>
+          <LanguageSelector id="header-language" />
           <button
             type="button"
             ref={menuButton}
@@ -119,9 +105,6 @@ export default function Navbar() {
             })}
           </ul>
         </nav>
-        <div className="mobile-controls">
-          <AccessibilityToolbar />
-        </div>
       </div>
     </header>
   );

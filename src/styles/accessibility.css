@@ -62,7 +62,7 @@
   border-color: var(--ds-navy);
 }
 
-.tts-btn, .tts-stop-btn { min-height: 48px; }
+.tts-btn, .tts-stop-btn { min-height: 48px; border-radius: 6px; }
 
 .tts-controls {
   display: inline-flex;
@@ -76,7 +76,6 @@
   align-items: center;
   gap: 7px;
   padding: 9px 15px;
-  border-radius: var(--radius-pill);
   border: 2px solid var(--ds-teal);
   background: var(--ds-teal-soft);
   color: #0f5132;
@@ -93,7 +92,6 @@
   align-items: center;
   gap: 6px;
   padding: 9px 15px;
-  border-radius: var(--radius-pill);
   border: 2px solid var(--danger-border);
   background: var(--danger-bg);
   color: var(--danger-text);
@@ -169,3 +167,5 @@ html.simplified-nav .kids-subnav-btn {
   padding: 12px 18px;
   font-size: 1rem;
 }
+
+.guide-bar .a11y-btn { border-radius: 8px; border-color: var(--forest); }

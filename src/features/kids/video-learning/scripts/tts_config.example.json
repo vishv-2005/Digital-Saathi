@@ -1,0 +1,15 @@
+{
+  "MITHI_MODEL_DIR": "/path/to/mithi-v2-flash",
+  "MITHI_PYTHON": "/path/to/mithi-venv/bin/python",
+  "MITHI_DEVICE": "cpu",
+  "MITHI_VOICE": "charvi",
+  "MITHI_THREADS": "4",
+  "GUJARATI_MODEL_DIR": "",
+  "VOCODER_MODEL_DIR": "",
+  "GUJARATI_PYTHON": "",
+  "FFMPEG_PATH": "ffmpeg",
+  "FFPROBE_PATH": "ffprobe",
+  "NODE_BIN": "node",
+  "AUDIO_ROOT": ".kids_video_audio",
+  "VIDEO_OUT_DIR": "public/videos/kids"
+}

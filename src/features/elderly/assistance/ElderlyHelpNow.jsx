@@ -42,11 +42,9 @@ export default function ElderlyHelpNow() {
   };
 
   const speechSummary = [
-    copy.urgentPhysical,
-    copy.urgentFraud,
-    copy.actionPlanTitle,
+    [copy.urgentPhysical, copy.urgentFraud, copy.actionPlanTitle].join('. '),
     ...plan.immediateActions.map((id) => copy.actions[id]).filter(Boolean),
-  ].join('. ');
+  ];
 
   return (
     <section

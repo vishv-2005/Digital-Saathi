@@ -7,103 +7,31 @@ import { speakText, stopSpeaking } from '../utils/speech';
 import MarkdownMessage from './MarkdownMessage';
 import SourceDetailModal from './SourceDetailModal';
 
-const CHATBOT_COPY = {
-  en: {
-    launcherTitle: 'Saathi Help',
-    launcherSub: 'Ask cyber safety',
-    openAria: 'Open Digital Saathi safety chatbot',
-    closeAria: 'Close Digital Saathi safety chatbot',
-    title: 'Digital Saathi Assistant',
-    liveStatus: 'Connected to RAG AI',
-    localStatus: 'Verified Local Guide',
-    safetyNotice: 'Educational guide only — never share real OTPs, UPI PINs, or passwords.',
-    welcome:
-      'Hello! I am **Digital Saathi**. Ask me anything about cyber safety — for example, **steps to report a scam**, UPI safety, or spotting fake links.',
-    placeholder: 'Ask a question (e.g., steps to report a scam)...',
-    send: 'Send',
-    thinking: 'Checking verified cyber safety guidance...',
-    clearAria: 'Clear chat history',
-    listen: 'Read Aloud',
-    stopListening: 'Stop',
-    sourceLabel: 'Source',
-    emptyError: 'Please type a question before sending.',
-    prompts: [
-      'Steps to report a scam',
-      'How do I check if a UPI request is safe?',
-      'How to make a strong password?',
-    ],
-  },
-  hi: {
-    launcherTitle: 'साथी मदद',
-    launcherSub: 'साइबर सुरक्षा पूछें',
-    openAria: 'डिजिटल साथी सुरक्षा चैटबॉट खोलें',
-    closeAria: 'डिजिटल साथी सुरक्षा चैटबॉट बंद करें',
-    title: 'डिजिटल साथी सहायक',
-    liveStatus: 'RAG AI से जुड़ा है',
-    localStatus: 'सत्यापित स्थानीय गाइड',
-    safetyNotice: 'केवल शैक्षिक सहायता — कभी असली OTP, UPI पिन या पासवर्ड न लिखें।',
-    welcome:
-      'नमस्ते! मैं **डिजिटल साथी** हूँ। मुझसे साइबर सुरक्षा के बारे में पूछें — जैसे **स्कैम की रिपोर्ट करने के चरण**, UPI सुरक्षा, या नकली लिंक पहचानना।',
-    placeholder: 'अपना सवाल लिखें (जैसे: स्कैम की रिपोर्ट कैसे करें)...',
-    send: 'भेजें',
-    thinking: 'सत्यापित सुरक्षा जानकारी देख रहा हूँ...',
-    clearAria: 'चैट साफ़ करें',
-    listen: 'सुनें',
-    stopListening: 'रोकें',
-    sourceLabel: 'स्रोत',
-    emptyError: 'भेजने से पहले कृपया अपना सवाल लिखें।',
-    prompts: [
-      'स्कैम की रिपोर्ट करने के चरण बताएं',
-      'UPI भुगतान सुरक्षित कैसे रखें?',
-      'मजबूत पासवर्ड कैसे बनाएं?',
-    ],
-  },
-  gu: {
-    launcherTitle: 'સાથી મદદ',
-    launcherSub: 'સાયબર સુરક્ષા પૂછો',
-    openAria: 'ડિજિટલ સાથી સુરક્ષા ચેટબોટ ખોલો',
-    closeAria: 'ડિજિટલ સાથી સુરક્ષા ચેટબોટ બંધ કરો',
-    title: 'ડિજિટલ સાથી સહાયક',
-    liveStatus: 'RAG AI સાથે જોડાયેલ',
-    localStatus: 'ચકાસાયેલ સ્થાનિક માર્ગદર્શિકા',
-    safetyNotice: 'માત્ર શૈક્ષણિક સહાય — ક્યારેય અસલી OTP, UPI પિન કે પાસવર્ડ ન લખશો.',
-    welcome:
-      'નમસ્તે! હું **ડિજિટલ સાથી** છું. મને સાયબર સુરક્ષા વિશે પૂછો — જેમ કે **સ્કેમની ફરિયાદ કરવાના પગલાં**, UPI સુરક્ષા, કે નકલી લિંક ઓળખવી.',
-    placeholder: 'તમારો પ્રશ્ન લખો (દા.ત. સ્કેમની ફરિયાદ કેવી રીતે કરવી)...',
-    send: 'મોકલો',
-    thinking: 'ચકાસાયેલ સુરક્ષા માહિતી તપાસી રહ્યો છું...',
-    clearAria: 'ચેટ સાફ કરો',
-    listen: 'સાંભળો',
-    stopListening: 'બંધ કરો',
-    sourceLabel: 'સ્રોત',
-    emptyError: 'મોકલતા પહેલા કૃપા કરીને પ્રશ્ન લખો.',
-    prompts: [
-      'સ્કેમની ફરિયાદ કરવાના પગલાં જણાવો',
-      'UPI ચુકવણી સુરક્ષિત કેવી રીતે રાખવી?',
-      'મજબૂત પાસવર્ડ કેવી રીતે બનાવવો?',
-    ],
-  },
-};
+import { CHATBOT_COPY } from '../data/chatbotCopy';
+import { chatNarration, replyLanguage } from '../utils/chatNarration';
 
 function makeWelcomeMessage(language) {
   const copy = CHATBOT_COPY[language] || CHATBOT_COPY.en;
   return {
     id: `welcome-${language}`,
     role: 'assistant',
+    language,
     text: copy.welcome,
     citations: [],
   };
 }
 
 export default function ChatbotWidget() {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const copy = CHATBOT_COPY[language] || CHATBOT_COPY.en;
 
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [inputError, setInputError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [backendConnected, setBackendConnected] = useState(true);
+  const [backendConnected, setBackendConnected] = useState(false);
+  const speechOwner = useRef(Symbol());
+  const [speechErrorId, setSpeechErrorId] = useState(null);
   const [speakingId, setSpeakingId] = useState(null);
   const [selectedSource, setSelectedSource] = useState(null);
   const [messages, setMessages] = useState(() => [makeWelcomeMessage(language)]);
@@ -151,24 +79,15 @@ export default function ChatbotWidget() {
   }, [isOpen, selectedSource]);
 
   useEffect(() => {
-    return () => {
-      stopSpeaking();
-    };
-  }, []);
+    const owner = speechOwner.current;
+    setSpeechErrorId(null);
+    return () => stopSpeaking(owner);
+  }, [isOpen, language]);
 
-  const handleToggle = () => {
-    setIsOpen((prev) => {
-      const next = !prev;
-      if (!next) {
-        stopSpeaking();
-        setSpeakingId(null);
-      }
-      return next;
-    });
-  };
+  const handleToggle = () => setIsOpen(prev => !prev);
 
   const handleClear = () => {
-    stopSpeaking();
+    stopSpeaking(speechOwner.current);
     setSpeakingId(null);
     setInputError('');
     setMessages([makeWelcomeMessage(language)]);
@@ -176,16 +95,22 @@ export default function ChatbotWidget() {
 
   const handleSpeak = (msg) => {
     if (speakingId === msg.id) {
-      stopSpeaking();
+      stopSpeaking(speechOwner.current);
       setSpeakingId(null);
       return;
     }
-    setSpeakingId(msg.id);
-    speakText(msg.text, language, {
+    setSpeechErrorId(null);
+    const started = speakText(chatNarration(msg.text), msg.language, {
+      owner: speechOwner.current,
+      speechUrl: msg.speechUrl,
       onStart: () => setSpeakingId(msg.id),
       onEnd: () => setSpeakingId(null),
-      onError: () => setSpeakingId(null),
+      onError: () => {
+        setSpeakingId(null);
+        setSpeechErrorId(msg.id);
+      },
     });
+    if (started) setSpeakingId(msg.id);
   };
 
   const handleSourceClick = async (citation) => {
@@ -247,6 +172,8 @@ export default function ChatbotWidget() {
     const aiMsg = {
       id: `a-${Date.now()}`,
       role: 'assistant',
+      speechUrl: replyObj.speechUrl,
+      language: replyLanguage(replyObj.reply, language),
       text: replyObj.reply,
       citations: Array.isArray(replyObj.citations) ? replyObj.citations : [],
     };
@@ -265,7 +192,7 @@ export default function ChatbotWidget() {
         >
           <header className="saathi-chatbot-header">
             <div className="saathi-chatbot-brand">
-              <img src="/images/logo/saathi-chatbot-logo.svg" alt="" aria-hidden="true" />
+              <img src={`${import.meta.env.BASE_URL}images/logo/saathi-book.png`} alt="" aria-hidden="true" />
               <div>
                 <h2 className="saathi-chatbot-title">{copy.title}</h2>
                 <span className="saathi-chatbot-status">
@@ -293,7 +220,7 @@ export default function ChatbotWidget() {
                 className="saathi-chatbot-icon-btn"
                 onClick={() => {
                   setIsOpen(false);
-                  stopSpeaking();
+                  stopSpeaking(speechOwner.current);
                   setSpeakingId(null);
                   launcherRef.current?.focus();
                 }}
@@ -315,7 +242,7 @@ export default function ChatbotWidget() {
               <div key={msg.id} className={`saathi-chatbot-msg ${msg.role}`}>
                 {msg.role === 'assistant' && (
                   <img
-                    src="/images/logo/saathi-chatbot-logo.svg"
+                    src={`${import.meta.env.BASE_URL}images/logo/saathi-book.png`}
                     alt=""
                     aria-hidden="true"
                     className="saathi-chatbot-msg-avatar"
@@ -362,6 +289,7 @@ export default function ChatbotWidget() {
                         <Volume2 size={13} aria-hidden="true" />
                         <span>{speakingId === msg.id ? copy.stopListening : copy.listen}</span>
                       </button>
+                      {speechErrorId === msg.id && <p role="status">{t('tts.playbackError')}</p>}
                     </div>
                   )}
                 </div>
@@ -371,7 +299,7 @@ export default function ChatbotWidget() {
             {loading && (
               <div className="saathi-chatbot-msg assistant">
                 <img
-                  src="/images/logo/saathi-chatbot-logo.svg"
+                  src={`${import.meta.env.BASE_URL}images/logo/saathi-book.png`}
                   alt=""
                   aria-hidden="true"
                   className="saathi-chatbot-msg-avatar"
@@ -448,7 +376,7 @@ export default function ChatbotWidget() {
         ) : (
           <>
             <img
-              src="/images/logo/saathi-chatbot-logo.svg"
+              src={`${import.meta.env.BASE_URL}images/logo/saathi-book.png`}
               alt=""
               aria-hidden="true"
               className="saathi-chatbot-launcher-logo"

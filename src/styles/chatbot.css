@@ -12,7 +12,7 @@
   padding: 6px 18px 6px 8px;
   border-radius: var(--radius-pill);
   border: 2px solid #ffffff;
-  background: linear-gradient(135deg, var(--ds-teal) 0%, #075985 100%);
+  background: var(--frame-forest);
   color: #ffffff;
   font-weight: 700;
   font-size: 0.96rem;
@@ -93,7 +93,7 @@
   justify-content: space-between;
   gap: 10px;
   padding: 12px 14px;
-  background: linear-gradient(135deg, var(--ds-teal) 0%, #075985 100%);
+  background: var(--frame-forest);
   color: #ffffff;
 }
 

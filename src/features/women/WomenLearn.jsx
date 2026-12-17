@@ -1,4 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { PlayCircle } from 'lucide-react';
+import SpeechButton from '../../components/SpeechButton';
+import { getVideoCopy, womenVideoIds } from '../lesson-videos/lessonVideos';
 import {
   findWomenLesson,
   findWomenModule,
@@ -6,6 +10,8 @@ import {
 } from './learn/womenLearnData';
 import { useWomenUi } from './i18n/useWomenUi';
 import WomenIcon from './WomenIcon';
+import WomenReadAloud from './WomenReadAloud';
+import { learnListNarration, lessonNarration, moduleNarration } from './womenNarration';
 
 function moduleTone(module) {
   return `wsa-tone-${module.tone || 'rose'}`;
@@ -24,7 +30,7 @@ function nextLessonTarget(module, lesson, modules) {
   return null;
 }
 
-function ModuleListView({ modules, progress, stats, onNavigate, wt }) {
+function ModuleListView({ modules, progress, stats, onNavigate, wt, language }) {
   return (
     <div className="wsa-view wsa-learn">
       <header className="wsa-page-head">
@@ -51,6 +57,9 @@ function ModuleListView({ modules, progress, stats, onNavigate, wt }) {
           </div>
         </div>
       </header>
+
+      <Link to="?view=videos" className="module-guide-secondary"><PlayCircle size={20} aria-hidden="true" /> {getVideoCopy(language).heading}</Link>
+      <WomenReadAloud text={learnListNarration(wt)} />
 
       <div className="wsa-module-grid">
         {modules.map((module) => {
@@ -160,6 +169,8 @@ function ModuleView({ module, progress, onNavigate, wt }) {
         </div>
       </header>
 
+      <WomenReadAloud text={moduleNarration(wt, module, done)} />
+
       <div className="wsa-lesson-list">
         {module.lessons.map((lesson) => {
           const complete = progress.completedLessons.includes(lesson.id);
@@ -225,32 +236,17 @@ function LessonView({
   modules,
   language,
   progress,
-  speech,
   onNavigate,
   onCompleteLesson,
   wt,
 }) {
   const completed = progress.completedLessons.includes(lesson.id);
-  const activeId = `lesson-${lesson.id}`;
-  const isActive = speech.activeId === activeId;
-  const speaking = isActive && speech.isSpeaking;
-  const paused = isActive && speech.isPaused;
+  const hasVideo = womenVideoIds.includes(lesson.id);
+  const videoCopy = getVideoCopy(language);
   const nextTarget = nextLessonTarget(module, lesson, modules);
   const nextLesson = nextTarget
     ? findWomenLesson(nextTarget.moduleId, nextTarget.lessonId, language)
     : null;
-
-  const play = () => {
-    if (speaking) {
-      speech.pause();
-      return;
-    }
-    if (paused) {
-      speech.resume();
-      return;
-    }
-    speech.speak(`${lesson.title}. ${lesson.transcript.join(' ')}`, { id: activeId });
-  };
 
   return (
     <div className={`wsa-view wsa-lesson-view ${moduleTone(module)}`}>
@@ -284,63 +280,15 @@ function LessonView({
       <section className="wsa-narration-card" aria-labelledby="wsa-narration-title">
         <div className="wsa-narration-top">
           <div>
-            <p className="wsa-kicker">{wt('learn.narration')}</p>
-            <h2 id="wsa-narration-title">{wt('learn.listenFollow')}</h2>
+            {!hasVideo && <p className="wsa-kicker">{wt('learn.narration')}</p>}
+            <h2 id="wsa-narration-title">{hasVideo ? videoCopy.heading : wt('learn.listenFollow')}</h2>
           </div>
-          <div className="wsa-audio-controls">
-            <button
-              type="button"
-              className="wsa-icon-btn wsa-icon-btn-solid"
-              onClick={play}
-              aria-label={
-                speaking
-                  ? wt('learn.pauseNarration')
-                  : paused
-                    ? wt('learn.resumeNarration')
-                    : wt('learn.playNarration')
-              }
-              aria-pressed={speaking}
-            >
-              <WomenIcon name={speaking ? 'Pause' : 'Play'} size={19} />
-            </button>
-            <button
-              type="button"
-              className="wsa-icon-btn"
-              onClick={() => {
-                speech.stop();
-              }}
-              disabled={!isActive}
-              aria-label={wt('learn.stopNarration')}
-            >
-              <WomenIcon name="Square" size={17} />
-            </button>
-            <button
-              type="button"
-              className="wsa-icon-btn"
-              onClick={() => {
-                speech.stop();
-                speech.speak(`${lesson.title}. ${lesson.transcript.join(' ')}`, {
-                  id: activeId,
-                });
-              }}
-              aria-label={wt('learn.replayNarration')}
-            >
-              <WomenIcon name="RotateCcw" size={17} />
-            </button>
-          </div>
+          {hasVideo ? (
+            <Link to={`?view=videos&video=${lesson.id}`} className="module-guide-secondary">
+              <PlayCircle size={20} aria-hidden="true" /> {videoCopy.watchLesson}
+            </Link>
+          ) : <SpeechButton text={lessonNarration(lesson)} />}
         </div>
-        <p className="wsa-audio-status" role="status" aria-live="polite">
-          {speaking
-            ? wt('learn.speakingStatus')
-            : paused
-              ? wt('learn.pausedStatus')
-              : wt('learn.playStatus')}
-        </p>
-        {speech.error && (
-          <p className="wsa-error-text" role="alert">
-            {speech.error}
-          </p>
-        )}
         <div className="wsa-transcript">
           {lesson.transcript.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
@@ -437,7 +385,6 @@ export default function WomenLearn({
   lessonId,
   progress,
   stats,
-  speech,
   onNavigate,
   onCompleteLesson,
 }) {
@@ -454,7 +401,6 @@ export default function WomenLearn({
         modules={modules}
         language={language}
         progress={progress}
-        speech={speech}
         onNavigate={onNavigate}
         onCompleteLesson={onCompleteLesson}
         wt={wt}
@@ -478,6 +424,7 @@ export default function WomenLearn({
       modules={modules}
       progress={progress}
       stats={stats}
+      language={language}
       onNavigate={onNavigate}
       wt={wt}
     />

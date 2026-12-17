@@ -1,9 +1,11 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useMatch } from 'react-router-dom';
 import { getStoredItem, setStoredItem } from '../utils/storage';
 
 const AccessibilityContext = createContext(null);
 
 export function AccessibilityProvider({ children }) {
+  const inGuide = Boolean(useMatch('/elderly/*'));
   const [textSize, setTextSize] = useState(() => {
     const savedSize = getStoredItem('text_size', null);
     if (['normal', 'large', 'xlarge'].includes(savedSize)) return savedSize;
@@ -24,9 +26,10 @@ export function AccessibilityProvider({ children }) {
     setStoredItem('large_text', textSize !== 'normal');
     const root = document.documentElement;
     root.classList.remove('large-text', 'xlarge-text', 'text-scale-lg');
+    if (!inGuide) return;
     if (textSize === 'large') root.classList.add('large-text', 'text-scale-lg');
     if (textSize === 'xlarge') root.classList.add('xlarge-text', 'text-scale-lg');
-  }, [textSize]);
+  }, [textSize, inGuide]);
 
   useEffect(() => {
     setStoredItem('high_contrast', highContrast);

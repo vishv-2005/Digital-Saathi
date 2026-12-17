@@ -1,0 +1,80 @@
+name: Production
+on:
+  workflow_call:
+    secrets:
+      OCI_HOST: {required: true}
+      OCI_SSH_PRIVATE_KEY: {required: true}
+      OCI_SSH_KNOWN_HOSTS: {required: true}
+    inputs:
+      web: {required: true, type: string}
+      api: {required: true, type: string}
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Manual rollback only. Enter ROLLBACK. To deploy main, run CI.'
+        required: true
+        type: string
+permissions:
+  contents: read
+  packages: read
+concurrency:
+  group: digital-saathi-production
+  cancel-in-progress: false
+jobs:
+  release:
+    if: >-
+      github.ref == 'refs/heads/main' && vars.OCI_CD_ENABLED == 'true' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    environment: production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Deploy verified pair or restore previous release
+        env:
+          WEB: ${{ inputs.web }}
+          API: ${{ inputs.api }}
+          CONFIRM: ${{ inputs.confirm }}
+          HOST: ${{ secrets.OCI_HOST }}
+          KEY: ${{ secrets.OCI_SSH_PRIVATE_KEY }}
+          HOST_KEYS: ${{ secrets.OCI_SSH_KNOWN_HOSTS }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ ! $HOST =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ || -z $HOST_KEYS || -z $KEY ]]; then
+            echo "::error::Check the production environment and the three required OCI secrets."
+            exit 1
+          fi
+          umask 077
+          dir=$(mktemp -d)
+          trap 'rm -f "$dir/key" "$dir/hosts"' EXIT
+          printf '%s\n' "$KEY" > "$dir/key"
+          printf '%s\n' "$HOST_KEYS" > "$dir/hosts"
+          remote=(ssh -T -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes
+            -o UserKnownHostsFile="$dir/hosts" -o ConnectTimeout=15 -o ServerAliveInterval=20
+            -i "$dir/key" "ubuntu@$HOST")
+          if [[ $CONFIRM == ROLLBACK && -z $WEB && -z $API ]]; then
+            "${remote[@]}" rollback
+          else
+            [[ $WEB =~ ^sha256:[a-f0-9]{64}$ && $API =~ ^sha256:[a-f0-9]{64}$ ]]
+            [[ $(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha) == "$GITHUB_SHA" ]]
+            coproc RELEASE { "${remote[@]}" "deploy $GITHUB_SHA $WEB $API $GITHUB_ACTOR"; }
+            pid=$RELEASE_PID
+            exec 3>&"${RELEASE[1]}" 4<&"${RELEASE[0]}"
+            printf "%s\n" "$GH_TOKEN" >&3
+            while IFS= read -r line <&4; do
+              if [[ $line == READY ]]; then
+                if curl -fsS --max-time 15 "https://$HOST/" | grep -Eq "Digital Sh?aathi" &&
+                   curl -fsS --max-time 15 "https://$HOST/api/health" | jq -e '.ok == true and .database == "postgres"'; then
+                  echo VERIFIED >&3
+                else
+                  echo FAILED >&3
+                fi
+              else
+                printf "%s\n" "$line"
+              fi
+            done
+            wait "$pid"
+          fi
+      - name: Report result
+        if: always()
+        run: echo 'Production job ${{ job.status }} for ${{ github.sha }}. See remote log for rollback outcome.' >> "$GITHUB_STEP_SUMMARY"

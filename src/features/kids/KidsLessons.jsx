@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { CheckCircle2, PlayCircle } from 'lucide-react';
 import { kidsLessons } from '../../data/lessons';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useProgress } from '../../hooks/useProgress';
 import LessonCard from '../../components/LessonCard';
+import { getVideoCopy, kidsVideoIds, kidsVideoTitles } from '../lesson-videos/lessonVideos';
 
 export default function KidsLessons({
   activeIndex: controlledIndex,
@@ -27,6 +29,11 @@ export default function KidsLessons({
             <h2 className="kids-section-title">{t('kids.lessonsSection.title')}</h2>
             <p className="kids-section-desc">{t('kids.lessonsSection.subtitle')}</p>
           </div>
+          <Link className="module-guide-secondary"
+            to={kidsVideoIds.includes(currentLesson.id) ? `?section=kids-videos&video=${currentLesson.id}` : '?section=kids-videos'}>
+            <PlayCircle size={20} aria-hidden="true" />
+            {kidsVideoIds.includes(currentLesson.id) ? getVideoCopy(language).watchLesson : kidsVideoTitles[language]}
+          </Link>
         </div>
 
         <div className="lessons-layout">
