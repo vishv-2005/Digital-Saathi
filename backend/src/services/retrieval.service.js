@@ -32,13 +32,13 @@ export function identifyIntentAndCategory(queryText = '') {
   if (/digital\s*arrest|डिजिटल\s*अरेस्ट|ડિજિટલ\s*અરેસ્ટ|scam|phishing|fake|prize|lottery|link|છેતરપિંડી|ઈનામ|धोखा|इनाम|फ़िशिंग/.test(q)) {
     return { intent: 'scam_identification', category: 'safety', relatedLessonIndex: 3 };
   }
-  if (/smartphone|phone|app|permission|wifi|wi-fi|સ્માર્ટફોન|પરવાનગી|स्मार्टफोन|अनुमति/.test(q)) {
+  if (/smartphone|phone|app|permission|wifi|wi-fi|apk|malware|virus|સ્માર્ટફોન|પરવાનગી|स्मार्टफोन|अनुमति/.test(q)) {
     return { intent: 'smartphone_basics', category: 'smartphone', relatedLessonIndex: 0 };
   }
   if (/game|gaming|coins|gems|ગેમ|ગેમિંગ|गेम|गेमिंग/.test(q)) {
     return { intent: 'gaming_safety', category: 'gaming', relatedLessonIndex: 5 };
   }
-  if (/social|bully|footprint|સોશિયલ|सोशल/.test(q)) {
+  if (/social|bully|footprint|instagram|whatsapp|facebook|hack|hacked|spam|સોશિયલ|सोशल/.test(q)) {
     return { intent: 'social_media_safety', category: 'social', relatedLessonIndex: 4 };
   }
   if (/ai|deepfake|bot|robot|artificial/.test(q)) {
@@ -64,8 +64,11 @@ function isDocumentCurrent(doc) {
 const STOP_WORDS = new Set([
   'what', 'is', 'the', 'of', 'a', 'an', 'in', 'on', 'to', 'for', 'and', 'or', 'how', 'do', 'i',
   'can', 'are', 'my', 'your', 'with', 'that', 'this', 'it', 'be', 'from', 'by', 'at', 'as', 'about', 'tell',
-  'क्या', 'है', 'हैं', 'और', 'के', 'का', 'की', 'को', 'में', 'से', 'पर', 'कैसे', 'मुझे', 'बारे', 'बताएं', 'बताओ', 'करें', 'यह', 'वह', 'ये',
-  'શું', 'છે', 'અને', 'ના', 'ની', 'નો', 'ને', 'માં', 'થી', 'પર', 'કેવી', 'રીતે', 'મને', 'વિશે', 'કહો', 'કરો', 'માટે', 'આ', 'તે',
+  'make', 'made', 'create', 'give', 'take', 'get', 'got', 'have', 'has', 'had', 'use', 'used', 'using',
+  'want', 'need', 'like', 'know', 'please', 'someone', 'something', 'anything', 'thing', 'things', 'way', 'ways',
+  'good', 'best', 'will', 'would', 'could', 'should', 'when', 'where', 'why', 'who', 'which', 'me', 'you',
+  'क्या', 'है', 'हैं', 'और', 'के', 'का', 'की', 'को', 'में', 'से', 'पर', 'कैसे', 'मुझे', 'बारे', 'बताएं', 'बताओ', 'करें', 'यह', 'वह', 'ये', 'बनाएं', 'बनाना',
+  'શું', 'છે', 'અને', 'ના', 'ની', 'નો', 'ને', 'માં', 'થી', 'પર', 'કેવી', 'રીતે', 'મને', 'વિશે', 'કહો', 'કરો', 'માટે', 'આ', 'તે', 'બનાવવું',
 ]);
 
 function computeKeywordScore(queryText, chunkText, title = '') {
@@ -208,7 +211,12 @@ export async function hybridRetrieve({
   const seenDocs = new Set();
   const topResults = [];
   for (const r of scored) {
-    if (r.hybridScore < 0.12 && topResults.length > 0) continue;
+    if (
+      topResults.length > 0 &&
+      (r.hybridScore < 0.30 || (r.keywordScore < 0.25 && r.vectorScore < 0.48))
+    ) {
+      continue;
+    }
     if (seenDocs.has(r.documentId)) continue;
     seenDocs.add(r.documentId);
     topResults.push(r);

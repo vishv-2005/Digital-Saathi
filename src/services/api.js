@@ -38,6 +38,23 @@ export async function askAiAssistant({ message, language, sessionKey }) {
   }
 }
 
+export async function translateChatHistory({ items, targetLanguage }) {
+  try {
+    const data = await requestJson('/ai/translate', {
+      method: 'POST',
+      timeoutMs: 15000,
+      body: JSON.stringify({ items, targetLanguage }),
+    });
+    const translations = (data.translations || []).map((t) => ({
+      ...t,
+      speechUrl: t.speechId ? `${API_BASE}/ai/speech/${encodeURIComponent(t.speechId)}` : undefined,
+    }));
+    return { ...data, translations };
+  } catch (err) {
+    return { translated: false, translations: [], error: err.message };
+  }
+}
+
 export async function searchKnowledge({ q, lang = 'en', category = 'all' }) {
   return requestJson(
     `/knowledge/search?q=${encodeURIComponent(q)}&lang=${encodeURIComponent(lang)}&category=${encodeURIComponent(category)}`

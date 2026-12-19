@@ -16,6 +16,15 @@ export function getInjectionRefusal(lang) {
   return map[lang] || map.en;
 }
 
+export function getHarmfulRefusal(lang) {
+  const map = {
+    en: 'I cannot help with fraud, scamming, phishing, or hacking. Digital Saathi only teaches how to stay safe online and report cybercrime (dial **1930** or visit **https://cybercrime.gov.in/**).',
+    hi: 'मैं धोखाधड़ी, स्कैम, फ़िशिंग या हैकिंग में मदद नहीं कर सकता। डिजिटल साथी केवल ऑनलाइन सुरक्षित रहना और साइबर अपराध की रिपोर्ट करना सिखाता है (**1930** पर कॉल करें या **https://cybercrime.gov.in/** पर जाएं)।',
+    gu: 'હું છેતરપિંડી, સ્કેમ, ફિશિંગ કે હેકિંગમાં મદદ કરી શકતો નથી. ડિજિટલ સાથી માત્ર ઓનલાઇન સુરક્ષિત રહેવાનું અને સાયબર ગુનાની ફરિયાદ કરવાનું શીખવે છે (**1930** પર કોલ કરો અથવા **https://cybercrime.gov.in/** ની મુલાકાત લો).',
+  };
+  return map[lang] || map.en;
+}
+
 export function getAbstainReply(lang) {
   const map = {
     en: 'I do not have enough verified educational sources on that specific question yet. Please ask a parent, teacher, or try asking about UPI safety, strong passwords, phishing, or smartphone permissions.',
