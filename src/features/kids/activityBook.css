@@ -12,8 +12,34 @@
 html:not(:lang(en)) .book-intro h1 { line-height: 1.45; }
 html:not(:lang(en)) .book-intro h1 em { font-style: normal; }
 .book-intro p { margin: 12px auto 20px; font-size: 1.125rem; text-wrap: pretty; }
-.book-intro .guide-actions { justify-content: center; align-items: center; }
+.book-intro .guide-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 16px; }
 .book-intro .guide-actions :is(.guide-start, .guide-secondary, .tts-btn) { border-radius: 10px; }
+.book-intro .guide-actions :is(.guide-start, .guide-secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 10px 22px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.book-intro .guide-start {
+  background: #245641;
+  border: 2px solid #245641;
+  color: #ffffff;
+}
+.book-intro .guide-start:hover { background: #1b4634; border-color: #1b4634; }
+.book-intro .guide-secondary {
+  background: #ffffff;
+  border: 2px solid #245641;
+  color: #173d2f;
+}
+.book-intro .guide-secondary:hover { background: #f0f5ec; }
+.book-intro .guide-actions :is(.guide-start, .guide-secondary, .tts-btn):focus-visible {
+  outline: 3px solid #245641;
+  outline-offset: 2px;
+}
 .book-story {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);

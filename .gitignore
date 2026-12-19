@@ -35,3 +35,7 @@ src/features/kids/video-learning/scripts/tts_config.local.json
 .releases/
 *.pem
 *.key
+
+# Python tools and tests
+__pycache__/
+*.py[cod]

@@ -6,7 +6,7 @@ import { useLanguage } from '../hooks/useLanguage';
  * VoiceMode - Conversational Voice Interface
  *
  * Provides a focused modal interface for natural voice conversation
- * with Digital Shaathi AI Assistant.
+ * with Digital Saathi AI Assistant.
  */
 
 export default function VoiceMode({
@@ -37,7 +37,7 @@ export default function VoiceMode({
 
     if (isSpeaking) {
       return {
-        en: 'Digital Shaathi is speaking...',
+        en: 'Digital Saathi is speaking...',
         hi: 'डिजिटल साथी बोल रहा है...',
         gu: 'ડિજિટલ સાથી બોલી રહ્યો છે...',
       }[language];
@@ -94,7 +94,7 @@ export default function VoiceMode({
           <div className="voice-mode-title">
             <img
               src={`${import.meta.env.BASE_URL}images/logo/digital-saathi-logo.svg`}
-              alt="Digital Shaathi"
+              alt="Digital Saathi"
               className="voice-mode-avatar"
             />
             <div>
@@ -195,7 +195,7 @@ export default function VoiceMode({
             <div className="voice-mode-response">
               <div className="voice-mode-response-label">
                 {{
-                  en: 'Digital Shaathi:',
+                  en: 'Digital Saathi:',
                   hi: 'डिजिटल साथी:',
                   gu: 'ડિજિટલ સાથી:',
                 }[language]}

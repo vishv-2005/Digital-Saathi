@@ -2,7 +2,7 @@
   "name": "digital-saathi-prototype",
   "private": true,
   "version": "1.0.0",
-  "description": "Digital Saathi (KHJ227) - Digital Literacy and Cyber Safety Awareness Prototype for KHOJ Exhibition, Navrachna University",
+  "description": "Digital Saathi (KHJ227) - Digital literacy and cyber safety, Navrachana University",
   "type": "module",
   "scripts": {
     "benchmark:sms": "node src/features/cyber-safety/sms-checker/benchmark/run.js",

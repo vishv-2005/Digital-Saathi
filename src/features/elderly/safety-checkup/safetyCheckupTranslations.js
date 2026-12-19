@@ -10,7 +10,7 @@ export const SAFETY_CHECKUP_TRANSLATIONS = {
       'Understand your everyday digital safety habits and learn one manageable improvement at a time.',
     privacyBadge: 'SELF-REPORTED LEARNING · PRIVATE BY DEFAULT',
     introNotice:
-      'This is a voluntary learning activity. Digital Shaathi does NOT inspect your phone, scan apps, or ask for any password, PIN, or OTP. Results are based only on what you choose to share.',
+      'This is a voluntary learning activity. Digital Saathi does NOT inspect your phone, scan apps, or ask for any password, PIN, or OTP. Results are based only on what you choose to share.',
     quickTitle: 'Quick Check-up (8 Questions)',
     quickDesc: 'One key question from each of the 8 safety areas — takes about 2 minutes.',
     detailedTitle: 'Detailed Check-up (24 Questions)',
@@ -51,7 +51,7 @@ export const SAFETY_CHECKUP_TRANSLATIONS = {
     backToQuestionsBtn: 'Revisit Questions',
     reportTitle: 'Your Personal Safety Summary',
     reportDisclaimer:
-      'Important: These results are based on your self-reported answers. Digital Shaathi has NOT inspected your phone or verified your actual account security.',
+      'Important: These results are based on your self-reported answers. Digital Saathi has NOT inspected your phone or verified your actual account security.',
     reportedHabitsLabel: 'Reported Safety Habits',
     coverageLabel: 'Applicable Coverage',
     insufficientCoverageNote:
@@ -90,7 +90,7 @@ export const SAFETY_CHECKUP_TRANSLATIONS = {
     recStatuses: {
       not_started: 'Not started',
       instructions_reviewed: 'Reviewed instructions',
-      practised_in_simulator: 'Practised in Digital Shaathi',
+      practised_in_simulator: 'Practised in Digital Saathi',
       user_reports_completed: 'I completed this on my phone',
       needs_help: 'Need trusted-person help',
     },
@@ -135,7 +135,7 @@ export const SAFETY_CHECKUP_TRANSLATIONS = {
       'अपनी रोज़मर्रा की डिजिटल सुरक्षा आदतें समझें और एक समय में एक आसान सुधार सीखें।',
     privacyBadge: 'स्व-रिपोर्टेड अभ्यास · डिफ़ॉल्ट रूप से निजी',
     introNotice:
-      'यह एक स्वैच्छिक सीखने की गतिविधि है। Digital Shaathi आपके फ़ोन की जांच नहीं करता, ऐप्स स्कैन नहीं करता, और न ही कोई पासवर्ड, PIN या OTP मांगता है।',
+      'यह एक स्वैच्छिक सीखने की गतिविधि है। Digital Saathi आपके फ़ोन की जांच नहीं करता, ऐप्स स्कैन नहीं करता, और न ही कोई पासवर्ड, PIN या OTP मांगता है।',
     quickTitle: 'त्वरित जांच (8 प्रश्न)',
     quickDesc: 'सभी 8 सुरक्षा क्षेत्रों से 1 मुख्य प्रश्न — लगभग 2 मिनट।',
     detailedTitle: 'विस्तृत जांच (24 प्रश्न)',
@@ -176,7 +176,7 @@ export const SAFETY_CHECKUP_TRANSLATIONS = {
     backToQuestionsBtn: 'प्रश्नों पर लौटें',
     reportTitle: 'आपका व्यक्तिगत सुरक्षा सारांश',
     reportDisclaimer:
-      'महत्वपूर्ण: ये परिणाम आपके द्वारा बताए गए उत्तरों पर आधारित हैं। Digital Shaathi ने आपके वास्तविक फ़ोन की जांच नहीं की है।',
+      'महत्वपूर्ण: ये परिणाम आपके द्वारा बताए गए उत्तरों पर आधारित हैं। Digital Saathi ने आपके वास्तविक फ़ोन की जांच नहीं की है।',
     reportedHabitsLabel: 'बताई गई सुरक्षा आदतें',
     coverageLabel: 'लागू कवरेज',
     insufficientCoverageNote:
@@ -215,7 +215,7 @@ export const SAFETY_CHECKUP_TRANSLATIONS = {
     recStatuses: {
       not_started: 'शुरू नहीं हुआ',
       instructions_reviewed: 'निर्देश पढ़ लिए',
-      practised_in_simulator: 'Digital Shaathi में अभ्यास किया',
+      practised_in_simulator: 'Digital Saathi में अभ्यास किया',
       user_reports_completed: 'मैंने फ़ोन पर यह कर लिया',
       needs_help: 'भरोसेमंद व्यक्ति से मदद लें',
     },
@@ -260,7 +260,7 @@ export const SAFETY_CHECKUP_TRANSLATIONS = {
       'તમારી રોજિંદી ડિજિટલ સુરક્ષા આદતો સમજો અને એક સમયે એક સરળ સુધારો શીખો.',
     privacyBadge: 'સ્વ-અહેવાલિત પ્રેક્ટિસ · મૂળભૂત રીતે ખાનગી',
     introNotice:
-      'આ એક સ્વૈચ્છિક શીખવાની પ્રવૃત્તિ છે. Digital Shaathi તમારા ફોનની તપાસ કરતું નથી, એપ્સ સ્કેન કરતું નથી, અને કોઈ પાસવર્ડ, PIN કે OTP માંગતું નથી.',
+      'આ એક સ્વૈચ્છિક શીખવાની પ્રવૃત્તિ છે. Digital Saathi તમારા ફોનની તપાસ કરતું નથી, એપ્સ સ્કેન કરતું નથી, અને કોઈ પાસવર્ડ, PIN કે OTP માંગતું નથી.',
     quickTitle: 'ઝડપી તપાસ (8 પ્રશ્નો)',
     quickDesc: 'બધા 8 સુરક્ષા ક્ષેત્રોમાંથી 1 મુખ્ય પ્રશ્ન — લગભગ 2 મિનિટ.',
     detailedTitle: 'વિગતવાર તપાસ (24 પ્રશ્નો)',
@@ -301,7 +301,7 @@ export const SAFETY_CHECKUP_TRANSLATIONS = {
     backToQuestionsBtn: 'પ્રશ્નો પર પાછા જાઓ',
     reportTitle: 'તમારો વ્યક્તિગત સુરક્ષા સારાંશ',
     reportDisclaimer:
-      'મહત્વપૂર્ણ: આ પરિણામો તમારા આપેલા જવાબો પર આધારિત છે. Digital Shaathi એ તમારા સાચા ફોનની તપાસ કરી નથી.',
+      'મહત્વપૂર્ણ: આ પરિણામો તમારા આપેલા જવાબો પર આધારિત છે. Digital Saathi એ તમારા સાચા ફોનની તપાસ કરી નથી.',
     reportedHabitsLabel: 'જણાવેલ સુરક્ષા આદતો',
     coverageLabel: 'લાગુ કવરેજ',
     insufficientCoverageNote:
@@ -340,7 +340,7 @@ export const SAFETY_CHECKUP_TRANSLATIONS = {
     recStatuses: {
       not_started: 'શરૂ થયું નથી',
       instructions_reviewed: 'સૂચનાઓ વાંચી લીધી',
-      practised_in_simulator: 'Digital Shaathi માં પ્રેક્ટિસ કરી',
+      practised_in_simulator: 'Digital Saathi માં પ્રેક્ટિસ કરી',
       user_reports_completed: 'મેં મારા ફોન પર આ કર્યું',
       needs_help: 'વિશ્વસનીય વ્યક્તિની મદદ લો',
     },
